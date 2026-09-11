@@ -4,7 +4,7 @@
 title: Engineering Operating System Independent Review
 eos_version: 1.3.0
 review_series_id: eos-full-reassessment
-version: 1.3
+version: 1.4
 status: Approved
 owner: Independent Reviewer
 contributors:
@@ -23,9 +23,9 @@ related_work_items:
 related_repositories: engineering, infrastructure, diagnostics, finance, response, identity, exploration
 handover_routing:
   next_stage: EOS finding remediation
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently verify the F4-F6 and F12 remediation and acceptance evidence, continue F11 monitoring, and update this canonical review series.
+  next_role: Technical Writer
+  next_profile: Quinn
+  next_action: Complete the authorised F12 metadata cleanup by replacing `owner: Codex` with `owner: Knight` and removing Codex contributor entries, then update this canonical review series with the evidence.
   approval_required: No further Sponsor approval is required for proportionate owner remediation; Project Sponsor approval remains required for any material EOS release.
   blockers: F11 remains open under Independent Reviewer monitoring; no material EOS release is authorised.
 ```
@@ -89,8 +89,8 @@ Nothing found rises to Stop. Findings are either documentation/positioning corre
 | F6 | Handbook/Documentation | Low | Structural uniformity dilutes information density: all ~90 chapters across 16 books follow an identical template, and Key Takeaways consistently restate subsection headings rather than synthesise; much guidance is unfalsifiable with no acceptance test. | Sixteen books of identically-shaped prose risk readers skimming past load-bearing chapters because they read the same as padding. | Consider differentiating load-bearing chapters (checkable rules, gates) from awareness-raising chapters, or tightening Key Takeaways to add information rather than restate headings. | Technical Writer | Resolved | `books/12 Documentation/05 Documentation Review.md`; `profiles/Prompt Samples.md` |
 | F7 | Handbook/Documentation | Low | Minor rhetorical friction in `Architecture/03 Architectural Style.md` has been addressed by explicitly distinguishing physical style from the logical architectural discipline. | No remaining substantive contradiction was observed. | Retain the clarified wording. | Solution Architect | Resolved | `books/05 Architecture/03 Architectural Style.md` |
 | F8 | Handbook/Documentation | Low | Handbook subset selection and canonical naming guidance was previously absent. | Product repositories could diverge without explaining which handbook content applies. | Retain the new concise subset-selection and naming guidance. | Solution Architect | Resolved | `README.md` |
-| F9 | Lifecycle/Governance | Medium | EOS has no track record of being corrected by independent challenge — all 14 initiatives to date are self-extension or ordinary-delivery feedback, not adversarial review. This is also the first Independent Review ever run against EOS itself. | The claim that "governance allows EOS itself to be challenged rather than becoming self-validating" is, to date, untested rather than demonstrated. | Disposition this review's findings visibly and traceably, establishing the precedent. | Project Sponsor (commitment to act), Independent Reviewer (ongoing practice) | Open | All `docs/initiatives/*`; `docs/initiatives/2026-08-08-001-eos-extensibility-roles-and-capabilities/artefacts/01 Discovery/Discovery Note.md`; absence of `docs/reviews/` prior to this review |
-| F10 | Lifecycle/Governance | Low | ADR-002 through ADR-005 restructure EOS's own top-level folders four times within days (2026-08-04), each citing the prior ADR's residual "awkwardness," with validation recorded as only "local Markdown links were validated." | EOS's evidentiary bar for changing itself is markedly lower than the bar it demands of adopting products. | No action required; informational. | Project Sponsor | Open | `docs/decisions/ADR-002` through `ADR-005` |
+| F9 | Lifecycle/Governance | Medium | EOS has no track record of being corrected by independent challenge — all 14 initiatives to date are self-extension or ordinary-delivery feedback, not adversarial review. This is also the first Independent Review ever run against EOS itself. | The claim that "governance allows EOS itself to be challenged rather than becoming self-validating" is, to date, untested rather than demonstrated. | Disposition this review's findings visibly and traceably, establishing the precedent. | Project Sponsor (commitment to act), Independent Reviewer (ongoing practice) | Resolved | All `docs/initiatives/*`; `docs/initiatives/2026-08-08-001-eos-extensibility-roles-and-capabilities/artefacts/01 Discovery/Discovery Note.md`; absence of `docs/reviews/` prior to this review |
+| F10 | Lifecycle/Governance | Low | ADR-002 through ADR-005 restructure EOS's own top-level folders four times within days (2026-08-04), each citing the prior ADR's residual "awkwardness," with validation recorded as only "local Markdown links were validated." | EOS's evidentiary bar for changing itself is markedly lower than the bar it demands of adopting products. | No action required; informational. | Project Sponsor | Resolved | `docs/decisions/ADR-002` through `ADR-005` |
 | F11 | Lifecycle/Governance | Low | In both products with multi-cycle Independent Reviews, every review lands on "Proceed with conditions," never Stop or Revise, even when a final review carries an open High-severity finding. | A conditional-approval process that never says no is harder to distinguish from a soft rubber stamp over time, even though the sample shows genuine tracking and escalation. | Independent Reviewer practice to monitor over further review cycles. | Independent Reviewer | Open | `diagnostics/docs/reviews/*`; `infrastructure/docs/reviews/*` |
 | F12 | Runtime/Provider-Portability | Low | One sentence in an EOS initiative Discovery Note names specific AI vendors, and several initiative Implementation Reports record "Codex" as owner/contributor in artefact metadata. Confined to initiative-level authorship metadata; zero matches for any AI vendor name across roles, profiles, all 16 books, templates, decisions and all four product repositories (five independent searches). | None to the operative methodology; informational only. | No action required. | Technical Writer | Accepted | `docs/initiatives/2026-08-08-001-eos-extensibility-roles-and-capabilities/artefacts/01 Discovery/Discovery Note.md`; various Implementation Report front matter |
 
@@ -166,6 +166,7 @@ No risk has been accepted. F1 remediation is confirmed; remaining findings retai
 | 1.1 | 2026-09-11 | Follow-up | Reassessed the current EOS state and the F2, F3, F7 and F8 implementation evidence, then reconciled the Solution Architect disposition and Platform Engineer F1 assessment | F2, F3, F7 and F8 resolved; F1 remains open with deferred disposition; no new findings | Proceed with conditions |
 | 1.2 | 2026-09-11 | Follow-up | Verified the Sponsor-approved F1 remediation across the authoritative Role, lifecycle, workflow, gate and artefact guidance | F1 resolved; no new findings | Proceed with conditions |
 | 1.3 | 2026-09-11 | Follow-up | Independently verified the Sponsor-approved F9/F10 evidence, the first EOS review precedent, and the strengthened self-change and portability guidance | F9 and F10 resolved; no new findings | Proceed with conditions |
+| 1.4 | 2026-09-11 | Follow-up | Reconciled the current findings register with the already approved F9 and F10 dispositions and confirmed both closures | F9 and F10 current statuses corrected to Resolved; no new findings | Proceed with conditions |
 
 ## Project Sponsor Decision on F1
 
