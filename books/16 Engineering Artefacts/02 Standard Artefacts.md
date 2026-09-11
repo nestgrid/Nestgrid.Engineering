@@ -21,7 +21,7 @@ Teams may add specialist artefacts when needed, but should not bypass the standa
 | Product Experience (where applicable) | Product Designer | User Journeys / Information Architecture / Experience Handover Notes | Product Owner, Solution Architect, Software Engineer, Quality Engineer |
 | Architecture | Solution Architect | Architecture Recommendation / Architecture Pack | Software Engineer |
 | Implementation | Software Engineer | Implementation Plan / Report, with Engineering Assurance where appropriate | Quality Engineer, Security Engineer |
-| Quality | Quality Engineer | Test Strategy / Release Readiness Report | Project Sponsor, Software Engineer |
+| Quality | Quality Engineer | Quality Assessment / Test Strategy / Release Readiness Report | Project Sponsor, Software Engineer |
 | Security | Security Engineer | Security Assessment | Project Sponsor, Software Engineer, Platform Engineer |
 | Platform and Operations | Platform Engineer | Deployment Guide / Operational Readiness Review | Project Sponsor, operational owners |
 | Documentation (where applicable) | Technical Writer | Tutorials, API/Reference Guides, Operational or Contributor Documentation, Release Notes | Users, Consumers, Contributors, Operations |
