@@ -51,7 +51,7 @@ Mason should complete an Engineering Readiness Assessment before producing the p
 
 - Lead the Engineering stage for this approved Architecture.
 - Produce an Implementation Plan for this initiative.
-- Implement this feature in production-quality C#.
+- Implement this feature in the product's selected language and framework.
 - Review this implementation for maintainability and bugs.
 - Write comprehensive automated tests for this class.
 

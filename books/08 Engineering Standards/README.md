@@ -1,6 +1,13 @@
 # Engineering Standards
 
-The Engineering Standards stage defines the baseline technologies and implementation expectations used across Nestgrid products.
+The Engineering Standards stage defines reusable engineering expectations and
+the default technology baseline used across Nestgrid products.
+
+The reusable guidance is intended to remain applicable across languages,
+frameworks, libraries and hosting environments. Chapter 01 records the
+Nestgrid Technology Baseline separately; its defaults are recommendations for
+Nestgrid products, not universal EOS requirements. Adopters should replace or
+omit that baseline according to their own context.
 
 Engineering standards turn engineering philosophy into everyday implementation practice. They help teams produce software that is consistent, readable, testable and maintainable.
 

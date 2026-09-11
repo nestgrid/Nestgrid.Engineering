@@ -28,7 +28,9 @@ Validation, conflict, not found and unexpected failures should be distinguishabl
 
 API endpoints are first-class product interfaces. Their OpenAPI metadata should describe the endpoint clearly enough for a consumer to understand its purpose and contract without reading the implementation.
 
-For public and internal application endpoints, provide appropriate metadata using the framework's OpenAPI support. In ASP.NET Core Minimal APIs, this normally includes:
+For public and internal application endpoints, provide appropriate metadata
+using the selected framework's contract or OpenAPI support. In the Nestgrid
+ASP.NET Core Minimal API baseline, this normally includes:
 
 - `WithName` for a stable operation name;
 - `WithTags` for logical grouping;
@@ -42,7 +44,10 @@ Endpoint metadata must remain accurate as behaviour changes. It should not claim
 
 ### Provide an Interactive Development Reference
 
-ASP.NET Core API products should expose their generated OpenAPI document during development. Scalar is the preferred interactive reference UI where appropriate.
+API products should expose their generated OpenAPI document during development
+where the selected framework supports it. For Nestgrid ASP.NET Core products,
+Scalar is the preferred interactive reference UI where appropriate. Other
+adopters should select an equivalent tool for their framework.
 
 The OpenAPI document and Scalar UI should normally be mapped only in Development or another explicitly approved non-production environment. Interactive API documentation must not be exposed in production by default.
 

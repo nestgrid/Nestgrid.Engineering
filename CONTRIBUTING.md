@@ -40,6 +40,21 @@ Before opening a pull request:
 - Keep unrelated changes out of the pull request.
 - Explain why the change is needed.
 
+Changes to the Engineering Operating System itself should meet the same
+evidence standard expected of adopting products. In proportion to the change,
+the contributor should:
+
+- validate links, schemas, scripts or other affected repository behaviour;
+- inspect the affected roles, profiles, workflows, templates, decisions and
+  reviews for consistency;
+- verify representative consumer or product evidence when a change affects
+  adoption or portability; and
+- record limitations, deferred checks and any required Independent Review or
+  Project Sponsor decision.
+
+Markdown link validation alone is not sufficient evidence for a material
+methodology, workflow, governance or repository-structure change.
+
 ## Commit Messages
 
 Use the EOS commit convention:
