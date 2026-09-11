@@ -4,30 +4,30 @@
 title: Engineering Operating System Independent Review
 eos_version: 1.3.0
 review_series_id: eos-full-reassessment
-version: 1.0
+version: 1.2
 status: Approved
 owner: Independent Reviewer
 contributors:
   - Sentinel
 produced_by: Review
 consumed_by: Product Owner, Solution Architect, Software Engineer, Quality Engineer, Security Engineer, Platform Engineer, Product Designer, Technical Writer, Project Sponsor
-date: 2026-09-10
+date: 2026-09-11
 supersedes:
 review_scope: Full Engineering Operating System reassessment (roles, profiles, workflows, orchestration, handbook, templates, decisions, initiatives), with operational evidence from infrastructure, diagnostics, finance, response, identity and exploration
 review_stage: Full EOS reassessment (not tied to a single lifecycle stage)
-review_type: Initial
+review_type: Follow-up
 recommendation: Proceed with conditions
-next_review_trigger: After F1, F2 and F3 are dispositioned, or at the next material EOS version release (v1.3.0 or later), whichever occurs first
+next_review_trigger: At the next material EOS version release, or if the approved F1 ownership arrangement is reconsidered, whichever occurs first
 related_decisions: TDR-002, ADR-002, ADR-003, ADR-004, ADR-005, ADR-006, ADR-007
 related_work_items:
 related_repositories: engineering, infrastructure, diagnostics, finance, response, identity, exploration
 handover_routing:
-  next_stage: EOS governance disposition
-  next_role: Platform Engineer
-  next_profile: Rowan
-  next_action: Assess the proposed F1 ownership options, confirm whether ongoing Operations belongs within Platform authority, and produce feedback or a handover to Sentinel for the Independent Review follow-up.
-  approval_required: Project Sponsor approval is required before any material Role change and after the follow-up review for release; no approval is required for the Platform assessment.
-  blockers: F1 is deferred pending Platform-owner assessment and Project Sponsor approval; F4-F6 and F9-F12 remain owned by their named Roles.
+  next_stage: EOS governance decision
+  next_role: Project Sponsor
+  next_profile:
+  next_action: Acknowledge the confirmed F1 remediation and decide whether to accept the remaining conditions, request further action from their named owners, or authorise a material EOS release when the applicable evidence is complete.
+  approval_required: Project Sponsor decision is required for any material EOS release; no further approval is required for the confirmed F1 remediation.
+  blockers: F4-F6 and F9-F12 remain open under their named owners and are outside the F1 confirmation.
 ```
 
 ## Independent Assessment Sequence
@@ -35,6 +35,12 @@ handover_routing:
 This review was formed from direct inspection of the EOS repository (roles, profiles, workflows, orchestration, all 16 handbook books, templates, ADRs/TDRs and all 14 initiatives) and from operational evidence in four adopting products (`infrastructure`, `diagnostics`, `finance`, `response`) plus `identity` and `exploration`, before consulting any prior review narrative.
 
 No prior Independent Review of the Engineering Operating System itself existed at the time of this review (`docs/reviews/` did not previously exist in this repository). Step 8 of the Independent Reviewer working process (consult prior findings, dispositions and review history) therefore found nothing to reconcile. This is the first time EOS's own assurance mechanism has been exercised against itself.
+
+## Follow-up Independent Assessment Sequence
+
+This follow-up assessment was formed from direct inspection of the current EOS repository, the committed F2, F3, F7 and F8 changes, the current uncommitted canonical review response and routing metadata, and the unchanged authoritative Role/Profile documents. The current assessment was recorded before reconciling the prior finding narrative and dispositions. The prior review was then consulted to preserve finding IDs, assess remediation evidence and identify any regression or duplicate finding.
+
+This second follow-up assessment independently verified the Sponsor-approved F1 remediation against the current Role, Profile mapping, lifecycle, workflow, review-gate and artefact guidance before reconciling the prior F1 disposition and review history.
 
 ## Purpose
 
@@ -75,14 +81,14 @@ Nothing found rises to Stop. Findings are either documentation/positioning corre
 
 | ID | Category | Severity | Finding | Impact | Required Response | Owner Role | Status | Evidence or Link |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| F1 | EOS Product/Design | High | No canonical role, profile or workflow owns Operations, despite Book 11 (Observability, Monitoring/Alerting, Incident Response, Reliability/Maintenance, Operational Learning) and repeated references to "Operations" as a downstream artefact consumer. | Any product that reaches sustained production use has no canonical EOS mechanism for who runs it; ownership seam between Platform Engineer's pre-release readiness and ongoing operations is unresolved. | Decide and document Operations ownership (new role, or explicit Platform Engineer scope extension) and wire it into at least one workflow. | Solution Architect | Open | `roles/README.md`; `books/11 Operations/*`; `books/16 Engineering Artefacts/02 Standard Artefacts.md`; `books/15 Engineering Workflow/06 Handover Commands.md`; `docs/initiatives/2026-08-08-001-eos-extensibility-roles-and-capabilities/artefacts/01 Discovery/Discovery Note.md` |
-| F2 | EOS Product/Design | Medium | Product Designer and Technical Writer roles (v1.3.0, unreleased) are not integrated into any standard workflow, Review Gate, or the Standard Artefacts table. | The newest roles/profiles exist without a defined entry point, so they can only be activated ad hoc rather than through a repeatable workflow. | Add Product Designer and Technical Writer to `New Product.md` Participants/Flow and to the Standard Artefacts table before v1.3.0 is considered complete. | Solution Architect | Open | `workflows/New Product.md`; `books/15 Engineering Workflow/05 Review Gates.md`; `books/16 Engineering Artefacts/02 Standard Artefacts.md`; `profiles/README.md` |
-| F3 | EOS Product/Design | High | "Technology-agnostic... may be adopted by any engineering team" (README.md) is materially contradicted by `TDR-002` and `Engineering Standards/01 Technology Baseline.md`, which mandate .NET, C#, PostgreSQL, EF Core, ASP.NET Core Minimal APIs and a proprietary internal package ("Nestgrid.Response") as governed defaults, compounded by C#-specific conventions in `Solution Structure/06 Application Use Case Structure.md` and `Engineering Standards/10 Strong Identifiers.md`. There is no separation in the repository between EOS-universal standards and Nestgrid's own technology baseline. | An external adopter, or evaluator assessing fitness "beyond Nestgrid," inherits an inaccurate claim for roughly one whole handbook book of sixteen. | Separate the .NET-specific content of Book 08 into a clearly labelled Nestgrid Technology Baseline annex, or scope the technology-agnostic claim to the process layer the evidence actually supports. | Solution Architect | Open | `README.md`; `books/05 Architecture/03 Architectural Style.md`; `books/08 Engineering Standards/01 Technology Baseline.md`; `docs/decisions/TDR-002-establish-technology-baseline.md`; `books/07 Solution Structure/06 Application Use Case Structure.md`; `books/08 Engineering Standards/10 Strong Identifiers.md` |
+| F1 | EOS Product/Design | High | The EOS previously lacked an explicit canonical owner for ongoing Operations after release. | Without ownership, production support, maintenance and operational learning could fall between Platform readiness and ongoing operation. | Resolved by the Sponsor-approved extension of Platform Engineer ownership into ongoing Operations, with explicit workflow and artefact guidance. | Solution Architect | Resolved | `roles/Platform Engineer.md`; `books/11 Operations/README.md`; `ENGINEERING-LIFECYCLE.md`; `books/15 Engineering Workflow/03 Lifecycle Flow.md`; `workflows/New Product.md`; `books/15 Engineering Workflow/05 Review Gates.md`; `books/16 Engineering Artefacts/02 Standard Artefacts.md` |
+| F2 | EOS Product/Design | Medium | Product Designer and Technical Writer roles are not integrated into any standard workflow, Review Gate, or the Standard Artefacts table. | The newest roles/profiles exist without a defined entry point, so they can only be activated ad hoc rather than through a repeatable workflow. | Add Product Designer and Technical Writer to `New Product.md` Participants/Flow and to the Standard Artefacts table before v1.3.0 is considered complete. | Solution Architect | Resolved | `workflows/New Product.md`; `books/15 Engineering Workflow/05 Review Gates.md`; `books/16 Engineering Artefacts/02 Standard Artefacts.md`; `profiles/README.md` |
+| F3 | EOS Product/Design | High | The repository's Nestgrid-specific Technology Baseline was previously presented under an unqualified technology-agnostic adoption claim. | Without clear scoping, an external adopter could mistake Nestgrid defaults for universal EOS requirements. | Keep the process-layer claim technology-agnostic while clearly identifying Nestgrid-specific technical defaults. | Solution Architect | Resolved | `README.md`; `books/08 Engineering Standards/01 Technology Baseline.md`; `docs/decisions/TDR-002-establish-technology-baseline.md` |
 | F4 | EOS Product/Design | Low | No template exists for "Quality Assessment," a Typical Output named in the Quality Engineer role and an artefact multiple real products actually produce. | Products fill the gap inconsistently (`finance` centralises under an `Evidence/` subfolder; `response` scatters capability-suffixed files across stage folders). | Add a Quality Assessment template to `templates/artefacts/`. | Quality Engineer (draft), Solution Architect (template governance) | Open | `roles/Quality Engineer.md`; `templates/artefacts/README.md`; `infrastructure/docs/artefacts/04 Quality/Quality Assessment.md`; `finance/docs/artefacts/04 Quality/Quality Assessment.md` |
 | F5 | EOS Product/Design | Low | Prompt Samples are inconsistently genericised: 7 of 9 profile examples hardcode real Nestgrid product paths (`/events`, `/finance`), while the two newest (Iris, Quinn) use a generic placeholder. | An unfamiliar adopter copying the older, more numerous samples must recognise and replace baked-in product names. | Genericise the remaining Prompt Samples to match the Iris/Quinn placeholder convention. | Technical Writer | Open | `profiles/Prompt Samples.md` |
 | F6 | Handbook/Documentation | Low | Structural uniformity dilutes information density: all ~90 chapters across 16 books follow an identical template, and Key Takeaways consistently restate subsection headings rather than synthesise; much guidance is unfalsifiable with no acceptance test. | Sixteen books of identically-shaped prose risk readers skimming past load-bearing chapters because they read the same as padding. | Consider differentiating load-bearing chapters (checkable rules, gates) from awareness-raising chapters, or tightening Key Takeaways to add information rather than restate headings. | Technical Writer | Open | Direct reading of Books 01-05; cross-cutting review of Books 04-10 |
-| F7 | Handbook/Documentation | Low | Minor rhetorical friction in `Architecture/03 Architectural Style.md`: "No style is universally correct" sits close to "Clean Architecture remains the underlying logical discipline... and should be preserved." Resolves cleanly once logical vs. physical architecture is separated, which the same chapter does explicitly. | Readability friction for a skimming reader; not a substantive contradiction. | Optional light-touch wording clarification. | Solution Architect | Open | `books/05 Architecture/03 Architectural Style.md` |
-| F8 | Handbook/Documentation | Low | Handbook adoption is inconsistent across products: `response`'s local handbook uses "08 Coding Standards" where the canonical name is "08 Engineering Standards," and different products carry different book subsets with no guidance on which subset suits which product type. | The handbook found in one Nestgrid product is not a reliable predictor of what's in another. | Add brief guidance on selecting/naming a product's local handbook subset. | Solution Architect | Open | `response` local handbook; cross-product evidence from `finance`, `response`, `infrastructure` |
+| F7 | Handbook/Documentation | Low | Minor rhetorical friction in `Architecture/03 Architectural Style.md` has been addressed by explicitly distinguishing physical style from the logical architectural discipline. | No remaining substantive contradiction was observed. | Retain the clarified wording. | Solution Architect | Resolved | `books/05 Architecture/03 Architectural Style.md` |
+| F8 | Handbook/Documentation | Low | Handbook subset selection and canonical naming guidance was previously absent. | Product repositories could diverge without explaining which handbook content applies. | Retain the new concise subset-selection and naming guidance. | Solution Architect | Resolved | `README.md` |
 | F9 | Lifecycle/Governance | Medium | EOS has no track record of being corrected by independent challenge — all 14 initiatives to date are self-extension or ordinary-delivery feedback, not adversarial review. This is also the first Independent Review ever run against EOS itself. | The claim that "governance allows EOS itself to be challenged rather than becoming self-validating" is, to date, untested rather than demonstrated. | Disposition this review's findings visibly and traceably, establishing the precedent. | Project Sponsor (commitment to act), Independent Reviewer (ongoing practice) | Open | All `docs/initiatives/*`; `docs/initiatives/2026-08-08-001-eos-extensibility-roles-and-capabilities/artefacts/01 Discovery/Discovery Note.md`; absence of `docs/reviews/` prior to this review |
 | F10 | Lifecycle/Governance | Low | ADR-002 through ADR-005 restructure EOS's own top-level folders four times within days (2026-08-04), each citing the prior ADR's residual "awkwardness," with validation recorded as only "local Markdown links were validated." | EOS's evidentiary bar for changing itself is markedly lower than the bar it demands of adopting products. | No action required; informational. | Project Sponsor | Open | `docs/decisions/ADR-002` through `ADR-005` |
 | F11 | Lifecycle/Governance | Low | In both products with multi-cycle Independent Reviews, every review lands on "Proceed with conditions," never Stop or Revise, even when a final review carries an open High-severity finding. | A conditional-approval process that never says no is harder to distinguish from a soft rubber stamp over time, even though the sample shows genuine tracking and escalation. | Independent Reviewer practice to monitor over further review cycles. | Independent Reviewer | Open | `diagnostics/docs/reviews/*`; `infrastructure/docs/reviews/*` |
@@ -94,7 +100,7 @@ At initial recording, no findings had been dispositioned. The current table reco
 
 | ID | Disposition | Rationale | Owner | Evidence | Decision or Action Link | Date |
 | --- | --- | --- | --- | --- | --- | --- |
-| F1 | Defer | The draft remediation would materially extend the Platform Engineer role into ongoing Operations. That is a proposed change to another Role's responsibilities and cannot be approved solely by the Solution Architect. Defer until the Platform owner has assessed the proposal and the Project Sponsor has approved any material Role change. | Solution Architect | Draft working-tree changes reviewed; Platform Engineer role; Operations book; Engineering Context reserved authority | F1 deferred; route proposal to Rowan, then Sponsor approval if the Role change is recommended | 2026-09-11 |
+| F1 | Resolve | The Project Sponsor approved the proportionate Platform ownership extension, and the authoritative Role, lifecycle, workflow, review-gate and artefact guidance now assigns ongoing Operations to Platform Engineer unless an approved arrangement assigns it elsewhere. Sentinel independently confirmed the remediation in review version 1.2. | Solution Architect | Project Sponsor decision below; Platform Engineer role; Operations book; Lifecycle Flow; New Product workflow; Review Gates; Standard Artefacts; Review History 1.2 | F1 resolved; remaining governance conditions and any release decision remain Sponsor-owned | 2026-09-11 |
 | F2 | Resolve | Product Designer and Technical Writer are now conditional specialist participants in the New Product workflow, are referenced in the existing review-gate model without creating new gates, and have dedicated rows in the Standard Artefacts table. | Solution Architect | New Product workflow; Review Gates; Standard Artefacts | F2 resolved in the EOS follow-up work after the v1.3.0 baseline | 2026-09-11 |
 | F3 | Resolve | The README now scopes technology neutrality to the EOS process layer and identifies the Technology Baseline as a Nestgrid-specific, replaceable default. The baseline itself is labelled accordingly; technology-specific guidance remains available without being represented as universal EOS law. | Solution Architect | README; Nestgrid Technology Baseline; TDR-002 | F3 resolved in the EOS follow-up work after the v1.3.0 baseline | 2026-09-11 |
 | F4 | Pending | | Quality Engineer | | | |
@@ -107,6 +113,19 @@ At initial recording, no findings had been dispositioned. The current table reco
 | F11 | Pending | | Independent Reviewer | | | |
 | F12 | Pending | | Technical Writer | | | |
 
+## Platform Engineer Assessment of F1
+
+The current EOS state establishes Platform ownership of operationalisation, deployment, observability, reliability and operational readiness. The Operations book describes the required production practices, but the current Role and workflow do not explicitly assign continuing operational ownership after release.
+
+Two options were assessed:
+
+1. Extend the existing Platform Engineer Role to include ongoing operational ownership, with the Operations book remaining guidance for monitoring, incident response, maintenance, support expectations and operational learning.
+2. Create a new Operations Role, Profile and workflow boundary.
+
+Option 1 is the proportionate recommendation. It preserves the current lifecycle, reuses the existing Platform authority and artefacts, and closes the ownership seam with less structural change. Option 2 should not be introduced without evidence that Platform cannot sustainably own the concern; doing so would create a new Role and governance boundary prematurely.
+
+At the time of this assessment, this was a recommendation rather than an approved Role change. The Project Sponsor has since approved the bounded extension, the authoritative Role and workflow guidance has been updated, and Sentinel is now responsible for confirming the implementation and current finding status.
+
 ## Lifecycle Feedback
 
 Observed from real EOS usage across four products: four independently examined products show genuine, non-templated operational output — real rejected alternatives with stated reasoning, real failing metrics reported honestly and left open rather than hidden, real field-hardware incident evidence, and a real architecture reopened by downstream Platform pushback. This is strong evidence EOS is producing genuine engineering evidence, not merely internally consistent paperwork, in the products that have adopted it. Adoption is not uniform: `identity` correctly has zero artefacts following a Stop decision, but structural conventions (artefact folder naming, handbook subsetting, extra-evidence organisation) vary product-to-product in ways no part of the handbook currently adjudicates (see F8).
@@ -117,7 +136,7 @@ Because the reviewed scope is the Engineering Handbook and its surrounding opera
 
 ## Deferred or Accepted Risks
 
-No risk has been accepted. F1 is formally deferred in the Finding Dispositions table pending Platform-owner assessment and Sponsor approval where a material Role change is recommended.
+No risk has been accepted. F1 remediation is confirmed; remaining findings retain their named owners and dispositions.
 
 | Risk | Reason | Owner | Authority | Review Date | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -127,7 +146,7 @@ No risk has been accepted. F1 is formally deferred in the Finding Dispositions t
 
 | Action | Owner Role | Target Stage | Status | Evidence | Due or Review Date |
 | --- | --- | --- | --- | --- | --- |
-| Decide and document Operations ownership (F1) | Solution Architect | EOS methodology | Deferred | Draft Platform ownership extension prepared but not approved; Platform-owner and Sponsor review required | Before any material EOS release |
+| Decide and document Operations ownership (F1) | Solution Architect | EOS methodology | Complete | Sponsor-approved Platform ownership extension implemented and independently confirmed | Complete; monitor at next material EOS review |
 | Integrate Product Designer and Technical Writer into New Product workflow and Standard Artefacts table (F2) | Solution Architect | EOS methodology | Complete | New Product workflow, Review Gates and Standard Artefacts updated | Next EOS material release |
 | Separate or rescope the technology-agnostic claim relative to the Technology Baseline (F3) | Solution Architect | EOS methodology | Complete | README and Technology Baseline scope updated | Next EOS material release |
 | Add a Quality Assessment template (F4) | Quality Engineer / Solution Architect | EOS methodology | Not started | | Discretionary |
@@ -142,16 +161,24 @@ No risk has been accepted. F1 is formally deferred in the Finding Dispositions t
 | Version | Date | Review Type | Scope or Evidence Change | Finding Changes | Recommendation |
 | --- | --- | --- | --- | --- | --- |
 | 1.0 | 2026-09-10 | Initial | Full EOS reassessment: repository, all 16 handbook books, roles, profiles, workflows, orchestration, templates, decisions, initiatives, plus operational evidence from infrastructure, diagnostics, finance, response, identity, exploration | F1-F12 opened | Proceed with conditions |
+| 1.1 | 2026-09-11 | Follow-up | Reassessed the current EOS state and the F2, F3, F7 and F8 implementation evidence, then reconciled the Solution Architect disposition and Platform Engineer F1 assessment | F2, F3, F7 and F8 resolved; F1 remains open with deferred disposition; no new findings | Proceed with conditions |
+| 1.2 | 2026-09-11 | Follow-up | Verified the Sponsor-approved F1 remediation across the authoritative Role, lifecycle, workflow, gate and artefact guidance | F1 resolved; no new findings | Proceed with conditions |
+
+## Project Sponsor Decision on F1
+
+**Decision:** Approved.
+
+The Project Sponsor approved the proportionate option to extend the existing Platform Engineer Role to include ongoing operational ownership after release, while retaining the Operations book as guidance rather than creating a new Role or lifecycle stage. The approval applies to the bounded documentation and workflow changes recorded in this review and does not constitute production release approval.
 
 ## Overall Recommendation
 
 Proceed with conditions.
 
-EOS is fit for Nestgrid's continued use and structurally sound enough to recommend for external adoption, subject to F1, F2 and F3 being dispositioned. It should not be represented, unconditionally, as "technology-agnostic... may be adopted by any engineering team" until F3 is addressed. This recommendation is not a release or adoption approval; approval authority remains with the Project Sponsor.
+EOS remains fit for continued Nestgrid use. F1, F2, F3, F7 and F8 are independently evidenced as resolved. Remaining findings are tracked under their named owners; this review does not authorise a material EOS release. The recommendation remains Proceed with conditions until the applicable remaining governance decisions and owner responses are complete.
 
 ## Next Review
 
-Recommended after F1, F2 and F3 are dispositioned, or at the next material EOS version release (v1.3.0 or later), whichever occurs first. Evidence expected at that point: Owner Role dispositions recorded in the Finding Dispositions table above, and any resulting decision records or workflow/template updates.
+Recommended at the next material EOS version release, or if the approved F1 ownership arrangement is reconsidered. Evidence expected: current owner dispositions, any approved governance amendments and confirmation that the canonical finding register and routing metadata remain current.
 
 ---
 

@@ -106,6 +106,8 @@ Primary artefact:
 
 Platform is ready for release consideration when operationalisation, deployment, monitoring, rollback and support procedures are documented and repeatable.
 
+The Platform Gate should also identify the post-release operational owner, support expectations, escalation path and operational learning route. Platform remains the default responsible role unless an approved arrangement explicitly assigns those responsibilities elsewhere.
+
 Primary artefact:
 
 - Operational Readiness Review

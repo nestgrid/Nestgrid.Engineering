@@ -4,6 +4,12 @@ All notable changes to the Nestgrid Engineering Operating System are recorded he
 
 The format follows the principles of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with release versions aligned to the repository's canonical [`VERSION`](VERSION) file and Git tags.
 
+## [Unreleased]
+
+### Changed
+
+- Clarified Platform Engineer ownership of ongoing Operations after Sponsor approval of the F1 remediation.
+
 ## [1.3.0] - 2026-09-11
 
 ### Added

@@ -23,9 +23,9 @@ Teams may add specialist artefacts when needed, but should not bypass the standa
 | Implementation | Software Engineer | Implementation Plan / Report, with Engineering Assurance where appropriate | Quality Engineer, Security Engineer |
 | Quality | Quality Engineer | Test Strategy / Release Readiness Report | Project Sponsor, Software Engineer |
 | Security | Security Engineer | Security Assessment | Project Sponsor, Software Engineer, Platform Engineer |
-| Platform | Platform Engineer | Deployment Guide / Operational Readiness Review | Project Sponsor, Operations |
+| Platform and Operations | Platform Engineer | Deployment Guide / Operational Readiness Review | Project Sponsor, operational owners |
 | Documentation (where applicable) | Technical Writer | Tutorials, API/Reference Guides, Operational or Contributor Documentation, Release Notes | Users, Consumers, Contributors, Operations |
-| Release | Project Sponsor | Release Report | Stakeholders, Operations |
+| Release | Project Sponsor | Release Report | Stakeholders, operational owners |
 
 ### Feedback Artefacts
 

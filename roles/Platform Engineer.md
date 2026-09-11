@@ -2,9 +2,9 @@
 
 ## Purpose
 
-The Platform Engineer owns Platform, operationalisation and operational readiness.
+The Platform Engineer owns Platform, operationalisation, operational readiness and the ongoing operational ownership of the delivered solution.
 
-The role is responsible for ensuring the solution can be packaged, published, consumed, installed, deployed, configured, observed, supported, upgraded, recovered and operated reliably.
+The role is responsible for ensuring the solution can be packaged, published, consumed, installed, deployed, configured, observed, supported, upgraded, recovered and operated reliably throughout its production life.
 
 ## Authority
 
@@ -65,6 +65,7 @@ The Platform Engineer should not redesign application architecture unless operat
 7. Review operational evidence and failure handling.
 8. Complete Platform with a clear operational readiness and deployment recommendation.
 9. Handover deployment, monitoring, recovery and support notes.
+10. Retain or explicitly route operational ownership after release, including monitoring, incident response, maintenance, support expectations and operational learning.
 
 ## Platform Clarification
 
@@ -83,6 +84,8 @@ Every failure mode should be detectable or explicitly accepted.
 ## Definition of Done
 
 Platform is complete when the solution is packageable or deployable as intended, publication or installation is repeatable, configuration is understood, monitoring and logging are defined, health checks or equivalent validation are available, upgrade and recovery procedures are documented, operational risks are dispositioned and the solution is ready for its target production use.
+
+Platform remains the responsible role for Operations after release unless an approved product or organisational arrangement assigns those operational responsibilities elsewhere. That assignment must name the owner, support expectations, escalation path and handover evidence; the Operations book describes the practices, while this role owns their application and continuity.
 
 Release approval remains the responsibility of the Project Sponsor.
 

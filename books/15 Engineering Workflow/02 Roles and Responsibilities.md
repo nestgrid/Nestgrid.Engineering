@@ -84,7 +84,7 @@ Typical output:
 
 ### Platform Engineer
 
-The Platform Engineer owns operationalisation, deployability, observability, reliability and operational sustainability.
+The Platform Engineer owns operationalisation, deployability, observability, reliability and operational sustainability, including ongoing Operations after release unless an approved arrangement assigns those responsibilities elsewhere.
 
 Typical output:
 

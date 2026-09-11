@@ -38,8 +38,10 @@ Opportunity Decision
   -> Quality
   -> Security
   -> Platform
+  -> Operational ownership and support handover
   -> Release Readiness Review
   -> Project Sponsor Approval
+  -> Ongoing Operations owned by Platform Engineer
 ```
 
 ## Required Inputs
@@ -69,6 +71,7 @@ Opportunity Decision
 - Architecture recommendation approval before Architecture execution.
 - Discovery identifies the product shape where relevant; Architecture selects and documents the physical solution organisation before Engineering begins.
 - Product Designer and Technical Writer participate conditionally according to product experience and documentation needs. Their input is carried through the relevant existing stage and handover; it does not create a lifecycle gate.
+- Platform must make post-release operational ownership, support expectations and escalation explicit before the release gate.
 - Engineering Readiness Assessment and, where applicable, Architecture conformance confirmation before implementation. Sponsor approval is required only for a reserved decision or where the assignment explicitly requires it.
 - Final release approval by the Project Sponsor.
 

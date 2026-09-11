@@ -21,7 +21,8 @@ The workflow should be adapted to the size and risk of the work, but the default
 5. Quality validates behaviour, release confidence and operational scenarios.
 6. Security assesses risk, mitigation and operational security.
 7. Platform realises the operational package and readiness model.
-8. Release records the final release decision, evidence and accepted risks.
+8. Platform retains or explicitly routes ongoing operational ownership after release.
+9. Release records the final release decision, evidence and accepted risks.
 
 Specialist roles may participate wherever their perspective is relevant. Product Design commonly contributes during Discovery, Architecture and Quality; Technical Writing may contribute throughout the lifecycle and is especially useful when user, API, operational or contributor guidance must be made usable and release-ready. Their participation does not create additional lifecycle stages or change the existing handover model.
 
@@ -33,7 +34,7 @@ Product
   -> Engineering
   -> Quality
   -> Security
-  -> Platform
+  -> Platform and ongoing Operations
   -> Release
 ```
 
@@ -80,6 +81,8 @@ Product captures operational requirements
 ```
 
 Platform owns final operationalisation, but should not be discovering the operational strategy for the first time at the end of the lifecycle.
+
+Platform remains the default owner of ongoing Operations after release unless an approved product or organisational arrangement explicitly assigns that responsibility elsewhere.
 
 ### Release Ownership
 
