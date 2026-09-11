@@ -44,6 +44,17 @@ The document should stay focused on its purpose.
 
 Content that belongs elsewhere should be moved or linked rather than mixed into the wrong document.
 
+### Review Information Density
+
+Distinguish load-bearing guidance from awareness-raising context. Load-bearing
+chapters should make rules, decisions, gates, acceptance criteria or evidence
+expectations checkable. Awareness-raising chapters may explain concepts, but
+should not imply a stronger operational requirement than they contain.
+
+Key Takeaways should add decision value rather than repeat subsection headings.
+Use them to capture the rules, trade-offs, checks or consequences a reader
+should retain after skimming the chapter.
+
 ## Key Takeaways
 
 - Documentation review protects quality.
@@ -51,6 +62,8 @@ Content that belongs elsewhere should be moved or linked rather than mixed into 
 - Structure and tone should remain consistent.
 - Links should be checked.
 - Documents should stay focused.
+- Load-bearing guidance should be checkable.
+- Key Takeaways should synthesise useful information rather than restate headings.
 
 ## Related Reading
 

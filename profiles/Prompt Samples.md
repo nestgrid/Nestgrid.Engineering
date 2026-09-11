@@ -67,7 +67,7 @@ Wait for approval before progressing beyond the Recommend stage.
 We are working on the following product.
 
 Product:
-/events
+<product or initiative path>
 
 Engineering Operating System:
 /engineering
@@ -120,7 +120,7 @@ Wait for approval before progressing beyond the Recommend stage.
 We are working on the following product.
 
 Product:
-/finance
+<product or initiative path>
 
 Engineering Operating System:
 /engineering
@@ -165,7 +165,7 @@ Wait for approval before progressing beyond the Recommend stage.
 We are working on the following product.
 
 Product:
-/events
+<product or initiative path>
 
 Engineering Operating System:
 /engineering
@@ -212,7 +212,7 @@ Wait for approval before progressing beyond the Recommend stage.
 We are working on the following product.
 
 Product:
-/finance
+<product or initiative path>
 
 Engineering Operating System:
 /engineering
@@ -257,7 +257,7 @@ Wait for approval before progressing beyond the Recommend stage.
 We are working on the following product.
 
 Product:
-/events
+<product or initiative path>
 
 Engineering Operating System:
 /engineering
@@ -304,7 +304,7 @@ Wait for approval before progressing beyond the Recommend stage.
 We are working on the following product.
 
 Product:
-/finance
+<product or initiative path>
 
 Engineering Operating System:
 /engineering
@@ -349,7 +349,7 @@ Wait for approval before progressing beyond the Recommend stage.
 We are working on the following product.
 
 Product:
-/events
+<product or initiative path>
 
 Engineering Operating System:
 /engineering
@@ -394,7 +394,7 @@ Wait for approval before progressing beyond the Recommend stage.
 We are working on the following product.
 
 Product:
-/finance
+<product or initiative path>
 
 Engineering Operating System:
 /engineering
@@ -439,7 +439,7 @@ Wait for approval before progressing beyond the Recommend stage.
 We are working on the following product.
 
 Product:
-/events
+<product or initiative path>
 
 Engineering Operating System:
 /engineering
@@ -484,7 +484,7 @@ Wait for approval before progressing beyond the Recommend stage.
 We are working on the following product.
 
 Product:
-/finance
+<product or initiative path>
 
 Engineering Operating System:
 /engineering
@@ -529,7 +529,7 @@ Wait for approval before progressing beyond the Recommend stage.
 We are working on the following product.
 
 Product:
-/events
+<product or initiative path>
 
 Engineering Operating System:
 /engineering
@@ -574,7 +574,7 @@ Wait for approval before progressing beyond the Recommend stage.
 We are working on the following product.
 
 Product:
-/finance
+<product or initiative path>
 
 Engineering Operating System:
 /engineering
@@ -619,7 +619,7 @@ Wait for approval before progressing beyond the Recommend stage.
 We are working on the following product.
 
 Product:
-/finance
+<product or initiative path>
 
 Engineering Operating System:
 /engineering
