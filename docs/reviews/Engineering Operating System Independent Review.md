@@ -4,7 +4,7 @@
 title: Engineering Operating System Independent Review
 eos_version: 1.3.0
 review_series_id: eos-full-reassessment
-version: 1.2
+version: 1.3
 status: Approved
 owner: Independent Reviewer
 contributors:
@@ -17,17 +17,17 @@ review_scope: Full Engineering Operating System reassessment (roles, profiles, w
 review_stage: Full EOS reassessment (not tied to a single lifecycle stage)
 review_type: Follow-up
 recommendation: Proceed with conditions
-next_review_trigger: At the next material EOS version release, or if the approved F1 ownership arrangement is reconsidered, whichever occurs first
+next_review_trigger: When material remediation evidence for the remaining findings is available, at the next material EOS version release, or if the approved F1 ownership arrangement is reconsidered, whichever occurs first
 related_decisions: TDR-002, ADR-002, ADR-003, ADR-004, ADR-005, ADR-006, ADR-007
 related_work_items:
 related_repositories: engineering, infrastructure, diagnostics, finance, response, identity, exploration
 handover_routing:
-  next_stage: EOS governance decision
-  next_role: Project Sponsor
-  next_profile:
-  next_action: Acknowledge the confirmed F1 remediation and decide whether to accept the remaining conditions, request further action from their named owners, or authorise a material EOS release when the applicable evidence is complete.
-  approval_required: Project Sponsor decision is required for any material EOS release; no further approval is required for the confirmed F1 remediation.
-  blockers: F4-F6 and F9-F12 remain open under their named owners and are outside the F1 confirmation.
+  next_stage: EOS finding remediation
+  next_role: Named finding owners for F4-F6, F11 and F12
+  next_profile: Harper (F4); Quinn (F5, F6 and F12); Sentinel (F11)
+  next_action: Continue remediation and monitoring under each finding's named Owner Role; update this canonical review series with the resulting evidence and dispositions.
+  approval_required: No further Sponsor approval is required for proportionate owner remediation; Project Sponsor approval remains required for any material EOS release.
+  blockers: F4-F6, F11 and F12 remain open; no single priority order is authorised, so owners may proceed independently within their authority.
 ```
 
 ## Independent Assessment Sequence
@@ -108,8 +108,8 @@ At initial recording, no findings had been dispositioned. The current table reco
 | F6 | Pending | | Technical Writer | | | |
 | F7 | Resolve | Architectural Style now distinguishes physical style from the logical architectural discipline in the opening guidance, removing the skimming-level rhetorical friction without changing the architectural rule. | Solution Architect | Architectural Style | F7 resolved in the EOS follow-up work after the v1.3.0 baseline | 2026-09-11 |
 | F8 | Resolve | The repository README now gives product repositories concise guidance for selecting applicable handbook books and retaining canonical names and numbering, including the methodological core and risk-based specialist books. | Solution Architect | README | F8 resolved in the EOS follow-up work after the v1.3.0 baseline | 2026-09-11 |
-| F9 | Pending | | Project Sponsor | | | |
-| F10 | Pending | | Project Sponsor | | | |
+| F9 | Resolve | The first canonical Independent Review of the EOS has now been visibly dispositioned, and the Project Sponsor has accepted the finding and its evidence. This establishes the precedent that the EOS can be challenged and corrected by independent review. | Project Sponsor | Review version 1.3; Sponsor decision below; review history | F9 resolved; Independent Reviewer practice remains ongoing | 2026-09-11 |
+| F10 | Resolve | Gideon independently verified the ADR-002 through ADR-005 evidence and added proportionate validation guidance requiring more than Markdown link checks for material EOS changes. The Project Sponsor accepted the result. | Project Sponsor | ADR-002 through ADR-005; CONTRIBUTING.md; Engineering Standards README; commit `340ea3b`; validation results | F10 resolved; apply the evidence standard to future EOS changes | 2026-09-11 |
 | F11 | Pending | | Independent Reviewer | | | |
 | F12 | Pending | | Technical Writer | | | |
 
@@ -154,7 +154,8 @@ No risk has been accepted. F1 remediation is confirmed; remaining findings retai
 | Review Key Takeaways density across handbook chapters (F6) | Technical Writer | EOS methodology | Not started | | Discretionary |
 | Clarify Architectural Style wording (F7) | Solution Architect | EOS methodology | Complete | Architectural Style wording updated | Discretionary |
 | Add handbook subset selection guidance (F8) | Solution Architect | EOS methodology | Complete | README product-repository guidance added | Discretionary |
-| Disposition F1-F12 visibly to establish challenge precedent (F9) | Project Sponsor | EOS governance | Not started | | Next EOS material release |
+| Disposition F1-F12 visibly to establish challenge precedent (F9) | Project Sponsor | EOS governance | Complete | Review version 1.3 and Sponsor decision below | Complete; Independent Reviewer practice remains ongoing |
+| Raise the evidence standard for EOS self-change and preserve portability boundaries (F10) | Solution Architect / Project Sponsor | EOS governance | Complete | CONTRIBUTING.md; Engineering Standards guidance; commit `340ea3b` | Complete; apply to future EOS changes |
 
 ## Review History
 
@@ -163,6 +164,7 @@ No risk has been accepted. F1 remediation is confirmed; remaining findings retai
 | 1.0 | 2026-09-10 | Initial | Full EOS reassessment: repository, all 16 handbook books, roles, profiles, workflows, orchestration, templates, decisions, initiatives, plus operational evidence from infrastructure, diagnostics, finance, response, identity, exploration | F1-F12 opened | Proceed with conditions |
 | 1.1 | 2026-09-11 | Follow-up | Reassessed the current EOS state and the F2, F3, F7 and F8 implementation evidence, then reconciled the Solution Architect disposition and Platform Engineer F1 assessment | F2, F3, F7 and F8 resolved; F1 remains open with deferred disposition; no new findings | Proceed with conditions |
 | 1.2 | 2026-09-11 | Follow-up | Verified the Sponsor-approved F1 remediation across the authoritative Role, lifecycle, workflow, gate and artefact guidance | F1 resolved; no new findings | Proceed with conditions |
+| 1.3 | 2026-09-11 | Follow-up | Independently verified the Sponsor-approved F9/F10 evidence, the first EOS review precedent, and the strengthened self-change and portability guidance | F9 and F10 resolved; no new findings | Proceed with conditions |
 
 ## Project Sponsor Decision on F1
 
@@ -170,15 +172,21 @@ No risk has been accepted. F1 remediation is confirmed; remaining findings retai
 
 The Project Sponsor approved the proportionate option to extend the existing Platform Engineer Role to include ongoing operational ownership after release, while retaining the Operations book as guidance rather than creating a new Role or lifecycle stage. The approval applies to the bounded documentation and workflow changes recorded in this review and does not constitute production release approval.
 
+## Project Sponsor Decision on F9 and F10
+
+**Decision:** Accepted and approved for closure following independent verification.
+
+The Project Sponsor accepted the first canonical Independent Review of the EOS as evidence for F9 and accepted Gideon's verified remediation of F10. The Sponsor also confirmed that the EOS may be retrofitted where necessary to remain framework-, language- and provider-agnostic, while retaining explicit Nestgrid-specific recommendations and baselines as optional defaults.
+
 ## Overall Recommendation
 
 Proceed with conditions.
 
-EOS remains fit for continued Nestgrid use. F1, F2, F3, F7 and F8 are independently evidenced as resolved. Remaining findings are tracked under their named owners; this review does not authorise a material EOS release. The recommendation remains Proceed with conditions until the applicable remaining governance decisions and owner responses are complete.
+EOS remains fit for continued Nestgrid use and broader adoption. F1, F2, F3, F7, F8, F9 and F10 are independently evidenced as resolved. F4-F6, F11 and F12 remain tracked under their named owners; this review does not authorise a material EOS release. The recommendation remains Proceed with conditions until the applicable remaining owner responses are complete.
 
 ## Next Review
 
-Recommended at the next material EOS version release, or if the approved F1 ownership arrangement is reconsidered. Evidence expected: current owner dispositions, any approved governance amendments and confirmation that the canonical finding register and routing metadata remain current.
+Recommended when material remediation evidence for the remaining findings is available, at the next material EOS version release, or if the approved F1 ownership arrangement is reconsidered. Evidence expected: current owner dispositions, any approved governance amendments and confirmation that the canonical finding register and routing metadata remain current.
 
 ---
 
