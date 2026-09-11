@@ -6,7 +6,6 @@ version: 1.0
 status: Complete
 owner: Mason
 contributors:
-  - Codex
 produced_by: Engineering
 consumed_by: Nestgrid Engineering Operating System Maintainers
 date: 2026-08-04

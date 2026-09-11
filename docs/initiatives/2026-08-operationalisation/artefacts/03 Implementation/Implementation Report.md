@@ -6,7 +6,6 @@ version: 1.0
 status: Complete
 owner: Nestgrid Engineering
 contributors:
-  - Codex
 produced_by: Software Engineer
 consumed_by: Product Owner, Solution Architect, Quality Engineer, Security Engineer, Platform Engineer, Project Sponsor
 date: 2026-08-06

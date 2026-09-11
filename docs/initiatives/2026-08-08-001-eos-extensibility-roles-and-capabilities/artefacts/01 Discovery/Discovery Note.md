@@ -7,7 +7,6 @@ status: Proposed
 owner: Nestgrid Engineering
 contributors:
   - Project Sponsor
-  - Codex
 produced_by: Product Owner
 consumed_by: Project Sponsor, Solution Architect
 date: 2026-08-08

@@ -4,7 +4,7 @@
 title: Sentinel Review Artefacts Implementation Report
 version: 0.1
 status: Complete
-owner: Codex
+owner: Knight
 contributors:
 produced_by: Engineering
 consumed_by: Engineering Handbook Maintainers
