@@ -12,7 +12,7 @@ It provides guidance for how responsibilities, dependencies, boundaries and runt
 
 Architectural styles should be chosen intentionally based on drivers, quality attributes and constraints.
 
-No style is universally correct. A style is useful when it supports the needs of the solution better than the alternatives.
+No physical style is universally correct. A style is useful when it supports the needs of the solution better than the alternatives. This does not weaken the separate requirement to preserve the selected logical architectural discipline.
 
 ### Define Architecture Principles
 

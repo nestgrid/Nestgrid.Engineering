@@ -6,7 +6,7 @@ Nestgrid Engineering Operating System defines the engineering methodology, stand
 
 It captures the complete engineering lifecycle, from understanding a business problem through to designing, implementing, testing, reviewing, deploying and operating production software.
 
-Although developed for Nestgrid products, the methodology is technology-agnostic and may be adopted by any engineering team seeking a structured and consistent approach to software engineering.
+The process layer is technology-agnostic and may be adopted by any engineering team seeking a structured and consistent approach to software engineering. The repository also contains a separate Nestgrid Technology Baseline, which provides defaults for Nestgrid products and is not a universal EOS requirement; adopters should replace or omit that baseline according to their own context.
 
 ## Versioning
 
@@ -158,6 +158,8 @@ During pure Discovery and Architecture, a repository may remain documentation-fi
 `tests/` contains automated tests.
 
 `docs/handbooks/` contains long-lived product knowledge.
+
+Product repositories should normally copy the handbook books that apply to their product and retain the canonical book names and numbering. The process, role, workflow and artefact books are the minimum methodological core. Add Domain Modelling, Architecture, Solution Structure, Engineering Standards, Testing, Deployment, Operations and Documentation where the product's risks and delivery model require them; record deliberate omissions or local adaptations in the product's engineering context.
 
 `docs/artefacts/` contains lifecycle outputs produced during engineering work.
 

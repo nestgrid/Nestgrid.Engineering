@@ -18,11 +18,13 @@ Teams may add specialist artefacts when needed, but should not bypass the standa
 | --- | --- | --- | --- |
 | Opportunity Exploration | Product Owner | Opportunity Decision | Project Sponsor |
 | Discovery | Product Owner | Product Brief / Architecture Handover | Solution Architect |
+| Product Experience (where applicable) | Product Designer | User Journeys / Information Architecture / Experience Handover Notes | Product Owner, Solution Architect, Software Engineer, Quality Engineer |
 | Architecture | Solution Architect | Architecture Recommendation / Architecture Pack | Software Engineer |
 | Implementation | Software Engineer | Implementation Plan / Report, with Engineering Assurance where appropriate | Quality Engineer, Security Engineer |
 | Quality | Quality Engineer | Test Strategy / Release Readiness Report | Project Sponsor, Software Engineer |
 | Security | Security Engineer | Security Assessment | Project Sponsor, Software Engineer, Platform Engineer |
 | Platform | Platform Engineer | Deployment Guide / Operational Readiness Review | Project Sponsor, Operations |
+| Documentation (where applicable) | Technical Writer | Tutorials, API/Reference Guides, Operational or Contributor Documentation, Release Notes | Users, Consumers, Contributors, Operations |
 | Release | Project Sponsor | Release Report | Stakeholders, Operations |
 
 ### Feedback Artefacts

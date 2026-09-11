@@ -1,10 +1,10 @@
-# Technology Baseline
+# Nestgrid Technology Baseline
 
 > Part of the **[Engineering Standards](README.md)**.
 
 ## Purpose
 
-Technology baseline defines the default engineering stack for Nestgrid products.
+This document defines the default engineering stack for Nestgrid products. It is a Nestgrid-specific baseline, not a universal requirement of the technology-agnostic process layer of the Engineering Operating System.
 
 It provides consistency across products, reduces repeated technology selection and allows teams to share patterns, tooling and operational knowledge.
 

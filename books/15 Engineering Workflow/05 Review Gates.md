@@ -20,6 +20,8 @@ The gate should use the current version of the canonical review document for the
 
 The Discovery Gate has two distinct checkpoints. Do not use the Product Definition checkpoint to force an early idea into a Product Brief.
 
+Where a product has user journeys or experience surfaces, the Discovery Gate should include Product Designer input on journeys, information architecture, usability and accessibility requirements. Where documentation needs are material, Technical Writer input should establish the intended audiences, documentation scope and authoritative sources. These are specialist checks within the existing gate, not additional approval gates.
+
 #### Checkpoint 1: Opportunity Decision
 
 Opportunity Exploration is ready to conclude when the idea, problem, affected users, desired change, assumptions, uncertainty and relevant alternatives have been explored proportionately.

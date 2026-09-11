@@ -21,6 +21,13 @@ next_review_trigger: After F1, F2 and F3 are dispositioned, or at the next mater
 related_decisions: TDR-002, ADR-002, ADR-003, ADR-004, ADR-005, ADR-006, ADR-007
 related_work_items:
 related_repositories: engineering, infrastructure, diagnostics, finance, response, identity, exploration
+handover_routing:
+  next_stage: EOS governance disposition
+  next_role: Platform Engineer
+  next_profile: Rowan
+  next_action: Assess the proposed F1 ownership options, confirm whether ongoing Operations belongs within Platform authority, and produce feedback or a handover to Sentinel for the Independent Review follow-up.
+  approval_required: Project Sponsor approval is required before any material Role change and after the follow-up review for release; no approval is required for the Platform assessment.
+  blockers: F1 is deferred pending Platform-owner assessment and Project Sponsor approval; F4-F6 and F9-F12 remain owned by their named Roles.
 ```
 
 ## Independent Assessment Sequence
@@ -83,18 +90,18 @@ Nothing found rises to Stop. Findings are either documentation/positioning corre
 
 ## Finding Dispositions
 
-No findings have been dispositioned yet. This review records the Independent Reviewer's observations only; disposition (resolve, accept, defer, mark not applicable, or supersede) belongs to each Owner Role listed above and has not been requested as part of recording this review.
+At initial recording, no findings had been dispositioned. The current table records the subsequent Owner Role responses; disposition (resolve, accept, defer, mark not applicable, or supersede) remains owned by each Owner Role listed above.
 
 | ID | Disposition | Rationale | Owner | Evidence | Decision or Action Link | Date |
 | --- | --- | --- | --- | --- | --- | --- |
-| F1 | Pending | | Solution Architect | | | |
-| F2 | Pending | | Solution Architect | | | |
-| F3 | Pending | | Solution Architect | | | |
+| F1 | Defer | The draft remediation would materially extend the Platform Engineer role into ongoing Operations. That is a proposed change to another Role's responsibilities and cannot be approved solely by the Solution Architect. Defer until the Platform owner has assessed the proposal and the Project Sponsor has approved any material Role change. | Solution Architect | Draft working-tree changes reviewed; Platform Engineer role; Operations book; Engineering Context reserved authority | F1 deferred; route proposal to Rowan, then Sponsor approval if the Role change is recommended | 2026-09-11 |
+| F2 | Resolve | Product Designer and Technical Writer are now conditional specialist participants in the New Product workflow, are referenced in the existing review-gate model without creating new gates, and have dedicated rows in the Standard Artefacts table. | Solution Architect | New Product workflow; Review Gates; Standard Artefacts | F2 resolved in the EOS follow-up work after the v1.3.0 baseline | 2026-09-11 |
+| F3 | Resolve | The README now scopes technology neutrality to the EOS process layer and identifies the Technology Baseline as a Nestgrid-specific, replaceable default. The baseline itself is labelled accordingly; technology-specific guidance remains available without being represented as universal EOS law. | Solution Architect | README; Nestgrid Technology Baseline; TDR-002 | F3 resolved in the EOS follow-up work after the v1.3.0 baseline | 2026-09-11 |
 | F4 | Pending | | Quality Engineer | | | |
 | F5 | Pending | | Technical Writer | | | |
 | F6 | Pending | | Technical Writer | | | |
-| F7 | Pending | | Solution Architect | | | |
-| F8 | Pending | | Solution Architect | | | |
+| F7 | Resolve | Architectural Style now distinguishes physical style from the logical architectural discipline in the opening guidance, removing the skimming-level rhetorical friction without changing the architectural rule. | Solution Architect | Architectural Style | F7 resolved in the EOS follow-up work after the v1.3.0 baseline | 2026-09-11 |
+| F8 | Resolve | The repository README now gives product repositories concise guidance for selecting applicable handbook books and retaining canonical names and numbering, including the methodological core and risk-based specialist books. | Solution Architect | README | F8 resolved in the EOS follow-up work after the v1.3.0 baseline | 2026-09-11 |
 | F9 | Pending | | Project Sponsor | | | |
 | F10 | Pending | | Project Sponsor | | | |
 | F11 | Pending | | Independent Reviewer | | | |
@@ -110,7 +117,7 @@ Because the reviewed scope is the Engineering Handbook and its surrounding opera
 
 ## Deferred or Accepted Risks
 
-None recorded at this time. No finding has yet been formally accepted or deferred by its Owner Role.
+No risk has been accepted. F1 is formally deferred in the Finding Dispositions table pending Platform-owner assessment and Sponsor approval where a material Role change is recommended.
 
 | Risk | Reason | Owner | Authority | Review Date | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -120,14 +127,14 @@ None recorded at this time. No finding has yet been formally accepted or deferre
 
 | Action | Owner Role | Target Stage | Status | Evidence | Due or Review Date |
 | --- | --- | --- | --- | --- | --- |
-| Decide and document Operations ownership (F1) | Solution Architect | EOS methodology | Not started | | Next EOS material release |
-| Integrate Product Designer and Technical Writer into New Product workflow and Standard Artefacts table (F2) | Solution Architect | EOS methodology | Not started | | Before v1.3.0 is considered complete |
-| Separate or rescope the technology-agnostic claim relative to the Technology Baseline (F3) | Solution Architect | EOS methodology | Not started | | Next EOS material release |
+| Decide and document Operations ownership (F1) | Solution Architect | EOS methodology | Deferred | Draft Platform ownership extension prepared but not approved; Platform-owner and Sponsor review required | Before any material EOS release |
+| Integrate Product Designer and Technical Writer into New Product workflow and Standard Artefacts table (F2) | Solution Architect | EOS methodology | Complete | New Product workflow, Review Gates and Standard Artefacts updated | Next EOS material release |
+| Separate or rescope the technology-agnostic claim relative to the Technology Baseline (F3) | Solution Architect | EOS methodology | Complete | README and Technology Baseline scope updated | Next EOS material release |
 | Add a Quality Assessment template (F4) | Quality Engineer / Solution Architect | EOS methodology | Not started | | Discretionary |
 | Genericise remaining Prompt Samples (F5) | Technical Writer | EOS methodology | Not started | | Discretionary |
 | Review Key Takeaways density across handbook chapters (F6) | Technical Writer | EOS methodology | Not started | | Discretionary |
-| Clarify Architectural Style wording (F7) | Solution Architect | EOS methodology | Not started | | Discretionary |
-| Add handbook subset selection guidance (F8) | Solution Architect | EOS methodology | Not started | | Discretionary |
+| Clarify Architectural Style wording (F7) | Solution Architect | EOS methodology | Complete | Architectural Style wording updated | Discretionary |
+| Add handbook subset selection guidance (F8) | Solution Architect | EOS methodology | Complete | README product-repository guidance added | Discretionary |
 | Disposition F1-F12 visibly to establish challenge precedent (F9) | Project Sponsor | EOS governance | Not started | | Next EOS material release |
 
 ## Review History
