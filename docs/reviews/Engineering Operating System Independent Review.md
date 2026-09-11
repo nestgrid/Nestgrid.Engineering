@@ -23,9 +23,9 @@ related_work_items:
 related_repositories: engineering, infrastructure, diagnostics, finance, response, identity, exploration
 handover_routing:
   next_stage: EOS finding remediation
-  next_role: Technical Writer
-  next_profile: Quinn
-  next_action: Complete the authorised F12 metadata cleanup by replacing `owner: Codex` with `owner: Knight` and removing Codex contributor entries, then update this canonical review series with the evidence.
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Verify the completed F12 metadata cleanup, continue F11 monitoring, and update this canonical review series with the follow-up evidence.
   approval_required: No further Sponsor approval is required for proportionate owner remediation; Project Sponsor approval remains required for any material EOS release.
   blockers: F11 remains open under Independent Reviewer monitoring; no material EOS release is authorised.
 ```
@@ -111,7 +111,7 @@ At initial recording, no findings had been dispositioned. The current table reco
 | F9 | Resolve | The first canonical Independent Review of the EOS has now been visibly dispositioned, and the Project Sponsor has accepted the finding and its evidence. This establishes the precedent that the EOS can be challenged and corrected by independent review. | Project Sponsor | Review version 1.3; Sponsor decision below; review history | F9 resolved; Independent Reviewer practice remains ongoing | 2026-09-11 |
 | F10 | Resolve | Gideon independently verified the ADR-002 through ADR-005 evidence and added proportionate validation guidance requiring more than Markdown link checks for material EOS changes. The Project Sponsor accepted the result. | Project Sponsor | ADR-002 through ADR-005; CONTRIBUTING.md; Engineering Standards README; commit `340ea3b`; validation results | F10 resolved; apply the evidence standard to future EOS changes | 2026-09-11 |
 | F11 | Pending | | Independent Reviewer | | | |
-| F12 | Accept | The finding is confined to historical initiative authorship metadata and has no effect on the operative methodology. Quinn records it as informational with no corrective action, and no new attribution is added. | Technical Writer | Existing initiative Discovery Note and Implementation Report metadata; review evidence | F12 accepted as informational; retain historical traceability | 2026-09-11 |
+| F12 | Accept | The finding is confined to historical initiative authorship metadata and has no effect on the operative methodology. Quinn replaced every exact `owner: Codex` entry with `owner: Knight` and removed every exact Codex contributor entry; no new attribution was added. | Technical Writer | Existing initiative metadata; commit `5df4d7a`; exact-match audit; link validation | F12 accepted as informational; retain historical traceability | 2026-09-11 |
 
 ## Platform Engineer Assessment of F1
 
