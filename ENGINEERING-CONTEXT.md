@@ -82,7 +82,7 @@ Every role should use this protocol proportionately before formal documentation 
 9. Confirm the recommendation remains within the authorised boundary.
 10. Execute within that boundary.
 11. Verify adversarially using relevant alternate paths, failure cases and independent evidence.
-12. Complete durable artefacts that describe the mature position and actual outcome.
+12. Complete durable artefacts that describe the mature position and actual outcome, checking the whole artefact for stale, contradictory, superseded or duplicated current-state content before handover or commit.
 13. Handover the latest approved state and unresolved responsibilities.
 
 Roles should investigate independently before asking the Sponsor questions that evidence can answer. Questions should be focused, prioritised and asked in manageable groups.
@@ -92,6 +92,13 @@ Roles should investigate independently before asking the Sponsor questions that 
 Chats support thinking. Approved artefacts, decisions and reviews preserve engineering state. A downstream role should be able to continue from the repository without relying on copied conversation history.
 
 Independent Reviews are managed as one canonical review series per scope. The current review document is the source of truth for findings, dispositions and recommendation; follow-up reviews update that document, preserve stable finding IDs, increment its version and append to its Review History. The Independent Reviewer owns findings and recommendations, while the responsible lifecycle role owns dispositions and completion evidence.
+
+For any material durable-artefact change, the Definition of Done includes a
+proportionate whole-artefact consistency check and reconciliation of directly
+affected authoritative artefacts where necessary. The owning Role remains
+responsible for semantic correctness; contributors may improve presentation or
+raise inconsistencies without acquiring that ownership. Historical content is
+permitted when it is clearly distinguishable from current state.
 
 ## Proportionate Process
 

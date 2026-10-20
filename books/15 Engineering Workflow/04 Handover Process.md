@@ -34,6 +34,21 @@ Each artefact should identify its title, version, status, owner, date, related a
 
 This supports traceability and review.
 
+### Confirm Artefact Consistency
+
+Before handover or commit after a material durable-artefact change, the
+responsible participant should confirm that the whole artefact has been
+checked. The check should reconcile stale, contradictory, superseded or
+duplicated current-state content, including status, dates, lifecycle stage,
+decisions, evidence references, ownership and next actions.
+
+Where the change materially affects another authoritative artefact, the
+handover should confirm that the directly affected artefact was reconciled, or
+state why reconciliation was not required. This is a proportionate check, not
+a requirement to reread the repository for every small edit. The artefact
+owning Role remains accountable for semantic correctness; documentation
+support does not transfer that ownership.
+
 ### Include Routing Metadata
 
 Handover artefacts should include a concise routing block that tells the next participant how to continue without inferring ownership from conversation history.
@@ -91,6 +106,7 @@ owner evidence, reviewer recommendation and Sponsor approval.
 - Approved artefacts are the primary handover input.
 - Approval artefacts and handover artefacts may be separate.
 - Metadata supports traceability.
+- Handover confirms whole-artefact consistency and directly affected artefact reconciliation where needed.
 - Routing metadata makes the next responsible participant and action explicit.
 - Independent Reviews should be included in handover context where they exist.
 - Review findings should be consumed from their canonical document.

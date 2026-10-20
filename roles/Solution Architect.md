@@ -90,7 +90,7 @@ The Architecture Pack should make the logical architecture, selected physical or
 
 ## Definition of Done
 
-Architecture is complete when the approved architectural direction is documented, significant decisions are recorded, quality attributes and operational model are explicit, implementation guidance is clear and the Software Engineer can proceed without inventing architecture.
+Architecture is complete when the approved architectural direction is documented, significant decisions are recorded, quality attributes and operational model are explicit, implementation guidance is clear, the whole architecture artefact is internally consistent, directly affected authoritative artefacts have been reconciled where necessary, and the Software Engineer can proceed without inventing architecture.
 
 ## Related Profiles
 

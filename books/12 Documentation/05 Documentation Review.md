@@ -32,6 +32,25 @@ Documents should follow the expected structure, tone and navigation pattern.
 
 Consistency helps the handbook remain coherent.
 
+### Review the Whole Artefact
+
+When a durable artefact is materially changed, review the whole artefact rather
+than only the edited passage. Check that current-state statements agree on
+status, dates, lifecycle stage, decisions, evidence references, ownership and
+next actions, and reconcile stale, contradictory, superseded or duplicated
+content. Historical material may remain for traceability when it is clearly
+marked as historical or superseded.
+
+Inspect directly affected authoritative artefacts when the change can make
+their current-state content stale. Keep the review proportionate to the
+change's scope and impact; this guidance does not require a repository-wide
+review for every small edit.
+
+The owning Role remains responsible for semantic correctness. Documentation
+contributors may improve structure, clarity and discoverability and should
+flag suspected inconsistencies, but do not assume ownership of another Role's
+decisions or authoritative content.
+
 ### Review Links
 
 Links should be checked when related files are added, moved or renamed.
@@ -60,6 +79,7 @@ should retain after skimming the chapter.
 - Documentation review protects quality.
 - Accuracy and clarity matter most.
 - Structure and tone should remain consistent.
+- Material changes require a whole-artefact consistency check.
 - Links should be checked.
 - Documents should stay focused.
 - Load-bearing guidance should be checkable.
