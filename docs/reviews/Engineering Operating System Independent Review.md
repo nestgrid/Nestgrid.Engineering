@@ -23,11 +23,11 @@ related_work_items:
 related_repositories: engineering, infrastructure, diagnostics, finance, response, identity, exploration
 handover_routing:
   next_stage: EOS finding remediation
-  next_role: Solution Architect and Project Sponsor
-  next_profile: Gideon
-  next_action: Return this proposed review to the Engineering Team. Complete the residual F3 technology-baseline scoping, record a durable decision artefact for the F1 role-boundary extension, correct or re-evidence the F9 disposition through a genuinely separate independent review pass, and address F13 by never authoring reviewer-confirmation or Sponsor-decision narrative in the same session or commit as the remediation it covers. Do not disposition F9 or F13 from within the same working session that performs their remediation.
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Independently verify Gideon's F3 remediation, the separate ADR-008 decision artefact and the F13 separation guidance; do not disposition F9 or F13 from the remediation session.
   approval_required: This review is Proposed, not Approved; no finding in this document should be treated as closed until the Engineering Team's remediation is independently re-verified in a subsequent review pass. Project Sponsor approval remains required for any material EOS release.
-  blockers: F3 (residual), F9 (reopened) and F13 (new) block treating this review series as settled; F11 remains open under Independent Reviewer monitoring; no material EOS release is authorised.
+  blockers: F9 (reopened) and F13 (new) block treating this review series as settled; F11 remains open under Independent Reviewer monitoring; no material EOS release is authorised.
 ```
 
 ## Independent Assessment Sequence

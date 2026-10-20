@@ -25,14 +25,14 @@ Application/
   UseCases/
     Workspaces/
       CreateWorkspace/
-        CreateWorkspaceCommand.cs
-        CreateWorkspaceResult.cs
-        CreateWorkspaceUseCase.cs
+        CreateWorkspaceCommand.<source>
+        CreateWorkspaceResult.<source>
+        CreateWorkspaceUseCase.<source>
     Funding/
       AllocateFunding/
-        AllocateFundingCommand.cs
-        AllocateFundingResult.cs
-        AllocateFundingUseCase.cs
+        AllocateFundingCommand.<source>
+        AllocateFundingResult.<source>
+        AllocateFundingUseCase.<source>
 ```
 
 This structure makes workflow ownership visible and keeps related request, response and orchestration code together.
@@ -45,9 +45,12 @@ Small prototypes may colocate commands, results and handlers temporarily.
 
 Production implementation should separate files once a capability has more than one action or is exposed through API contracts.
 
-### Keep One Top-Level Type Per File
+### Keep One Top-Level Declaration Per File
 
-Use one top-level class, interface, enum, record or struct per file, including internal types.
+Use one top-level declaration per source file where the selected language and
+tooling support that convention. This normally means one primary class,
+interface, enum, record, struct or equivalent type per file, including internal
+types.
 
 This applies to production code, shared test doubles and substantial test fixtures.
 
@@ -77,7 +80,7 @@ Dependency injection extensions should live under `Registration` or `DependencyI
 - Use cases should be organised by capability and action.
 - Commands, results and use cases should be first-class files.
 - Broad use case files should not grow into mini modules.
-- Use one top-level type per file, including internal types.
+- Use one top-level declaration per source file where practical, including internal types.
 - Placement should follow responsibility.
 
 ## Related Reading

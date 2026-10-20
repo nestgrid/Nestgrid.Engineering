@@ -73,6 +73,18 @@ Use the canonical review document for the review scope. Downstream roles should 
 
 Open findings should be resolved, accepted or explicitly deferred before a downstream handover depends on them. The responsible role owns the disposition; the Independent Reviewer may perform a follow-up review and update the same review series.
 
+### Separate Remediation, Confirmation and Approval
+
+The role or session that performs remediation must not author an Independent
+Reviewer's confirmation or a Project Sponsor decision about that remediation in
+the same working session or commit. A material Sponsor decision, including a
+Role or authority change or a review-finding closure, should be recorded in a
+separate decision artefact before a later independent review relies on it.
+
+The Independent Reviewer should perform the confirming review in a subsequent,
+genuinely separate review pass and should preserve the distinction between
+owner evidence, reviewer recommendation and Sponsor approval.
+
 ## Key Takeaways
 
 - Handovers should not rely on memory.
