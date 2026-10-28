@@ -25,11 +25,12 @@ Define and assess reliable orchestration, durable state, controlled execution an
 - [Product Definition Independent Review](reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) — Proceed with conditions; IR-PD-001 remains open for real-work acceptance coverage.
 - [Product Brief](../../artefacts/01%20Discovery/Product%20Brief.md) — approved canonical Product Definition v0.2.
 - [Architecture Handover](../../artefacts/01%20Discovery/Architecture%20Handover.md) — routes to Gideon for assessment and Recommend.
+- [Architecture Recommendation](artefacts/02%20Architecture/Architecture%20Recommendation.md) — Proposed; reuse-first direction and IR-005 alternative candidate await Sponsor decision.
 - [Sponsor Capability Specification v0.1](../../artefacts/01%20Discovery/Product%20Capability%20Specification%20v0.1.md) — preserved source draft.
 
 ## Status
 
-Product Definition and conditional scope v0.2 Approved (PDR-002). Discovery Review recommends Proceed with conditions; IR-PD-001 remains Open. The Architecture Handover routes to Gideon for assessment and a Sponsor-facing recommendation. No implementation or pilot execution is approved.
+Product Definition and conditional scope v0.2 Approved (PDR-002). Discovery Review recommends Proceed with conditions; IR-PD-001 remains Open. Architecture assessment has produced a Proposed recommendation for the Sponsor's Architecture Recommend decision. No Architecture Execute, implementation or pilot execution is approved.
 
 ## Navigation
 
