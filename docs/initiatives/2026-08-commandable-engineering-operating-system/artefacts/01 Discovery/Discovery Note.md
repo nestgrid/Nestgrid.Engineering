@@ -1,5 +1,7 @@
 # Discovery Note
 
+> Historical proposed discovery note (2026-08-07). Its candidate versions, commands and next actions are not current release plans or routing. Use [PDR-001](../../../../decisions/PDR-001-eos-product-boundary-and-product-definition.md) and the [Product Brief](../../../../artefacts/01%20Discovery/Product%20Brief.md) for current Product Definition. This content remains source evidence for the invocation/reuse assessment.
+
 ```yaml
 title: Commandable Engineering Operating System
 version: 0.1

@@ -1,5 +1,7 @@
 # Discovery Note
 
+> Historical proposed discovery note (2026-08-08). Product Designer/Iris and Technical Writer/Quinn are now existing Roles/Profiles; the candidate list and recommendations below describe the earlier exploration. Current Product Definition is governed by [PDR-001](../../../../decisions/PDR-001-eos-product-boundary-and-product-definition.md) and the [Product Brief](../../../../artefacts/01%20Discovery/Product%20Brief.md). New Roles or universal policy are not authorised by this source note.
+
 ```yaml
 title: EOS Extensibility: Roles and Capabilities
 version: 0.1

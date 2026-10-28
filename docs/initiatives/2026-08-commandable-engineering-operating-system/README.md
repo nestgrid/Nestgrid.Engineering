@@ -1,5 +1,7 @@
 # Commandable Engineering Operating System
 
+> Reconciled 2026-10-28: this is a historical proposal, not a parallel delivery programme. Its invocation/command ergonomics feed the single EOS product under [PDR-001](../../decisions/PDR-001-eos-product-boundary-and-product-definition.md) and the [Product Brief](../../artefacts/01%20Discovery/Product%20Brief.md), now approved for Architecture assessment under [PDR-002](../../decisions/PDR-002-approve-eos-product-definition.md). The content below, including candidate commands, Proposed status and open questions, records the earlier exploration; no command catalogue or separate implementation is approved by it. Assess reuse of existing Room/Continue facilities before adding commands.
+
 This initiative captures the future direction for making the Nestgrid Engineering Operating System easier to invoke through standard commands and prompts.
 
 ## Context

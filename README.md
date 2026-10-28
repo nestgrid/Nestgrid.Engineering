@@ -8,6 +8,8 @@ It captures the complete engineering lifecycle, from understanding a business pr
 
 The process layer is technology-agnostic and may be adopted by any engineering team seeking a structured and consistent approach to software engineering. The repository also contains a separate Nestgrid Technology Baseline, which provides defaults for Nestgrid products and is not a universal EOS requirement; adopters should replace or omit that baseline according to their own context.
 
+The approved [product boundary](docs/decisions/PDR-001-eos-product-boundary-and-product-definition.md) keeps EOS as one product with a portable, independently usable methodology and an optional executable orchestration capability. The next-phase [Product Brief](docs/artefacts/01%20Discovery/Product%20Brief.md) and conditional scope v0.2 are approved under [PDR-002](docs/decisions/PDR-002-approve-eos-product-definition.md) for Architecture assessment; pilot selection, implementation and execution remain separately gated.
+
 ## Versioning
 
 The canonical EOS version is recorded in [`VERSION`](VERSION) and released using a matching Git tag, such as `v1.1.0`. Reusable engineering artefacts record the governing release through `eos_version` where traceability is useful.

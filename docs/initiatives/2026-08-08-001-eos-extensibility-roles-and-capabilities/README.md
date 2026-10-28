@@ -1,5 +1,7 @@
 # EOS Extensibility: Roles and Capabilities
 
+> Reconciled 2026-10-28: the proposal below is historical input to the single EOS product under [PDR-001](../../decisions/PDR-001-eos-product-boundary-and-product-definition.md) and its [Product Brief](../../artefacts/01%20Discovery/Product%20Brief.md), now approved for Architecture assessment under [PDR-002](../../decisions/PDR-002-approve-eos-product-definition.md). Product Designer/Iris and Technical Writer/Quinn already exist in the current EOS; references below to them as future candidates describe the earlier proposal only. No additional Role, capability taxonomy or separate programme is approved here. Current scope uses existing Roles and assesses configuration, execution identity and portable capabilities through the approved Product Definition.
+
 This initiative captures future evolution ideas for broadening the Nestgrid Engineering Operating System beyond Nestgrid's internal delivery model while keeping the EOS lean, role-based and platform-independent.
 
 ## Context

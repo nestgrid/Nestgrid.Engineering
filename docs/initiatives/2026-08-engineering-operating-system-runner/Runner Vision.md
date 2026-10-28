@@ -1,5 +1,7 @@
 # Runner Vision
 
+> Historical proposal v0.2 (2026-08-07). The original vision, status, sequencing and recommendation below are retained as inception evidence. Current opportunity direction is PDR-001; [PDR-002](../../decisions/PDR-002-approve-eos-product-definition.md) approves the [Product Brief](../../artefacts/01%20Discovery/Product%20Brief.md) and conditional scope v0.2 for Architecture assessment. The earlier instruction to wait for methodology/command maturity is input to feasibility, not current routing or implementation authority.
+
 ```yaml
 title: Engineering Operating System Runner
 version: 0.2

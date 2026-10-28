@@ -1,31 +1,35 @@
 # Engineering Operating System Runner
 
-This initiative preserves the product vision for a future Runner that can orchestrate roles, profiles, Independent Reviews and lifecycle handovers.
+This initiative holds the approved opportunity and conditional pilot scope within the single Nestgrid.Engineering product. The Sponsor approved Product Definition v0.2 under PDR-002 on 2026-10-28; the current stage is Architecture assessment and Recommend. Implementation remains unauthorised.
 
 ## Context
 
-The Nestgrid Engineering Operating System now defines agents, handbook standards, artefacts, reviews and lifecycle stages.
-
-Manual orchestration still requires the Project Sponsor to move work between agents and Sentinel review cycles. The Runner vision explores how those handovers could eventually become deterministic and automated.
+The portable methodology remains independently usable. Its optional executable orchestration capability will first be assessed for bounded local Codex execution on real Infrastructure work, followed by Finance if justified. [PDR-001](../../decisions/PDR-001-eos-product-boundary-and-product-definition.md) and [PDR-002](../../decisions/PDR-002-approve-eos-product-definition.md) govern approved direction. The [canonical Product Brief](../../artefacts/01%20Discovery/Product%20Brief.md) is Approved; SEC-011 is a feasibility candidate, not a selected executable pilot.
 
 ## Objective
 
-Capture the future direction for autonomous role and profile orchestration without prematurely turning the vision into handbook doctrine or implementation work.
+Define and assess reliable orchestration, durable state, controlled execution and reduced Sponsor intervention before committing to implementation.
 
 ## Scope
 
-- Preserve the original inception vision.
-- Identify the Runner as a future operating-system capability.
-- Keep `roles/` reserved for canonical disciplines and `profiles/` reserved for named execution profiles.
-- Avoid implementing automation until the methodology is stable through real product use.
+- Preserve the original inception vision as historical proposal context.
+- Prepare Product Definition and assess the bounded Infrastructure work item, resources, effort and reuse.
+- Preserve accepted Role/Profile, repository-authority and technology-neutrality decisions.
+- Keep live infrastructure operations, deployment, protected credentials and production data excluded.
 
 ## Artefacts
 
-- [Runner Vision](Runner%20Vision.md)
+- [Runner Vision](Runner%20Vision.md) — historical Proposed v0.2.
+- [Opportunity Decision](artefacts/01%20Discovery/Opportunity%20Decision.md) — Approved opportunity; initial assessment retained as history.
+- [Pilot Scope](artefacts/01%20Discovery/Pilot%20Scope.md) — Approved conditional v0.2 scope, including feasibility, consultation and measurement limits.
+- [Product Definition Independent Review](reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) — Proceed with conditions; IR-PD-001 remains open for real-work acceptance coverage.
+- [Product Brief](../../artefacts/01%20Discovery/Product%20Brief.md) — approved canonical Product Definition v0.2.
+- [Architecture Handover](../../artefacts/01%20Discovery/Architecture%20Handover.md) — routes to Gideon for assessment and Recommend.
+- [Sponsor Capability Specification v0.1](../../artefacts/01%20Discovery/Product%20Capability%20Specification%20v0.1.md) — preserved source draft.
 
 ## Status
 
-Proposed.
+Product Definition and conditional scope v0.2 Approved (PDR-002). Discovery Review recommends Proceed with conditions; IR-PD-001 remains Open. The Architecture Handover routes to Gideon for assessment and a Sponsor-facing recommendation. No implementation or pilot execution is approved.
 
 ## Navigation
 
