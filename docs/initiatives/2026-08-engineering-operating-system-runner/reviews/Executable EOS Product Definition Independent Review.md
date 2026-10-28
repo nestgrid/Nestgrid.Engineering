@@ -1,0 +1,193 @@
+# Executable EOS Product Definition Independent Review
+
+```yaml
+title: Executable EOS Product Definition Independent Review
+eos_version: 1.3.0
+review_series_id: EOS-PRODUCT-DEFINITION
+version: 0.3
+status: In Review
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Product Owner, Project Sponsor, Solution Architect
+date: 2026-10-28
+supersedes: None
+review_scope: Next-phase EOS Product Definition and bounded Infrastructure pilot proposal
+review_stage: Discovery Review
+review_type: Follow-up
+recommendation: Proceed with conditions
+next_review_trigger: Material Product scope or acceptance change, or revised real-work coverage proposed before pilot implementation approval
+related_decisions: PDR-001, PDR-002, ADR-001, ADR-003, ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, TDR-001, TDR-002
+related_work_items: Infrastructure SEC-011 (candidate only)
+related_repositories: engineering, infrastructure
+related_artefacts: Approved Product Brief v0.2, conditional Pilot Scope v0.2, Architecture Handover v1.0; initial v0.1 and response v0.2 evidence retained; Capability Specification draft v0.1, Opportunity Decision v1.0
+handover_routing:
+  next_stage: Architecture assessment and Recommend
+  next_role: Solution Architect
+  next_profile: Gideon
+  next_action: Follow Architecture Handover v1.0 under PDR-002; assess reuse and genuine pilot coverage with Product, Engineering, Quality and Security, then return an Architecture Recommendation for Sponsor approval before Architecture Execute. Keep IR-PD-001 Open; no pilot execution follows from this review.
+  approval_required: PDR-002 authorises assessment and Recommend only; approval to Execute Architecture and later implementation/pilot execution remain required
+  blockers: IR-PD-001 Open; no final executable pilot selected; coverage and feasibility remain unresolved. These constrain recommendation, not authorised assessment
+```
+
+## Purpose
+
+Assess whether the new EOS Product Definition is sufficiently clear, bounded and consistent for Sponsor Product approval. This is a new canonical review series, not an EOS-wide reassessment or confirmation of F14/F15 remediation. The owner field identifies role accountability only; it is not an authorship or signature claim.
+
+## Overall Assessment
+
+**Proceed with conditions.** No blocking Product Definition contradiction was identified. The proposal preserves one product with an independently usable methodology and optional execution, measurable outcomes, external adoption, reserved decisions and a bounded first proving ground.
+
+The material qualification is real-work acceptance coverage: SEC-011 is a justified feasibility candidate, but its inspected route does not establish the three consecutive eligible handovers required by AC-03. The Sponsor has separately approved Product Brief v0.2 and conditional Pilot Scope v0.2 under [PDR-002](../../../decisions/PDR-002-approve-eos-product-definition.md), preserving requirements, priorities and targets. SEC-011 is endorsed for candidate feasibility only; no final executable pilot is selected and IR-PD-001 remains Open. Resolve coverage before pilot implementation approval.
+
+The approved [Architecture Handover v1.0](../../../artefacts/01%20Discovery/Architecture%20Handover.md) now routes to Gideon for assessment and Recommend. Detailed designs, runtime tests and a working executor were not prerequisites for this Discovery recommendation. PDR-002 grants assessment/Recommend authority only; this review grants no Architecture execution, implementation, Infrastructure operation, release or financial authority.
+
+## Mandate and Evaluation Criteria
+
+Criteria were established from [PDR-001](../../../decisions/PDR-001-eos-product-boundary-and-product-definition.md) and the [Sponsor Capability Specification](../../../artefacts/01%20Discovery/Product%20Capability%20Specification%20v0.1.md) before substantive assessment of the proposal and supporting handovers. Current Engineering Room, Independent Reviewer Role, Sentinel Profile, Engineering Context, New Product workflow, Discovery approval guidance and the standard Independent Review template were freshly read.
+
+| Criterion | Discovery-level expectation | Assessment |
+| --- | --- | --- |
+| Product boundary and value | One EOS product; standalone methodology; optional runtime; reduced routine Sponsor coordination; external adoption retained | Met in proposed definition; no portability delivery claim inferred |
+| Capability and acceptance traceability | CAP-01–08 translated into bounded priorities, requirements and observable targets; no invented stages or claims | Substantially met; real-work AC-03 coverage remains open under IR-PD-001 |
+| Authority and control | PDR-001 limits respected; human decisions, accurate attribution, separate assurance and safe recovery preserved | Requirements and exclusions are explicit; actual enforcement remains future evidence |
+| Genuine proving ground | Real Infrastructure need, current owner and blocker; no override of Infrastructure gates | Candidate and current route verified read-only; conditional suitability is accurately disclosed |
+| Investment and measurement | Reuse, indicative effort, resources and practical manual baseline addressed; estimates distinguished from approvals | Proportionate feasibility input; no monetary budget or delivery commitment inferred |
+| Durable consistency and progression | Accepted decisions preserved; historical proposals distinguishable; Product approval precedes Architecture Handover | Reconciliation is coherent; no material current-state contradiction found |
+
+Discovery must establish intent, scope, requirements, constraints and open questions. Physical solution organisation, supported integration selection, detailed permission controls and the operational model belong to Architecture. This review does not add a lifecycle gate.
+
+## Scope and Evidence Reviewed
+
+The initial assessment inspected Product Brief and Pilot Scope v0.1 **In Review** working-tree artefacts. Review v0.2 inspected their response/routing updates while both were still **In Review**. The present administrative update records their subsequent **Approved** status under PDR-002 and the Architecture Handover; it does not reassess their requirements or any runtime. The capability specification remains a source draft; PDR-001 and Opportunity Decision v1.0 preserve opportunity authority. The initial uncommitted submission and subsequent approval records are distinct evidence snapshots.
+
+- [Product Brief](../../../artefacts/01%20Discovery/Product%20Brief.md), especially Scope and Priorities, FR-01–10, NFR-01–06, OR-01–07, AC-01–10 and Approval.
+- [Pilot Scope](../artefacts/01%20Discovery/Pilot%20Scope.md), especially Proposed Real Work Item, Coverage Limitation, Manual Coordination Baseline, consultation, effort and exit controls.
+- [Opportunity Decision](../artefacts/01%20Discovery/Opportunity%20Decision.md), including its current decision/routing and explicitly historical initial assessment; PDR-001 and source specification as above.
+- Accepted ADR-001/003–008 and TDR-001/002, the decision index and directly affected documentation/initiative navigation. Root README was assessed only as a navigation and approved-boundary pointer.
+- Runner Vision and Runner, Commandable EOS and Extensibility records, including historical notices on their Discovery Notes. Their retained proposals are not parallel approved programmes.
+- Infrastructure Product Brief v1.1; Implementation Report v5.6; Quality Assessment v5.0; Security Assessment v4.6, including relevant dated SEC-011 handovers. Identifiers resolve in the sibling `infrastructure` checkout under `docs/artefacts/01 Discovery/`, `03 Engineering/`, `04 Quality/` and `05 Security/` respectively.
+- Read-only inspection of Infrastructure `tests/postgres-finance-role-runtime.sh` and `tests/postgres-finance-role-runtime-contract.sh` to distinguish real disposable PostgreSQL execution from diagnostic doubles. Neither was executed.
+
+At initial assessment, Engineering checkout HEAD was `905df124abe5c863e60f5ef4b8089dcd4be59c94`; Infrastructure HEAD was `b74b569003e8f39a27b4a407cc1fe608a5dfc3d8`. HEAD does not identify the uncommitted Product submission. The initial assessment fingerprints below are retained unchanged and identify that submission, not the subsequent v0.2 response (SHA-256):
+
+| Input | SHA-256 |
+| --- | --- |
+| PDR-001 | `9f053f8ff334a15dc12666d08264b1a9aeb3f986b6a866be365012b6f24b9d66` |
+| Capability Specification v0.1 | `0ee8142836d93e6c3f266d0410ab8690c2e973f5d1febb46475f65ce5f760a8c` |
+| Product Brief v0.1 | `08c04d0cc11c5428dfcc4428aedeadd9873bd8b64a1843e25704cf6db58122d9` |
+| Pilot Scope v0.1 | `9c63e9c0c6a3d43d43e5081f4f43dac515ea1d4db44c30ef6d7975a56084028c` |
+| Opportunity Decision v1.0 | `974845edf34fb070f4c37ce3544688acabf516b990a16e1af688121ef5038c25` |
+
+No tests, Docker/executor probes, network operations, deployments or secret inspection were performed in Infrastructure. Existing test and operational results are owner-recorded evidence, not fresh reviewer execution. This review does not reconfirm their correctness or close SEC-011. Source Markdown link checks were already reported complete; they were not repeated as an EOS validation exercise. Finance readiness was not assessed.
+
+During the initial review, Pilot Scope v0.1 changed to add an owner-reported local CLI version and PATH-alias permission limitation. That refreshed v0.1 document was read before conclusion; the addition did not change the finding or recommendation. The reported version, linked interface documentation and installed runtime compatibility were not independently verified. They remain feasibility inputs, not proof of an available integration or permission boundary. The initial fingerprint above identifies that refreshed v0.1 submission.
+
+### Historical Continuity Update — Response v0.2
+
+At review v0.2, Product Brief v0.2 and Pilot Scope v0.2 added review references, the Product-owned response and then-current routing to Sponsor Product Definition approval. Those inspected deltas did not change requirements, candidate scope, acceptance criteria, boundaries or indicative effort. The [Product Owner Response to IR-PD-001](../artefacts/01%20Discovery/Pilot%20Scope.md#product-owner-response-to-ir-pd-001), dated 2026-10-28, agrees with the coverage gap and requires a concrete coverage proposal before implementation approval. It explicitly leaves the finding Open and grants no risk acceptance, waiver or formal deferral. The response fingerprints below identify that pre-approval snapshot; subsequent approval metadata/routing changes retained the Product artefact version numbers.
+
+| Response input | SHA-256 |
+| --- | --- |
+| Product Brief v0.2 | `d9e084f58d420ad2c8658191cd9b55b6e60f9d45902d66aafd39a80ebed9dbcb` |
+| Pilot Scope v0.2 | `b7b27893492b70add803ed35ed94548c1a4834a2d6b4c00c965beb311a3131cf` |
+
+That brief continuity update was not a fresh Product, EOS or Infrastructure assessment and did not grant Product approval or close the finding. Initial evidence and inspection limits remain as recorded. No completion evidence for AC-03 was supplied or verified. Recommendation remains **Proceed with conditions**.
+
+### Administrative Continuity — PDR-002 and Architecture Handover
+
+PDR-002 separately records the Sponsor's explicit approval of Product Brief v0.2 and conditional Pilot Scope v0.2, including requirements, priorities and acceptance targets. Product records, PDR-002 and Architecture Handover v1.0 were committed separately in `7c9618de72967649c5494b64837016f6af3e6f25` (`[Product] Approve EOS Product Definition and Architecture handover`). This review records that supplied decision; it neither authors approval nor confirms remediation.
+
+The current route is Gideon / Solution Architect through Architecture Handover v1.0 to assessment and Recommend. Consult Product, Engineering, Quality and Security on whether SEC-011 naturally demonstrates the requirements or a more suitable genuine Infrastructure item is needed. Preserve the three-handover target and IR-PD-001 Open. Estimates remain noncommittal; no monetary budget is required unless additional cost is proposed. No implementation, live Infrastructure execution, material boundary change or Architecture Execute is authorised by this administrative update.
+
+Inspection was limited to current approval/routing records and this review's continuity. Original reviewed hashes and the pre-approval response hashes remain unchanged above. No fresh Infrastructure, EOS-wide, F14/F15, runtime or protected-access review was performed.
+
+## Reconciliation and Strengths
+
+- PDR-001, the current Opportunity Decision, Product Brief and Pilot Scope consistently distinguish opportunity acceptance, Product approval, Architecture and execution. The Opportunity Decision's old pending questions are clearly labelled historical; they do not reopen accepted local Codex or product-boundary choices.
+- Markdown/repository authority, established record locations, Role/Profile separation, proportionate opportunity exploration, cross-lifecycle operationalisation, Platform Operations ownership and replaceable technology defaults remain intact. No accepted ADR/TDR change is silently selected by the proposed capability groups.
+- Historical Runner/Commandable/Extensibility notices preserve inception context while pointing to the current definition. Prior sequencing preferences and candidate roles are not presented as new approvals. The README pointer makes no additional delivery claim.
+- Infrastructure Security v4.6 routes outstanding runtime verification to Quality, followed by Security only after successful retained runtime evidence. Quality v5.0 accepted repository corrections and routed those to Security; that review has since occurred. The pilot correctly uses the later Security handover rather than replaying older Engineering routing. Platform and M3 remain gated; SEC-011 is Medium/Open.
+- Read-only script inspection supports the claimed local default Unix-socket guard, explicit opt-in, synthetic inputs, isolated fresh container state, public-image build dependency and scoped cleanup. The diagnostic double does not establish PostgreSQL behaviour. Present executor eligibility remains unknown; no availability inference was made from installation or historical attempts.
+- The definition distinguishes a correct blocked-state recovery from successful execution, unavailable tooling from a pass, fixtures from genuine handovers, performer separation from a new session alone, and design neutrality from demonstrated portability.
+- Early Architecture, Engineering, Quality, Security, Design and Documentation input is recorded as consultation. Product retains synthesis ownership; consultation statements are not independent verification or approvals.
+
+## Current Findings Register
+
+There are no High/Critical findings and no blocking Product Definition finding. Medium here denotes a material milestone coverage risk; it does not require detailed Architecture before Product approval.
+
+| ID | Severity | Finding | Impact | Required Response | Owner Role | Status | Evidence or Link |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| IR-PD-001 | Medium | The candidate real work item does not establish full AC-03 coverage | Its inspected successful path offers only one clear future Quality-to-Security transfer; the three consecutive eligible handovers cannot presently be demonstrated within the proposed item | Carry the PDR-002 coverage condition through Architecture assessment. Before implementation approval, propose a genuine coverage plan or replacement candidate within the boundary, or obtain a separate Sponsor decision on a material scope/target change. Preserve AC-03 until such a decision; count neither historic transfers nor fixtures | Product Owner; Project Sponsor for material scope/target decisions | Open | Product Brief AC-03/AC-10 and pilot failure rule; Pilot Scope Coverage Limitation and owner response; initially inspected Infrastructure Security v4.6 handover; PDR-002 |
+
+### IR-PD-001 — Gate Impact
+
+The documents disclose this limitation accurately; this is not an allegation of concealed coverage or false completion. PDR-002 approves the coherent Product Definition and candidate feasibility with this dependency explicit, rather than a complete executable milestone. Full milestone coverage remains unsupported by the candidate alone.
+
+No new stage, defect or unnecessary work should be created to reach the count. Successful SEC-011 runtime verification would establish that work item's evidence, not by itself all EOS acceptance. Architecture Handover preserves coverage as a pre-implementation dependency; Gideon must assess genuine work with the relevant owners before recommending the final executable pilot.
+
+## Finding Dispositions
+
+| ID | Disposition | Rationale | Owner | Evidence | Decision or Action Link | Date |
+| --- | --- | --- | --- | --- | --- | --- |
+| IR-PD-001 | Address through a required coverage proposal before implementation approval; finding remains Open | Owner agrees with the gap and preserves AC-03. Product and Architecture must identify genuine remaining coverage, recommend a replacement candidate, or return a material scope/target change to the Sponsor. No risk acceptance, waiver or formal deferral | Product Owner | Pilot Scope v0.2, Product Owner Response to IR-PD-001 | [Owner response](../artefacts/01%20Discovery/Pilot%20Scope.md#product-owner-response-to-ir-pd-001); [PDR-002](../../../decisions/PDR-002-approve-eos-product-definition.md) approves Product Definition while explicitly preserving Open status | 2026-10-28 |
+
+The reviewer owns this finding and recommendation. Product owns its response and completion evidence; only the Sponsor may approve a material target change or accept a material residual risk. An Open finding is not silently Deferred or Accepted by this recommendation.
+
+## Investment, Baseline and Downstream Uncertainty
+
+The preferred option estimates **2–4 Architecture days + 5–8 Engineering person-days + 2–3 assurance person-days = 9–15 specialist person-days**. Operator/Product/Design/Documentation effort and waiting are explicitly unestimated. These are feasibility judgements, not a total programme ceiling, monetary budget, committed capacity or calendar promise. The custom integration alternative is 10–15 Engineering days instead of, not in addition to, the preferred 5–8.
+
+The two-Engineering-day checkpoint and eight-Engineering-plus-three-assurance-day trigger are proposed later delivery controls; Architecture is separately estimated. No new paid resource is proposed. PDR-001 does not require an artificial monetary budget for existing resources. Any additional cost, materially different integration or increased commitment returns for the appropriate decision before use. Refined effort, resource availability and inclusion of currently unestimated participation belong in the later concrete recommendation, not an invented Discovery spending approval.
+
+Historical transfers support the existence of a coordination/recovery problem but do not establish Sponsor minutes, intervention counts or comparable cost. The proposed timed observation and explicit fallback to absolute results are proportionate. A 50% reduction remains unverified without a comparable baseline; absent measurements must not be read as zero cost. This disclosed measurement limitation is not an additional blocking finding.
+
+Unverified local integration, actual execution-boundary enforcement (including Docker daemon effects), permitted executor availability, recovery/isolation mechanisms and per-task usage remain explicit feasibility dependencies. Their disclosure is adequate at Discovery. No implementation details or new universal standards are demanded by this review.
+
+## Review Integrity and Separate-Performer Provenance
+
+This review was performed in the fresh, separately assigned review conversation requested for this scope. No fork, earlier conversation history or existing EOS review narrative was loaded. The review performer did not draft or remediate the submitted Product Definition in this session and changed only this review artefact. The supplied mandate establishes the separate review assignment; no authenticated cross-session performer identity or cross-provider isolation claim is inferred from it.
+
+The current assessment was formed from mandate, source criteria, Product artefacts, accepted decisions and read-only handover evidence. No earlier review findings, dispositions or conclusions were used to frame it. Source references to the older EOS review were treated only as boundaries on claims. This series neither supersedes that review nor confirms F14/F15, commit `905df12`, or any remediation. Independent execution and isolation capabilities themselves remain future acceptance evidence.
+
+The continuity updates record a sourced Product Owner disposition and the Sponsor approval separately preserved in PDR-002. They do not confirm remediation or completion of coverage. This review does not author a Sponsor decision or confirmation of same-session remediation. Product records were committed separately in `7c9618d`; the authorised review commit is restricted to this canonical review using the configured human account, without author, contributor or signatory attribution to a profile. Review v0.1/v0.2 updates made no commit; the present administrative follow-up records their continuity separately from Product ownership.
+
+## Lifecycle Feedback
+
+Keep the approved Product boundary distinct from executable milestone acceptance. Architecture Handover v1.0 now carries IR-PD-001, baseline limits, conditional executor suitability and indicative effort into assessment/Recommend. Revalidate current Infrastructure authority at pilot start; completed independent work must not be replayed. A later material Product change returns to Product/Sponsor through the existing workflow.
+
+## Engineering Handbook Feedback
+
+None required for this review. No handbook amendment or EOS-wide reassessment is needed to decide this Product gate.
+
+## Deferred or Accepted Risks
+
+No new risk acceptance or formal deferral is recorded. The proposal's disclosed feasibility and measurement uncertainties remain dependencies for the responsible roles. Existing Infrastructure risks and earlier EOS findings retain their existing owners and routes.
+
+## Follow-up Actions
+
+| Action | Owner Role | Target Stage | Status | Evidence / Completion |
+| --- | --- | --- | --- | --- |
+| Record the Product-owned response to IR-PD-001, retaining Open status and the pre-implementation coverage dependency | Product Owner | Product Definition approval | Response recorded; finding Open | Pilot Scope v0.2, Product Owner Response to IR-PD-001 |
+| Decide whether to approve Product Definition and conditional candidate feasibility with full acceptance coverage outstanding | Project Sponsor | Product Definition approval | Approval recorded; finding remains Open | PDR-002; no target waiver or execution authority |
+| Produce Architecture Handover carrying criteria, exclusions, coverage dependency and effort/measurement limits | Product Owner | End of Discovery | Issued | Approved Architecture Handover v1.0 in Product commit `7c9618d` |
+| Recommend a feasible approach, reuse, controls, executor eligibility and genuine acceptance coverage; refine effort and usage assumptions | Solution Architect / Gideon with Product, Engineering, Quality and Security | Architecture assessment and Recommend; before pilot implementation approval | Authorised next route | Architecture Handover v1.0 and PDR-002; Sponsor approval before Architecture Execute |
+
+## Review History
+
+| Version | Date | Review Type | Scope or Evidence Change | Finding Changes | Recommendation |
+| --- | --- | --- | --- | --- | --- |
+| 0.1 | 2026-10-28 | Initial | Separate Discovery Review of next-phase Product Definition; uncommitted submission and read-only Infrastructure handovers assessed | IR-PD-001 opened; no earlier EOS finding reassessed | Proceed with conditions |
+| 0.2 | 2026-10-28 | Follow-up | Limited continuity update for Product Brief/Pilot Scope v0.2 review references, owner response and Sponsor routing; initial v0.1 fingerprints preserved separately | Sourced owner disposition recorded; IR-PD-001 remains Medium/Open; no risk acceptance, waiver, closure or Product approval | Proceed with conditions |
+| 0.3 | 2026-10-28 | Follow-up | Administrative continuity for separately recorded PDR-002 and committed Architecture Handover v1.0; route updated to Gideon assessment/Recommend; original and response fingerprints preserved | IR-PD-001 remains Medium/Open; supplied Product approval recorded by reference only; no closure, target waiver or execution authority | Proceed with conditions |
+
+## Whole-Artefact Consistency Check
+
+Status, scope, provenance, evidence limits, finding/disposition separation, recommendation and routing were reconciled within this review. Current Product records are Approved under PDR-002 and route through the issued Architecture Handover v1.0 to Gideon for assessment/Recommend. Historical approval-pending statements and fingerprints above are explicitly tied to their earlier snapshots; current approval is separately sourced. This review requires no source changes. Original findings, recommendation, historic evidence and ownership boundaries remain intact. Product owners retain responsibility for subsequent coverage evidence and material scope decisions. Infrastructure was not revisited during this administrative update.
+
+## Overall Recommendation and Next Review
+
+Recommendation remains **Proceed with conditions**. The Sponsor has approved Product Definition and conditional candidate feasibility under PDR-002, with IR-PD-001 explicitly Open. Do not infer full pilot coverage, waived acceptance, approved design, execution readiness, SEC-011 closure or a purchased budget. Estimates remain noncommittal; no monetary budget is required unless additional cost is proposed.
+
+The immediate route is **Gideon / Solution Architect → Architecture assessment and Recommend**, following Architecture Handover v1.0 and consulting Product, Engineering, Quality and Security. Return an Architecture Recommendation for Sponsor approval before Architecture Execute. Implementation and live Infrastructure execution remain unauthorised; this administrative update performs neither.
+
+Update this canonical review, retaining IR-PD-001, when revised real-work coverage or a material Product/acceptance change is proposed before pilot implementation approval. Use the normal Architecture Review for design assurance. A later review may independently assess completion evidence; this initial review does not pre-approve its outcome.
