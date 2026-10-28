@@ -3,68 +3,85 @@
 ```yaml
 title: Nestgrid.Engineering Architecture Handover
 eos_version: 1.3.0
-version: 1.0
-status: Approved
+version: 1.1
+status: Draft
 owner: Product Owner
 produced_by: Product Owner
-consumed_by: Solution Architect
+consumed_by: Independent Reviewer, Project Sponsor, Solution Architect
 date: 2026-10-28
-related_decisions: PDR-001, PDR-002, ADR-001, ADR-003, ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, TDR-001, TDR-002
-related_repositories: engineering, infrastructure, finance
-related_artefacts: Product Brief v0.2, Pilot Scope v0.2, Executable EOS Product Definition Independent Review
+supersedes: Architecture Handover v1.0 consumer-pilot and current detailed Architecture routing
+related_decisions: PDR-001, PDR-002, PDR-003, ADR-001, ADR-003, ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, TDR-001, TDR-002
+related_repositories: engineering
+related_artefacts: Product Brief v0.3 In Review, Pilot Scope v0.3 In Review, Executable EOS Product Definition Independent Review
 handover_routing:
-  next_stage: Architecture assessment and Recommend
-  next_role: Solution Architect
-  next_profile: Gideon
-  next_action: Assess reuse-first local execution feasibility and genuine Infrastructure pilot coverage with Product, Engineering, Quality and Security; produce an Architecture Recommendation for Sponsor approval before Architecture Execute.
-  approval_required: PDR-002 authorises assessment/Recommend only. Approval to Execute Architecture, pilot implementation and Infrastructure execution remain downstream.
-  blockers: IR-PD-001 Open; no final pilot selected; control compatibility, recovery and actual resource requirements remain to assess. These constrain recommendation, not read-only assessment.
+  next_stage: Sponsor Product reconciliation approval
+  next_role: Project Sponsor
+  next_profile:
+  next_action: Decide Product reconciliation approval of the v0.3 records following canonical Discovery Review v0.4, including history retained in place with notices; after approval complete Product handover to Architecture Recommend separately.
+  approval_required: Sponsor Product reconciliation approval remains pending after completed Discovery Review v0.4; separate Architecture Recommend approval before Execute; no implementation authority.
+  blockers: No new material blocker to Sponsor Product reconciliation consideration; approval pending; IR-PD-001 remains Medium/Open and genuine EOS coverage and runtime evidence remain prospective.
 ```
 
-## Purpose and Approval Basis
+## Purpose and Authority
 
-Complete Discovery handover under the supplied Sponsor approval in [PDR-002](../../decisions/PDR-002-approve-eos-product-definition.md). The [Product Brief v0.2](Product%20Brief.md) and [conditional Pilot Scope v0.2](../../initiatives/2026-08-engineering-operating-system-runner/artefacts/01%20Discovery/Pilot%20Scope.md) are approved inputs. This handover is issued within that approval; it is not a separate approval of design or implementation.
+This v1.1 Draft reconciles the explicit Sponsor correction in [PDR-003](../../decisions/PDR-003-eos-product-independence.md). [Product Brief v0.3](Product%20Brief.md) and [Pilot Scope v0.3](../../initiatives/2026-08-engineering-operating-system-runner/artefacts/01%20Discovery/Pilot%20Scope.md) are In Review; they are not approved Architecture inputs yet. The current detailed Architecture route based on v1.0 and the consumer-pilot strategy is superseded pending Product approval. This draft does not issue a completed Discovery-to-Architecture handover.
 
-## Problem Summary and Approved Vision
+[PDR-001](../../decisions/PDR-001-eos-product-boundary-and-product-definition.md) and [PDR-002](../../decisions/PDR-002-approve-eos-product-definition.md) retain their historical approvals and non-superseded requirements. Reuse-first direction is agreed in principle only. No Architecture Execute, implementation, runtime experiment, consumer repository access or consumer test is authorised. Reconciliation uses the existing Discovery Review and Product approval route; no Discovery restart or new gate is introduced.
 
-Reduce routine Sponsor orchestration while preserving decisions, Role authority, evidence and independent assurance. One EOS product comprises an independently usable portable methodology and optional execution. External adoption remains required; initial execution environment is existing local Codex. Infrastructure proves the approach first; Finance follows only where justified.
+## Product Vision and Corrected Boundary
 
-## Approved Scope and Capabilities
+Reduce routine Sponsor orchestration while preserving decisions, Role authority, evidence and independent assurance. EOS is one self-contained, independently distributable portable product with independently usable methodology and optional execution. It has no repository, runtime, configuration, workflow, template or acceptance dependency on consumer products.
 
-CAP-01–08 remain as defined in the Product Brief: effective configuration, automatic eligible routing, early consultation, measurable quality policy and judgement, accurate identity/permissions, independent assurance, durable state and usable operator controls. Initial delivery is one bounded real workflow with sequential execution and existing resources. The full acceptance set is authoritative, including three consecutive eligible handovers, interruption recovery, denied-action evidence, independent review and measured Sponsor effort.
+The EOS Room does EOS work only. Genuine EOS development plus generic samples and controlled fixtures establish the milestone; adoption testing belongs separately in consumers' own Rooms. Existing local Codex remains the initial environment without becoming universal policy or proof of portability.
 
-Excluded: implementation at this stage, live Infrastructure operations, production deployment, protected credentials/data, broad integrations, advanced commercial/multi-organisation capabilities and material boundary changes. Commits/PR operations retain existing permissions, approvals, attribution and branch protection. No new expenditure is authorised or required to produce a recommendation.
+CAP-01–08 and the non-superseded requirements/targets remain: effective configuration, automatic eligible routing, early consultation, measurable policy and judgement, accurate identity/permissions, independent assurance, durable state and operator controls. Three genuine eligible consecutive Role handovers remain required; neither simulations nor this reconciliation count as runtime delivery evidence.
 
-## Product Shape Observation
+## Product Recommendation for First Delivery
 
-The capabilities support one cohesive outcome of governed engineering delivery. They do not prescribe technical modules, services, repositories or language. Preserve the current Markdown-first authority and Roles/Profiles distinction. A Codex-specific adapter must not turn provider conventions into universal EOS policy.
+Recommend actual EOS context/configuration resolution and durable authorised continuation for EOS itself. EOS should identify its authoritative context and effective policy, reject invalid overrides, recover owner/attempt/outcome/evidence after interruption, and route only eligible authorised work while preserving operator intervention and reserved decisions.
 
-## Outstanding Architectural Decisions
+This describes outcomes and priorities, not a physical architecture. After Product approval, Gideon should consult Product, Engineering, Quality and Security to recommend the smallest genuine EOS increment and its actual owner obligations. Design, Documentation and Platform participate where their responsibilities apply. No handover chain is promised merely to satisfy the acceptance count.
 
-| Area | Required assessment |
+EOS-owned generic samples and controlled fixtures may demonstrate configuration, policy, denial and recovery cases. Their simulated work is never real delivery evidence. The prospective evidence plan must distinguish actual EOS delivery, fixture results, operator observations and unverified claims.
+
+## Questions for the Subsequent Architecture Recommendation
+
+| Area | Required assessment after Product approval |
 | --- | --- |
-| Reuse/invocation | Establish what existing local Codex/CLI/automation facilities support before proposing custom runtime development; distinguish documented capability, installed availability and verified behaviour |
-| State authority | Reconcile durable runtime state with approved repository records; handle stale/flat/nested handovers, input revisions and conflicting authority |
-| Automatic routing | Map Role ownership, consultation, completion evidence and approvals without deriving approval from model output or chat history |
-| Permissions | Identify enforceable local action/filesystem/network boundaries, audit identity and denied actions; scrutinise Docker daemon effects separately |
-| Recovery | Distinguish proposed, attempted, verified and uncertain outcomes; prevent blind retries and duplicate consequential actions after interruption |
-| Assurance | Preserve a separate performer and independent evidence formation; separate a reviewer session from proof of identity/isolation |
-| Pilot coverage | Assess SEC-011 with Product, Engineering, Quality and Security; recommend a suitable genuine item if it cannot naturally cover the accepted orchestration requirements |
+| Independence and distribution | Define how EOS content, defaults, configuration, workflows, templates and examples are sufficient without consumer checkouts/services; propose isolated EOS-only acceptance evidence |
+| Reuse/invocation | Compare supported existing local facilities before custom runtime work; distinguish documentation, installed availability and verified behaviour; in-principle direction selects no package or language |
+| State/context authority | Reconcile durable execution facts with approved repository records, revisions, effective policy and conflicting/stale routing; records cannot self-approve |
+| Authorised continuation | Preserve Role ownership, consultation, completion evidence, reserved decisions and eligibility; do not derive authority from a Profile, model assertion or chat |
+| Recovery | Distinguish intent, attempt, verified outcome and uncertainty; prevent blind retry/duplicate consequential work; record runtime unavailability accurately |
+| Permissions and identity | Recommend enforceable local action, filesystem and network limits, actual operating identity and safe denial fixtures; no consumer access/tests |
+| Assurance | Separate performer and evidence formation; retain canonical findings and owner responses; a separate session alone proves no independence |
+| Genuine EOS coverage | Establish actually needed deliverables and eligible transfers; preserve three consecutive handovers and report gaps without manufacturing work |
+| Operations and evidence | Plan setup, support, recovery, versioned/sanitised evidence, quickstart, usage/effort measurement and distribution/upgrade implications |
 
-## Known Risks, Assumptions and Open Questions
+## Risks and Evidence Limits
 
-- IR-PD-001 remains Open: SEC-011 currently offers only one clear future Quality-to-Security transfer, not the accepted three. Do not replay completed work, invent failures/stages or expand scope merely to reach the count.
-- Latest inspected Infrastructure Quality/Security records accept repository corrections but require real isolated PostgreSQL evidence. Candidate eligibility and current work may change independently; refresh at assessment and execution boundaries.
-- Local Codex presence and official interfaces do not prove workflow enforcement or integration compatibility. No runtime experiment or protected input is authorised by this handover.
-- Baseline evidence includes historical directed handovers, but reliable Sponsor minutes and task-level cost remain unavailable. Preserve this limit, propose practical collection and retain targets as unverified where comparison is impossible.
-- Effort ranges are indicative only. Identify all specialist/operator effort, quota use and additional costs if proposed; do not impose a monetary budget for existing resources.
-- EOS-wide review findings retain their separate owners/routes; this Product approval does not close them.
+- Review v0.4 retains IR-PD-001 Medium/Open. Superseding a candidate does not close the real-work coverage gap or waive AC-03. Later evidence reassessment remains separately owned.
+- No runtime, enforcement, recovery, independence, usability or coordination-saving result is established by these edits. All acceptance evidence is prospective.
+- Historical consumer baselines and candidate consultations are not current EOS delivery evidence. The original source capability specification and vision remain preserved; superseded strategy is not current permission.
+- Existing tools and account access do not establish a compatible interface or controlled execution. Keep credentials, production data, deployment, privileged operations and new expenditure outside scope.
+- Earlier effort ranges are non-binding historical planning inputs; recommend updated EOS scope/resources/checkpoints before any implementation commitment. Count all specialist/operator effort and distinguish quota from attributable spend.
+- EOS-wide and initiative reviews keep their own mandates, owners and statuses. This handover changes none of their findings.
 
-## Recommended Priorities and Required Return
+## Routing and Required Return
 
-1. Assess reuse and enforceable limits using safe read-only evidence, and compare local execution options against manual EOS operation.
-2. Establish whether a real candidate naturally covers the accepted requirements, preserving Product/Sponsor ownership of material scope or target changes.
-3. Recommend an approach to state, routing, permission enforcement, recovery and independent assurance; state uncertainties, alternatives, resource/effort implications and the smallest necessary Architecture artefacts.
-4. Return at the Architecture Recommend gate for Sponsor approval to Execute Architecture. Do not produce an implemented runtime, run the pilot or treat this handover as approval of a physical architecture.
+1. The canonical [Discovery Review v0.4](../../initiatives/2026-08-engineering-operating-system-runner/reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) is complete and recommends **Proceed to existing Sponsor Product reconciliation approval**. No new material blocker was found; IR-PD-001 remains Medium/Open and history retained in place with notices is endorsed. Review completion does not approve the Product records.
+2. Return to the Sponsor for Product reconciliation approval. PDR-003 records the supplied correction; approval of that correction is distinct from approval of its reconciled records.
+3. After Product approval, complete the authorised Discovery handover and route to Gideon for Architecture Recommend separately. Preserve reuse-first in principle while reassessing genuine EOS delivery, independence, feasibility, evidence and effort.
+4. Return at the Architecture Recommend boundary for the Sponsor's decision before Architecture Execute. Existing downstream Architecture Review and Engineering readiness/implementation boundaries remain. No execution permission is created here.
 
-Whole-artefact consistency and directly affected Product records were checked. [Discovery Review](../../initiatives/2026-08-engineering-operating-system-runner/reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) and the Product response remain required context; consultation is not handover or approval.
+Administrative update after review v0.4: current routing and review acknowledgements only; requirements, acceptance targets and artefact statuses are unchanged. The canonical review's input fingerprints identify the reviewed sources before this update and remain preserved; this update does not replace that snapshot or establish runtime evidence.
+
+## Approval and Supersession History
+
+| Version / authority | Date | Record and scope |
+| --- | --- | --- |
+| v1.0 / Product handover under Sponsor approval | 2026-10-28 | Issued from Product Brief/Pilot Scope v0.2 approved under PDR-002; Architecture assessment/Recommend only; no Execute or implementation |
+| Supplied correction / Project Sponsor | 2026-10-28 | PDR-003 supersedes the consumer-pilot strategy and current detailed Architecture route; reuse-first in principle only |
+| v1.1 / Product | 2026-10-28 | Draft reconciliation; v1.0 routing superseded pending Product approval; Discovery Review v0.4 complete, Proceed to existing Sponsor Product reconciliation approval before separate Architecture Recommend |
+
+The complete v1.0 handover and former consumer evidence/routing remain in Git at `40e40455b8de57c5f9421cb0936c928c97fac089` and earlier history. Product has not rewritten decision, review, Architecture or audit artefacts owned by other participants.

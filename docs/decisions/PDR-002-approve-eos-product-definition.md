@@ -1,5 +1,7 @@
 # PDR-002: Approve EOS Product Definition and Architecture Feasibility
 
+> Historical v0.2 approval record. [PDR-003](PDR-003-eos-product-independence.md) supersedes the consumer-work-item candidate strategy and continuation instructions below. Preserve the approved requirements/targets and original approval text; revised Product records require reconciliation through the existing workflow. The reuse-first direction is endorsed in principle, but Architecture Execute remains unauthorised.
+
 ## Status
 
 Accepted

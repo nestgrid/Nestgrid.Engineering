@@ -1,6 +1,6 @@
 # Nestgrid Engineering Operating System
 
-Nestgrid Engineering Operating System defines the engineering methodology, standards, roles, templates and lifecycle practices used to design, build and maintain software within the Nestgrid ecosystem.
+Nestgrid Engineering Operating System is a self-contained, independently distributable portable product defining the methodology, standards, roles, templates and lifecycle practices for designing, building and maintaining software.
 
 **EOS Version:** `1.3.0` ([`VERSION`](VERSION))
 
@@ -8,7 +8,11 @@ It captures the complete engineering lifecycle, from understanding a business pr
 
 The process layer is technology-agnostic and may be adopted by any engineering team seeking a structured and consistent approach to software engineering. The repository also contains a separate Nestgrid Technology Baseline, which provides defaults for Nestgrid products and is not a universal EOS requirement; adopters should replace or omit that baseline according to their own context.
 
-The approved [product boundary](docs/decisions/PDR-001-eos-product-boundary-and-product-definition.md) keeps EOS as one product with a portable, independently usable methodology and an optional executable orchestration capability. The next-phase [Product Brief](docs/artefacts/01%20Discovery/Product%20Brief.md) and conditional scope v0.2 are approved under [PDR-002](docs/decisions/PDR-002-approve-eos-product-definition.md) for Architecture assessment; pilot selection, implementation and execution remain separately gated.
+The current [Sponsor correction, PDR-003](docs/decisions/PDR-003-eos-product-independence.md), preserves one EOS product with independently usable methodology and optional executable orchestration. EOS has no repository, runtime, configuration, workflow, template or acceptance dependency on consumer products. The EOS Room develops EOS only; consumer adoption tests belong separately in consumers' own Rooms. Genuine EOS capability delivery, generic samples and controlled fixtures form the initial milestone. Simulations and this reconciliation cannot count as real runtime delivery handovers.
+
+[PDR-001](docs/decisions/PDR-001-eos-product-boundary-and-product-definition.md) records historical opportunity authority and [PDR-002](docs/decisions/PDR-002-approve-eos-product-definition.md) preserves the v0.2 Product approval. PDR-003 supersedes the consumer-pilot strategy while retaining other requirements and measurable targets. The reconciled [Product Brief](docs/artefacts/01%20Discovery/Product%20Brief.md) and [Pilot Scope](docs/initiatives/2026-08-engineering-operating-system-runner/artefacts/01%20Discovery/Pilot%20Scope.md) v0.3 are In Review, proposing EOS context/configuration resolution and durable authorised continuation. Discovery Review v0.4 is complete and recommends Proceed to existing Sponsor Product reconciliation approval. The next route is Sponsor Product reconciliation approval → Architecture Recommend separately after approval. Reuse-first is agreed in principle only; no Discovery reset, new gate, Architecture Execute or implementation is authorised. Original approved versions remain in Git and explicit approval history.
+
+The canonical [Discovery Review v0.4](docs/initiatives/2026-08-engineering-operating-system-runner/reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) found no new material blocker and recommends proceeding to the existing Sponsor Product reconciliation approval. IR-PD-001 remains Medium/Open; history retained in place with notices is endorsed. This administrative route update preserves the review's original input snapshot and all requirements; Product approval is still pending.
 
 ## Versioning
 

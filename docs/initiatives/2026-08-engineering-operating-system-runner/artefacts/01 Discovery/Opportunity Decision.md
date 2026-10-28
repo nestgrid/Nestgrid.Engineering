@@ -3,33 +3,50 @@
 ```yaml
 title: Executable EOS Opportunity Decision
 eos_version: 1.3.0
-version: 1.0
+version: 1.1
 status: Approved
 owner: Product Owner
 produced_by: Product Owner
 consumed_by: Project Sponsor
 date: 2026-10-28
-supersedes:
-related_repositories: engineering, infrastructure, finance
-related_decisions: PDR-001, ADR-001, ADR-003, ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, TDR-001, TDR-002
+supersedes: Opportunity Decision v1.0 consumer-pilot applicability and routing; historical assessment retained
+related_repositories: engineering
+related_decisions: PDR-001, PDR-002, PDR-003, ADR-001, ADR-003, ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, TDR-001, TDR-002
 handover_routing:
-  next_stage: Architecture assessment and Recommend
-  next_role: Solution Architect
-  next_profile: Gideon
-  next_action: Product Definition v0.2 is approved under PDR-002; follow the Architecture Handover and assess candidate coverage, feasibility and reuse.
-  approval_required: Architecture Execute and later implementation/pilot execution approvals remain required.
-  blockers: No implementation authority; IR-PD-001 Open; final pilot and feasibility remain unresolved. Local Codex and excluded actions/data remain fixed.
+  next_stage: Sponsor Product reconciliation approval
+  next_role: Project Sponsor
+  next_profile:
+  next_action: Decide Product reconciliation approval of the v0.3 records following canonical Discovery Review v0.4, including history retained in place with notices; after approval complete Product handover to Architecture Recommend separately.
+  approval_required: Sponsor Product reconciliation approval remains pending after completed Discovery Review v0.4; separate Architecture Recommend approval before Execute; no implementation authority.
+  blockers: No new material blocker to Sponsor Product reconciliation consideration; approval pending; IR-PD-001 remains Medium/Open and genuine EOS coverage and runtime evidence remain prospective.
 ```
 
 ## Current Opportunity Decision — 2026-10-28
 
-The Project Sponsor accepted the recommendation to pursue an existing-product change and authorised Product Definition. [PDR-001](../../../../decisions/PDR-001-eos-product-boundary-and-product-definition.md) preserves the supplied approval and constraints. One EOS product comprises standalone methodology and optional execution. Infrastructure is first, Finance follows if justified, and external adoption remains required. Initial execution environment is existing local Codex; live infrastructure, production deployment, protected credentials and production data are excluded. Accepted acceptance targets inform feasibility; no implementation budget or execution authority has been granted.
+The opportunity remains approved as an existing-product change. [PDR-001](../../../../decisions/PDR-001-eos-product-boundary-and-product-definition.md) records historical opportunity authority and [PDR-002](../../../../decisions/PDR-002-approve-eos-product-definition.md) records historical v0.2 Product approval. [PDR-003](../../../../decisions/PDR-003-eos-product-independence.md) governs current applicability: EOS is a self-contained, independently distributable portable product, with standalone methodology and optional execution, and no repository, runtime, configuration, workflow, template or acceptance dependency on consumers. The EOS Room develops EOS only; consumer adoption tests are separate in each consumer's own Room.
 
-The [Product Brief](../../../../artefacts/01%20Discovery/Product%20Brief.md) and conditional [Pilot Scope](Pilot%20Scope.md) v0.2 are now approved under [PDR-002](../../../../decisions/PDR-002-approve-eos-product-definition.md). The [Architecture Handover](../../../../artefacts/01%20Discovery/Architecture%20Handover.md) routes to Gideon for assessment and Recommend. IR-PD-001 remains Open and SEC-011 is only a candidate. The [Capability Specification v0.1](../../../../artefacts/01%20Discovery/Product%20Capability%20Specification%20v0.1.md) is preserved as source direction.
+The [Product Brief](../../../../artefacts/01%20Discovery/Product%20Brief.md) and [Pilot Scope](Pilot%20Scope.md) v0.3 are In Review, proposing genuine EOS context/configuration resolution and durable authorised continuation, supported by generic samples and controlled fixtures. Preserve all non-superseded requirements and targets, including three genuine eligible consecutive handovers; simulations and this reconciliation count as no runtime delivery evidence. IR-PD-001 remains Open. Initial local Codex is a scoped environment, not a universal dependency; runtime behaviour remains unverified.
+
+The canonical [Discovery Review v0.4](../../reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) is complete and recommends **Proceed to existing Sponsor Product reconciliation approval**, with no new material blocker; IR-PD-001 remains Medium/Open and history retained in place with notices is endorsed. The next action is Sponsor Product reconciliation approval, then Architecture Recommend separately after approval. Reuse-first is agreed in principle only; the [Architecture Recommendation v0.2](../02%20Architecture/Architecture%20Recommendation.md) supersedes its former recommendation. The [Architecture Handover v1.1](../../../../artefacts/01%20Discovery/Architecture%20Handover.md) remains Draft and the former detailed Architecture route is superseded pending Product approval. The adjacent [Repository Independence Assessment](../02%20Architecture/Repository%20Independence%20Assessment.md) is a Proposed reference/distribution assessment, not verified runtime independence. No Discovery restart, new gate, Architecture Execute, implementation or consumer access/tests is authorised.
+
+The original body of the [Capability Specification v0.1](../../../../artefacts/01%20Discovery/Product%20Capability%20Specification%20v0.1.md) and the original [Runner Vision](../../Runner%20Vision.md) body are preserved as source direction, with applicability notices distinguished from their original text. The source's earlier pilot sequence has historical applicability only.
+
+Administrative update after review v0.4: current routing and review acknowledgements only; requirements, acceptance targets and artefact statuses are unchanged. The canonical review's input fingerprints identify the reviewed sources before this update and remain preserved; this update does not replace that snapshot or establish runtime evidence.
+
+### Approval and Supersession History
+
+| Authority / version | Date | Applicability |
+| --- | --- | --- |
+| Sponsor / PDR-001, Opportunity v1.0 | 2026-10-28 | Opportunity accepted and Product Definition authorised; original approval preserved |
+| Sponsor / PDR-002 | 2026-10-28 | Product Brief and conditional Pilot Scope v0.2 approved; candidate feasibility only; no Execute or implementation |
+| Sponsor / PDR-003 | 2026-10-28 | Consumer-pilot strategy superseded; independence and genuine EOS delivery govern; other capability requirements/targets preserved |
+| Product / Opportunity v1.1 | 2026-10-28 | Current applicability/routing reconciled; does not approve Product Brief or Pilot Scope v0.3 |
+
+The original v1.0 record and approval/routing are preserved in Git at `40e40455b8de57c5f9421cb0936c928c97fac089`. The historical assessment below is retained verbatim; its original use of "standalone orchestration platform" concerns a broader hosting programme, not a restriction on the independently distributable EOS boundary now required by PDR-003.
 
 ## Historical Assessment — Draft v0.1
 
-> All assessment sections below reproduce the initial recommendation before Sponsor acceptance. Their pending questions, proposed limits, draft status descriptions and future actions are historical, not current routing. Use the current decision and PDR-001 above for approved direction and the linked Product Definition artefacts for current next actions.
+> All assessment sections below reproduce the initial recommendation before Sponsor acceptance. Their pending questions, proposed limits, draft status descriptions, consumer references and future actions are historical, not current requirements or routing. PDR-001 is historical opportunity authority; PDR-003 governs current applicability. Use the current decision above and linked reconciled Product records for next actions; do not access consumer repositories or run consumer tests from this assessment.
 
 ## Idea or Observed Problem
 

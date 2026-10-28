@@ -1,5 +1,7 @@
 # PDR-001: EOS Product Boundary and Product Definition
 
+> Historical approval record. [PDR-003](PDR-003-eos-product-independence.md) supersedes the consumer-based pilot sequence and related continuation instructions below. The one-product vision and capability requirements stand. The original decision text is retained for provenance; use PDR-003 and the current Product records for continuation. Architecture Execute and implementation are not authorised.
+
 ## Status
 
 Accepted — opportunity and discovery authority only.

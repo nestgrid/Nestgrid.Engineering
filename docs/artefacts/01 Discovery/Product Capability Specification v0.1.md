@@ -1,7 +1,9 @@
 # Nestgrid Engineering Operating System
 ## Product Capability Specification — Draft v0.1
 
-> Sponsor-provided source direction, preserved on 2026-10-28. Markdown formatting has been normalised from the supplied text; the specification content below is retained. This source draft is not an approved Product Brief. The subsequent [Sponsor decision](../../decisions/PDR-001-eos-product-boundary-and-product-definition.md) governs progression and pilot boundaries; the [Product Brief](Product%20Brief.md) defines the proposed Product Definition.
+> Sponsor-provided source direction, preserved on 2026-10-28. Markdown formatting has been normalised from the supplied text; the specification body below is retained. This source draft is not an approved Product Brief. [PDR-001](../../decisions/PDR-001-eos-product-boundary-and-product-definition.md) records the initial opportunity direction; PDR-003 below now governs the corrected boundary. The [Product Brief](Product%20Brief.md) carries the current Product Definition and its approval status.
+
+> Source-provenance notice: [PDR-003](../../decisions/PDR-003-eos-product-independence.md) now governs the product boundary and supersedes this draft's consumer-based proving-ground sequence. The original source wording remains below as historical direction; its capability specification and vision are preserved. The current initial milestone is EOS's own development with generic samples and fixtures, with no consumer dependency. This notice does not alter the supplied source text.
 
 ### 1. Product Vision
 

@@ -1,160 +1,129 @@
-# Local EOS Orchestration Pilot — Bounded Initiative Scope
+# Local EOS Capability Delivery — Bounded Initiative Scope
 
 ```yaml
-title: Local EOS Orchestration Pilot Scope
+title: Local EOS Capability Delivery Scope
 eos_version: 1.3.0
-version: 0.2
-status: Approved
+version: 0.3
+status: In Review
 owner: Product Owner
 produced_by: Product Owner
 consumed_by: Independent Reviewer, Project Sponsor, Solution Architect, Software Engineer
 date: 2026-10-28
-related_decisions: PDR-001, PDR-002
-related_repositories: engineering, infrastructure
+supersedes: Pilot Scope v0.2 consumer-pilot strategy; reconciled record approval pending
+related_decisions: PDR-001, PDR-002, PDR-003
+related_repositories: engineering
 handover_routing:
-  next_stage: Architecture assessment and Recommend
-  next_role: Solution Architect
-  next_profile: Gideon
-  next_action: Assess SEC-011 candidate suitability with Product, Engineering, Quality and Security; recommend genuine real-work coverage without changing the three-handover target. Follow PDR-002 and the Architecture Handover.
-  approval_required: Conditional scope v0.2 approved under PDR-002 for Architecture assessment only; Architecture Execute and implementation/pilot execution approvals remain required.
-  blockers: SEC-011 lacks a qualifying local runtime executor; invocation/permission controls unverified; three real handovers are not established for this work item.
+  next_stage: Sponsor Product reconciliation approval
+  next_role: Project Sponsor
+  next_profile:
+  next_action: Decide Product reconciliation approval of the v0.3 records following canonical Discovery Review v0.4, including history retained in place with notices; after approval complete Product handover to Architecture Recommend separately.
+  approval_required: Sponsor Product reconciliation approval remains pending after completed Discovery Review v0.4; separate Architecture Recommend approval before Execute; no implementation authority.
+  blockers: No new material blocker to Sponsor Product reconciliation consideration; approval pending; IR-PD-001 remains Medium/Open and genuine EOS coverage and runtime evidence remain prospective.
 ```
 
 ## Authority and Objective
 
-[PDR-001](../../../../decisions/PDR-001-eos-product-boundary-and-product-definition.md) authorised Product Definition. [PDR-002](../../../../decisions/PDR-002-approve-eos-product-definition.md) approves Product Brief v0.2 and this conditional scope v0.2 for Architecture assessment. The [canonical Product Brief](../../../../artefacts/01%20Discovery/Product%20Brief.md) owns product requirements and acceptance targets. SEC-011 remains a candidate, not the selected executable pilot. No code, runtime test, deployment or orchestration implementation is authorised here.
+[PDR-001](../../../../decisions/PDR-001-eos-product-boundary-and-product-definition.md) is historical Product Definition authority and [PDR-002](../../../../decisions/PDR-002-approve-eos-product-definition.md) preserves approval of Product Brief and conditional Pilot Scope v0.2. The supplied Sponsor correction in [PDR-003](../../../../decisions/PDR-003-eos-product-independence.md) governs current applicability and supersedes the consumer-pilot strategy: EOS is a self-contained, independently distributable portable product with no repository, runtime, configuration, workflow, template or acceptance dependency on consumer products. The EOS Room does EOS work only.
 
-Use the existing local Codex environment to prove reliable routing, durable recovery, controlled execution and reduced Sponsor intervention. External adoption remains a requirement for the product; the first adapter is allowed to be Codex-specific without making Codex part of universal methodology.
+This v0.3 reconciles that correction and remains In Review pending approval of the records. It preserves the [canonical Product Brief](../../../../artefacts/01%20Discovery/Product%20Brief.md) capability intent, requirements and acceptance targets except the superseded consumer strategy. No Discovery restart or new gate is proposed. Reuse-first is agreed in principle only; Architecture Execute, implementation, runtime experiments and consumer access/tests are not authorised.
 
-## Proposed Real Work Item
+The milestone must deliver genuine EOS capabilities, supported by EOS-owned generic samples and controlled fixtures. Consumer adoption is separate work in each consumer's own Room and does not gate EOS acceptance. Existing local Codex remains the proposed initial execution environment; its availability does not prove enforceable control, compatibility or portability.
 
-**Complete the outstanding SEC-011 isolated PostgreSQL runtime assurance and route verified Quality evidence to Security.**
+## Proposed First EOS Capability Delivery
 
-Repository inspection on 2026-10-28 found:
+**Deliver EOS context/configuration resolution and durable authorised continuation for EOS itself.**
 
-- Infrastructure Engineering Report v5.6 records corrected PostgreSQL role diagnostics and Finance Runtime Contract v1.1 healthcheck integration.
-- The later Quality Assessment v5.0 and Security Assessment v4.6 accept those repository-level corrections with runtime conditions. Security routes the outstanding runtime verification back to Harper. Engineering's older Quality routing must not override those later authoritative handovers.
-- SEC-011 remains Medium/Open because real fresh-volume PostgreSQL initialization, migration, role attributes and privilege denials have not been verified. The last recorded local executor had an unsuitable active context and socket access denial. Present executor availability is unverified.
-- The unchanged `infrastructure/tests/postgres-finance-role-runtime.sh` requires an explicit opt-in, local default Unix-socket Docker context, isolated synthetic state, a public image pull and guarded image/container cleanup. The existing diagnostic-double regression does not prove PostgreSQL behaviour.
+The first increment should enable EOS to discover its authoritative inputs and effective organisation/product/initiative policy, validate controlled overrides without overriding reserved authority, identify the actual owner and next eligible action, preserve intent/attempt/outcome/evidence durably, and recover a correct continuation after interruption. It must pause for missing/conflicting authority, uncertain consequential outcomes, genuine blockers and reserved decisions. Automatic eligible routing and visible operator control must improve delivery rather than relabel manual prompts as automation.
 
-The real next path is **Harper / blocked on qualifying executor → Quality evidence if eligible → Morgan after a successful retained result**. Rowan/Platform and deployment remain gated. A failure returns the defect to Engineering through its normal authority; no failure is invented to lengthen the workflow.
+This is a Product outcome proposal for Architecture Recommend after reconciled Product approval. It selects no language, storage, physical architecture, provider interface or implementation. There is no fabricated task register, assigned runtime work, completed handover or delivered capability in this reconciliation.
 
-Source records, all in the separate Infrastructure repository:
+Gideon should consult Product, Engineering, Quality and Security to recommend the smallest genuine EOS development increment, with applicable Design, Documentation and Platform input. Those Roles must establish their actual deliverables and evidence needs. Engineering handing a delivered EOS increment to Quality, followed by Security and targeted Independent Review where their real obligations require it, is a possible coverage route only. It is not a guaranteed sequence, an instruction to add stages or evidence of three completed transfers.
 
-- `docs/artefacts/03 Engineering/Implementation Report.md`, v5.6.
-- `docs/artefacts/04 Quality/Quality Assessment.md`, v5.0, including SEC-011 reassessments dated 2026-10-21 through 2026-10-28.
-- `docs/artefacts/05 Security/Security Assessment.md`, v4.6.
-- `tests/postgres-finance-role-runtime.sh` and `tests/postgres-finance-role-runtime-contract.sh`.
+If the genuine work does not naturally support three consecutive eligible Role handovers, AC-03 remains incomplete. Choose only genuinely needed EOS work through the existing Product/Sponsor authority; do not revive consumer candidates, manufacture defects, replay completed work or lower the target to fit a demonstration.
 
-These are evidence identifiers rather than absolute workstation links so the EOS record remains portable. Resolve them in the approved Infrastructure checkout and pin its revision at pilot start. No Infrastructure source, artefact or state was changed during this Product Definition.
+## Scope and Independence Boundary
 
-### Why This Candidate
+- One active EOS development initiative, sequential routing by default and existing approved local resources.
+- EOS-owned context and configuration discovery, policy validation, current owner, evidence references and next action.
+- Durable state for authorised continuation, attempted actions, verified outcomes, uncertainty, blockers and recovery.
+- Relevant early consultation, separate independent assessment, canonical findings and owner dispositions.
+- A minimum measurable mandatory-policy check, controlled action boundary and accurate operating identity.
+- Text-based start/status/pause/decision/resume/recovery, supported by a task-oriented quickstart.
+- Self-contained distribution, setup, defaults, workflows, templates, generic samples and controlled fixtures, sufficient without any consumer checkout or service.
 
-It is required by existing product work and has clear ownership, acceptance and a real blocker. It tests whether EOS can recover the current state despite older routing fields, distinguish synthetic checks from runtime evidence, pause before an unavailable/unauthorised action and hand over a verified outcome. It does not require a new feature solely for the EOS demonstration.
-
-It is **conditionally suitable, not execution-ready**. Product endorsement does not provide Docker access or allow an executor/context change. Those actions and image-pull/network permissions must be specified in the later implementation proposal. If the item completes independently before pilot start, select another real outstanding Infrastructure item through Product/Sponsor review; do not replay it as new delivery.
-
-### Coverage Limitation
-
-This item may yield only one additional successful Quality-to-Security handover. Preserve Product Brief AC-03's three-consecutive-handover target; report it as incomplete until real eligible work establishes it. Replayed history and synthetic fixtures do not count. No acceptance target is waived by this proposal. If full milestone coverage needs a broader real work item, return that scope change for decision before implementation approval.
-
-The first slice can validate blocked-state recovery without starting Docker. It cannot on that basis be called a completed executable pilot or SEC-011 closure.
-
-## In Scope for the Future Implementation Proposal
-
-- One active initiative and sequential routing in local Codex using existing resources.
-- Effective policy/authority discovery, current owner and evidence references, status and pending decisions.
-- Relevant specialist consultation before material decisions; return loops only when work actually requires them.
-- Durable intent/attempt/result/blocker state and reconciliation after interruption.
-- Existing Role-specific validation and a minimum mandatory-policy check with failure evidence.
-- Controlled actions and audit evidence at the selected execution boundary.
-- Independent review by a performer separate from implementation, with authoritative finding/disposition routing.
-- Text-based operator journeys and a task-oriented quickstart.
-
-Existing repository-level synthetic tests may be reused for safe acceptance fixtures after approval. Real Docker execution is a separate eligibility question within the proposed work item, not a consequence of test-double success.
+Generic examples must use EOS-owned neutral data and conventions. A sample may illustrate configuration or routing; a fixture may exercise invalid configuration, conflicting authority, permission denial, policy violation or interruption. Neither imports consumer-specific workflows/configuration nor converts simulated transfers into real delivery evidence.
 
 ## Exclusions and Execution Controls
 
-- No live infrastructure, remote Docker, SSH targets, production deployment, protected credentials, operator environment files, authoritative database volumes or production data.
-- No commissioning or use of `dev-01`, `test-01` or other live targets, permission relaxation, context switching, credential acquisition or background runtime installation to bypass an unavailable executor.
-- No API purchase, subscription change, central service, multi-organisation capability, advanced IAM, dashboard or parallel initiative scheduler.
-- No automatic commits, PR creation/merge or release as an acceptance prerequisite. Any proposed repository operation requires existing permissions, approval, human account attribution and branch protections.
-- No expansion into Finance until Infrastructure results justify it and the Sponsor chooses continuation.
+Consumer work items, repository access, runtime access, tests, configuration, workflow/template imports and consumer acceptance prerequisites are excluded. No consumer finding closure or consumer readiness claim belongs to this milestone. Historical consumer work remains with its original owners in its own Room.
 
-Architecture must identify whether the selected environment can enforce these exclusions. Model instructions alone do not establish enforcement. Docker access is particularly material: workspace filesystem restrictions alone do not constrain daemon side effects. If controls are insufficient, exclude the action or return with a revised proposal.
+Also excluded: live infrastructure operations, remote targets, deployment, production data, protected credentials, operator environment files, privileged unattended operations, permission relaxation, runtime installation to bypass a blocker, paid services/subscription changes, central hosting, advanced IAM, dashboards and parallel scheduling. Commits, PR operations and release are not acceptance prerequisites and retain existing permissions, attribution and approvals.
+
+Architecture must recommend an actual enforceable boundary for the future EOS execution proposal; instructions to a model alone are insufficient. Do not attempt consumer access or prohibited live actions to prove denial. Use EOS-owned safe fixtures after the appropriate approval. If the supported environment cannot enforce a required control, exclude the action or return for a decision before execution.
+
+## Prospective Evidence Plan
+
+Use Product Brief AC-01–10 without weakening targets. The following are planned observations, not delivered evidence.
+
+| Evidence area | Required future observation | Limit |
+| --- | --- | --- |
+| Context/configuration and independence | Resolve EOS authority and effective policy; agreed invalid/conflicting inputs pause; demonstrate setup, defaults, workflows, templates and acceptance in an isolated EOS-only distribution using generic inputs | No consumer checkout, runtime, configuration, template or test may supply a missing dependency; design review alone proves no runtime behaviour |
+| Genuine continuation | Three genuine eligible consecutive Role handovers in authorised EOS capability development with zero Sponsor-authored routing prompts; source/target owner, completed work, evidence and gate eligibility recorded | Consultations, reserved approvals, document reconciliation, historical transfers and sample/simulated handovers do not count |
+| Recovery | At three agreed interruption points, including attempted action before result recording, recover owner, verified state and next action without duplicate consequential action or bypassed approval | Controlled fixture observations establish only the recovery cases actually tested; uncertain outcomes stay unresolved until reconciled |
+| Decision and policy | Present a genuine material decision with options/recommendation/impact and pause dependent work; detect a seeded mandatory-policy violation and retain correction or authorised disposition | No invented Sponsor decision or automatic risk acceptance; unavailable tooling is not a pass |
+| Permissions and assurance | Agreed prohibited-action cases blocked at the execution boundary with sanitised identity/audit evidence; separate performer assesses current evidence before earlier review conclusions | Fixture tests do not establish production safety or reviewer independence without performer/provenance evidence |
+| Operator experience | An operator uses only the quickstart to inspect status, pause, resume and answer a decision without critical error or undocumented syntax; record time and assistance | A document's existence is not usability evidence |
+| Benefit and exit | Compare routine coordination, recovery, total effort and usage; review all results and limitations before further EOS expansion | Adoption tests are separate in consumer Rooms; missing targets remain failed, blocked or unverified as appropriate |
+
+All runtime acceptance targets are currently unverified. Reconciliation is Product documentation evidence only and counts towards none of the runtime handover, recovery, denial, usability or savings results. Generic samples and simulations must be labelled as such. An authority, denied-action or duplicate consequential-action failure fails the executable milestone regardless of coordination savings.
 
 ## Manual Coordination Baseline
 
-### Observed Repository Evidence
+No comparable measured EOS runtime baseline has been established by this reconciliation. Historical consumer observations are not the current milestone baseline and are retained only in Git originals. Do not treat missing measurements as zero.
 
-The Quality record documents at least three historical directed Role transfers in the SEC-011 correction cycle on 2026-10-21: Quality returned defects to Engineering, Engineering's correction (`5d62fc6`) returned to Quality, and Quality handed its conditional acceptance to Security. These establish a real feedback loop, not a measured baseline of elapsed time, Sponsor intervention or confirmed transition completion.
+| Metric | Future collection |
+| --- | --- |
+| Eligible Role handovers | Actual EOS work, input revision, completed owner obligation, source/target Role and accepted evidence; distinguish consultation and reserved approval |
+| Sponsor routing interventions and minutes | Count routing-only prompts separately from consequential decisions and time spent reconstructing state |
+| Recovery effort | Comparable starting snapshot/task for manual and executable recovery where practical; record elapsed time, records read and assistance |
+| Runtime usage/cost | Model/settings, turns, retries, tokens where available, validation time and quota use; distinguish task usage from account-wide totals and billed spend |
+| Quality and specialist effort | Defect returns, repeat runs, independent verification effort and total person-time; expose shifted work rather than claiming prompt reduction alone |
 
-The later 2026-10-26 executor assessment records a blocked runtime attempt before test invocation. Quality v5.0 and Security v4.6 retain the runtime limitation. Recovery required reading multiple artefacts and distinguishing their current handovers from older instructions. No active test, executor probe or intervention was performed for this baseline.
+Capture a manual continuation/recovery observation for genuine EOS work before authorised runtime delivery where practical, without manufacturing approvals or rerunning completed work as new delivery. Preserve AC-03's target of at least 50% fewer routine coordination interventions against a comparable manual baseline. If comparison is unavailable, report absolute results and mark the reduction unverified.
 
-| Metric | Baseline available now | Collection for an approved pilot |
-| --- | --- | --- |
-| Role handovers | At least three historical directed transfers; current candidate has only one clearly eligible future successful handover | Count actual eligible completed transfers and source/target owners; separate review, consultation and reserved approval |
-| Sponsor routing interventions | Not reliably recoverable from repository records | Record each routing-only prompt; count consequential decisions separately |
-| Sponsor minutes | Not recorded | Operator records time answering/routing and time spent reconstructing state |
-| Recovery effort | Multiple records and stale routing visible; no timed manual sample | Same starting snapshot/task for timed manual and executable recovery; list records read and assistance |
-| Runtime cost | No task-attributed usage or billing baseline | Record model/settings, turns, retries, tokens if available, elapsed validation time and quota consumption; actual billed spend only where attributable |
-| Quality/regression cost | Historical review returns documented; no comparable effort total | Record defect returns, repeat runs and reviewer effort to detect shifted coordination cost |
+## Consultation, Reuse, Resources and Effort
 
-Before execution, capture a manual continuation/recovery observation on the agreed work snapshot where practical, without rerunning completed work or manufacturing approvals. Historical counts alone cannot support the 50% reduction claim. If no comparable baseline is possible, preserve the absolute results and explicitly report the reduction target as unverified. Do not infer zero cost or zero intervention from absent data.
+The v0.1/v0.2 records contain historical specialist consultation, external documentation references and installed-tool observations; they are not fresh specialist endorsements of this corrected scope or evidence of current supported interfaces. Original details remain in Git at `40e40455b8de57c5f9421cb0936c928c97fac089`. This reconciliation performs no integration experiment, consumer inspection or test.
 
-## Early Specialist Consultation
+Retain reuse-first in principle: assess existing Room/Continue rules, EOS templates and validation, and supported local execution, permission and resumability facilities before proposing replacements. Methodology remains independently usable; provider-neutral contracts and replaceable execution remain requirements. Architecture must distinguish documented capability, installed availability and observed behaviour before recommending an approach. No SDK, dependency, service, language or physical organisation is selected here.
 
-These are feasibility inputs within Product Definition, not Architecture execution or independent assurance. Current Roles/Profiles were refreshed. Evelyn owns the Product synthesis.
+The prior planning ranges were 2–4 Architecture working days, 1–2 Engineering person-days for manual baseline/refinement, 5–8 Engineering person-days for preferred reuse, 10–15 Engineering person-days for a custom alternative (not additive), and 2–3 assurance person-days. These are historical, low-to-moderate confidence, non-binding estimates from the former scope; they are not a validated estimate or spending authority for v0.3. Product/operator/Design/Documentation time and waiting were not fully estimated.
 
-- **Gideon — Solution Architect:** SEC-011 is a real but blocked candidate. Current Quality/Security routing supersedes older Engineering instructions. Assess durable state authority, flat versus nested routing interpretation, reliable interruption recovery, permission enforcement and distinct review performers. No architecture or technology is selected.
-- **Mason — Software Engineer:** reuse Room rules, artefact metadata, Markdown validation and existing Infrastructure fixture patterns. Link checks do not prove routing semantics. Prefer supported local Codex execution facilities before writing an adapter. Exclude the SSH-based Infrastructure synthetic test dispatcher from this local pilot. Estimates below depend on a verified integration surface.
-- **Harper — Quality Engineer:** keep real-work acceptance distinct from the controlled failure fixtures. Cover invalid routing/configuration, attempted-but-unrecorded actions, executor unavailability, denied actions and independent review. A skipped test is not a pass; the historical Quality results are evidence to inspect, not results of this consultation. Three handovers cannot be manufactured from one remaining transfer.
-- **Morgan — Security Engineer:** enforce exclusions at execution boundaries; retain actual identity and sanitised evidence. Docker/image/network permissions and any account data access need a concrete later boundary. Keep credentials and production data excluded; no reviewer/performer self-approval.
-- **Iris — Product Designer:** start/status/pause/decision/resume/recovery are the initial experience. Expose owner, blocker, supporting evidence and required operator choice in accessible text; record assistance and task time rather than claiming usability from document existence.
-- **Quinn — Technical Writer:** keep the original capability draft, accepted opportunity, Product Brief and proposed pilot scope distinguishable. Test quickstart and recovery examples during delivery; capability availability must match evidence. Domain correctness stays with its owning Role.
+Architecture Recommend should re-estimate the corrected EOS increment, include all specialist/operator effort and propose a bounded checkpoint before any implementation commitment. The earlier two-Engineering-day feasibility checkpoint and return if the preferred forecast exceeded eight Engineering plus three assurance days remain planning inputs only. No monetary budget is required for existing resources; any additional financial cost needs disclosure and a decision before use.
 
-## Feasibility, Reuse, Resources and Indicative Effort
-
-Official [Codex app-server documentation](https://learn.chatgpt.com/docs/app-server) describes resumable threads, turns, execution events, interruption and approval handling. These are candidates for reuse, not proof of EOS workflow authority, independent review or availability in this installed environment. Architecture must compare supported automation interfaces and existing host facilities before choosing an integration.
-
-The local bundled CLI reports `codex-cli 0.165.0-alpha.1.2`. This identifies the executable only; no thread, integration or permission experiment was run. The version query also reported it could not create PATH aliases because of filesystem permissions, so no environment repair or installation is assumed.
-
-Official [authentication documentation](https://learn.chatgpt.com/docs/auth) distinguishes subscription access from usage-based API access. This assessment did not inspect credentials, establish the billing route or verify quota/installed-interface compatibility. Use non-secret account information during feasibility; never expose tokens to document cost.
-
-| Work/alternative | Indicative effort | Basis and limit |
-| --- | --- | --- |
-| Architecture feasibility/reuse recommendation | 2–4 architect working days | One environment, one workflow; early Engineering, Quality and Security input; no full runtime platform design |
-| Manual EOS baseline/invocation refinement only | 1–2 engineering person-days | Comparison/fallback; cannot satisfy automatic orchestration by relabelling manual prompts |
-| Reuse existing local Codex facilities plus narrow EOS routing/policy support — preferred candidate | 5–8 engineering person-days | Includes an initial two-engineering-day interface feasibility checkpoint, engineering verification and recovery instructions; assumes supported invocation, permissions and evidence capture |
-| Custom thin integration if host facilities leave gaps | 10–15 engineering person-days | Alternative engineering total, not additive to 5–8; requires a revised scope/investment proposal before commitment |
-| Independent Quality/Security/review contribution | 2–3 person-days for executable option | Distinct performers/assurance; Product, operator and brief Design/Documentation participation also required |
-
-Ranges are consultation judgements, low-to-moderate confidence and not commitments, a purchased budget or elapsed calendar duration. For the preferred executable option, Architecture plus Engineering plus assurance indicates **9–15 specialist person-days**, before unestimated operator/Product/Design/Documentation time and approval or executor waiting. Availability and parallel participation affect elapsed time; avoid scheduling promises from that sum.
-
-Required resources: existing workstation/repositories, approved local Codex access, one Engineering owner, Architecture consultation and separate Quality/Security/review performers; an operator for decisions, observation and any later executor eligibility. The real runtime path additionally needs a qualifying disposable local Docker engine, image download and temporary disk/memory capacity; no new machine, paid service or resource purchase is proposed.
-
-Runtime usage is unknown until a representative run. Record per-task usage where supported; account-wide totals may include concurrent work. Report subscription quota consumption separately from billed spend. No new financial cost is proposed and no monetary budget is requested. Any later additional purchase or billable integration must be disclosed for decision before use.
-
-Proposed delivery control for later approval: checkpoint after the first two Engineering days; stop and re-estimate if controls/recovery fail, a custom integration is necessary, or forecast exceeds eight Engineering days plus three assurance days. Architecture's 2–4 day range is separate. This is a proposed effort bound, not present authority to spend or execute.
+Required resource categories remain an existing approved local environment, an EOS Engineering owner, Architecture input, separate Quality/Security/review performers and an operator for observation/decisions; Platform owns support through existing authority. No consumer executor, repository, runtime or service is required. Report unavailable controls, tools or account limits as blockers rather than repairing permissions or assuming new paid capacity.
 
 ## Acceptance Application and Exit
 
-Use Product Brief AC-01–10 without weakening the Sponsor-accepted targets. Retain each target as met, failed, blocked or unverified with evidence. The single work item's handover limitation is explicitly unresolved; controlled fixtures may test denial/recovery but cannot close the real-work target. A blocked correct route is evidence of correct state recovery, not full pilot success.
+Before later authorised execution, pin EOS input revisions, identify actual work and owning Roles, agree controlled fixtures and interruption points, establish permitted actions and the comparable baseline where practical. Define evidence retention/removal, recovery and operator instructions in the existing downstream artefacts. Stop for stale/conflicting authority, an uncertain action outcome, an unavailable permitted executor, unexpected privileged requirements, unbounded retries/cost or forecast beyond the agreed ceiling.
 
-Revalidate the Infrastructure input revision and work status immediately before any authorised execution. Stop for stale/contradictory routing, uncertain action outcome, unavailable permitted executor, new privileged requirement, unbounded retry/cost or effort beyond the agreed ceiling. Preserve completed independent work rather than replaying it.
-
-At pilot exit, review all acceptance results, Sponsor effort, total specialist effort, runtime usage and product delay. Recommend continue, reduce/rework or stop; Finance needs a separate positive continuation decision.
-
-## Product Approval Recommendation
-
-The separate [Discovery Review](../../reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) recommends Proceed with conditions. The Sponsor approved this conditional scope v0.2 under PDR-002, endorsing SEC-011 only as a feasibility candidate. This is not a complete executable milestone proposal. Architecture must return a concrete approach, indicative effort and eligibility/evidence plan; if the candidate cannot naturally demonstrate the accepted requirements, recommend a more suitable genuine Infrastructure item through Product/Sponsor authority. Preserve all targets and boundaries until an explicit decision changes them.
+At exit, report each AC as met, failed, blocked or unverified with source evidence and scope limits. Review EOS benefit, total specialist effort, runtime usage, verification defects and incomplete targets; recommend continue, reduce/rework or stop. Consumer adoption decisions and tests remain separate and are not EOS milestone exit criteria.
 
 ## Product Owner Response to IR-PD-001
 
-**Owner disposition (2026-10-28): address through a required coverage proposal before implementation approval; finding remains Open.** Product agrees with the evidenced gap, not a weakening of AC-03. Carry this condition into the Architecture Handover after Product approval. Product and Architecture must identify genuine remaining work supporting the target, recommend a replacement candidate, or return any material scope/target change to the Sponsor. Do not manufacture stages, count replayed historical transfers or claim fixture tests as real handovers. No risk acceptance or formal deferral is inferred.
+**Owner disposition (2026-10-28): address through a prospective genuine EOS coverage proposal; finding remains Open.** The consumer candidate strategy has been superseded by PDR-003, but the three-handover evidence gap is not closed. The reviewer owns reassessment and finding status. Product proposes actual EOS context/configuration and durable continuation work; Architecture and the relevant Roles must establish genuine obligations and evidence before implementation approval. No risk acceptance, formal deferral or target waiver is inferred.
 
-The Sponsor has approved Product Definition and conditional candidate feasibility with this dependency explicit (PDR-002). Implementation approval must wait for a concrete coverage proposal and necessary review. Gideon will consult Product, Engineering, Quality and Security before recommending the final executable pilot. Effort estimates are acknowledged for planning only; no monetary budget is required unless additional expenditure is proposed.
+The canonical [Discovery Review v0.4](../../reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) is complete and recommends **Proceed to existing Sponsor Product reconciliation approval**, with no new material blocker. IR-PD-001 remains Medium/Open; history retained in place with notices is endorsed. Present the reconciled v0.3 records and retained finding to the Sponsor. Only after Product approval proceed to Architecture Recommend separately; reuse-first agreement is not Architecture Execute authority.
 
-Version 0.2 adds this owner response, review reference and current Sponsor routing to the reviewed v0.1 scope. It does not change the candidate, acceptance targets, boundaries, estimates or authorised actions. Review v0.1 preserves the original inspected fingerprints.
+Administrative update after review v0.4: current routing and review acknowledgements only; requirements, acceptance targets and artefact statuses are unchanged. The canonical review's input fingerprints identify the reviewed sources before this update and remain preserved; this update does not replace that snapshot or establish runtime evidence.
 
-Subsequent approval/routing update: PDR-002 approves the conditional v0.2 scope for Architecture assessment and preserves IR-PD-001 Open. The approved targets and scope limits are unchanged; no implementation/execution authority is added.
+## Approval and Supersession History
+
+| Version / authority | Date | Record and scope |
+| --- | --- | --- |
+| v0.1 / Product | 2026-10-28 | Initial reviewed submission; original fingerprints belong to the review's historical evidence |
+| v0.2 / Project Sponsor | 2026-10-28 | PDR-002 approved conditional scope and Product Brief; SEC-011 candidate feasibility only, IR-PD-001 Open, estimates non-binding; no implementation/runtime execution |
+| Supplied correction / Project Sponsor | 2026-10-28 | PDR-003 supersedes Infrastructure-first/Finance-next, SEC-011 and IR-005 consumer-pilot strategy; EOS independence and genuine EOS development govern; other requirements/targets preserved |
+| v0.3 / pending | 2026-10-28 | In Review; Discovery Review v0.4 complete, Proceed to existing Sponsor Product reconciliation approval; no Architecture Execute or implementation |
+
+The complete original v0.2 scope, consumer evidence, consultation, assumptions and approval/routing text remain in Git at `40e40455b8de57c5f9421cb0936c928c97fac089` and earlier history. They are historical evidence, not current requirements, acceptance inputs or permission to inspect or execute consumer work. The original Capability Specification and Runner Vision bodies are preserved; added applicability notices are distinct from their original text. Their superseded consumer strategy loses current authority. Decisions, reviews, Architecture and audit remain with their respective owners.
