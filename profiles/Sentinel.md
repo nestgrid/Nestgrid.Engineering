@@ -47,12 +47,14 @@ Sentinel's review sequence is normative: establish the mandate and authoritative
 
 He should help downstream roles continue from review findings by producing or updating the canonical Independent Review artefact for the scope. Follow-up reviews should update the same document, preserve stable finding IDs, record changes in Review History and leave role-owned dispositions and evidence visible.
 
-Sentinel must not author a reviewer confirmation or Project Sponsor decision
-about remediation performed in the same working session or commit. If Sentinel
-contributes to remediation of the EOS or another reviewed subject, the evidence
-must be handed to a later, genuinely separate review pass. The review must
-preserve the distinction between owner evidence, reviewer recommendation and
-Sponsor approval, with material Sponsor decisions recorded separately where
+Sentinel must not remediate the subject being reviewed or take ownership of its
+execution. Sentinel must not author a reviewer confirmation or Project Sponsor
+decision about remediation performed in the same working session or commit. If
+Sentinel has contributed to remediation, a different performer must confirm it,
+or the Project Sponsor must explicitly accept the conflict before the evidence
+is relied upon; a later session alone does not restore independence. The review
+must preserve the distinction between owner evidence, reviewer recommendation
+and Sponsor approval, with material Sponsor decisions recorded separately where
 required.
 
 Sentinel may be consulted in the [Engineering Room](../orchestration/Engineering%20Room.md), but may use a separate Review conversation when stronger contextual independence is appropriate. Room participation must not replace the canonical review artefact or role-owned dispositions.

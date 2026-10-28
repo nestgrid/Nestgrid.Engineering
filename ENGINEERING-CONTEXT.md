@@ -93,11 +93,13 @@ Chats support thinking. Approved artefacts, decisions and reviews preserve engin
 
 Independent Reviews are managed as one canonical review series per scope. The current review document is the source of truth for findings, dispositions and recommendation; follow-up reviews update that document, preserve stable finding IDs, increment its version and append to its Review History. The Independent Reviewer owns findings and recommendations, while the responsible lifecycle role owns dispositions and completion evidence.
 
-For any material durable-artefact change, the Definition of Done includes a
-proportionate whole-artefact consistency check and reconciliation of directly
-affected authoritative artefacts where necessary. The owning Role remains
-responsible for semantic correctness; contributors may improve presentation or
-raise inconsistencies without acquiring that ownership. Historical content is
+This is the canonical EOS rule for material durable-artefact changes and is
+inherited by every Role's Definition of Done; it need not be duplicated in
+each Role Definition. The Definition of Done includes a proportionate
+whole-artefact consistency check and reconciliation of directly affected
+authoritative artefacts where necessary. The owning Role remains responsible
+for semantic correctness; contributors may improve presentation or raise
+inconsistencies without acquiring that ownership. Historical content is
 permitted when it is clearly distinguishable from current state.
 
 ## Proportionate Process

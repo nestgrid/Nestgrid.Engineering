@@ -39,6 +39,9 @@ Before opening a pull request:
 - Confirm the change follows the established writing style.
 - Keep unrelated changes out of the pull request.
 - Explain why the change is needed.
+- For a material durable-artefact change, check the whole artefact for stale,
+  contradictory, superseded or duplicated current-state content and reconcile
+  directly affected authoritative artefacts where necessary.
 
 Changes to the Engineering Operating System itself should meet the same
 evidence standard expected of adopting products. In proportion to the change,

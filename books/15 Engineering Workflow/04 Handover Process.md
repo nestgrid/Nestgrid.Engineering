@@ -108,6 +108,7 @@ owner evidence, reviewer recommendation and Sponsor approval.
 - Approval artefacts and handover artefacts may be separate.
 - Metadata supports traceability.
 - Handover confirms whole-artefact consistency and directly affected artefact reconciliation where needed.
+- Remediation, reviewer confirmation and Sponsor approval remain separate.
 - Routing metadata makes the next responsible participant and action explicit.
 - Independent Reviews should be included in handover context where they exist.
 - Review findings should be consumed from their canonical document.

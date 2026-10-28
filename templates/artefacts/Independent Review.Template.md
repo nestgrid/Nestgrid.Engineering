@@ -109,8 +109,10 @@ The distinction is important:
 Keep remediation, independent confirmation and Sponsor approval separate. The
 role or session that performs remediation must not author the Independent
 Reviewer's confirmation or a Project Sponsor decision about that remediation
-in the same working session or commit. If the reviewer contributes to
-remediation, a later genuinely separate review pass must confirm the evidence.
+in the same working session or commit. If the reviewer contributes to remediation,
+the reviewer must not confirm its own remediation. A different performer must
+confirm the evidence, or the Project Sponsor must explicitly accept the conflict
+before it is relied upon; a later session alone does not restore independence.
 
 Material Sponsor decisions should be recorded in a separate decision artefact
 where the workflow requires one. Preserve the distinction between owner

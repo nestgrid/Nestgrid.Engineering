@@ -39,7 +39,7 @@ This structure makes workflow ownership visible and keeps related request, respo
 
 ### Avoid Broad Use Case Files
 
-Files such as `WorkspaceUseCases.cs`, `FundingUseCases.cs` or `FundActivityUseCases.cs` become difficult to review once they contain multiple actions.
+Files such as `WorkspaceUseCases.<source>`, `FundingUseCases.<source>` or `FundActivityUseCases.<source>` become difficult to review once they contain multiple actions.
 
 Small prototypes may colocate commands, results and handlers temporarily.
 
@@ -64,9 +64,9 @@ Do not create catch-all files or folders for convenience.
 
 Examples to avoid:
 
-- `Persistence.cs`
-- `Extensions.cs`
-- `EntityPolicies.cs`
+- `Persistence.<source>`
+- `Extensions.<source>`
+- `EntityPolicies.<source>`
 - `Common/`
 - `Misc/`
 - `Utils/`

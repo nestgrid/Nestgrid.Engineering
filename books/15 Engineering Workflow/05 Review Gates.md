@@ -16,6 +16,8 @@ Findings do not automatically block progress, but they should be resolved, accep
 
 The gate should use the current version of the canonical review document for the relevant scope. It should not infer current status from an older report, chat message or filename date.
 
+When a gate artefact is materially changed, apply the canonical [whole-artefact consistency rule](../../ENGINEERING-CONTEXT.md#durable-state) before handover or commit. Reconcile directly affected authoritative artefacts where necessary; this remains proportionate and does not create an additional gate.
+
 ### Discovery Gate
 
 The Discovery Gate has two distinct checkpoints. Do not use the Product Definition checkpoint to force an early idea into a Product Brief.

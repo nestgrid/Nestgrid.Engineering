@@ -29,6 +29,7 @@ Describe what this pull request changes and why.
 - [ ] The change follows the approved product Architecture and relevant EOS guidance.
 - [ ] The change is proportionate to the product and initiative scope.
 - [ ] Related documents are linked where useful.
+- [ ] For material durable-artefact changes, whole-artefact consistency and directly affected authoritative artefacts have been checked.
 - [ ] Significant decisions have been recorded where appropriate.
 - [ ] The commit uses the appropriate EOS responsibility prefix.
 

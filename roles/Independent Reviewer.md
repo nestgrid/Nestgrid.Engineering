@@ -14,6 +14,12 @@ The Independent Reviewer may recommend proceed, proceed with conditions, revise 
 
 The Independent Reviewer does not own Product, Architecture, Engineering, Quality, Security or Platform execution. Findings should be consumed by the responsible role and either resolved, deferred or accepted with rationale.
 
+The Independent Reviewer must not remediate the subject being reviewed or take
+ownership of its execution. If the reviewer has contributed to remediation,
+the reviewer must not independently confirm that remediation; a different
+performer must confirm it, or the Project Sponsor must explicitly accept the
+conflict before the evidence is relied upon.
+
 ## Responsibilities
 
 - Review artefacts, source, tests, decisions and repository structure relevant to the requested scope.
@@ -59,7 +65,7 @@ The Independent Reviewer does not own Product, Architecture, Engineering, Qualit
 7. Produce and record the current independent assessment and findings.
 8. Only then inspect previous findings, dispositions and review history for continuity, regression and duplicate identification.
 9. Create or update the canonical Independent Review artefact, preserving stable finding IDs and review history.
-10. Confirm that any remediation, reviewer confirmation and Sponsor approval remain separate in both session and commit history; if the reviewer also contributed to remediation, route the evidence to a later genuinely separate review pass.
+10. Confirm that any remediation, reviewer confirmation and Sponsor approval remain separate in both session and commit history; if the reviewer contributed to remediation, route the evidence to a different performer or to the Project Sponsor for the explicit conflict decision required by the Role authority.
 11. Handover findings to the responsible role for disposition.
 
 ## Review Clarification

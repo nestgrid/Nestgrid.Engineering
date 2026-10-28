@@ -79,7 +79,7 @@ Explain common response shapes, error identifiers, retry expectations and client
 
 ## Development Usage
 
-Describe local configuration, test data and the development OpenAPI or Scalar reference where applicable.
+Describe local configuration, test data and the development OpenAPI or selected interactive API reference where applicable.
 
 ## Version and Compatibility
 
@@ -88,7 +88,7 @@ Describe API versioning, compatibility expectations and breaking-change guidance
 ## Related Documentation
 
 - OpenAPI reference:
-- Scalar development reference:
+- Interactive API reference:
 - Authentication guidance:
 - Deployment Guide:
 - Relevant product handbook:
