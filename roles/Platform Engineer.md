@@ -89,6 +89,9 @@ Platform remains the responsible role for Operations after release unless an app
 
 Release approval remains the responsibility of the Project Sponsor.
 
+The approved ongoing Operations ownership decision is recorded in [ADR-008:
+Record Platform Operations Ownership](../docs/decisions/ADR-008-record-platform-operations-ownership.md).
+
 ## Related Profiles
 
 - [Rowan](../profiles/Rowan.md)

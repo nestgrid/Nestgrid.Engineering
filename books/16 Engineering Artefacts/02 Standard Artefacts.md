@@ -58,6 +58,12 @@ Findings should have stable IDs and be resolved, accepted, deferred, marked not 
 
 Separate findings, dispositions, decisions, actions and evidence. Link material dispositions to the relevant decision, initiative, work item or lifecycle artefact.
 
+All material durable-artefact changes, including Independent Review updates,
+follow the whole-artefact consistency rule in [Artefact Lifecycle](05%20Artefact%20Lifecycle.md).
+The owning Role remains responsible for semantic correctness; review,
+documentation and other contributors may improve structure and identify
+inconsistencies without acquiring that ownership.
+
 ### Template Location
 
 Reusable templates live in:
@@ -126,6 +132,10 @@ The Release Report records the decision, evidence, known issues, accepted risks,
 ### Operationalisation Artefacts
 
 Operationalisation is a cross-cutting concern rather than a separate lifecycle stage.
+
+The approved default ownership of ongoing Operations is recorded in [ADR-008:
+Record Platform Operations Ownership](../../docs/decisions/ADR-008-record-platform-operations-ownership.md)
+and is reflected in the Platform and Operations artefacts below.
 
 Its evidence appears across standard artefacts:
 

@@ -34,8 +34,8 @@ Consistency helps the handbook remain coherent.
 
 ### Review the Whole Artefact
 
-When a durable artefact is materially changed, review the whole artefact rather
-than only the edited passage. Check that current-state statements agree on
+When a durable artefact is materially changed, the reviewer must review the
+whole artefact rather than only the edited passage. Check that current-state statements agree on
 status, dates, lifecycle stage, decisions, evidence references, ownership and
 next actions, and reconcile stale, contradictory, superseded or duplicated
 content. Historical material may remain for traceability when it is clearly
@@ -49,7 +49,8 @@ review for every small edit.
 The owning Role remains responsible for semantic correctness. Documentation
 contributors may improve structure, clarity and discoverability and should
 flag suspected inconsistencies, but do not assume ownership of another Role's
-decisions or authoritative content.
+decisions or authoritative content. This is the documentation application of
+the whole-artefact rule in [Artefact Lifecycle](../16%20Engineering%20Artefacts/05%20Artefact%20Lifecycle.md).
 
 ### Review Links
 

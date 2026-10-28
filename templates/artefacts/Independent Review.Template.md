@@ -104,6 +104,34 @@ The distinction is important:
 - An **action** records work still required.
 - **Evidence** demonstrates completion or supports acceptance.
 
+## Review Integrity
+
+Keep remediation, independent confirmation and Sponsor approval separate. The
+role or session that performs remediation must not author the Independent
+Reviewer's confirmation or a Project Sponsor decision about that remediation
+in the same working session or commit. If the reviewer contributes to
+remediation, a later genuinely separate review pass must confirm the evidence.
+
+Material Sponsor decisions should be recorded in a separate decision artefact
+where the workflow requires one. Preserve the distinction between owner
+evidence, reviewer recommendation and Sponsor approval in the current review
+and its history.
+
+## Whole-Artefact Consistency Check
+
+Before handover or commit after a material review update, assess the review as
+a whole. Reconcile stale, contradictory, superseded or duplicated current-state
+content, including status, version, dates, findings, dispositions, evidence,
+ownership, recommendation and next actions. Keep historical content where
+needed for traceability, but label it clearly as historical or superseded.
+
+Reconcile directly affected authoritative artefacts where the review update
+can make their current-state content stale. Keep this check proportionate to
+the scope and impact of the update; it does not require a repository-wide
+reread for every small edit. The Independent Reviewer owns review findings and
+recommendations, while the responsible lifecycle Role owns dispositions and
+completion evidence.
+
 ## Lifecycle Feedback
 
 Summarise lifecycle concerns, readiness observations or stage-transition risks.

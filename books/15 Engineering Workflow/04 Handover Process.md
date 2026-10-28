@@ -43,11 +43,12 @@ duplicated current-state content, including status, dates, lifecycle stage,
 decisions, evidence references, ownership and next actions.
 
 Where the change materially affects another authoritative artefact, the
-handover should confirm that the directly affected artefact was reconciled, or
+handover must confirm that the directly affected artefact was reconciled, or
 state why reconciliation was not required. This is a proportionate check, not
 a requirement to reread the repository for every small edit. The artefact
 owning Role remains accountable for semantic correctness; documentation
-support does not transfer that ownership.
+support does not transfer that ownership. This is the handover application of
+the whole-artefact rule in [Artefact Lifecycle](../16%20Engineering%20Artefacts/05%20Artefact%20Lifecycle.md).
 
 ### Include Routing Metadata
 

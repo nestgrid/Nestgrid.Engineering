@@ -9,6 +9,12 @@ The format follows the principles of [Keep a Changelog](https://keepachangelog.c
 ### Changed
 
 - Clarified Platform Engineer ownership of ongoing Operations after Sponsor approval of the F1 remediation.
+- Recorded the EOS changes made since v1.3.0: F1 operations ownership and ADR-008; the stronger EOS evidence and portability guidance; the Quality Assessment artefact; generic prompt samples and documentation-density guidance; initiative attribution cleanup; F3 technology scoping; the whole-artefact consistency rule; and the follow-up Independent Review series. The current review remains Proposed while F11, F13 and F14 remain open.
+
+### Governance
+
+- Added the whole-artefact consistency requirement across lifecycle, documentation review, standard artefact, handover, universal DoD and Architecture guidance.
+- Added the separation control requiring remediation, Independent Reviewer confirmation and Project Sponsor approval to remain distinct across sessions, commits and decision artefacts where applicable.
 
 ## [1.3.0] - 2026-09-11
 

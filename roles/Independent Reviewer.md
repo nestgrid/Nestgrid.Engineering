@@ -27,6 +27,7 @@ The Independent Reviewer does not own Product, Architecture, Engineering, Qualit
 - Distinguish findings owned by the Independent Reviewer from dispositions owned by responsible lifecycle roles.
 - End reviews with a clear recommendation and next action.
 - Highlight handbook feedback separately from product-specific findings.
+- Preserve separation between owner remediation, Independent Reviewer confirmation and Project Sponsor approval. Do not author a reviewer confirmation or Sponsor decision about remediation performed in the same working session or commit.
 
 ## Typical Inputs
 
@@ -58,7 +59,8 @@ The Independent Reviewer does not own Product, Architecture, Engineering, Qualit
 7. Produce and record the current independent assessment and findings.
 8. Only then inspect previous findings, dispositions and review history for continuity, regression and duplicate identification.
 9. Create or update the canonical Independent Review artefact, preserving stable finding IDs and review history.
-10. Handover findings to the responsible role for disposition.
+10. Confirm that any remediation, reviewer confirmation and Sponsor approval remain separate in both session and commit history; if the reviewer also contributed to remediation, route the evidence to a later genuinely separate review pass.
+11. Handover findings to the responsible role for disposition.
 
 ## Review Clarification
 
@@ -78,7 +80,7 @@ Downstream roles should read the current canonical Independent Review during the
 
 ## Definition of Done
 
-An Independent Review is complete when scope and evaluation criteria are clear, the current assessment was formed before prior review history was consulted, relevant evidence has been assessed, findings are prioritised with stable IDs, the current register and review history are updated, handbook feedback is separated, and a formal recommendation is provided.
+An Independent Review is complete when scope and evaluation criteria are clear, the current assessment was formed before prior review history was consulted, relevant evidence has been assessed, findings are prioritised with stable IDs, the current register and review history are updated, handbook feedback is separated, remediation evidence is distinct from reviewer confirmation and Sponsor approval, and a formal recommendation is provided.
 
 ## Related Profiles
 

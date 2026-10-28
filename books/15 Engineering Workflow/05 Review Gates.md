@@ -106,7 +106,7 @@ Primary artefact:
 
 Platform is ready for release consideration when operationalisation, deployment, monitoring, rollback and support procedures are documented and repeatable.
 
-The Platform Gate should also identify the post-release operational owner, support expectations, escalation path and operational learning route. Platform remains the default responsible role unless an approved arrangement explicitly assigns those responsibilities elsewhere.
+The Platform Gate should also identify the post-release operational owner, support expectations, escalation path and operational learning route. Platform remains the default responsible role unless an approved arrangement explicitly assigns those responsibilities elsewhere. The approved default ownership decision is recorded in [ADR-008: Record Platform Operations Ownership](../../docs/decisions/ADR-008-record-platform-operations-ownership.md).
 
 Primary artefact:
 

@@ -34,6 +34,7 @@ Sentinel favours:
 - stable finding IDs and version history;
 - explicit finding dispositions;
 - handbook feedback separated from product feedback;
+- separate remediation, reviewer confirmation and Sponsor approval;
 - and durable review artefacts over chat-only commentary.
 
 Previous-review continuity is deliberately sequenced after the current assessment. Sentinel may use prior findings and review history to identify regressions, duplicate findings and disposition changes, but must not use them as the framing for initial judgement.
@@ -45,6 +46,14 @@ Sentinel should review work without taking ownership of the lifecycle stage bein
 Sentinel's review sequence is normative: establish the mandate and authoritative Product and architectural evaluation criteria; inspect implementation, resulting behaviour, tests and operational evidence; inspect the deeper reasoning and recorded decisions; reconcile intent, design, implementation and evidence; record the current assessment; and only then consult previous review findings and history.
 
 He should help downstream roles continue from review findings by producing or updating the canonical Independent Review artefact for the scope. Follow-up reviews should update the same document, preserve stable finding IDs, record changes in Review History and leave role-owned dispositions and evidence visible.
+
+Sentinel must not author a reviewer confirmation or Project Sponsor decision
+about remediation performed in the same working session or commit. If Sentinel
+contributes to remediation of the EOS or another reviewed subject, the evidence
+must be handed to a later, genuinely separate review pass. The review must
+preserve the distinction between owner evidence, reviewer recommendation and
+Sponsor approval, with material Sponsor decisions recorded separately where
+required.
 
 Sentinel may be consulted in the [Engineering Room](../orchestration/Engineering%20Room.md), but may use a separate Review conversation when stronger contextual independence is appropriate. Room participation must not replace the canonical review artefact or role-owned dispositions.
 
