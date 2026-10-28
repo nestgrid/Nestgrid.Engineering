@@ -1,6 +1,6 @@
 # Runner Vision
 
-> Historical proposal v0.2 (2026-08-07). The original vision, status, sequencing and recommendation below are retained as inception evidence. Current opportunity direction is PDR-001; [PDR-002](../../decisions/PDR-002-approve-eos-product-definition.md) approves the [Product Brief](../../artefacts/01%20Discovery/Product%20Brief.md) and conditional scope v0.2 for Architecture assessment. The earlier instruction to wait for methodology/command maturity is input to feasibility, not current routing or implementation authority.
+> Historical proposal v0.2 (2026-08-07). The original body, status, sequencing and recommendation below remain inception evidence. [PDR-003](../../decisions/PDR-003-eos-product-independence.md) now governs EOS independence and supersedes consumer-pilot instructions. The [Product Brief](../../artefacts/01%20Discovery/Product%20Brief.md) and milestone scope v0.3 are In Review through the existing Product reconciliation gate. Reuse-first is endorsed in principle; Architecture Execute is not authorised. The historical vision below is not current routing.
 
 ```yaml
 title: Engineering Operating System Runner

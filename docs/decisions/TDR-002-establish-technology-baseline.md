@@ -1,5 +1,7 @@
 # TDR-002: Establish Technology Baseline
 
+> Current applicability: [PDR-003](PDR-003-eos-product-independence.md) requires the reusable EOS product to be independent of consumer packages. Named consumer-library recommendations in this original decision are retained only as historical baseline context and no longer prescribe a reusable EOS dependency. The replaceable, organisation-specific baseline principle remains applicable. Current reusable guidance describes the equivalent responsibility generically.
+
 > Decision record for **Technical**.
 
 ## Status
