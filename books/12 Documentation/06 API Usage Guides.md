@@ -16,7 +16,7 @@ It is especially useful for:
 
 - Public or partner-facing APIs.
 - APIs consumed by more than one application.
-- Domain-heavy APIs such as Finance, Identity or Events.
+- Domain-heavy APIs such as accounting, access management or event processing.
 - APIs where one response provides identifiers required by later operations.
 - APIs that need development, demonstration or Quality validation workflows.
 

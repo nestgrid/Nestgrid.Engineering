@@ -76,9 +76,9 @@ Scalar does not replace endpoint documentation. APIs should still provide accura
 
 ### Result Pattern
 
-Nestgrid.Response is the standard result model for Nestgrid products.
+Products should use a stable, transport-neutral result abstraction appropriate to their language and framework.
 
-Products should use the standard Nestgrid result model for consistent success, failure, status and error handling across APIs, application flows and integrations.
+The selected model should provide consistent success, failure, status and error handling across APIs, application flows and integrations.
 
 ### Validation
 
@@ -114,7 +114,7 @@ Products should prefer framework capabilities before introducing third-party lib
 - Deviations are acceptable when justified and recorded.
 - `.NET`, C#, PostgreSQL, EF Core and ASP.NET Core Minimal APIs form the current baseline.
 - ASP.NET Core APIs should generate OpenAPI documentation, with Scalar preferred as the development reference UI where appropriate.
-- Nestgrid.Response is the standard result model.
+- A stable, transport-neutral result abstraction should provide consistent success, failure, status and error handling.
 - FluentValidation is recommended for request validation in the Application layer.
 - Domain validation belongs in the Domain Model.
 - xUnit, Shouldly and NSubstitute are the standard testing libraries.

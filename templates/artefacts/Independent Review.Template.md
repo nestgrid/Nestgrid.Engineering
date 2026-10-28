@@ -5,8 +5,8 @@ Use one canonical Independent Review document for each review scope or review se
 Use a stable scope-based filename, for example:
 
 ```text
-docs/reviews/Finance Architecture Independent Review.md
-docs/initiatives/2026-08-001-finance-read-model/reviews/Read Model Independent Review.md
+docs/reviews/Product Architecture Independent Review.md
+docs/initiatives/2026-08-001-read-model/reviews/Read Model Independent Review.md
 ```
 
 The review date and version belong in the document metadata. Do not use the date as the identity of the review document.
