@@ -73,6 +73,8 @@ Whole-artefact consistency, historical preservation, source fingerprints, local 
 | 0.1 | 2026-10-29 | Initial | Pack v0.1 at `32a9604`; IR-LA-001 High/Open and IR-LA-002 Medium/Open; exact record retained below | Revise |
 | 0.2 | 2026-10-29 | Separate confirmation | Owner revision `a3cc206`; both findings resolved at design level; no runtime/acceptance evidence or authority added | Proceed to existing Sponsor Architecture Pack approval |
 
+**Administrative provenance acknowledgement — 2026-10-29:** inspected owner commit `b4eff7f7827d54fc06e308a9de683e0a1b6464c3`: Pack routing/confirmation acknowledgement, historical finding labels and typo correction; Recommendation/Independence Assessment routing; decision-index Product-approval applicability. These are administrative changes, with no substantive contract, schema or control revision. The assessed source remains `a3cc206` and its fingerprints above are preserved. Review v0.2, design finding statuses and recommendation are unchanged; Pack v0.2 remains In Review pending existing Sponsor approval. No new substantive review, runtime evidence, implementation authority or readiness verdict is supplied.
+
 ## Historical Initial Review — v0.1
 
 Everything below is the unchanged initial review record apart from heading depth. Its metadata, Open statuses, Revise recommendation, source hashes and then-current routes apply only to v0.1. Exact original is retained in review commit `a39ad13`; the current recommendation and register above supersede it.
