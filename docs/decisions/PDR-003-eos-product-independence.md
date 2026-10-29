@@ -1,5 +1,7 @@
 # PDR-003: EOS Product Independence and Initial Milestone Correction
 
+> Current applicability — 2026-10-29: the supplied decision body and subsequent approval text below are preserved verbatim. Their Execute-unauthorised or Recommend-only statements record authority at those original approval points, not the current state. [ADR-009](ADR-009-approve-local-eos-architecture-execution.md) subsequently authorises Architecture Execute only for the approved v0.3 direction/Python/SQLite. The PDR-003 Product boundary, approved Product v0.3 requirements and acceptance targets remain unchanged; IR-PD-001 remains Open. Architecture Pack v0.1 is In Review with Sentinel; formal review outcome is pending, followed by existing Sponsor Pack approval before Engineering. No implementation, consuming-product work, Product reopening or new gate is authorised.
+
 ## Status
 
 Accepted — supplied Sponsor correction; Architecture Execute remains unauthorised.

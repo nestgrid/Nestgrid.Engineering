@@ -11,13 +11,13 @@ consumed_by: Project Sponsor
 date: 2026-10-29
 supersedes: Opportunity Decision v1.0 consumer-pilot applicability and routing; historical assessment retained
 related_repositories: engineering
-related_decisions: PDR-001, PDR-002, PDR-003, PDR-004, ADR-001, ADR-003, ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, TDR-001, TDR-002
+related_decisions: PDR-001, PDR-002, PDR-003, PDR-004, ADR-009, ADR-001, ADR-003, ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, TDR-001, TDR-002
 handover_routing:
-  next_stage: Architecture Recommend
-  next_role: Solution Architect
-  next_profile: Gideon
-  next_action: Use approved Product Brief and Local EOS Capability Delivery Scope v0.3 and Architecture Handover v1.2 to recommend the smallest reuse-first executable EOS approach.
-  approval_required: Product approval recorded in PDR-004; Sponsor Architecture recommendation approval required before Execute; no implementation authority.
+  next_stage: Architecture Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Review the owner-submitted Architecture Pack, now In Review under ADR-009, and technical decision; return to existing Sponsor Pack approval before Engineering. No review outcome or implementation authority is inferred.
+  approval_required: Product v0.3 approved under PDR-004; ADR-009 authorises Architecture Execute only; Architecture Review then existing Sponsor Pack approval and Engineering readiness/explicit implementation authority remain required.
   blockers: IR-PD-001 remains Medium/Open; establish genuine EOS delivery coverage before implementation approval; runtime evidence remains prospective.
 ```
 
@@ -27,11 +27,11 @@ The opportunity remains approved as an existing-product change. [PDR-001](../../
 
 The [Product Brief](../../../../artefacts/01%20Discovery/Product%20Brief.md) and [Local EOS Capability Delivery Scope](Pilot%20Scope.md) v0.3 are Approved under [PDR-004](../../../../decisions/PDR-004-approve-independent-eos-product-definition.md), prioritising genuine EOS context/configuration resolution and durable authorised continuation. All accepted requirements and targets remain, including three genuine eligible consecutive handovers; simulations and this reconciliation count as no runtime delivery evidence. IR-PD-001 remains Medium/Open. Initial local Codex is a scoped environment, not a universal dependency; runtime behaviour remains unverified.
 
-Canonical [Discovery Review v0.4](../../reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) preceded this approval; its evidence and findings remain unchanged. The Sponsor approved history retained in place with notices. [Architecture Handover v1.2](../../../../artefacts/01%20Discovery/Architecture%20Handover.md) completes Product's transition to Gideon for the revised Architecture Recommendation. No Discovery restart, new gate, Architecture Execute, implementation or consumer access/tests is authorised.
+Canonical [Discovery Review](../../reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) preserves its v0.4 substantive assessment and v0.5 administrative continuity; no Architecture review outcome is inferred. The Sponsor approved history retained in place with notices. The subsequent supplied Sponsor approval in [ADR-009](../../../../decisions/ADR-009-approve-local-eos-architecture-execution.md) approves Recommendation v0.3/Python/SQLite for Architecture Execute only. [Architecture Handover v1.3](../../../../artefacts/01%20Discovery/Architecture%20Handover.md) now routes Gideon to produce the bounded Pack and technical decision, followed by Architecture Review and existing Sponsor Pack approval. The owner-submitted Pack is In Review; Sentinel is the current next responsible participant and review outcome remains pending. Product accepts the prospective Engineering → Independent Reviewer → Quality → Security obligations in the scope owner response; IR-PD-001 remains Open. No Discovery restart, Product reopening, new gate, implementation or consumer access/tests is authorised.
 
 The original body of the [Capability Specification v0.1](../../../../artefacts/01%20Discovery/Product%20Capability%20Specification%20v0.1.md) and the original [Runner Vision](../../Runner%20Vision.md) body are preserved as source direction, with applicability notices distinguished from their original text. The source's earlier pilot sequence has historical applicability only.
 
-Sponsor approval recorded on 2026-10-29 in PDR-004. Approval/status and continuation routing are updated; capability requirements and acceptance targets are unchanged. Discovery Review v0.4 and its input fingerprints remain the historical reviewed snapshot, not hashes of this approval update or executable evidence. The review is not rewritten by Product.
+Product approval remains recorded on 2026-10-29 in PDR-004; ADR-009 separately records the subsequent Architecture Execute approval. This current-section administrative reconciliation changes applicability and routing only; Product v0.3, requirements, acceptance targets and historical assessment remain unchanged. Discovery Review v0.4 and its input fingerprints remain the historical reviewed snapshot, not hashes of this approval update or executable evidence. The review is not rewritten by Product.
 
 ### Approval and Supersession History
 
