@@ -5,30 +5,52 @@ title: Executable EOS Product Definition Independent Review
 eos_version: 1.3.0
 review_series_id: EOS-PRODUCT-DEFINITION
 version: 0.7
-status: In Review
+status: Product approval complete; follow current Engineering review routing
 owner: Independent Reviewer
 produced_by: Review
 consumed_by: Product Owner, Project Sponsor, Solution Architect
 date: 2026-10-29
 supersedes: v0.6 current routing only; prospective coverage assessment and historical evidence retained
-review_scope: Administrative routing following Architecture confirmation v0.2; no Product, coverage or runtime reassessment
+review_scope: Administrative approval/routing notice following ADR-010 and Engineering Review v0.3; no Product, coverage or runtime reassessment
 review_stage: Discovery Review
 review_type: Administrative routing follow-up
-recommendation: Product approval remains complete; prospective coverage credible, IR-PD-001 Medium/Open; Architecture findings and approval route belong to the separate Architecture review
+recommendation: Product approval remains complete; IR-PD-001 Medium/Open; follow ADR-010 and Engineering Review v0.3
 next_review_trigger: Material change to genuine EOS coverage or Product criteria; later independently assessed genuine completion evidence
-related_decisions: PDR-001, PDR-002, PDR-003, PDR-004, ADR-009, TDR-003, TDR-001, TDR-002
+related_decisions: PDR-001, PDR-002, PDR-003, PDR-004, ADR-009, ADR-010, TDR-003, TDR-001, TDR-002
 related_work_items: IR-PD-001
 related_repositories: engineering
-related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover v1.3, Architecture Pack v0.2 In Review, Local EOS Architecture Independent Review v0.2; historical fingerprints preserved
+related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover v1.3, Architecture Pack v0.2 Approved, Local EOS Architecture Independent Review v0.2, Local EOS Engineering Independent Review v0.3; historical fingerprints preserved
 handover_routing:
-  next_stage: Existing Sponsor Architecture Pack approval
-  next_role: Project Sponsor
-  next_action: Consider Pack v0.2 and the separate Architecture confirming review v0.2 at existing Sponsor Pack approval; owning Roles reconcile source routing separately.
-  approval_required: ADR-009 authorised Architecture Execute only; existing Sponsor Pack approval, explicit implementation authority and Engineering readiness remain required.
-  blockers: IR-PD-001 remains Medium/Open with credible prospective coverage only; IR-LA-001/002 resolved at design level in separate Architecture review v0.2; runtime acceptance remains prospective.
+  next_stage: Bounded effective-control verification under existing Engineering authority
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: With Mason, follow Engineering Review v0.3 for supported-control verification; owning Roles reconcile their own report/routing separately.
+  approval_required: ADR-010 approved Pack v0.2 and bounded implementation; no routine Sponsor approval. Existing reserved decisions remain.
+  blockers: IR-PD-001 Medium/Open; zero genuine handovers; SC-01/SC-02 and effective-tool inventory unverified; genuine dispatch disabled.
 ```
 
-## Current Applicability Notice — 2026-10-29
+## Current approval/routing notice — 2026-10-29
+
+Administrative update only: [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md)
+approved Pack v0.2 and bounded implementation after readiness/plan/conformance.
+Those steps and initial implementation have occurred. The current
+[Engineering Review v0.3](Local%20EOS%20Engineering%20Independent%20Review.md)
+confirms IR-LE-001–003 resolved for assessed source/behaviour and permits the
+provider-free first slice to proceed with conditions. Morgan / Security Engineer,
+with Mason / Software Engineer, is next for supported-control verification under
+existing authority, returning evidence to Mason for remaining implementation and
+separate review. SC-01/SC-02 and tool inventory remain unresolved; genuine
+dispatch remains disabled. No routine Sponsor approval is required; material
+design/risk changes retain existing Gideon/Sponsor authority.
+
+IR-PD-001 remains **Medium/Open**, prospective coverage remains prospective and
+there are **zero genuine executable-routed handovers**. No Product/coverage
+reassessment or acceptance is supplied. Product review v0.7's substantive
+assessment, findings, fingerprints and history are preserved; approval-pending
+and implementation-unauthorised statements below describe its earlier snapshot.
+This notice and current metadata supersede that routing only.
+
+## Historical applicability notice — v0.7
 
 [PDR-004](../../../decisions/PDR-004-approve-independent-eos-product-definition.md) completed approval of Product Brief/scope v0.3 and history retained in place. [ADR-009](../../../decisions/ADR-009-approve-local-eos-architecture-execution.md) subsequently authorised Architecture Execute only, including the Python/SQLite direction, Core/Runtime/Interfaces, CLI first, neutral contract, Codex first/Claude Code next and bounded confirmed SwarmForge reference assessment. [Architecture Handover v1.3](../../../artefacts/01%20Discovery/Architecture%20Handover.md) reconciles that route; no repeat Product or Recommend approval is required.
 

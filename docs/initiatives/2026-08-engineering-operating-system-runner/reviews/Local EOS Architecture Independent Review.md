@@ -5,7 +5,7 @@ title: Local EOS Architecture Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-architecture
 version: 0.2
-status: Review complete; Sponsor Pack approval pending
+status: Design review complete; Pack approved under ADR-010; follow current Engineering review
 owner: Independent Reviewer
 produced_by: Review
 consumed_by: Solution Architect, Product Owner, Software Engineer, Quality Engineer, Security Engineer, Project Sponsor
@@ -14,19 +14,38 @@ supersedes: v0.1 current assessment and recommendation; initial evidence retaine
 review_scope: Bounded design confirmation of committed Pack v0.2 and TDR-003 under approved Product v0.3 and ADR-009
 review_stage: Architecture Review
 review_type: Separate confirming review
-recommendation: Proceed to existing Sponsor Architecture Pack approval
+recommendation: Design confirmation retained; follow ADR-010 and current Engineering review
 next_review_trigger: Material design or authority change; later separately authorised implementation/evidence review through Engineering
-related_decisions: PDR-003, PDR-004, ADR-009, TDR-003
+related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003
 related_repositories: engineering
 handover_routing:
-  next_stage: Existing Sponsor Architecture Pack approval
-  next_role: Project Sponsor
-  next_action: Consider Pack v0.2, TDR-003, Gideon's dispositions and this confirming review at the existing approval boundary; record any approval and explicit implementation authority separately.
-  approval_required: Sponsor Pack approval and explicit implementation authority remain pending; Engineering readiness/conformance follows approved Architecture.
-  blockers: No remaining material design finding in this bounded review; IR-PD-001 Medium/Open; live dispatch requires later verified controls.
+  next_stage: Bounded effective-control verification under existing Engineering authority
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: With Mason, follow Engineering Review v0.3 for supported-control verification, then return evidence to Mason for remaining implementation and separate review.
+  approval_required: Pack v0.2 and bounded implementation approved in ADR-010; no routine Sponsor approval. Existing reserved decisions remain.
+  blockers: SC-01/SC-02 and effective-tool inventory unverified; genuine dispatch disabled; IR-PD-001 Medium/Open. No remaining material design finding in this review.
 ```
 
-## Current Confirmation — v0.2
+## Current approval/routing notice — 2026-10-29
+
+Administrative update only: [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md)
+supplied Pack v0.2 approval and bounded implementation authority. Readiness,
+conformance and implementation subsequently occurred. Follow
+[Engineering Review v0.3](Local%20EOS%20Engineering%20Independent%20Review.md):
+IR-LE-001–003 are resolved for assessed source/behaviour; the provider-free first
+slice may proceed with conditions. Morgan / Security Engineer, with Mason /
+Software Engineer, owns the supported-control verification return under existing
+authority. Genuine dispatch remains blocked by SC-01/SC-02 and unverified tool
+inventory. IR-PD-001 remains Open; zero genuine handovers. Material design/risk
+changes retain the existing Gideon/Sponsor route, with no routine approval cycle.
+
+Review v0.2's design confirmation, findings, source hashes and history are
+unchanged. Approval-pending and return statements in that assessment below are
+historical to its pre-ADR-010 snapshot; this notice supersedes their routing only.
+No new design review, source remediation or control evidence is supplied.
+
+## Historical confirmation — v0.2
 
 **Proceed to the existing Sponsor Architecture Pack approval.** IR-LA-001 and IR-LA-002 are resolved at design level. The selected controls and authority representation are sufficient to implement without leaving a material architectural choice implicit. This confirms design completeness, not installed compatibility, effective enforcement, acceptance or implementation readiness. No risk acceptance or formal deferral is inferred.
 
