@@ -1,0 +1,63 @@
+# Implementation Report — EOS First Executable Slice
+
+```yaml
+title: EOS First Executable Slice Implementation Report
+eos_version: 1.3.0
+version: 0.1
+status: First slice implemented; full milestone blocked on effective controls
+owner: Software Engineer
+produced_by: Software Engineer
+consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
+date: 2026-10-29
+related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
+related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-PD-001
+handover_routing:
+  next_stage: Bounded Engineering Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Review delivered first-slice code and evidence against approved Product/Architecture, including fail-closed limits and the unresolved control checkpoint. Do not infer complete milestone or genuine handover credit.
+  approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
+  blockers: SC-01 native sandbox unavailable in this calling context; SC-02 installed helper/config compatibility unverified; genuine dispatch disabled. IR-PD-001 Open.
+```
+
+## Delivered Behaviour
+
+The provider-free CLI resolves explicit EOS root/initiative configuration, organisation/product/initiative precedence and provenance, current owner/action, exact source hashes, and a durable private SQLite snapshot. The shipped root configuration works against EOS itself; the generic sample works independently within the EOS repository. Start/status/pause/resume/export work across process restarts. Stale authority, invalid configuration, path/symlink escape, wrong initiative and unsupported state versions fail closed.
+
+Core contains I/O-free rules/contracts; Runtime owns repository access, protected state and application coordination; Interfaces calls Runtime. Source execution and a standard-library zipapp are usable without installing packages or a service. The build preserves CLI exit codes. The quickstart is [Local EOS CLI](../../../../guides/Local%20EOS%20CLI.md).
+
+The neutral records, local enrolment/decision ledger and attempt/recovery/eligible-handover preparation have automated fixture coverage. The Codex adapter provides offline request/argv and event/result/failure translation, exact session handling and conservative cancellation logic. **It has no provider launch path.** The shipped Runtime has no verified control or policy-check port wired in; enrolment, JSON flags or model claims cannot enable dispatch. Injected trusted test ports are synthetic tests, not production verification. Automatic next-owner assignment/dispatch and genuine continuation are not represented as delivered.
+
+## Validation and Engineering Assurance
+
+**Assured with conditions for the delivered first slice; full milestone is not complete or release-ready.**
+
+- 76 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes.
+- A sample context and actual EOS context resolved successfully without provider invocation; snapshot/state output explicitly reports genuine dispatch disabled.
+- The zipapp built and executed outside the checkout without PYTHONPATH. Documentation links and whitespace checks passed.
+- Python 3.12/3.14 CI checks are configured but no remote CI result or local 3.12 compatibility result is claimed. No coverage percentage, mutation score or performance claim is made.
+- Harper's independent early test contribution identified an explicit-initiative mismatch in CLI start; fixed before submission. Package testing also covers error exit status. Fixtures remain marked synthetic.
+
+Commands from the repository root:
+
+```sh
+PYTHONPATH=src python3 -m unittest discover -s tests -q
+python3 scripts/build-eos.py --output /tmp/eos.pyz
+python3 scripts/check-markdown-links.py
+```
+
+## Effective-control Checkpoint and Disposition
+
+[Control Checkpoint](Evidence/Control%20Checkpoint.json) preserves Morgan's sanitised observation, exact source/version/configuration hashes and unchanged sentinel results; [helper commands](Evidence/Codex%20Helper%20Commands.json) and the [unapplied candidate](Evidence/Unapplied%20Candidate%20Profile.toml) are archived alongside it. The candidate is not validated/effective configuration and must not be used as a verified grant.
+
+The native helper failed `sandbox_apply: Operation not permitted` before the proposed control fixture could execute. Installed helper syntax also differs from current documentation; the tested clean-configuration form was rejected. The safe sentinels remained unchanged. This establishes a blocker in this calling context, **not host-wide incompatibility or proof of denied-action enforcement**. Alternate-tool exclusion, controller isolation and actual worker network/resource controls remain unverified. No model/inference call, bypass, privilege escalation, consumer access, deployment, new resource or paid operation occurred.
+
+SC-01/SC-02 disposition: keep genuine dispatch disabled; preserve working provider-free functionality and offline evidence. Security/Engineering must verify the existing design in a supported approved execution context or identify a material design incompatibility for Gideon/Sponsor. Do not weaken permissions, blindly retry ambiguous work or request a routine approval solely because the early checkpoint occurred. These are observed implementation conditions, not canonical Independent Review finding IDs or an approved risk deferral.
+
+## Product Acceptance and Remaining Work
+
+ENG-001 is implemented with local tests; ENG-002 is offline translation only; ENG-003 has fixture-tested records/recovery/preparation, without automatic genuine continuation; ENG-004 remains blocked; ENG-005 has quickstart/report and is submitted for independent Engineering Review. No task is presented as a fully accepted runtime capability merely because its tests pass.
+
+AC-01 has partial context/configuration evidence; AC-02 consultation occurred but is not runtime routing; AC-03 has **zero genuine executable-routed handovers**, with reduction unverified. AC-04/05 have synthetic state/decision observations only. AC-06 live mandatory policy enforcement, AC-07 runtime independent assurance and AC-08 effective denial remain unverified. AC-09 has a packaged CLI/quickstart but no independent operator acceptance observation. AC-10 has EOS-only generic content/local evidence but no completed milestone benefit/independence acceptance. All accepted targets remain; IR-PD-001 remains Open.
+
+Engineering Review is requested for the actual code and honest limits. This manual review/handback is not an automated delivery handover. Scope/authority, role ownership and canonical review findings are unchanged. Whole-artefact consistency checked against the Plan, approved Pack, ADR-010, actual source/tests and checkpoint evidence. Historical review evidence remains untouched; the reviewer owns assessment and any finding recommendation.

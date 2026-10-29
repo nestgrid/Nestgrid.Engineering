@@ -1,0 +1,69 @@
+"""First operator interface. Only Runtime owns storage and provider interaction."""
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+from eos.core.errors import EOSValidationError
+from eos.runtime.service import RuntimeService
+
+
+def parser():
+    result = argparse.ArgumentParser(prog="eos", description="Local EOS context and controlled continuation. Genuine dispatch remains disabled until effective controls are verified.")
+    result.add_argument("--version", action="version", version="EOS local CLI 0.1.0")
+    commands = result.add_subparsers(dest="command", required=True)
+    for name in ("context", "start", "status", "pause", "resume", "enrol", "decision", "export"):
+        command = commands.add_parser(name)
+        command.add_argument("--root", required=True, type=Path)
+        command.add_argument("--initiative", required=True)
+        command.add_argument("--state-dir", type=Path, help="Private controller directory outside EOS inputs; default is local user state.")
+        command.add_argument("--json", action="store_true")
+        if name == "context":
+            command.add_argument("--config", default="eos.json")
+        if name == "start":
+            command.add_argument("--snapshot", required=True)
+        if name == "enrol":
+            command.add_argument("--approval-path", required=True)
+            command.add_argument("--confirm-bootstrap", action="store_true")
+        if name == "decision":
+            command.add_argument("--decision-id", required=True)
+            command.add_argument("--option", required=True)
+            command.add_argument("--question-sha256", required=True)
+    return result
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
+    service = None
+    try:
+        state = args.state_dir
+        if state is None:
+            from hashlib import sha256
+            root_key = sha256(str(args.root.resolve()).encode()).hexdigest()[:16]
+            state = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local" / "state")) / "eos" / root_key
+        service = RuntimeService(args.root, state)
+        if args.command == "context":
+            value = service.context(args.config, args.initiative)
+        elif args.command == "start":
+            value = service.start(args.snapshot, args.initiative)
+        elif args.command == "enrol":
+            value = service.enrol(args.initiative, args.approval_path, confirm=args.confirm_bootstrap)
+        elif args.command == "decision":
+            value = service.decision(args.initiative, args.decision_id, args.option, args.question_sha256)
+        else:
+            value = getattr(service, args.command)(args.initiative)
+        if args.json:
+            print(json.dumps(value, ensure_ascii=False, sort_keys=True))
+        else:
+            print(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True))
+        return 0
+    except (EOSValidationError, OSError, UnicodeError) as exc:
+        print(json.dumps({"error": getattr(exc, "code", "unavailable"), "message": str(exc), "genuine_dispatch_enabled": False}), file=sys.stderr)
+        return 2
+    finally:
+        if service:
+            service.close()
+
+
+def entrypoint():
+    raise SystemExit(main())

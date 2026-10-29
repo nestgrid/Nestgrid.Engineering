@@ -27,7 +27,7 @@ Authority/configuration, neutral records, controller protection and conservative
 
 ## Scope and Structure
 
-One Python package, with pure rules/contracts/configuration validation in `src/eos/core`, repository readers/SQLite/application service and provider adapters in `src/eos/runtime`, and a thin argparse CLI in `src/eos/interfaces`. Tests exercise meaningful boundaries using standard-library unittest and temporary EOS-owned fixtures. `pyproject.toml` supplies the package/CLI entry point; module execution also works from a source checkout. No SDK, ORM, server, second adapter or universal YAML engine. The product-specific Python/SQLite exception is approved in TDR-003/ADR-010.
+One Python package, with pure rules/contracts/configuration validation in `src/eos/core`, repository readers/SQLite/application service and provider adapters in `src/eos/runtime`, and a thin argparse CLI in `src/eos/interfaces`. Tests exercise meaningful boundaries using standard-library unittest and temporary EOS-owned fixtures. Source-module execution and a standard-library zipapp build supply the CLI entry point and installable local artifact; no downloaded build backend is required. No SDK, ORM, server, second adapter or universal YAML engine. The product-specific Python/SQLite exception is approved in TDR-003/ADR-010.
 
 ## Tasks and Sequence
 
