@@ -8,6 +8,16 @@
       "profile": "Mason",
       "performer_id": "local-engineering-performer",
       "adapter_id": "codex"
+    },
+    "Independent Reviewer": {
+      "profile": "Sentinel",
+      "performer_id": "local-independent-review-performer",
+      "adapter_id": "codex"
+    },
+    "Security Engineer": {
+      "profile": "Morgan",
+      "performer_id": "local-security-performer",
+      "adapter_id": "codex"
     }
   },
   "authority_sources": [
@@ -20,9 +30,14 @@
       "path": "docs/decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md",
       "kind": "decision",
       "section": "Decision"
+    },
+    {
+      "path": "docs/initiatives/2026-08-engineering-operating-system-runner/artefacts/03 Implementation/Implementation Report.md",
+      "kind": "handover",
+      "section": "Implementation Report \u2014 EOS First Executable Slice"
     }
   ],
-  "routing_source": "docs/initiatives/2026-08-engineering-operating-system-runner/artefacts/02 Architecture/Architecture Pack.md",
+  "routing_source": "docs/initiatives/2026-08-engineering-operating-system-runner/artefacts/03 Implementation/Implementation Report.md",
   "product": {
     "permissions": {
       "read_roots": [

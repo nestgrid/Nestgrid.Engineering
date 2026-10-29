@@ -4,7 +4,7 @@ The optional local application now resolves context/configuration, stores durabl
 
 ## Start with the neutral sample
 
-Use Python 3.12 or later; local validation currently uses Python 3.14.5. No package download, service, credentials or consumer repository is required.
+The intended Python floor is 3.12; local validation currently uses Python 3.14.5. No package download, service, credentials or consumer repository is required.
 
 ```sh
 state_dir=$(mktemp -d)
@@ -25,7 +25,7 @@ PYTHONPATH=src python3 -m eos export --root samples/local-eos --initiative sampl
 
 ## Resolve the EOS repository
 
-The root `eos.json` selects only EOS-owned inputs and references ADR-010. From the EOS checkout:
+The root `eos.json` selects only EOS-owned inputs, references ADR-010 and follows the current Engineering Report handover rather than replaying the completed Architecture readiness instruction. From the EOS checkout:
 
 ```sh
 state_dir=$(mktemp -d)
