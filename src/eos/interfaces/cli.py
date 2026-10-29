@@ -25,6 +25,7 @@ def parser():
         if name == "enrol":
             command.add_argument("--approval-path", required=True)
             command.add_argument("--confirm-bootstrap", action="store_true")
+            command.add_argument("--decision-right", choices=["workflow-choice"], help="Explicit named local workflow-choice right; no reserved gate authority is inferred.")
         if name == "decision":
             command.add_argument("--decision-id", required=True)
             command.add_argument("--option", required=True)
@@ -47,7 +48,7 @@ def main(argv=None):
         elif args.command == "start":
             value = service.start(args.snapshot, args.initiative)
         elif args.command == "enrol":
-            value = service.enrol(args.initiative, args.approval_path, confirm=args.confirm_bootstrap)
+            value = service.enrol(args.initiative, args.approval_path, confirm=args.confirm_bootstrap, decision_right=args.decision_right)
         elif args.command == "decision":
             value = service.decision(args.initiative, args.decision_id, args.option, args.question_sha256)
         else:

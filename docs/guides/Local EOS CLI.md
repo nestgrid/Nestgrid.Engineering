@@ -21,7 +21,7 @@ PYTHONPATH=src python3 -m eos resume --root samples/local-eos --initiative sampl
 PYTHONPATH=src python3 -m eos export --root samples/local-eos --initiative sample --state-dir "$state_dir" --json
 ```
 
-`start` creates one initiative in a private controller directory outside inputs. `status` and `resume` work in a fresh process. Stale authority/configuration fails closed; preserve the existing evidence and inspect the changed inputs rather than overwriting state. Uncertain attempted actions are never replayed. A stored answer does not widen a grant or turn model output into approval. Local enrolment requires an explicit confirmation and selected pinned decision source; fixtures cannot enrol, and the independent worker boundary remains unverified.
+`start` creates one initiative in a private controller directory outside inputs. `status` and `resume` work in a fresh process. Stale authority/configuration fails closed; preserve the existing evidence and inspect the changed inputs rather than overwriting state. Uncertain attempted actions are never replayed. A stored answer does not widen a grant or turn model output into approval. Local enrolment requires an explicit confirmation and selected pinned decision source; no decision right is implied. An explicitly selected workflow-choice right is limited to the enrolled initiative/eligible edges and confers no reserved gate authority; fixtures cannot enrol, and the independent worker boundary remains unverified.
 
 ## Resolve the EOS repository
 

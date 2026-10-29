@@ -3,7 +3,7 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.1
+version: 0.2
 status: First slice implemented; full milestone blocked on effective controls
 owner: Software Engineer
 produced_by: Software Engineer
@@ -15,7 +15,7 @@ handover_routing:
   next_stage: Bounded Engineering Review
   next_role: Independent Reviewer
   next_profile: Sentinel
-  next_action: Review delivered first-slice code and evidence against approved Product/Architecture, including fail-closed limits and the unresolved control checkpoint. Do not infer complete milestone or genuine handover credit.
+  next_action: Confirm the separately committed IR-LE-001/002/003 owner fixes against actual tests/behaviour; preserve the first-slice limits and unresolved control checkpoint. No complete milestone or genuine handover credit.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
   blockers: SC-01 native sandbox unavailable in this calling context; SC-02 installed helper/config compatibility unverified; genuine dispatch disabled. IR-PD-001 Open.
 ```
@@ -32,7 +32,7 @@ The neutral records, local enrolment/decision ledger and attempt/recovery/eligib
 
 **Assured with conditions for the delivered first slice; full milestone is not complete or release-ready.**
 
-- 76 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes.
+- 82 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes.
 - A sample context and actual EOS context resolved successfully without provider invocation; snapshot/state output explicitly reports genuine dispatch disabled.
 - The zipapp built and executed outside the checkout without PYTHONPATH. Documentation links and whitespace checks passed.
 - Python 3.12/3.14 CI checks are configured but no remote CI result or local 3.12 compatibility result is claimed. No coverage percentage, mutation score or performance claim is made.
@@ -61,3 +61,16 @@ ENG-001 is implemented with local tests; ENG-002 is offline translation only; EN
 AC-01 has partial context/configuration evidence; AC-02 consultation occurred but is not runtime routing; AC-03 has **zero genuine executable-routed handovers**, with reduction unverified. AC-04/05 have synthetic state/decision observations only. AC-06 live mandatory policy enforcement, AC-07 runtime independent assurance and AC-08 effective denial remain unverified. AC-09 has a packaged CLI/quickstart but no independent operator acceptance observation. AC-10 has EOS-only generic content/local evidence but no completed milestone benefit/independence acceptance. All accepted targets remain; IR-PD-001 remains Open.
 
 Engineering Review is requested for the actual code and honest limits. This manual review/handback is not an automated delivery handover. Scope/authority, role ownership and canonical review findings are unchanged. Whole-artefact consistency checked against the Plan, approved Pack, ADR-010, actual source/tests and checkpoint evidence. Historical review evidence remains untouched; the reviewer owns assessment and any finding recommendation.
+
+
+## Engineering Review Dispositions — 2026-10-29
+
+Canonical Engineering Review v0.2 requests revision. These are owner dispositions and remediation evidence, not reviewer closure:
+
+| Finding | Assessment / disposition | Completion evidence |
+| --- | --- | --- |
+| IR-LE-001 High | Agree: completed work must remain completed through pause/resume/restart; blocked state alone is not enough to prove a new assignment | Preserve handover-ready and defensively refuse dispatch when a verified attempt exists. New regressions exercise resume/pause/restart and old blocked-state recovery without another adapter invocation |
+| IR-LE-002 Medium | Agree: an answer with arbitrary scope/edge could be misused even though live dispatch is disabled | Bootstrap records only an explicitly selected supported workflow-choice right, its exact initiative, eligible configured edges and pinned source. Requests and answers both revalidate that binding; legacy bindings get no implied right. Recomputed question hash catches altered options/content; invalid requests do not mutate state |
+| IR-LE-003 Medium | Agree: malformed typed input must be a controlled CLI validation failure | Validate mode as a string before enumeration; fresh-process regression covers array/object/null/bool/integer inputs, structured invalid-config JSON, exit 2 and no traceback |
+
+82 local tests pass after these changes. Separate confirming review is required before treating any finding as resolved. No control failure is waived and no live functionality, new authority or acceptance claim is introduced by remediation.

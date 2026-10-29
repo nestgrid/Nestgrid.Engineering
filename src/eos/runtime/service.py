@@ -73,15 +73,22 @@ class RuntimeService:
                                 "result-received": "Verify evidence and policy before any handover.",
                                 "handover-ready": "Inspect the recorded eligible handover; automatic dispatch remains disabled."}.get(work["state"], "Resolve pending authority/control conditions; no genuine dispatch is enabled.") }
 
-    def enrol(self, initiative, approval_path, *, confirm=False):
+    def enrol(self, initiative, approval_path, *, confirm=False, decision_right=None):
         work = self.ledger.work(initiative)
         context = self._snapshot(work["snapshot_id"])
         refs = [r for r in context["authority_refs"] if r["path"] == approval_path and r["kind"] == "decision"]
         if not confirm or len(refs) != 1 or context["mode"] == "fixture":
             raise EOSValidationError("Explicit trusted bootstrap and pinned decision source required", "denied")
+        if decision_right not in {None, "workflow-choice"}:
+            raise EOSValidationError("Unsupported named decision right", "denied")
+        rights = [] if decision_right is None else [{"right": "workflow-choice", "scope": initiative,
+                 "edge_ids": [e["edge_id"] for e in context["configuration"].get("edges", [])
+                              if e["source_role"] == context["route"]["next_role"]],
+                 "authority_ref": refs[0]}]
         # Local authorised operator is the explicit bootstrap trust root (not source authentication).
         binding = {"principal_binding_id": str(uuid.uuid4()), "uid": os.getuid(),
-                   "approval_ref": refs[0], "scope": initiative, "config_sha256": context["config_sha256"]}
+                   "approval_ref": refs[0], "scope": initiative, "config_sha256": context["config_sha256"],
+                   "decision_rights": rights}
         with self.ledger.transaction():
             current = self.ledger.work(initiative)
             if current["binding"]:
@@ -94,6 +101,10 @@ class RuntimeService:
     def pause(self, initiative):
         with self.ledger.transaction():
             work = self.ledger.work(initiative)
+            completed = self.ledger.db.execute("SELECT 1 FROM attempts WHERE initiative=? AND state='verified'", (initiative,)).fetchone()
+            if completed or work["state"] == "handover-ready":
+                self.ledger.event(initiative, "pause-retained-completion", {"state": "handover-ready"})
+                return {"state": "handover-ready", "genuine_dispatch_enabled": False}
             self.ledger.db.execute("UPDATE work SET state='paused', generation=generation+1 WHERE initiative=?", (initiative,))
             self.ledger.event(initiative, "pause-requested", {"previous_state": work["state"]})
         return {"state": "paused", "genuine_dispatch_enabled": False}
@@ -105,16 +116,32 @@ class RuntimeService:
             active = self.ledger.db.execute("SELECT id FROM attempts WHERE initiative=? AND state IN ('intent-recorded','dispatched','result-received','outcome-uncertain')", (initiative,)).fetchall()
             states = [r["state"] for r in self.ledger.db.execute("SELECT state FROM attempts WHERE initiative=? AND state IN ('intent-recorded','dispatched','result-received','outcome-uncertain')", (initiative,))]
             uncertain = any(x in {"intent-recorded", "dispatched", "outcome-uncertain"} for x in states)
-            state = "outcome-uncertain" if uncertain else ("result-received" if "result-received" in states else ("awaiting-decision" if work["question"] else "blocked"))
+            completed = self.ledger.db.execute("SELECT 1 FROM attempts WHERE initiative=? AND state='verified'", (initiative,)).fetchone()
+            state = "handover-ready" if completed or work["state"] == "handover-ready" else ("outcome-uncertain" if uncertain else ("result-received" if "result-received" in states else ("awaiting-decision" if work["question"] else "blocked")))
             for row in active:
                 self.ledger.db.execute("UPDATE attempts SET state='outcome-uncertain' WHERE id=? AND state IN ('intent-recorded','dispatched')", (row["id"],))
             self.ledger.db.execute("UPDATE work SET state=?, generation=generation+1 WHERE initiative=?", (state, initiative))
             self.ledger.event(initiative, "resumed", {"state": state, "retried": False})
         return self.status(initiative)
 
+    @staticmethod
+    def _decision_right(work, context, edge_id, scope):
+        if not work["binding"] or work["state"] == "handover-ready":
+            raise EOSValidationError("No eligible enrolled decision right", "denied")
+        binding = loads(work["binding"])
+        edges = context["configuration"].get("edges", [])
+        eligible = any(e["edge_id"] == edge_id and e["source_role"] == context["route"]["next_role"] for e in edges)
+        rights = binding.get("decision_rights", [])
+        permitted = any(r.get("right") == "workflow-choice" and r.get("scope") == scope
+                        and edge_id in r.get("edge_ids", []) and r.get("authority_ref") == binding["approval_ref"] for r in rights)
+        if binding["uid"] != os.getuid() or scope != work["initiative"] or binding["scope"] != scope or not eligible or not permitted:
+            raise EOSValidationError("Decision scope/edge/right is not enrolled", "denied")
+        return binding
+
     def request_decision(self, initiative, question, options, *, edge_id, scope):
         work = self.ledger.work(initiative)
-        self._snapshot(work["snapshot_id"])
+        context = self._snapshot(work["snapshot_id"])
+        self._decision_right(work, context, edge_id, scope)
         if not isinstance(options, list) or len(options) < 2 or len(set(options)) != len(options) or any(not isinstance(x, str) or not x for x in options):
             raise EOSValidationError("Decision options must be distinct strings")
         if not all(isinstance(x, str) and x for x in (question, edge_id, scope)):
@@ -134,9 +161,12 @@ class RuntimeService:
         context = self._snapshot(work["snapshot_id"])
         if not work["binding"] or not work["question"]:
             raise EOSValidationError("No enrolled principal or pending decision", "denied")
-        binding, pending = loads(work["binding"]), loads(work["question"])
+        pending = loads(work["question"])
+        binding = self._decision_right(work, context, pending["edge_id"], pending["scope"])
         if binding["uid"] != os.getuid() or binding["scope"] != initiative or binding["config_sha256"] != context["config_sha256"]:
             raise EOSValidationError("Principal or scope mismatch", "denied")
+        if pending["question_sha256"] != digest({k: v for k, v in pending.items() if k != "question_sha256"}):
+            raise EOSValidationError("Pending question integrity mismatch", "denied")
         if pending["decision_id"] != decision_id or pending["question_sha256"] != question_sha256 or pending["snapshot_id"] != work["snapshot_id"] or option_id not in pending["options"]:
             raise EOSValidationError("Stale or invalid decision response", "denied")
         # Capturing an answer cannot expand grants, approve arbitrary gates or enable dispatch.
@@ -164,6 +194,8 @@ class RuntimeService:
             raise EOSValidationError("Work is not eligible for dispatch", "denied")
         if envelope["initiative_id"] != initiative or envelope["config_sha256"] != context["config_sha256"] or envelope["authority_refs"] != context["authority_refs"] or request["input_refs"] != context["authority_refs"]:
             raise EOSValidationError("Request authority does not match enrolled context", "conflicting-authority")
+        if self.ledger.db.execute("SELECT 1 FROM attempts WHERE initiative=? AND state='verified'", (initiative,)).fetchone():
+            raise EOSValidationError("Completed work requires an explicitly authorised new assignment", "denied")
         route = context["route"]
         if envelope["owner_role"] != route["next_role"] or envelope.get("profile") != route["next_profile"] or envelope["performer_id"] != route["binding"]["performer_id"] or request["adapter_id"] != route["binding"]["adapter_id"]:
             raise EOSValidationError("Performer/owner/adapter mismatch", "conflicting-authority")

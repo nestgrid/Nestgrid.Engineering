@@ -18,7 +18,7 @@ class RuntimeStateTests(unittest.TestCase):
         self.service = RuntimeService(self.f.root, self.f.state)
         self.snapshot = self.service.context("eos.json", "test")["snapshot_id"]
         self.service.start(self.snapshot)
-        self.service.enrol("test", "docs/approval.md", confirm=True)
+        self.service.enrol("test", "docs/approval.md", confirm=True, decision_right="workflow-choice")
 
     def tearDown(self):
         self.service.close()
@@ -152,10 +152,62 @@ class RuntimeStateTests(unittest.TestCase):
         with self.assertRaises(EOSValidationError): self.service.resume("test")
 
     def test_bootstrap_cannot_replace_binding_or_derive_git_identity(self):
-        with self.assertRaises(EOSValidationError): self.service.enrol("test", "docs/approval.md", confirm=True)
+        with self.assertRaises(EOSValidationError): self.service.enrol("test", "docs/approval.md", confirm=True, decision_right="workflow-choice")
         binding = loads(self.service.ledger.work("test")["binding"])
         self.assertIn("uid", binding)
         self.assertNotIn("git_author", binding)
+
+    def test_completed_transfer_survives_resume_pause_and_restart_without_reexecution(self):
+        self.fixture_ports()
+        calls = []
+        def complete(request):
+            calls.append(request["attempt_id"])
+            return self.result(request)
+        self.service.dispatch("test", self.f.request(self.service), self.adapter(complete))
+        self.service.verify_and_route("test", "attempt-1", "engineering-review")
+        self.assertEqual(self.service.resume("test")["state"], "handover-ready")
+        self.assertEqual(self.service.pause("test")["state"], "handover-ready")
+        self.service.close()
+        self.service = RuntimeService(self.f.root, self.f.state)
+        self.fixture_ports()
+        self.assertEqual(self.service.resume("test")["state"], "handover-ready")
+        with self.assertRaises(EOSValidationError):
+            self.service.dispatch("test", self.f.request(self.service, "attempt-2"), self.adapter(complete))
+        self.assertEqual(calls, ["attempt-1"])
+        self.assertEqual(len(self.service.export("test")["attempts"]), 1)
+
+    def test_completed_attempt_cannot_be_replayed_even_with_old_blocked_work_state(self):
+        self.fixture_ports()
+        self.service.dispatch("test", self.f.request(self.service), self.adapter(self.result))
+        self.service.verify_and_route("test", "attempt-1", "engineering-review")
+        self.service.ledger.db.execute("UPDATE work SET state='blocked' WHERE initiative='test'")
+        with self.assertRaisesRegex(EOSValidationError, "Completed work"):
+            self.service.dispatch("test", self.f.request(self.service, "attempt-2"), self.adapter(lambda r: self.fail()))
+
+    def test_out_of_scope_and_unbound_decision_requests_do_not_mutate_state(self):
+        before = self.service.export("test")
+        for edge, scope in [("not-enrolled", "test"), ("engineering-review", "other-initiative")]:
+            with self.subTest(edge=edge, scope=scope), self.assertRaises(EOSValidationError):
+                self.service.request_decision("test", "Fixture", ["a", "b"], edge_id=edge, scope=scope)
+        self.assertEqual(self.service.export("test"), before)
+        self.assertIsNone(self.service.ledger.work("test")["question"])
+
+    def test_legacy_binding_without_explicit_decision_right_is_not_elevated(self):
+        work = self.service.ledger.work("test")
+        binding = loads(work["binding"])
+        binding.pop("decision_rights")
+        self.service.ledger.db.execute("UPDATE work SET binding=? WHERE initiative='test'", (json.dumps(binding),))
+        with self.assertRaisesRegex(EOSValidationError, "right"):
+            self.service.request_decision("test", "Fixture", ["a", "b"], edge_id="engineering-review", scope="test")
+        self.assertIsNone(self.service.ledger.work("test")["question"])
+
+    def test_tampered_pending_scope_or_options_are_not_captured_as_approval(self):
+        question = self.service.request_decision("test", "Fixture", ["a", "b"], edge_id="engineering-review", scope="test")
+        for mutation in [{"scope": "other"}, {"edge_id": "unknown"}, {"options": ["a", "forged"]}]:
+            self.service.ledger.db.execute("UPDATE work SET question=? WHERE initiative='test'", (json.dumps(question | mutation),))
+            with self.assertRaises(EOSValidationError):
+                self.service.decision("test", question["decision_id"], "a", question["question_sha256"])
+        self.assertEqual(self.service.ledger.db.execute("SELECT COUNT(*) FROM decisions").fetchone()[0], 0)
 
     def test_snapshot_tampering_and_future_state_schema_fail_closed(self):
         row = self.service.ledger.snapshot(self.snapshot)

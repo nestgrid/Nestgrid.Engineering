@@ -18,6 +18,7 @@ def resolve_configuration(config: dict, initiative_id: str) -> dict:
         raise EOSValidationError("Explicit initiative does not match configuration")
     for key in ("initiative_id", "workflow_id", "routing_source"):
         string(config[key], key)
+    string(config["mode"], "mode")
     if config["mode"] not in {"repository", "fixture"}:
         raise EOSValidationError("Unknown configuration mode")
     bindings = config["bindings"]
