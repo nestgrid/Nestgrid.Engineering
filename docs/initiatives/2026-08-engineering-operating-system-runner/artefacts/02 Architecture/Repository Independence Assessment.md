@@ -94,7 +94,7 @@ This does not propose moving reusable optional technology baselines out merely b
 
 PDR-003 governs independence, exclusion of consumer pilots and unchanged targets. PDR-004 approves Product Brief/scope v0.3 and history retained in place with notices, separate from current reusable requirements/distribution. These decisions need no repeat approval. A later physical relocation is unnecessary absent a concrete distribution need. No packaging implementation, review redaction, detailed Architecture or runtime development is approved by this assessment.
 
-Architecture Handover v1.2 is complete; Architecture direction/Execute are approved in ADR-009; Architecture Review v0.2 recommends proceeding with the revised Pack at the existing Sponsor Pack/implementation boundary. Runtime independence and actual acceptance remain prospective.
+The Product Architecture Handover is complete; Architecture direction/Execute are approved in ADR-009; Architecture Review v0.2 recommends proceeding with the revised Pack at the existing Sponsor Pack/implementation boundary. Runtime independence and actual acceptance remain prospective.
 
 ## Documentation Consultation and Current Reference Check
 

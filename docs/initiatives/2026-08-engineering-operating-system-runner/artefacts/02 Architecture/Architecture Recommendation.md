@@ -13,7 +13,7 @@ supersedes: Recommendation v0.2 supersession-only presentation; former consumer 
 related_decisions: PDR-003, PDR-004, ADR-009, TDR-003, ADR-001, ADR-003, ADR-007, ADR-008, TDR-002
 related_work_items: IR-PD-001
 related_repositories: engineering
-related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover v1.2
+related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover (current)
 handover_routing:
   next_stage: Sponsor Architecture Pack approval
   next_role: Project Sponsor
