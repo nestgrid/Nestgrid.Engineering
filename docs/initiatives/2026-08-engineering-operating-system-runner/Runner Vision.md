@@ -1,6 +1,6 @@
 # Runner Vision
 
-> Historical proposal v0.2 (2026-08-07). The original body, status, sequencing and recommendation below remain inception evidence. [PDR-003](../../decisions/PDR-003-eos-product-independence.md) now governs EOS independence and supersedes consumer-pilot instructions. The [Product Brief](../../artefacts/01%20Discovery/Product%20Brief.md) and milestone scope v0.3 are In Review through the existing Product reconciliation gate. Reuse-first is endorsed in principle; Architecture Execute is not authorised. The historical vision below is not current routing.
+> Historical proposal v0.2 (2026-08-07). The original body, status, sequencing and recommendation below remain inception evidence. [PDR-003](../../decisions/PDR-003-eos-product-independence.md) now governs EOS independence and supersedes consumer-pilot instructions. The [Product Brief](../../artefacts/01%20Discovery/Product%20Brief.md) and milestone scope v0.3 are Approved under [PDR-004](../../decisions/PDR-004-approve-independent-eos-product-definition.md); Architecture Handover v1.2 routes Gideon to Architecture Recommend. Reuse-first is endorsed in principle; Architecture Execute is not authorised. The historical vision below is not current routing.
 
 ```yaml
 title: Engineering Operating System Runner
