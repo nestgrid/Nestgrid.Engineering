@@ -11,10 +11,10 @@ consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Securit
 date: 2026-10-29
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Architecture conformance then bounded Engineering
-  next_role: Solution Architect
-  next_profile: Gideon
-  next_action: Confirm the bounded plan conforms to the approved Pack; return to Mason for implementation without another routine Sponsor approval.
+  next_stage: Bounded Engineering implementation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Implement ENG-001 first, then the remaining bounded scope; fail closed before genuine dispatch if controls are unverified.
   approval_required: ADR-010 grants bounded implementation; readiness/plan/conformance precede code; genuine dispatch requires independently verifiable effective control evidence.
   blockers: No provider-free blocker; runtime control compatibility unverified. IR-PD-001 remains Open.
 ```
@@ -57,4 +57,4 @@ Engineering is complete only for implemented/verified scope with assurance and a
 
 ## Architecture Conformance
 
-Pending Solution Architect confirmation before code. No source implementation has begun at this readiness checkpoint.
+**Confirmed — Solution Architect, 2026-10-29.** The physical boundaries, standard-library stack, provider-neutral contract, context/status-first sequence, transaction/recovery invariants and live-dispatch control condition conform to Pack v0.2/ADR-010. Conditions are implementation evidence obligations, not another approval gate. No Role authority, Product requirement or architecture direction changes. This confirmation precedes source implementation; Mason may proceed within the supplied authority.
