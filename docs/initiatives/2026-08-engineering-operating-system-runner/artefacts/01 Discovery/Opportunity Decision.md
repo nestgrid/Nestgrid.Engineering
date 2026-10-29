@@ -13,12 +13,12 @@ supersedes: Opportunity Decision v1.0 consumer-pilot applicability and routing; 
 related_repositories: engineering
 related_decisions: PDR-001, PDR-002, PDR-003, PDR-004, ADR-009, ADR-001, ADR-003, ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, TDR-001, TDR-002
 handover_routing:
-  next_stage: Architecture Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Review the owner-submitted Architecture Pack, now In Review under ADR-009, and technical decision; return to existing Sponsor Pack approval before Engineering. No review outcome or implementation authority is inferred.
-  approval_required: Product v0.3 approved under PDR-004; ADR-009 authorises Architecture Execute only; Architecture Review then existing Sponsor Pack approval and Engineering readiness/explicit implementation authority remain required.
-  blockers: IR-PD-001 remains Medium/Open; establish genuine EOS delivery coverage before implementation approval; runtime evidence remains prospective.
+  next_stage: Existing Sponsor Architecture Pack approval
+  next_role: Project Sponsor
+  next_profile:
+  next_action: Consider Pack v0.2, TDR-003 and canonical Architecture review v0.2 at existing Sponsor Pack approval; record any approval and explicit Engineering implementation authority separately, retaining mandatory readiness/conformance before implementation.
+  approval_required: Product v0.3 approval complete; Architecture review recommends Sponsor Pack approval. Pack approval and explicit implementation authority remain pending; mandatory Engineering readiness/conformance follows approved Architecture. No further Product approval.
+  blockers: No remaining material design finding in the bounded Architecture confirmation; IR-PD-001 Medium/Open with credible prospective coverage only; runtime acceptance and effective controls remain unverified.
 ```
 
 ## Current Opportunity Decision — 2026-10-29
@@ -27,11 +27,13 @@ The opportunity remains approved as an existing-product change. [PDR-001](../../
 
 The [Product Brief](../../../../artefacts/01%20Discovery/Product%20Brief.md) and [Local EOS Capability Delivery Scope](Pilot%20Scope.md) v0.3 are Approved under [PDR-004](../../../../decisions/PDR-004-approve-independent-eos-product-definition.md), prioritising genuine EOS context/configuration resolution and durable authorised continuation. All accepted requirements and targets remain, including three genuine eligible consecutive handovers; simulations and this reconciliation count as no runtime delivery evidence. IR-PD-001 remains Medium/Open. Initial local Codex is a scoped environment, not a universal dependency; runtime behaviour remains unverified.
 
-Canonical [Discovery Review](../../reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) preserves its v0.4 substantive assessment and v0.5 administrative continuity; no Architecture review outcome is inferred. The Sponsor approved history retained in place with notices. The subsequent supplied Sponsor approval in [ADR-009](../../../../decisions/ADR-009-approve-local-eos-architecture-execution.md) approves Recommendation v0.3/Python/SQLite for Architecture Execute only. [Architecture Handover v1.3](../../../../artefacts/01%20Discovery/Architecture%20Handover.md) now routes Gideon to produce the bounded Pack and technical decision, followed by Architecture Review and existing Sponsor Pack approval. The owner-submitted Pack is In Review; Sentinel is the current next responsible participant and review outcome remains pending. Product accepts the prospective Engineering → Independent Reviewer → Quality → Security obligations in the scope owner response; IR-PD-001 remains Open. No Discovery restart, Product reopening, new gate, implementation or consumer access/tests is authorised.
+Canonical [Product Review v0.7](../../reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) retains IR-PD-001 Medium/Open with credible prospective coverage and completion unproven. The separate [Architecture Review v0.2](../../reviews/Local%20EOS%20Architecture%20Independent%20Review.md) confirms owner revision `a3cc206`, resolves IR-LA-001/002 at design level and recommends proceeding to existing Sponsor Architecture Pack approval. [Pack v0.2](../02%20Architecture/Architecture%20Pack.md) remains In Review until Sponsor approval. [Architecture Handover v1.4](../../../../artefacts/01%20Discovery/Architecture%20Handover.md) now routes to the Project Sponsor at that existing boundary; explicit Engineering implementation authority and mandatory readiness/conformance after approved Architecture remain required. No further Product approval, Discovery restart, new gate, implementation or consumer access/tests is authorised.
+
+The reviewed Pack sequences provider-free context/status, validated authority/configuration, provenance and a durable snapshot first, without worker dispatch or consequential decision acceptance. Controlled continuation follows verified controls within the same milestone. Product scope and acceptance targets remain unchanged.
 
 The original body of the [Capability Specification v0.1](../../../../artefacts/01%20Discovery/Product%20Capability%20Specification%20v0.1.md) and the original [Runner Vision](../../Runner%20Vision.md) body are preserved as source direction, with applicability notices distinguished from their original text. The source's earlier pilot sequence has historical applicability only.
 
-Product approval remains recorded on 2026-10-29 in PDR-004; ADR-009 separately records the subsequent Architecture Execute approval. This current-section administrative reconciliation changes applicability and routing only; Product v0.3, requirements, acceptance targets and historical assessment remain unchanged. Discovery Review v0.4 and its input fingerprints remain the historical reviewed snapshot, not hashes of this approval update or executable evidence. The review is not rewritten by Product.
+Product approval remains recorded on 2026-10-29 in PDR-004; ADR-009 separately records the subsequent Architecture Execute approval. This current-section administrative reconciliation records the confirming review and Sponsor Pack approval route only; Product v0.3, requirements, acceptance targets and historical assessment remain unchanged. Discovery Review v0.4 and its input fingerprints remain the historical reviewed snapshot, not hashes of this approval update or executable evidence. The review is not rewritten by Product.
 
 ### Approval and Supersession History
 
