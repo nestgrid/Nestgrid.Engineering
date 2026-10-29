@@ -4,15 +4,15 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
-version: 0.1
+version: 0.2
 status: Review complete; owner response required; genuine dispatch blocked
 owner: Independent Reviewer
 produced_by: Review
 consumed_by: Software Engineer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
 date: 2026-10-29
-review_scope: Provider-free first slice and dormant runtime/offline adapter at 51bf60bebc880d00338b2f2ef922d2956a44129f
+review_scope: First-slice code/tests at 51bf60b plus bounded configuration/quickstart delta at bd85d0f
 review_stage: Bounded Engineering Review
-review_type: Initial
+review_type: Targeted follow-up
 recommendation: Revise
 next_review_trigger: Separate owner remediation and evidence for the findings below
 related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
@@ -68,7 +68,7 @@ Tests meaningfully cover stale authority, path/symlink escapes, private state,
 unknown database versions, forged/replayed answers, uncertainty and malformed
 offline events. Missing cases identified below remain important despite the pass.
 
-Independent local verification on Python **3.14.5**, SQLite **3.50.4**:
+Initial local verification at `51bf60b` on Python **3.14.5**, SQLite **3.50.4**:
 
 - `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -B -m unittest discover -s tests -q`:
   **76 passed**, no warnings emitted.
@@ -82,6 +82,31 @@ Independent local verification on Python **3.14.5**, SQLite **3.50.4**:
 - Archived helper-command and unapplied-candidate SHA-256 values match the
   checkpoint. Candidate TOML is not effective policy. Python 3.12 compatibility
   and remote CI results remain unverified; configured jobs are not results.
+
+### Targeted configuration follow-up — v0.2
+
+Separately committed owner change `bd85d0f` modifies only root `eos.json` and the
+quickstart. Assessed against the existing FR-01/AC-01 current-routing criterion:
+the root configuration now selects the Implementation Report handover and adds
+its exact source reference, retaining Pack/ADR-010 inputs. The report is hashed
+when a new snapshot is resolved. Reviewer/Security bindings use distinct
+configured performer labels; these authenticate no person or independent runtime.
+Permissions, controls and workflow edges are unchanged. Quickstart now correctly
+distinguishes intended Python 3.12 support from actual local 3.14.5 validation.
+
+Fresh CLI processes using disposable private state confirmed actual EOS context
+resolves **Independent Reviewer / Sentinel / Bounded Engineering Review**, with
+three hashed authority references and `authority_authenticated: false`.
+Start/status/export retained blocked state, dispatch false and zero attempts.
+This corrects selection of the completed Pack readiness instruction; it does not
+perform the review, route an executable handover or change this review's return
+to Mason for dispositions. Existing snapshots require normal reconciliation
+after the configuration change; none were migrated or overwritten.
+
+Git comparison confirms `src/eos` and `tests` are unchanged from `51bf60b`.
+The 76-test result above remains that initial run; this follow-up ran targeted
+CLI checks only. No finding remediation is claimed: IR-LE-001–003 remain Open,
+and SC-01/SC-02 still block genuine dispatch. No model run or native probe occurred.
 
 ## Current findings register
 
@@ -157,3 +182,4 @@ No new Engineering Handbook finding. No accepted/deferred risk is inferred.
 | Version | Date | Type | Scope / finding change | Recommendation |
 | --- | --- | --- | --- | --- |
 | 0.1 | 2026-10-29 | Initial | Frozen `51bf60b`; 76 tests independently pass; packaged actual/sample CLI verified; IR-LE-001–003 opened; genuine dispatch remains blocked | Revise |
+| 0.2 | 2026-10-29 | Targeted follow-up | Owner delta `bd85d0f`: actual EOS context selects Engineering Report/Sentinel; distinct binding labels and Python-support wording verified; code/tests unchanged; findings and security blocker unchanged | Revise |
