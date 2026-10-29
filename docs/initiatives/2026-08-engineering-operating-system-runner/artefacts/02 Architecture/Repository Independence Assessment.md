@@ -3,22 +3,27 @@
 ```yaml
 title: EOS Repository Independence Assessment
 eos_version: 1.3.0
-version: 0.1
-status: Proposed
+version: 0.2
+status: Approved
+approval_scope: Retained-provenance treatment only; no runtime/distribution acceptance
 owner: Solution Architect
 produced_by: Solution Architect
 consumed_by: Product Owner, Technical Writer, Independent Reviewer, Project Sponsor
-date: 2026-10-28
-related_decisions: PDR-003
+date: 2026-10-29
+related_decisions: PDR-003, PDR-004
 related_repositories: engineering
 handover_routing:
-  next_stage: Sponsor Product reconciliation approval
+  next_stage: Sponsor Architecture recommendation approval
   next_role: Project Sponsor
   next_profile:
-  next_action: Consider Product Brief and EOS milestone scope v0.3 with correction review v0.4 and the proportionate retained-history/current-distribution recommendation.
-  approval_required: Revised Product records and material archive/distribution choice need Sponsor consideration; Architecture Execute remains unauthorised.
-  blockers: Historical consumer evidence remains retained; archival approach is proposed, not implemented. No end-to-end executable milestone evidence exists.
+  next_action: Consider Architecture Recommendation v0.3; Product v0.3 and retained-history treatment are already approved in PDR-004.
+  approval_required: No repeat Product or retained-history decision; existing Architecture Recommend approval before Execute.
+  blockers: Historical evidence is retained as approved; distribution/runtime independence remains unverified. IR-PD-001 remains Open.
 ```
+
+## Approved Applicability — 2026-10-29
+
+[PDR-004](../../../../decisions/PDR-004-approve-independent-eos-product-definition.md) approves Product v0.3 and the retained-history treatment below. The static audit baseline and limits remain unchanged; this update does not rerun the audit, approve implementation or demonstrate distribution/runtime independence. [Architecture Recommendation v0.3](Architecture%20Recommendation.md) now presents the minimal EOS approach at the existing Recommend boundary.
 
 ## Mandate and Method
 
@@ -26,12 +31,12 @@ handover_routing:
 
 This assessment concerns EOS content only. No consumer repository was read or changed for this correction; no consumer test, runtime, credential, network operation or adoption test was performed. It is a static reference/coupling assessment, not proof of implemented runtime independence.
 
-## Current Reusable Content Versus Provenance
+## Audit Findings and Current Disposition
 
 | Area | Observed issue or evidence | Disposition and owner |
 | --- | --- | --- |
-| Product Brief, Pilot Scope, Architecture Handover | Current related repositories, success conditions, acceptance work items, baseline and continuation depended on consumers | Product Owner revises current records under PDR-003; preserve capability IDs and targets; v0.2 approvals remain historical evidence |
-| Architecture Recommendation v0.1 | Recommended a consumer regression and requested Architecture Execute | Solution Architect withdraws that route; current v0.2 is explicit Superseded/return-to-Product; exact original retained in commit `40e4045` |
+| Product Brief, Pilot Scope, Architecture Handover | Current related repositories, success conditions, acceptance work items, baseline and continuation depended on consumers | Product reconciled current v0.3 records under PDR-003; Sponsor approved them in PDR-004; capability IDs/targets and historical v0.2 approval preserved |
+| Architecture Recommendation v0.1 | Recommended a consumer regression and requested Architecture Execute | Route withdrawn in historical v0.2; current v0.3 recommends EOS-only delivery; exact original retained in commit `40e4045` |
 | Capability Specification source v0.1 | Original Sponsor source includes a consumer-based proving-ground sequence | Preserve exact source body; add explicit applicability notice pointing to PDR-003. Source content is provenance, not current reusable acceptance |
 | PDR-001/PDR-002 | Earlier supplied approvals contain consumer-pilot and candidate instructions | Add partial-supersession notices and decision-index applicability; retain original supplied decision text. PDR-003 overrides conflicting instructions |
 | TDR-001 | Original Context names the product usage that prompted numbered directories | Historical origin only; retain context and add applicability notice. Numbering remains consumer-independent |
@@ -55,7 +60,7 @@ The initial named-product/path/finding scan identified the following record fami
 - The Runner Opportunity Decision's clearly historical v0.1 assessment, previous Product approval/architecture snapshots in Git, and the two canonical review series described above.
 - Original Context/applicability in TDR-001/TDR-002 and original Sponsor source/approval records.
 
-The original names and exact observations are preserved within those historical records or their Git revisions. This inventory is not an instruction to open, route or remediate consumer work. Historical references that remain are explicit exceptions to removal from current reusable content, subject to the proposed archival treatment; they are not hidden completeness claims.
+The original names and exact observations are preserved within those historical records or their Git revisions. This inventory is not an instruction to open, route or remediate consumer work. Historical references that remain are explicit exceptions to removal from current reusable content, under the approved retained-provenance treatment; they are not hidden completeness claims.
 
 ## Initial EOS Milestone and Evidence Integrity
 
@@ -63,17 +68,17 @@ The initial milestone must deliver actual EOS capability: independent product/co
 
 Fixtures are test inputs, not delivery work or authentic handovers. The three-handover target requires actual eligible transfers while delivering EOS itself through the existing Role workflow. Product, Engineering, Quality, Security and Independent Review must contribute only where work warrants them. This correction's document routing, consultation and historical review cycles do not demonstrate runtime orchestration; the future implementation evidence must show continuation without Sponsor routing prompts. IR-PD-001's original candidate evidence remains historical; its underlying coverage concern is not automatically closed by selecting EOS work.
 
-No source-code milestone is selected or implemented by this assessment. Product owns the bounded proposal, review assesses it, and the Sponsor approves the reconciled definition before detailed Architecture.
+This assessment implements no source code. Product v0.3 now approves the EOS milestone outcomes under PDR-004; the current Architecture Recommendation proposes their minimal executable approach before Architecture Execute.
 
-## Proportionate Archival and Distribution Recommendation
+## Approved Provenance Treatment and Distribution Implications
 
-**Recommend an explicit separation of current reusable content and historical provenance, using existing record types. Retain historical source records in place for this reconciliation; treat them as provenance rather than current reusable requirements.** Do not rewrite Git history, anonymise reviewed evidence in place, or copy a rewritten report over the canonical review.
+**PDR-004 approves an explicit separation of current reusable content and historical provenance, using existing record types. Retain historical source records in place for this reconciliation; treat them as provenance rather than current reusable requirements.** Do not rewrite Git history, anonymise reviewed evidence in place, or copy a rewritten report over the canonical review.
 
-1. **Now:** current Product/Architecture/routing use only EOS context; original approval/source records have applicability notices; independent review owners update current conclusions separately. Clearly distinguish supplied source/history from current directions. Retain existing historical record paths while this proposal is reviewed.
+1. **Now:** current Product/Architecture/routing use only EOS context; original approval/source records have applicability notices; independent review owners update current conclusions separately. Clearly distinguish supplied source/history from current directions. Retain existing historical record paths as approved.
 2. **Historical source treatment:** retain original decision/source text, completed feedback records and canonical review history at stable paths with explicit applicability/history boundaries. A physical archive subtree is an alternative only where it improves distribution enough to justify link and evidence migration. For reviews, the Independent Reviewer owns that decision's assessment and the series continuity; no relocation is performed or required now. Preserve original content/revision and finding identity if a later move is approved.
 3. **For independent distribution:** define a current reusable distribution view comprising methodology, Roles/Profiles, workflows, templates, generic samples, approved current specifications and self-contained execution/configuration. Historical provenance is optional to current use and may be supplied separately or as an explicitly historical part of the source distribution. A source checkout may retain the original records, but current usage and acceptance must work without them or any external consumer checkout. Choose exact packaging/exclusion in normal delivery/release work if needed, not a new lifecycle gate. Do not claim a reference-free distribution until its checks establish it.
 
-The archive subtree/distribution exclusion is a proposal, not an implemented packaging change. No files or reviews were moved/deleted in this turn. Current links continue to resolve. An archive manifest would be justified only when movement/distribution is approved, to preserve source/evidence identity; no new mandatory lifecycle artefact is proposed.
+Retaining history in place is approved. Any optional later archive subtree/distribution exclusion remains unimplemented and requires a concrete need within normal delivery authority. No files or reviews were moved/deleted in this turn. Current links continue to resolve. An archive manifest would be justified only when movement/distribution is approved, to preserve source/evidence identity; no new mandatory lifecycle artefact is proposed.
 
 ### Alternatives and Trade-offs
 
@@ -85,11 +90,11 @@ The archive subtree/distribution exclusion is a proposal, not an implemented pac
 
 This does not propose moving reusable optional technology baselines out merely because they are organisation defaults. They may remain as explicitly optional recommendations if they introduce no consumer package or repository requirement. The generic methodology does not require them.
 
-## Consolidated Decision Required
+## Decision Recorded and Current Route
 
-The independence boundary, exclusion of consumer pilots, unchanged targets and absence of Architecture Execute authority are already decided in PDR-003. Do not ask the Sponsor to approve those again.
+PDR-003 governs independence, exclusion of consumer pilots and unchanged targets. PDR-004 approves Product Brief/scope v0.3 and history retained in place with notices, separate from current reusable requirements/distribution. These decisions need no repeat approval. A later physical relocation is unnecessary absent a concrete distribution need. No packaging implementation, review redaction, detailed Architecture or runtime development is approved by this assessment.
 
-The next existing Product approval boundary should consider the reconciled Product Brief and EOS milestone scope after independent review, including the proportionate historical treatment recommended here: keep provenance in place with notices and separate it from current reusable requirements/distribution. A later physical relocation is unnecessary unless a concrete distribution need justifies it. Approving this approach does not approve packaging implementation, review redaction, detailed Architecture or runtime development.
+Architecture Handover v1.2 is complete; Architecture Recommendation v0.3 now awaits the existing Sponsor decision before Execute. Runtime independence and actual acceptance remain prospective.
 
 ## Documentation Consultation and Current Reference Check
 
@@ -103,4 +108,4 @@ Residual organisation-scoped guidance (such as published-library package-consump
 
 Validate current reusable content by targeted searches for named products, former pilot identifiers and sibling/workstation paths, inspect exceptions by owner, and check local Markdown links. No repository-wide semantic claim follows from a zero-result name search. Source decision text, immutable review evidence and original source direction intentionally remain in historical provenance; implementation-level isolation and independent distribution are still to be proven after their normal approvals.
 
-This is a bounded static audit and correction proposal. No mandatory new Role, gate, process framework or implemented tool is introduced. The separate [correction review v0.4](../../reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) recommends proceeding to the existing Sponsor Product approval. Current routing was updated after that review; its inspected-source fingerprints remain evidence of the pre-routing snapshot, not runtime acceptance.
+This is a bounded static audit with an approved provenance treatment. No mandatory new Role, gate, process framework or implemented tool is introduced. The separate [correction review v0.4](../../reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) recommends proceeding to the existing Sponsor Product approval. The Sponsor acted on that recommendation in PDR-004; canonical review v0.5 records administrative approval/routing continuity with IR-PD-001 Open. Original inspected-source fingerprints remain evidence of the pre-routing snapshot, not runtime acceptance.
