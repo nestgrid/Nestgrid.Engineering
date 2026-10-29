@@ -35,7 +35,7 @@ Decision records preserve context, rationale, alternatives and consequences so f
 | [PDR-001](PDR-001-eos-product-boundary-and-product-definition.md) | EOS Product Boundary and Product Definition | Product | Accepted; consumer-pilot direction superseded by PDR-003 | 2026-10-28 |
 | [PDR-002](PDR-002-approve-eos-product-definition.md) | Approve EOS Product Definition and Architecture Feasibility | Product | Accepted v0.2 approval retained; consumer-candidate direction superseded by PDR-003 | 2026-10-28 |
 | [PDR-003](PDR-003-eos-product-independence.md) | EOS Product Independence and Initial Milestone Correction | Product | Accepted governing boundary; reconciled Product v0.3 approved by PDR-004 | 2026-10-28 |
-| [PDR-004](PDR-004-approve-independent-eos-product-definition.md) | Approve Reconciled EOS Product Definition | Product | Accepted; Architecture Recommend only | 2026-10-29 |
+| [PDR-004](PDR-004-approve-independent-eos-product-definition.md) | Approve Reconciled EOS Product Definition | Product | Accepted Product approval; subsequent Execute authority in ADR-009 | 2026-10-29 |
 | [TDR-001](TDR-001-number-lifecycle-artefact-directories.md) | Number Lifecycle Artefact Directories | Technical | Accepted | 2026-07-22 |
 | [TDR-002](TDR-002-establish-technology-baseline.md) | Establish Technology Baseline | Technical | Accepted | 2026-07-24 |
 | [TDR-003](TDR-003-local-eos-runtime-and-provider-boundary.md) | Local EOS Runtime and Provider Boundary | Technical | Accepted within Architecture Execute; Pack approval pending | 2026-10-29 |

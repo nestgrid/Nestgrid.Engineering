@@ -15,10 +15,10 @@ related_work_items: IR-PD-001
 related_repositories: engineering
 related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover v1.2
 handover_routing:
-  next_stage: Architecture Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Review Architecture Pack v0.1 and TDR-003 from approved Product criteria and ADR-009; return at existing Sponsor Pack approval.
+  next_stage: Sponsor Architecture Pack approval
+  next_role: Project Sponsor
+  next_profile:
+  next_action: Consider revised Pack v0.2 and confirming review v0.2 at existing Sponsor Pack approval; decide explicit Engineering authority subject to readiness.
   approval_required: Architecture direction and Execute approved in ADR-009; Pack approval and implementation authority remain pending.
   blockers: IR-PD-001 Open; enforcement/compatibility and all runtime acceptance evidence remain unverified.
 ```
@@ -94,6 +94,6 @@ Use existing resources only; record turns/retries, elapsed specialist/operator t
 
 ## Completed Recommend Gate and Current Route
 
-Sponsor approval is recorded separately in ADR-009; no repeat direction approval is requested. Architecture Execute has produced one concise Pack and TDR-003. Submit through Architecture Review, then the existing Sponsor Pack/implementation-authority boundary; implementation remains expressly unauthorised. No new Product approval or lifecycle gate is introduced.
+Sponsor approval is recorded separately in ADR-009; no repeat direction approval is requested. Architecture Execute has produced Pack v0.2 and TDR-003. Canonical Architecture Review v0.2 confirms IR-LA-001/002 resolved at design level and recommends proceeding to the existing Sponsor Pack/implementation-authority boundary; implementation remains expressly unauthorised. No new Product approval or lifecycle gate is introduced.
 
 Whole-artefact consistency checked. The approved v0.3 rationale remains traceable; Core/Runtime/Interfaces mapping and neutral contract details in the Pack supersede any less specific directional wording above. Repository Independence Assessment/navigation are reconciled; requirements and reviewer findings remain with their owners. Former consumer strategy remains withdrawn.
