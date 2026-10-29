@@ -1,0 +1,159 @@
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
+version: 0.1
+status: Review complete; owner response required; genuine dispatch blocked
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
+date: 2026-10-29
+review_scope: Provider-free first slice and dormant runtime/offline adapter at 51bf60bebc880d00338b2f2ef922d2956a44129f
+review_stage: Bounded Engineering Review
+review_type: Initial
+recommendation: Revise
+next_review_trigger: Separate owner remediation and evidence for the findings below
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+handover_routing:
+  next_stage: Engineering finding disposition and bounded remediation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Disposition IR-LE-001 through IR-LE-003; remediate within existing authority and supply separate confirmation evidence. Retain the security-control blocker.
+  approval_required: ADR-010 already authorises bounded work; existing reserved decisions apply, with no new routine approval gate.
+  blockers: SC-01/SC-02 effective controls unresolved; genuine dispatch disabled; IR-PD-001 remains Open.
+```
+
+## Mandate and criteria established first
+
+Fresh Sentinel / Independent Reviewer assessment under the current Room, Role,
+Profile and Engineering Stage workflow, following actual implementation. Criteria
+were established from approved Product Brief/scope v0.3, Pack v0.2, ADR-010 and
+TDR-003 **before source or previous review findings/narrative were inspected**:
+
+- Explicit EOS-only configuration, precedence/provenance, current routing and
+  hashed authority; invalid, ambiguous or changed inputs block dependent work
+  (FR-01/02, NFR-02/03, AC-01).
+- Core/Runtime/Interfaces dependency separation, neutral contracts and private,
+  transactional state; recover owner/result/next action without replaying
+  consequential work (FR-04/10, NFR-01, OR-03).
+- Decisions remain bound to enrolled principal, scope, workflow and existing
+  rights; model/repository assertions cannot approve gates (FR-05/08, NFR-02).
+- Provider-free context/snapshot/status is reviewable independently of native
+  controls. Unsupported controls refuse genuine dispatch; offline fixtures
+  establish only observed semantics, never milestone acceptance (ADR-010,
+  Pack's first-slice sequence, AC-03/04/07/08).
+
+Approval/readiness/conformance precede code: ADR-010 and Architecture handover,
+readiness/plan `d7c6fd3`, conformance `e0817ff`, implementation `51bf60b`.
+No Architecture redesign, external research, consumer access, credential access,
+model inference or native-control probe formed part of this review.
+
+## Assessment and evidence
+
+**Revise for the findings below.** The working provider-free slice is established;
+the Implementation Report's 76-test statement and bounded delivery claims are
+accurate. The offline Codex adapter has **no launch path**. Shipped Runtime
+composition has neither a verified control port nor policy-check port; enrolment
+and JSON cannot enable dispatch. Automatic next-owner dispatch is explicitly
+undelivered. Dormant-runtime defects below are not evidence of a live permission
+bypass and do not turn native-control success into a prerequisite for this review.
+
+Inspected all `src/eos` modules, all four test modules/support, root/sample
+`eos.json`, neutral sample content, build script, quickstart, CI configuration,
+Implementation Plan/Report and archived checkpoint/helper/candidate evidence.
+Core stays I/O-free; Interfaces delegates storage/provider work to Runtime.
+Tests meaningfully cover stale authority, path/symlink escapes, private state,
+unknown database versions, forged/replayed answers, uncertainty and malformed
+offline events. Missing cases identified below remain important despite the pass.
+
+Independent local verification on Python **3.14.5**, SQLite **3.50.4**:
+
+- `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -B -m unittest discover -s tests -q`:
+  **76 passed**, no warnings emitted.
+- Built zipapp with `scripts/build-eos.py`; ran it from a temporary directory
+  outside the checkout without `PYTHONPATH`, against both actual EOS and the
+  shipped neutral sample. Context/start/status/pause/resume/export succeeded
+  across fresh processes; status was blocked, dispatch false and attempts empty.
+  Existing package tests independently exercised error exit code 2.
+- Additional temporary synthetic reproductions established IR-LE-001–003 below.
+  Only trusted fake adapters were invoked; no provider process executed.
+- Archived helper-command and unapplied-candidate SHA-256 values match the
+  checkpoint. Candidate TOML is not effective policy. Python 3.12 compatibility
+  and remote CI results remain unverified; configured jobs are not results.
+
+## Current findings register
+
+All findings are **Open**, owned for response by **Software Engineer / Mason**.
+IDs remain stable for this Engineering review series.
+
+| ID | Severity / applicability | Finding and evidence | Required owner response |
+| --- | --- | --- | --- |
+| IR-LE-001 | High; dormant runtime, before live wiring | `resume` loses verified handover state. In `src/eos/runtime/service.py:101–113`, only active attempts are considered; a verified attempt is omitted, so `handover-ready` becomes `blocked`. Dispatch accepts blocked work (`:163`). Reproduction using existing `RuntimeStateTests` fixture: dispatch `attempt-1` → verify/route → resume → dispatch `attempt-2` invokes the fake adapter again for the same work; ledger retains first attempt verified and second result-received. The existing duplicate-verification test misses resume/re-dispatch. | Preserve completed work/transfer eligibility through resume and pause/restart; prevent a new consequential attempt for already verified work without an explicitly authorised new work assignment. Add a behavioural regression covering the transition. |
+| IR-LE-002 | Medium; dormant decision records, before reliance on approvals | Enrolment records UID/source/initiative but no named decision right (`service.py:76–92`). `request_decision` accepts arbitrary scope/edge, and `decision` checks binding scope against initiative rather than the pending scope/right (`:115–155`). With existing synthetic enrolment, a pending `edge_id=not-an-enrolled-edge`, `scope=outside-enrolled-initiative` is accepted and persisted as a schema-valid Approval. It grants no dispatch today, but cannot safely be consumed as authorised decision evidence. | Bind supported decision rights, edge and question scope to explicit enrolled authority; reject outside-scope/unbound questions and answers. Test refusal and non-mutation, retaining principal/hash/replay checks. |
+| IR-LE-003 | Medium; delivered configuration/CLI | A valid JSON document with `mode: []` reaches set membership before string validation (`src/eos/core/configuration.py:21`) and raises `TypeError`. A fresh CLI context process exits **1**, emits a traceback and no structured validation result; CLI only catches EOSValidationError/OSError/UnicodeError (`src/eos/interfaces/cli.py`). Dispatch stays disabled, but the documented typed-input/error behaviour is incomplete. Existing wrong-type tests omit this field. | Validate the mode type before membership and check comparable input-shape boundaries. Add a fresh-process regression requiring controlled invalid-config JSON/exit 2, no traceback and no attempt creation. |
+
+## Owner dispositions and review integrity
+
+No owner disposition, acceptance or deferral has been supplied for these new
+findings. Mason owns remediation/rationale and completion evidence; Security
+owns effective-control assessment. Sentinel owns this register and subsequent
+independent confirmation. This review changes no source, tests, configuration or
+owner evidence and confirms no remediation performed by this reviewer.
+
+## Security blocker and actual acceptance scope
+
+The [Control Checkpoint](../artefacts/03%20Implementation/Evidence/Control%20Checkpoint.json)
+records SC-01: nested Seatbelt `sandbox_apply: Operation not permitted` before
+fixture execution; SC-02: installed helper/documented clean-config syntax
+mismatch. Effective tool inventory is also unverified (checkpoint SC-03).
+Unchanged harmless sentinels do **not** establish denial. These are genuine
+unresolved controls in the observed calling context, not proof of host-wide
+incompatibility, successful isolation or authorised risk acceptance.
+
+Keep genuine dispatch disabled. Security/Engineering may establish supported
+controls within existing authority; a material design incompatibility returns
+to Gideon/Sponsor through the existing reserved-decision route. No bypass,
+additional approval cycle or further native probe is requested by this review.
+
+AC-01 has partial provider-free evidence, with IR-LE-003 outstanding. AC-04/05
+have synthetic evidence only, limited further by IR-LE-001/002. This fresh manual
+review supplies an independent code assessment, not runtime AC-07 acceptance.
+AC-03 remains **zero genuine executable-routed handovers**; comparative savings
+are unverified. Live mandatory policy/denial, independent operator usability,
+Python-floor/distribution acceptance and milestone benefit remain incomplete or
+unverified. No full milestone, release or consumer-readiness claim is supported.
+
+## Continuity
+
+After recording the current assessment, consulted the canonical
+[Product Review v0.7](Executable%20EOS%20Product%20Definition%20Independent%20Review.md)
+and [Architecture Review v0.2](Local%20EOS%20Architecture%20Independent%20Review.md).
+IR-PD-001 remains **Medium/Open**; IR-LA-001/002 remain **Resolved at design
+level only**. IR-LE-001–003 concern observed implementation, not reopened design
+findings. No prior finding, disposition, fingerprint or history is rewritten.
+
+Those reviews' pre-ADR-010 Sponsor-Pack-pending routes describe their earlier
+review points. ADR-010 subsequently supplied Pack approval/bounded authority;
+readiness/conformance and now actual implementation followed. The current
+Engineering route is this review → Mason for disposition, retaining the security
+blocker. Their historical approval wording creates no repeat approval requirement.
+
+## Recommendation and next review
+
+Return to Mason for findings disposition and bounded remediation, with separate
+independent confirmation of changed behaviour. Address the delivered CLI issue
+before unrestricted first-slice Quality handover; retain dormant-runtime findings
+as explicit conditions before decision reliance/live wiring. Unaffected
+provider-free work remains within ADR-010. Stop progression at the unresolved
+effective-control blocker; no full-product readiness recommendation is made.
+This manual review/return creates no genuine handover credit or new gate.
+
+No new Engineering Handbook finding. No accepted/deferred risk is inferred.
+
+## Review history
+
+| Version | Date | Type | Scope / finding change | Recommendation |
+| --- | --- | --- | --- | --- |
+| 0.1 | 2026-10-29 | Initial | Frozen `51bf60b`; 76 tests independently pass; packaged actual/sample CLI verified; IR-LE-001–003 opened; genuine dispatch remains blocked | Revise |
