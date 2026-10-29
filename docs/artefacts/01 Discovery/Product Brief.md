@@ -4,21 +4,21 @@
 title: Nestgrid.Engineering Product Brief
 eos_version: 1.3.0
 version: 0.3
-status: In Review
+status: Approved
 owner: Product Owner
 produced_by: Product Owner
 consumed_by: Project Sponsor, Independent Reviewer, Solution Architect
-date: 2026-10-28
-supersedes: Product Brief v0.2 consumer-pilot strategy; reconciled record approval pending
-related_decisions: PDR-001, PDR-002, PDR-003, ADR-001, ADR-003, ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, TDR-001, TDR-002
+date: 2026-10-29
+supersedes: Product Brief v0.2 consumer-pilot strategy; approved under PDR-004
+related_decisions: PDR-001, PDR-002, PDR-003, PDR-004, ADR-001, ADR-003, ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, TDR-001, TDR-002
 related_repositories: engineering
 handover_routing:
-  next_stage: Sponsor Product reconciliation approval
-  next_role: Project Sponsor
-  next_profile:
-  next_action: Decide Product reconciliation approval of the v0.3 records following canonical Discovery Review v0.4, including history retained in place with notices; after approval complete Product handover to Architecture Recommend separately.
-  approval_required: Sponsor Product reconciliation approval remains pending after completed Discovery Review v0.4; separate Architecture Recommend approval before Execute; no implementation authority.
-  blockers: No new material blocker to Sponsor Product reconciliation consideration; approval pending; IR-PD-001 remains Medium/Open and genuine EOS coverage and runtime evidence remain prospective.
+  next_stage: Architecture Recommend
+  next_role: Solution Architect
+  next_profile: Gideon
+  next_action: Use approved Product Brief and Local EOS Capability Delivery Scope v0.3 and Architecture Handover v1.2 to recommend the smallest reuse-first executable EOS approach.
+  approval_required: Product approval recorded in PDR-004; Sponsor Architecture recommendation approval required before Execute; no implementation authority.
+  blockers: IR-PD-001 remains Medium/Open; establish genuine EOS delivery coverage before implementation approval; runtime evidence remains prospective.
 ```
 
 ## Purpose
@@ -31,7 +31,7 @@ EOS is a self-contained, independently distributable portable product comprising
 
 [PDR-001](../../decisions/PDR-001-eos-product-boundary-and-product-definition.md) records historical acceptance of the [Opportunity Recommendation](../../initiatives/2026-08-engineering-operating-system-runner/artefacts/01%20Discovery/Opportunity%20Decision.md) and authority to perform Product Definition; PDR-003 governs current applicability. The original [Sponsor Capability Specification v0.1](Product%20Capability%20Specification%20v0.1.md) body is preserved as source direction with a separate applicability notice. Neither source direction nor historical opportunity approval grants implementation authority.
 
-[PDR-002](../../decisions/PDR-002-approve-eos-product-definition.md) approved v0.2. The explicit Sponsor correction recorded in [PDR-003](../../decisions/PDR-003-eos-product-independence.md) supersedes the consumer-pilot strategy and its downstream routing, while preserving the original capability intent and other approved requirements and targets. This v0.3 reconciles the records and remains In Review pending Sponsor Product approval. It neither restarts Discovery nor creates a new gate. Reuse-first direction is agreed in principle only; Architecture Execute is not authorised.
+[PDR-002](../../decisions/PDR-002-approve-eos-product-definition.md) approved v0.2. The explicit Sponsor correction recorded in [PDR-003](../../decisions/PDR-003-eos-product-independence.md) supersedes the consumer-pilot strategy and its downstream routing, while preserving the original capability intent and other approved requirements and targets. This v0.3 reconciles the records and is Approved by the Sponsor under [PDR-004](../../decisions/PDR-004-approve-independent-eos-product-definition.md). It neither restarts Discovery nor creates a new gate. Reuse-first direction is agreed in principle only; Architecture Execute is not authorised.
 
 The existing methodology, Engineering Room, governed Continue command, artefact templates and local agent environment are reuse candidates. Continued manual operation is the comparison baseline. New execution behaviour is justified only where it measurably improves coordination, continuity, control or quality beyond those facilities.
 
@@ -175,17 +175,17 @@ Failure of an authority, denied-action or duplicate consequential-action case fa
 
 Which supported local interface can drive eligible turns, preserve operator control and enforce the pilot boundary? How are runtime records reconciled with approved repository artefacts? What isolation can separate the implementation and independent reviewer without losing review mandate? Which existing checks meet the minimum policy requirement? What effort and usage emerge after this interface assessment?
 
-How will the distribution demonstrate complete independence from consumer content and services? Which genuine EOS work obligations naturally supply three eligible transfers? These questions go to Architecture Recommend after reconciled Product approval. No Architecture Execute or implementation is authorised. Historical consultation and effort assumptions are identified in Pilot Scope and require reassessment for EOS-owned delivery.
+How will the distribution demonstrate complete independence from consumer content and services? Which genuine EOS work obligations naturally supply three eligible transfers? These questions go to Architecture Recommend from the approved Product records. No Architecture Execute or implementation is authorised. Historical consultation and effort assumptions are identified in Pilot Scope and require reassessment for EOS-owned delivery.
 
-## Recommendation
+## Approved Direction and Architecture Handover
 
-The canonical [Discovery Review v0.4](../../initiatives/2026-08-engineering-operating-system-runner/reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) is complete and recommends **Proceed to existing Sponsor Product reconciliation approval**, with no new material blocker. IR-PD-001 remains Medium/Open; the [Product Owner response](../../initiatives/2026-08-engineering-operating-system-runner/artefacts/01%20Discovery/Pilot%20Scope.md#product-owner-response-to-ir-pd-001) proposes prospective EOS coverage without waiving or closing it. Present the reconciled v0.3 records to the Sponsor; review completion is not Product approval.
+The Sponsor approved Product Brief v0.3 and Local EOS Capability Delivery Scope v0.3 on 2026-10-29 under [PDR-004](../../decisions/PDR-004-approve-independent-eos-product-definition.md), following canonical [Discovery Review v0.4](../../initiatives/2026-08-engineering-operating-system-runner/reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md). IR-PD-001 remains Medium/Open; the [Product Owner response](../../initiatives/2026-08-engineering-operating-system-runner/artefacts/01%20Discovery/Pilot%20Scope.md#product-owner-response-to-ir-pd-001) does not waive or close it.
 
-After Product approval, Gideon should return a separate Architecture Recommendation for genuine EOS context/configuration resolution and durable authorised continuation. Reuse-first is agreed in principle only. The [Architecture Handover v1.1](Architecture%20Handover.md) is Draft; the previous current detailed Architecture route is superseded pending Product approval. No Execute or implementation follows from reconciliation.
+[Architecture Handover v1.2](Architecture%20Handover.md) now routes Gideon to Architecture Recommend: return a concrete minimal executable approach for EOS context/configuration resolution and durable authorised continuation. Preserve reuse-first direction, existing targets and authority. No Architecture Execute or implementation is authorised.
 
-Review v0.4 endorses history retained in place with notices, consistent with the Architecture-owned [Repository Independence Assessment](../../initiatives/2026-08-engineering-operating-system-runner/artefacts/02%20Architecture/Repository%20Independence%20Assessment.md). Carry that treatment into the same consolidated Sponsor Product decision; physical archival is unnecessary absent a concrete later need. No archive movement, packaging change or new gate is implemented.
+The Sponsor also approved history retained in place with clear applicability notices, separate from current reusable content and eventual independent distribution. Physical archival is unnecessary absent a concrete later need. No movement, packaging implementation or new gate follows from approval.
 
-Administrative update after review v0.4: current routing and review acknowledgements only; requirements, acceptance targets and artefact statuses are unchanged. The canonical review's input fingerprints identify the reviewed sources before this update and remain preserved; this update does not replace that snapshot or establish runtime evidence.
+Sponsor approval recorded on 2026-10-29 in PDR-004. Approval/status and continuation routing are updated; capability requirements and acceptance targets are unchanged. Discovery Review v0.4 and its input fingerprints remain the historical reviewed snapshot, not hashes of this approval update or executable evidence. The review is not rewritten by Product.
 
 ## Approval and Supersession History
 
@@ -194,6 +194,6 @@ Administrative update after review v0.4: current routing and review acknowledgem
 | Project Sponsor | 2026-10-28 | Opportunity approved; Product Definition authorised | PDR-001; not approval of this Product Brief or pilot execution |
 | Project Sponsor | 2026-10-28 | Product Brief v0.2 and conditional Pilot Scope v0.2 approved | PDR-002; IR-PD-001 Open, candidate feasibility only, estimates non-binding; no implementation/live execution |
 | Project Sponsor | 2026-10-28 | Explicit product-independence correction | PDR-003; supersedes Infrastructure-first/Finance-next and SEC-011/IR-005 consumer-pilot strategy; preserves other requirements and targets; reuse-first in principle only, no Architecture Execute |
-| Pending | 2026-10-28 | Product Brief v0.3 and Pilot Scope v0.3 In Review | Discovery Review v0.4 complete; Proceed to existing Sponsor Product reconciliation approval; supplied correction and review recommendation do not approve reconciled records |
+| Project Sponsor | 2026-10-29 | Product Brief v0.3 and Local EOS Capability Delivery Scope v0.3 Approved | PDR-004; retained-history treatment approved; Architecture Recommend authorised, IR-PD-001 Open; no Execute or implementation |
 
 Version 0.1 was the reviewed submission; v0.2 added the owner response/routing and received PDR-002 approval. Version 0.3 explicitly reconciles the supplied correction rather than silently recasting v0.2 as unapproved. Original v0.2 content, historical consumer evidence and approvals remain in Git at `40e40455b8de57c5f9421cb0936c928c97fac089` and earlier history. The original Capability Specification and Runner Vision bodies are preserved as source records; added applicability notices are distinct from that original text. Their superseded consumer strategy is not current authority. Other owners retain decisions, reviews, Architecture and audit records.

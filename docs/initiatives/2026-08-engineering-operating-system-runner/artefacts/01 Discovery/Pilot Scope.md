@@ -4,38 +4,38 @@
 title: Local EOS Capability Delivery Scope
 eos_version: 1.3.0
 version: 0.3
-status: In Review
+status: Approved
 owner: Product Owner
 produced_by: Product Owner
 consumed_by: Independent Reviewer, Project Sponsor, Solution Architect, Software Engineer
-date: 2026-10-28
-supersedes: Pilot Scope v0.2 consumer-pilot strategy; reconciled record approval pending
-related_decisions: PDR-001, PDR-002, PDR-003
+date: 2026-10-29
+supersedes: Pilot Scope v0.2 consumer-pilot strategy; approved under PDR-004
+related_decisions: PDR-001, PDR-002, PDR-003, PDR-004
 related_repositories: engineering
 handover_routing:
-  next_stage: Sponsor Product reconciliation approval
-  next_role: Project Sponsor
-  next_profile:
-  next_action: Decide Product reconciliation approval of the v0.3 records following canonical Discovery Review v0.4, including history retained in place with notices; after approval complete Product handover to Architecture Recommend separately.
-  approval_required: Sponsor Product reconciliation approval remains pending after completed Discovery Review v0.4; separate Architecture Recommend approval before Execute; no implementation authority.
-  blockers: No new material blocker to Sponsor Product reconciliation consideration; approval pending; IR-PD-001 remains Medium/Open and genuine EOS coverage and runtime evidence remain prospective.
+  next_stage: Architecture Recommend
+  next_role: Solution Architect
+  next_profile: Gideon
+  next_action: Use approved Product Brief and Local EOS Capability Delivery Scope v0.3 and Architecture Handover v1.2 to recommend the smallest reuse-first executable EOS approach.
+  approval_required: Product approval recorded in PDR-004; Sponsor Architecture recommendation approval required before Execute; no implementation authority.
+  blockers: IR-PD-001 remains Medium/Open; establish genuine EOS delivery coverage before implementation approval; runtime evidence remains prospective.
 ```
 
 ## Authority and Objective
 
 [PDR-001](../../../../decisions/PDR-001-eos-product-boundary-and-product-definition.md) is historical Product Definition authority and [PDR-002](../../../../decisions/PDR-002-approve-eos-product-definition.md) preserves approval of Product Brief and conditional Pilot Scope v0.2. The supplied Sponsor correction in [PDR-003](../../../../decisions/PDR-003-eos-product-independence.md) governs current applicability and supersedes the consumer-pilot strategy: EOS is a self-contained, independently distributable portable product with no repository, runtime, configuration, workflow, template or acceptance dependency on consumer products. The EOS Room does EOS work only.
 
-This v0.3 reconciles that correction and remains In Review pending approval of the records. It preserves the [canonical Product Brief](../../../../artefacts/01%20Discovery/Product%20Brief.md) capability intent, requirements and acceptance targets except the superseded consumer strategy. No Discovery restart or new gate is proposed. Reuse-first is agreed in principle only; Architecture Execute, implementation, runtime experiments and consumer access/tests are not authorised.
+This v0.3 reconciles that correction and is Approved by the Sponsor under [PDR-004](../../../../decisions/PDR-004-approve-independent-eos-product-definition.md). It preserves the [canonical Product Brief](../../../../artefacts/01%20Discovery/Product%20Brief.md) capability intent, requirements and acceptance targets except the superseded consumer strategy. No Discovery restart or new gate is proposed. Reuse-first is agreed in principle only; Architecture Execute, implementation, runtime experiments and consumer access/tests are not authorised.
 
 The milestone must deliver genuine EOS capabilities, supported by EOS-owned generic samples and controlled fixtures. Consumer adoption is separate work in each consumer's own Room and does not gate EOS acceptance. Existing local Codex remains the proposed initial execution environment; its availability does not prove enforceable control, compatibility or portability.
 
-## Proposed First EOS Capability Delivery
+## Approved First EOS Capability Delivery
 
 **Deliver EOS context/configuration resolution and durable authorised continuation for EOS itself.**
 
 The first increment should enable EOS to discover its authoritative inputs and effective organisation/product/initiative policy, validate controlled overrides without overriding reserved authority, identify the actual owner and next eligible action, preserve intent/attempt/outcome/evidence durably, and recover a correct continuation after interruption. It must pause for missing/conflicting authority, uncertain consequential outcomes, genuine blockers and reserved decisions. Automatic eligible routing and visible operator control must improve delivery rather than relabel manual prompts as automation.
 
-This is a Product outcome proposal for Architecture Recommend after reconciled Product approval. It selects no language, storage, physical architecture, provider interface or implementation. There is no fabricated task register, assigned runtime work, completed handover or delivered capability in this reconciliation.
+This is the approved Product outcome for Architecture Recommend under PDR-004. It selects no language, storage, physical architecture, provider interface or implementation. Product handover to Architecture Recommend is complete; no runtime work, runtime delivery handover or delivered executable capability is claimed.
 
 Gideon should consult Product, Engineering, Quality and Security to recommend the smallest genuine EOS development increment, with applicable Design, Documentation and Platform input. Those Roles must establish their actual deliverables and evidence needs. Engineering handing a delivered EOS increment to Quality, followed by Security and targeted Independent Review where their real obligations require it, is a possible coverage route only. It is not a guaranteed sequence, an instruction to add stages or evidence of three completed transfers.
 
@@ -113,9 +113,9 @@ At exit, report each AC as met, failed, blocked or unverified with source eviden
 
 **Owner disposition (2026-10-28): address through a prospective genuine EOS coverage proposal; finding remains Open.** The consumer candidate strategy has been superseded by PDR-003, but the three-handover evidence gap is not closed. The reviewer owns reassessment and finding status. Product proposes actual EOS context/configuration and durable continuation work; Architecture and the relevant Roles must establish genuine obligations and evidence before implementation approval. No risk acceptance, formal deferral or target waiver is inferred.
 
-The canonical [Discovery Review v0.4](../../reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) is complete and recommends **Proceed to existing Sponsor Product reconciliation approval**, with no new material blocker. IR-PD-001 remains Medium/Open; history retained in place with notices is endorsed. Present the reconciled v0.3 records and retained finding to the Sponsor. Only after Product approval proceed to Architecture Recommend separately; reuse-first agreement is not Architecture Execute authority.
+The canonical [Discovery Review v0.4](../../reviews/Executable%20EOS%20Product%20Definition%20Independent%20Review.md) is complete and recommends **Proceed to existing Sponsor Product reconciliation approval**, with no new material blocker. IR-PD-001 remains Medium/Open; history retained in place with notices is endorsed. The Sponsor approved the v0.3 records and retained-history treatment under PDR-004 on 2026-10-29. Proceed through Architecture Handover v1.2 to Gideon for Architecture Recommend; reuse-first agreement is not Architecture Execute authority.
 
-Administrative update after review v0.4: current routing and review acknowledgements only; requirements, acceptance targets and artefact statuses are unchanged. The canonical review's input fingerprints identify the reviewed sources before this update and remain preserved; this update does not replace that snapshot or establish runtime evidence.
+Sponsor approval recorded on 2026-10-29 in PDR-004. Approval/status and continuation routing are updated; capability requirements and acceptance targets are unchanged. Discovery Review v0.4 and its input fingerprints remain the historical reviewed snapshot, not hashes of this approval update or executable evidence. The review is not rewritten by Product.
 
 ## Approval and Supersession History
 
@@ -124,6 +124,6 @@ Administrative update after review v0.4: current routing and review acknowledgem
 | v0.1 / Product | 2026-10-28 | Initial reviewed submission; original fingerprints belong to the review's historical evidence |
 | v0.2 / Project Sponsor | 2026-10-28 | PDR-002 approved conditional scope and Product Brief; SEC-011 candidate feasibility only, IR-PD-001 Open, estimates non-binding; no implementation/runtime execution |
 | Supplied correction / Project Sponsor | 2026-10-28 | PDR-003 supersedes Infrastructure-first/Finance-next, SEC-011 and IR-005 consumer-pilot strategy; EOS independence and genuine EOS development govern; other requirements/targets preserved |
-| v0.3 / pending | 2026-10-28 | In Review; Discovery Review v0.4 complete, Proceed to existing Sponsor Product reconciliation approval; no Architecture Execute or implementation |
+| v0.3 / Project Sponsor | 2026-10-29 | PDR-004 approves Product Brief/scope and retained-history treatment; Architecture Recommend handover authorised; IR-PD-001 Open, no Execute or implementation |
 
 The complete original v0.2 scope, consumer evidence, consultation, assumptions and approval/routing text remain in Git at `40e40455b8de57c5f9421cb0936c928c97fac089` and earlier history. They are historical evidence, not current requirements, acceptance inputs or permission to inspect or execute consumer work. The original Capability Specification and Runner Vision bodies are preserved; added applicability notices are distinct from their original text. Their superseded consumer strategy loses current authority. Decisions, reviews, Architecture and audit remain with their respective owners.

@@ -44,3 +44,7 @@ The current Runtime/CLI choice remains a scoped initial execution environment ra
 - [PDR-002](PDR-002-approve-eos-product-definition.md) — earlier Product approval and candidate direction, partially superseded.
 - [Product Brief](../artefacts/01%20Discovery/Product%20Brief.md) — Product-owned reconciliation.
 - [Initial Milestone Scope](../initiatives/2026-08-engineering-operating-system-runner/artefacts/01%20Discovery/Pilot%20Scope.md) — Product-owned reconciliation.
+
+## Subsequent Product Approval — 2026-10-29
+
+[PDR-004](PDR-004-approve-independent-eos-product-definition.md) records Sponsor approval of Product Brief/scope v0.3 and retained provenance in place with notices. This fulfils the Product reconciliation approval referenced above. PDR-003 remains the governing boundary; IR-PD-001 remains Open. Product handover now permits Architecture Recommend only; Execute and implementation remain unauthorised.
