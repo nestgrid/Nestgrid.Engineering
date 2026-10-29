@@ -3,7 +3,7 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.2
+version: 0.3
 status: First slice implemented; full milestone blocked on effective controls
 owner: Software Engineer
 produced_by: Software Engineer
@@ -12,10 +12,10 @@ date: 2026-10-29
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-PD-001
 handover_routing:
-  next_stage: Bounded Engineering Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Confirm the separately committed IR-LE-001/002/003 owner fixes against actual tests/behaviour; preserve the first-slice limits and unresolved control checkpoint. No complete milestone or genuine handover credit.
+  next_stage: Bounded effective-control verification
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: With Mason, verify the approved controls using safe fixtures in a supported execution context; retain fail-closed dispatch and return to Engineering. No permission relaxation, privilege or routine new approval.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
   blockers: SC-01 native sandbox unavailable in this calling context; SC-02 installed helper/config compatibility unverified; genuine dispatch disabled. IR-PD-001 Open.
 ```
@@ -65,7 +65,7 @@ Engineering Review is requested for the actual code and honest limits. This manu
 
 ## Engineering Review Dispositions — 2026-10-29
 
-Canonical Engineering Review v0.2 requests revision. These are owner dispositions and remediation evidence, not reviewer closure:
+Initial Engineering Review v0.2 requested revision. The following records the owner dispositions/remediation; separate confirmation is recorded below:
 
 | Finding | Assessment / disposition | Completion evidence |
 | --- | --- | --- |
@@ -73,4 +73,11 @@ Canonical Engineering Review v0.2 requests revision. These are owner disposition
 | IR-LE-002 Medium | Agree: an answer with arbitrary scope/edge could be misused even though live dispatch is disabled | Bootstrap records only an explicitly selected supported workflow-choice right, its exact initiative, eligible configured edges and pinned source. Requests and answers both revalidate that binding; legacy bindings get no implied right. Recomputed question hash catches altered options/content; invalid requests do not mutate state |
 | IR-LE-003 Medium | Agree: malformed typed input must be a controlled CLI validation failure | Validate mode as a string before enumeration; fresh-process regression covers array/object/null/bool/integer inputs, structured invalid-config JSON, exit 2 and no traceback |
 
-82 local tests pass after these changes. Separate confirming review is required before treating any finding as resolved. No control failure is waived and no live functionality, new authority or acceptance claim is introduced by remediation.
+82 local tests pass after these changes. Canonical Engineering Review v0.3, committed separately in `c61bcb1`, confirms IR-LE-001/002/003 resolved at source/behaviour level and recommends proceeding with conditions for the delivered provider-free slice only. No control failure is waived and no live functionality, new authority or milestone acceptance claim is introduced.
+
+
+## Completed Review and Current Handover
+
+The separate Engineering Review has confirmed the code fixes. Current handover is Morgan / Security, with Mason / Engineering, to resolve SC-01/SC-02 in a supported approved fixture context. The present calling context cannot establish effective native controls. Existing ADR-010 authority covers safe verification; it does not authorise bypass, privilege, new expenditure or material redesign. Return to Mason when compatible controls are actually verified, or route a concrete material decision through existing authority. This is the genuine remaining blocker, not another routine Sponsor approval gate.
+
+This administrative follow-up changes current routing, review acknowledgement and historical wording only. The assessed source/tests remain `7eafc7d`; the current canonical review owns confirmation/status. IR-PD-001 remains Open and real executable-routed handovers remain zero.

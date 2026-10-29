@@ -18,6 +18,8 @@ Deliver EOS context/configuration resolution and durable authorised continuation
 
 Preserve the target of three genuine eligible consecutive Role handovers without Sponsor routing prompts. Simulations, generic sample handovers, historical transfers and this document reconciliation do not count as runtime delivery evidence. IR-PD-001 remains Medium/Open. Product accepts the prospective Engineering → Independent Reviewer → Quality → Security obligations in the [owner response](artefacts/01%20Discovery/Pilot%20Scope.md#product-owner-response-to-ir-pd-001); prospective coverage is not a delivered result or finding closure.
 
+The [first-slice Implementation Report](artefacts/03%20Implementation/Implementation%20Report.md) is the current Engineering progress/handover record: provider-free CLI delivered, 82 local tests pass, code findings confirmed resolved, genuine dispatch blocked on effective controls. The [quickstart](../../guides/Local%20EOS%20CLI.md) provides working commands. IR-PD-001 remains Open; no genuine runtime handovers are claimed.
+
 ## Artefacts
 
 - [Runner Vision](Runner%20Vision.md) — original historical proposal body preserved; current applicability follows PDR-003/004 and ADR-009/010.

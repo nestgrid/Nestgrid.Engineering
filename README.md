@@ -111,7 +111,7 @@ Lifecycle initiatives used to evolve the Nestgrid Engineering Operating System.
 
 ### Automation
 
-Automation contains scripts and, in future, executable orchestration capabilities.
+Automation contains repository scripts and the optional local EOS CLI in `src/eos/`. The provider-free context/snapshot/status slice is implemented with automated tests; genuine dispatch remains disabled pending effective control verification. See the [CLI quickstart](docs/guides/Local%20EOS%20CLI.md) and [current Implementation Report](docs/initiatives/2026-08-engineering-operating-system-runner/artefacts/03%20Implementation/Implementation%20Report.md) for working commands, evidence and limits.
 
 `/scripts`
 
