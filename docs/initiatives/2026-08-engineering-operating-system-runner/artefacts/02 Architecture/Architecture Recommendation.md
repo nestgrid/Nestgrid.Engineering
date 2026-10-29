@@ -1,5 +1,8 @@
 # Architecture Recommendation — Minimal Local EOS Execution
 
+> Current authority: [ADR-010](../../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md) approves Pack v0.2 and bounded Engineering. Earlier approval-pending statements below describe the prior Architecture checkpoint, now complete; use the Pack and current routing for continuation.
+
+
 ```yaml
 title: Local EOS Capability Delivery Architecture Recommendation
 eos_version: 1.3.0
@@ -15,12 +18,12 @@ related_work_items: IR-PD-001
 related_repositories: engineering
 related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover (current)
 handover_routing:
-  next_stage: Sponsor Architecture Pack approval
-  next_role: Project Sponsor
-  next_profile:
-  next_action: Consider revised Pack v0.2 and confirming review v0.2 at existing Sponsor Pack approval; decide explicit Engineering authority subject to readiness.
-  approval_required: Architecture direction and Execute approved in ADR-009; Pack approval and implementation authority remain pending.
-  blockers: IR-PD-001 Open; enforcement/compatibility and all runtime acceptance evidence remain unverified.
+  next_stage: Engineering readiness and bounded implementation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Follow approved Pack v0.2 and ADR-010 through readiness, plan and conformance, then provider-free functionality and controlled continuation.
+  approval_required: Pack and implementation approved in ADR-010; no new routine gate; effective controls required before genuine dispatch.
+  blockers: IR-PD-001 Open; live enforcement and acceptance evidence remain prospective.
 ```
 
 ## Current Approval and Applicability

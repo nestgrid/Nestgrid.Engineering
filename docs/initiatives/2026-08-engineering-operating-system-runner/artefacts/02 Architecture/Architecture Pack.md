@@ -4,28 +4,28 @@
 title: Local EOS Capability Delivery Architecture Pack
 eos_version: 1.3.0
 version: 0.2
-status: In Review
+status: Approved
 owner: Solution Architect
 produced_by: Solution Architect
 consumed_by: Independent Reviewer, Project Sponsor, Software Engineer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-10-29
-related_decisions: PDR-003, PDR-004, ADR-009, TDR-003
+related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003
 related_repositories: engineering
 related_work_items: IR-PD-001, IR-LA-001, IR-LA-002
 handover_routing:
-  next_stage: Sponsor Architecture Pack approval
-  next_role: Project Sponsor
-  next_profile:
-  next_action: Consider Pack v0.2 and confirming Architecture Review v0.2; approve the Pack and decide explicit bounded Engineering authority, retaining readiness/conformance before implementation.
-  approval_required: Architecture Execute authorised in ADR-009; Pack approval and explicit implementation authority remain pending.
-  blockers: No remaining material Architecture design finding per review v0.2; IR-PD-001 Open, runtime/control evidence prospective, Pack approval and implementation authority pending.
+  next_stage: Engineering readiness and bounded implementation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Complete readiness, Implementation Plan and required conformance before code; deliver provider-free context/snapshot/status first, then controlled continuation. Enable no genuine dispatch without verified controls.
+  approval_required: Pack and bounded implementation approved in ADR-010; existing readiness/conformance and assurance apply, no routine new approval gate.
+  blockers: IR-PD-001 Open; live controls/compatibility unverified; unsupported controls fail closed.
 ```
 
 ## Scope and Authority
 
 [ADR-009](../../../../decisions/ADR-009-approve-local-eos-architecture-execution.md) approves the direction and Python/SQLite exception for Architecture Execute. [Product Brief v0.3](../../../../artefacts/01%20Discovery/Product%20Brief.md), [scope v0.3](../01%20Discovery/Pilot%20Scope.md), PDR-003/004 and all CAP/FR/NFR/OR/AC requirements remain authoritative. This Pack specifies the smallest local implementation: context/configuration resolution, durable authorised continuation, text operator control, one sequential initiative and the Codex adapter. Claude Code is the next intended adapter, particularly for independent review; mapping below tests the abstraction on paper, not a delivered compatibility claim.
 
-No implementation, provider run, consumer work, new spend or publication is authorised. Samples/fixtures are EOS-owned; historical provenance stays in place with applicability notices and is optional to operation/distribution. No service, dashboard, parallel scheduler or second-adapter implementation is included.
+[ADR-010](../../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md) approves this Pack and its technical decisions and authorises bounded implementation after readiness/plan/conformance. No consuming-product work, new expenditure, publication, deployment or privileged execution is authorised. Genuine provider dispatch additionally requires verified effective controls. Samples/fixtures are EOS-owned; historical provenance stays in place with applicability notices and is optional to operation/distribution. No service, dashboard, parallel scheduler or second-adapter implementation is included.
 
 ## Responsibilities, Physical Organisation and Quality
 
@@ -162,6 +162,8 @@ Package one local application with neutral defaults/fixtures and quickstart; do 
 
 The canonical [Architecture Review v0.2](../../reviews/Local%20EOS%20Architecture%20Independent%20Review.md), separately committed in `bdb95e9`, confirms both findings resolved at design level and recommends **Proceed to existing Sponsor Architecture Pack approval**. This is reviewer confirmation, not an owner closure or Sponsor approval. It establishes no runtime/acceptance result; IR-PD-001 remains Medium/Open. Exact v0.1 source remains at `32a9604`; reviewed v0.2 substantive source is `a3cc206`, and reviewer snapshots/hashes remain intact.
 
-Architecture Review is complete; this Pack remains **In Review pending Sponsor approval**, with implementation unauthorised. Sentinel owns findings/confirmation; Gideon owns dispositions/design. Return at the existing Sponsor Architecture approval/implementation-authority boundary. Mason may advise readiness but must not mark Ready or start implementation before approved Architecture/authority. Whole-artefact consistency and directly affected approval/routing records are reconciled; runtime and distribution claims remain unverified.
+Architecture Review is complete and the Sponsor has approved Pack v0.2/associated decisions and bounded Engineering in ADR-010. Sentinel owns findings/confirmation; Gideon owns dispositions/design. Handover is complete to Mason for readiness, plan and required conformance before implementation; no additional routine Sponsor gate. Live dispatch stays blocked until effective controls are verified. Whole-artefact consistency and directly affected approval/routing records are reconciled; runtime and distribution claims remain unverified.
 
 Administrative follow-up after confirming review v0.2: current routing, confirmation acknowledgement, historical finding-label clarity and one wording typo only. Contract, schemas, controls, requirements and implementation scope are unchanged from the independently assessed `a3cc206` snapshot. Review fingerprints continue to identify that substantive pre-routing source.
+
+Sponsor approval and Engineering handover — 2026-10-29: ADR-010 records supplied approval separately. Status/routing/authority updates do not alter the approved contract or reviewer snapshot. Product/Architecture requirements remain unchanged.

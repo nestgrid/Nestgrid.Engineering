@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted within ADR-009's Architecture Execute mandate. Detailed Pack approval and implementation authority remain pending.
+Accepted. Pack v0.2 and associated technical decisions approved under ADR-010, with bounded implementation subject to readiness/plan/conformance.
 
 ## Type
 

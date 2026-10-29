@@ -1,5 +1,8 @@
 # Repository Independence Assessment — EOS Product Correction
 
+> Current authority: [ADR-010](../../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md) approves Pack v0.2 and bounded Engineering. Earlier approval-pending statements below describe the prior Architecture checkpoint, now complete; use the Pack and current routing for continuation.
+
+
 ```yaml
 title: EOS Repository Independence Assessment
 eos_version: 1.3.0
@@ -13,12 +16,12 @@ date: 2026-10-29
 related_decisions: PDR-003, PDR-004
 related_repositories: engineering
 handover_routing:
-  next_stage: Sponsor Architecture Pack approval
-  next_role: Project Sponsor
-  next_profile:
-  next_action: Consider reviewed Pack v0.2 and canonical Architecture Review v0.2; Product/retained-history treatment remain approved.
-  approval_required: Architecture Execute approved in ADR-009; existing Pack approval and implementation authority remain pending.
-  blockers: Historical evidence is retained as approved; distribution/runtime independence remains unverified. IR-PD-001 remains Open.
+  next_stage: Engineering readiness and bounded implementation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Follow approved Pack v0.2 and ADR-010 through readiness, plan and conformance, then provider-free functionality and controlled continuation.
+  approval_required: Pack and implementation approved in ADR-010; no new routine gate; effective controls required before genuine dispatch.
+  blockers: IR-PD-001 Open; live enforcement and acceptance evidence remain prospective.
 ```
 
 ## Approved Applicability — 2026-10-29
