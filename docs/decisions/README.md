@@ -38,7 +38,6 @@ Decision records preserve context, rationale, alternatives and consequences so f
 | [PDR-004](PDR-004-approve-independent-eos-product-definition.md) | Approve Reconciled EOS Product Definition | Product | Accepted; Architecture Recommend only | 2026-10-29 |
 | [TDR-001](TDR-001-number-lifecycle-artefact-directories.md) | Number Lifecycle Artefact Directories | Technical | Accepted | 2026-07-22 |
 | [TDR-002](TDR-002-establish-technology-baseline.md) | Establish Technology Baseline | Technical | Accepted | 2026-07-24 |
-
 | [TDR-003](TDR-003-local-eos-runtime-and-provider-boundary.md) | Local EOS Runtime and Provider Boundary | Technical | Accepted within Architecture Execute; Pack approval pending | 2026-10-29 |
 
 ## Guidance
