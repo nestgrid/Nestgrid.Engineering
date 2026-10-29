@@ -13,17 +13,17 @@ date: 2026-10-29
 related_decisions: PDR-003, PDR-004
 related_repositories: engineering
 handover_routing:
-  next_stage: Sponsor Architecture recommendation approval
-  next_role: Project Sponsor
-  next_profile:
-  next_action: Consider Architecture Recommendation v0.3; Product v0.3 and retained-history treatment are already approved in PDR-004.
-  approval_required: No repeat Product or retained-history decision; existing Architecture Recommend approval before Execute.
+  next_stage: Architecture Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Review the Architecture Pack under ADR-009; Product v0.3/retained-history treatment remain approved in PDR-004.
+  approval_required: Architecture Execute approved in ADR-009; existing Pack approval and implementation authority remain pending.
   blockers: Historical evidence is retained as approved; distribution/runtime independence remains unverified. IR-PD-001 remains Open.
 ```
 
 ## Approved Applicability — 2026-10-29
 
-[PDR-004](../../../../decisions/PDR-004-approve-independent-eos-product-definition.md) approves Product v0.3 and the retained-history treatment below. The static audit baseline and limits remain unchanged; this update does not rerun the audit, approve implementation or demonstrate distribution/runtime independence. [Architecture Recommendation v0.3](Architecture%20Recommendation.md) now presents the minimal EOS approach at the existing Recommend boundary.
+[PDR-004](../../../../decisions/PDR-004-approve-independent-eos-product-definition.md) approves Product v0.3 and the retained-history treatment below. The static audit baseline and limits remain unchanged; this update does not rerun the audit, approve implementation or demonstrate distribution/runtime independence. [Architecture Recommendation v0.3](Architecture%20Recommendation.md) has received directional approval in ADR-009; the resulting Pack now goes through Architecture Review.
 
 ## Mandate and Method
 
@@ -94,7 +94,7 @@ This does not propose moving reusable optional technology baselines out merely b
 
 PDR-003 governs independence, exclusion of consumer pilots and unchanged targets. PDR-004 approves Product Brief/scope v0.3 and history retained in place with notices, separate from current reusable requirements/distribution. These decisions need no repeat approval. A later physical relocation is unnecessary absent a concrete distribution need. No packaging implementation, review redaction, detailed Architecture or runtime development is approved by this assessment.
 
-Architecture Handover v1.2 is complete; Architecture Recommendation v0.3 now awaits the existing Sponsor decision before Execute. Runtime independence and actual acceptance remain prospective.
+Architecture Handover v1.2 is complete; Architecture direction/Execute are approved in ADR-009; the Pack now goes through Architecture Review before the existing Sponsor Pack/implementation boundary. Runtime independence and actual acceptance remain prospective.
 
 ## Documentation Consultation and Current Reference Check
 

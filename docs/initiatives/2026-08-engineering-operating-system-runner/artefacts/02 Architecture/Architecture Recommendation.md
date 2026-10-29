@@ -3,39 +3,41 @@
 ```yaml
 title: Local EOS Capability Delivery Architecture Recommendation
 eos_version: 1.3.0
-version: 0.3
-status: Proposed
+version: 0.4
+status: Approved
 owner: Solution Architect
 produced_by: Solution Architect
 consumed_by: Project Sponsor, Product Owner, Software Engineer, Independent Reviewer
 date: 2026-10-29
 supersedes: Recommendation v0.2 supersession-only presentation; former consumer strategy remains withdrawn
-related_decisions: PDR-003, PDR-004, ADR-001, ADR-003, ADR-007, ADR-008, TDR-002
+related_decisions: PDR-003, PDR-004, ADR-009, TDR-003, ADR-001, ADR-003, ADR-007, ADR-008, TDR-002
 related_work_items: IR-PD-001
 related_repositories: engineering
 related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover v1.2
 handover_routing:
-  next_stage: Sponsor Architecture recommendation approval
-  next_role: Project Sponsor
-  next_profile:
-  next_action: Approve or revise the minimal local coordinator direction and product-specific technology exception below, authorising proportionate Architecture Execute only.
-  approval_required: Sponsor approval before Architecture Execute; subsequent Architecture Review and Engineering readiness/implementation authority remain required.
-  blockers: No blocker to this Recommend decision; runtime/control compatibility and genuine coverage require later verification; IR-PD-001 remains Medium/Open.
+  next_stage: Architecture Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Review Architecture Pack v0.1 and TDR-003 from approved Product criteria and ADR-009; return at existing Sponsor Pack approval.
+  approval_required: Architecture direction and Execute approved in ADR-009; Pack approval and implementation authority remain pending.
+  blockers: IR-PD-001 Open; enforcement/compatibility and all runtime acceptance evidence remain unverified.
 ```
 
-## Authority and Recommendation
+## Current Approval and Applicability
 
-Product v0.3 and retained-history treatment are Approved in [PDR-004](../../../../decisions/PDR-004-approve-independent-eos-product-definition.md). [Architecture Handover v1.2](../../../../artefacts/01%20Discovery/Architecture%20Handover.md) authorises this Recommend work. [PDR-003](../../../../decisions/PDR-003-eos-product-independence.md) governs independence. No consumer work, Architecture Execute, implementation or runtime probe has been authorised or performed.
+[ADR-009](../../../../decisions/ADR-009-approve-local-eos-architecture-execution.md) records Sponsor approval of v0.3 direction and the Python/SQLite exception for Architecture Execute, plus Core/Runtime/Interfaces, CLI-first, provider-neutral execution, Claude Code next and a bounded confirmed SwarmForge reference assessment. Product v0.3 and PDR-003/004 boundaries remain. The resulting [Architecture Pack](Architecture%20Pack.md) and [TDR-003](../../../../decisions/TDR-003-local-eos-runtime-and-provider-boundary.md) carry the current detailed design into Architecture Review. No implementation/consumer work is authorised.
 
-**Recommend one local command-line coordinator, a transactional local state store and a thin adapter invoking the installed Codex non-interactive interface.** Reuse Codex's agent loop, supported permission enforcement and execution events. Add only EOS-specific configuration resolution, eligibility/routing, durable attempt/outcome reconciliation and readable operator control. No service, dashboard, distributed scheduler, new agent framework, database server or SDK is needed for this increment.
+The remainder records the v0.3 recommendation rationale, now accepted at the directional level. Proposed-language/approval requests below describe that original checkpoint and do not create a repeat Recommend gate. Exact v0.3 is preserved in Git at `9f4c708`; the Pack governs the detailed logical mapping and neutral contract under the Sponsor's clarification.
 
-The immediate usable behaviour is: resolve EOS context/effective policy → show owner and permitted next action → execute eligible authorised work sequentially → verify output and eligibility → route the next genuine owner automatically. Start/status/pause/decision/resume must work from local text commands. A fresh session reconstructs state from repository authority plus durable execution facts, without private chat history.
+## Approved Architectural Direction
 
-## Concrete Shape and Technology Proposal
+One local CLI coordinator, transactional SQLite state and a thin first Codex adapter. Add EOS configuration resolution, eligibility/routing and durable outcome reconciliation; retain the standalone methodology. Core, Runtime and Interfaces are logical responsibilities within one application. Claude Code is the next intended adapter; no second-adapter implementation, service, dashboard or parallel scheduler is included now.
+
+## Directional Shape and Technology Rationale
 
 Use **one Python 3 package and CLI**, standard-library JSON configuration, SQLite persistence, subprocess invocation and automated tests. Proposed source placement is `src/eos/` with logical core, application coordination and external adapters inside that package; `tests/` owns automated checks/fixtures, and existing `samples/` owns generic examples. CAP numbers do not justify separate physical modules. Dependencies point inward: core eligibility/state rules have no Codex, filesystem or SQLite dependency. CLI, storage, repository readers and Codex adapter call application contracts. The methodology remains independently usable.
 
-This is a proposed **product-specific exception to TDR-002's .NET/C#/PostgreSQL/EF/testing baseline**, not a change to universal EOS rules or the organisation baseline. Existing Python repository automation and CI, a local single-writer workload and built-in transactional storage justify fewer installation/packaging dependencies. No HTTP API, ORM, third-party workflow framework or additional paid service is proposed. Formalise the exception in one technical decision during approved Architecture Execute; select and record a supported Python floor there rather than requiring the workstation's exact version. Distribution documents Python and Codex requirements separately; content/state contracts remain provider-neutral.
+This is the approved **product-specific exception to TDR-002's .NET/C#/PostgreSQL/EF/testing baseline**, not a change to universal EOS rules or the organisation baseline. Existing Python repository automation and CI, a local single-writer workload and built-in transactional storage justify fewer installation/packaging dependencies. No HTTP API, ORM, third-party workflow framework or additional paid service is proposed. The exception is formalised in TDR-003; the Pack records a Python 3.12 support floor for Engineering validation rather than requiring the workstation's exact version. Distribution documents Python and Codex requirements separately; content/state contracts remain provider-neutral.
 
 Mason initially preferred a .NET CLI/core library for baseline consistency; after assessing this concrete proposal he reported no concrete Python blocker and retained the Engineering estimate. Gideon's recommendation favours the existing repository toolchain and no new storage package/service. The trade-off is maintaining a product-specific language exception and explicit typed/validated contracts. A .NET CLI with local SQLite is the fallback to reassess if Python packaging/support is unsuitable; switching material direction requires the existing authority, not silent implementation choice.
 
@@ -90,10 +92,8 @@ Planning ranges from fresh consultation, not commitments: Architecture **1–2 p
 
 Use existing resources only; record turns/retries, elapsed specialist/operator time, model usage where exposed and quota separately from billed costs. No additional financial cost is proposed. Bound each dispatch and retries; unavailable executor/account capacity becomes a recoverable blocker. Main risks are alpha-interface drift, worker/controller privilege overlap, unsupported authority parsing, self-host bootstrap bias and insufficient genuine transfer coverage. None is represented as verified or silently accepted.
 
-## Requested Decision and Next Route
+## Completed Recommend Gate and Current Route
 
-**Approve this concrete direction, including the Python/SQLite product-specific baseline exception, for Architecture Execute only.** Execute should produce one concise Architecture Pack defining physical boundaries, configuration/authority representation, state transitions, permission/action matrix, recovery/evidence and operational model, plus one technical decision for the exception. Keep the interface compatibility questions and IR-PD-001 coverage in those existing artefacts; no new programme or review series is needed merely to repeat this recommendation.
+Sponsor approval is recorded separately in ADR-009; no repeat direction approval is requested. Architecture Execute has produced one concise Pack and TDR-003. Submit through Architecture Review, then the existing Sponsor Pack/implementation-authority boundary; implementation remains expressly unauthorised. No new Product approval or lifecycle gate is introduced.
 
-Then follow the existing Architecture Review and Engineering readiness/conformance process. The present assignment expressly withholds implementation: any later implementation authority must be explicit and must retain Product v0.3/PDR-003 boundaries. No additional Product approval is requested. If this direction is approved, Gideon is the next owner for Architecture Execute; until then the next responsible Role is the Project Sponsor at the existing Recommend gate.
-
-Whole-artefact consistency checked against approved Product v0.3, PDR-003/004, Handover v1.2 and the current workflow. Repository Independence Assessment and navigation are reconciled; Product requirements and reviewer-owned findings are unchanged. Former recommendation v0.1 is preserved at `40e4045`, v0.2 at `207a495` and subsequent history. Their consumer strategy and approval requests remain withdrawn.
+Whole-artefact consistency checked. The approved v0.3 rationale remains traceable; Core/Runtime/Interfaces mapping and neutral contract details in the Pack supersede any less specific directional wording above. Repository Independence Assessment/navigation are reconciled; requirements and reviewer findings remain with their owners. Former consumer strategy remains withdrawn.
