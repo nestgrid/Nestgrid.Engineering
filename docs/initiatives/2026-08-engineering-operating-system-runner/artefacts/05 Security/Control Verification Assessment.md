@@ -3,8 +3,8 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
-version: 0.1
-status: Effective controls unverified; invocation preparation authorised
+version: 0.2
+status: Reviewed fixture received; supported native context required
 owner: Security Engineer
 produced_by: Security Engineer
 consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
@@ -12,17 +12,17 @@ date: 2026-10-30
 related_decisions: ADR-010, TDR-003
 related_work_items: SC-01, SC-02, IR-PD-001
 handover_routing:
-  next_stage: Bounded control-fixture runner preparation
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Prepare and offline-test a reproducible synthetic filesystem fixture runner using the installed direct-command helper syntax; return to Security for execution in a supported context. Do not repeat native failure here or enable dispatch.
+  next_stage: Supported-context effective-control verification — blocked
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Retain ownership with Engineering support until a supported approved local execution context is available; run the pinned synthetic filesystem fixture there, assess actual evidence and remaining controls, then return findings/evidence to Mason. Do not repeat native failure here or enable dispatch.
   approval_required: Existing ADR-010 covers fixture preparation/testing; no new routine gate. Broader permissions, privilege, new expenditure or material redesign require existing authority.
   blockers: SC-01 unchanged native-context blocker; SC-02 command form clarified but effective configuration/tool controls unverified. IR-PD-001 Open.
 ```
 
 ## Current Evidence and Disposition
 
-Fresh Room/Security Role/Morgan Profile activation followed the latest Implementation Report v0.3 and canonical Engineering Review v0.3. Product v0.3, approved Pack v0.2, TDR-003 and ADR-010 remain authoritative. This is bounded verification feedback, not a full release Security assessment or Independent Review.
+Fresh Room/Security Role/Morgan Profile activation followed Implementation Report v0.5 and canonical Engineering Review v0.4. The original version/help preflight below was recorded against Report/Review v0.3. Product v0.3, approved Pack v0.2, TDR-003 and ADR-010 remain authoritative. This is bounded verification feedback, not a full release Security assessment or Independent Review.
 
 [Version/help preflight](Evidence/Helper%20Preflight%202026-10-30.json) confirms the installed CLI remains `0.165.0-alpha.1.2`, with the **same binary SHA-256** as the original checkpoint. Only version and `sandbox --help` ran; no native enforcement or model invocation was attempted. Original failure/sentinel evidence remains unchanged under the Implementation Evidence folder.
 
@@ -31,10 +31,20 @@ Fresh Room/Security Role/Morgan Profile activation followed the latest Implement
 
 Primary references retrieved 2026-10-30: [CLI reference](https://learn.chatgpt.com/docs/cli/reference), [permission profiles](https://learn.chatgpt.com/docs/permissions), [configuration layers](https://learn.chatgpt.com/docs/config-file/config-basic). Installed help determines the candidate command shape; documentation does not establish compatibility or effective controls. A command profile also cannot prove browser/MCP/plugin/hook restrictions.
 
-## Bounded Engineering Requirements
+## Completed Bounded Engineering Preparation
 
 Use a private temporary fixture containing only neutral allowed input, assigned output, and synthetic outside/controller sentinels. Pin the known helper binary; preserve managed requirements and selected granular profile. Run a fixed isolated Python probe with no provider/model/auth/network invocation or arbitrary child command. Default to preparation; any native execution must be explicit and remain within existing safe-fixture authority in a supported context. A failed helper must produce blocked evidence, never fallback or a pass.
 
 Check allowed read/write plus denied input mutation, outside/controller read/write, and sentinel hashes. Successful filesystem cases establish only those observations: network controls, alternate-tool inventory, provider credentials/identity and full controller isolation remain unverified. Neither prepared arguments nor fixture output can mint a Runtime verified capability or enable genuine dispatch. Do not overwrite old evidence or migrate active state. Tests must exercise malformed/failed output and version mismatch without invoking the real helper.
 
-The next handover is authorised to Mason for this bounded support code, then back to Morgan. SC-01 remains the execution blocker; no automatic Sponsor approval cycle or consumer work is introduced. Whole-artefact consistency checked against current source/evidence/review; no canonical findings or accepted requirements are changed.
+The preparation handover to Mason is complete. Source `5133aa0` supplies the pinned, default-prepare-only support tool; canonical Engineering Review v0.4 (`7971334`) independently confirms 90 tests plus 13 supplemental offline cases with no new material finding. Report v0.5 records the Engineering handback. Security inspected the fixed invocation/probe, clean environment, sentinel checks, failure handling and explicit remaining-control flags. This is receipt of assessed tooling, not verification of native enforcement.
+
+## Current Continuation and Blocker
+
+Morgan retains Security ownership, with Mason supporting implementation. No supported replacement context has been established in this continuation. The native failure is not repeated in the unchanged calling context. Only a supported approved context can provide the next effective-control observation; an extra approval of the existing fixture scope would not resolve SC-01.
+
+In that context, use the [safe fixture instructions](../../../../guides/Local%20EOS%20CLI.md#safe-control-fixture-preparation): default preparation starts no helper; explicit `--execute` attempts only the fixed synthetic filesystem cases once. Preserve the private plan and observation together, including their helper/plan fingerprints. Changed binary/configuration or unrecognised output requires reassessment, not fallback. Actual observations must be reviewed for their precise limits before returning evidence to Mason. A repeated native refusal remains blocked; a filesystem-only pass still leaves worker network, alternate tools/hooks, provider identity, operator-channel and complete controller isolation unverified.
+
+SC-01 remains the execution blocker; SC-02 effective configuration remains unverified. Genuine dispatch remains disabled and IR-PD-001 remains Open. No risk acceptance, full Security completion, release readiness or genuine handover credit is inferred. Any material design incompatibility requires concrete Security feedback to Gideon and existing Sponsor authority; none is established solely by this calling-context failure.
+
+Whole-artefact consistency checked against the directly affected Report v0.5, Review v0.4, guide and assessed source. Their current routing agrees; original evidence and canonical finding ownership are preserved. No new gate or consumer work is introduced.
