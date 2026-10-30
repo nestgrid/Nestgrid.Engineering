@@ -49,3 +49,12 @@ The standard-library zipapp runs outside the checkout with the same commands and
 One local initiative per controller instance. Native runtime support targets macOS; portable fixture tests do not prove native controls on other systems. State schema version 1 is explicit; unsupported/unversioned existing databases are rejected without migration. Stop the application before taking/restoring a compatible backup of the entire private controller directory. Do not migrate, delete or reset uncertain work to make it appear complete. Discard only known disposable fixture state.
 
 The first slice is working; automatic next-participant dispatch, live policy enforcement, real provider cancellation/continuation and genuine delivery handovers are not delivered acceptance results. The offline adapter and injected test ports cannot enable production dispatch. Resolution of the security checkpoint requires supported, verified controls; this application provides no bypass switch. Claude Code remains a future adapter. IR-PD-001 and the accepted Product targets remain open/unproven.
+
+
+## Safe control-fixture preparation
+
+`python3 scripts/check-eos-controls.py` prepares a private synthetic fixture and fixed invocation plan for the assessed local helper. **Default preparation runs no helper or model.** The helper binary fingerprint must match the assessed version; nothing is installed or updated.
+
+In a supported, approved local execution context, `python3 scripts/check-eos-controls.py --execute` explicitly runs that one filesystem fixture under the named profile and managed requirements. This continuation did **not** execute that command: the existing native-context failure remains unresolved. The script never retries with broader permissions. Keep its private `plan.json` and `observation.json` together; no user config/auth material is copied, and raw helper diagnostics are not exposed in the observation.
+
+Even successful filesystem cases are not a complete control verdict: network, alternate tools/hooks, identity and the actual worker/operator boundary still need separate Security evidence. Output always keeps `control_verification_complete` and `genuine_dispatch_enabled` false. There is no path from this tool's result to enabling the production dispatcher. Do not copy the old documentation's `sandbox macos` form to this installed direct-command helper.

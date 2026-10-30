@@ -3,19 +3,19 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.3
+version: 0.4
 status: First slice implemented; full milestone blocked on effective controls
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
-date: 2026-10-29
+date: 2026-10-30
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-PD-001
 handover_routing:
-  next_stage: Bounded effective-control verification
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: With Mason, verify the approved controls using safe fixtures in a supported execution context; retain fail-closed dispatch and return to Engineering. No permission relaxation, privilege or routine new approval.
+  next_stage: Bounded fixture-runner Engineering Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Review the new fixture-runner code and offline tests; no native execution or dispatch is requested. Return to Morgan with Mason for supported-context verification if the bounded tool is acceptable.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
   blockers: SC-01 native sandbox unavailable in this calling context; SC-02 installed helper/config compatibility unverified; genuine dispatch disabled. IR-PD-001 Open.
 ```
@@ -32,7 +32,7 @@ The neutral records, local enrolment/decision ledger and attempt/recovery/eligib
 
 **Assured with conditions for the delivered first slice; full milestone is not complete or release-ready.**
 
-- 82 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes.
+- 90 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes.
 - A sample context and actual EOS context resolved successfully without provider invocation; snapshot/state output explicitly reports genuine dispatch disabled.
 - The zipapp built and executed outside the checkout without PYTHONPATH. Documentation links and whitespace checks passed.
 - Python 3.12/3.14 CI checks are configured but no remote CI result or local 3.12 compatibility result is claimed. No coverage percentage, mutation score or performance claim is made.
@@ -81,3 +81,12 @@ Initial Engineering Review v0.2 requested revision. The following records the ow
 The separate Engineering Review has confirmed the code fixes. Current handover is Morgan / Security, with Mason / Engineering, to resolve SC-01/SC-02 in a supported approved fixture context. The present calling context cannot establish effective native controls. Existing ADR-010 authority covers safe verification; it does not authorise bypass, privilege, new expenditure or material redesign. Return to Mason when compatible controls are actually verified, or route a concrete material decision through existing authority. This is the genuine remaining blocker, not another routine Sponsor approval gate.
 
 This administrative follow-up changes current routing, review acknowledgement and historical wording only. The assessed source/tests remain `7eafc7d`; the current canonical review owns confirmation/status. IR-PD-001 remains Open and real executable-routed handovers remain zero.
+
+
+## Bounded Continuation — 2026-10-30
+
+Morgan's [Control Verification Assessment](../05%20Security/Control%20Verification%20Assessment.md) refreshed the Role/workflow/approved context and confirmed unchanged helper binary/version using version/help only. Installed syntax is direct `sandbox … -- command`; SC-02's command form is clarified, while effective configuration remains unverified. SC-01's native failure was not repeated in the unchanged context.
+
+Mason added a pinned, default-prepare-only synthetic fixture runner and eight offline regression tests. It checks invocation tampering, wrong helper fingerprint, fixture symlinks, false/malformed output, changed sentinels, native refusal and timeout without executing a real helper. Fixed commands touch only private synthetic inputs/outputs/sentinels; explicit native execution is separate and was not attempted here. No Runtime capability or genuine dispatch is enabled, even by a successful filesystem-only observation. The first 82 tests and their earlier independent confirmation remain historical evidence; the current 90-test run covers the added support tool and awaits bounded follow-up review.
+
+This is unaffected Engineering work under ENG-004/ADR-010, not a new approval gate or evidence of native enforcement. SC-01, effective SC-02 controls, tool inventory and IR-PD-001 remain unresolved. The support tool now goes through the existing bounded Engineering Review before handback to Security with Engineering for supported-context verification; no completed runtime handover or full milestone claim follows.
