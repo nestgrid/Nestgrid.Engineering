@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 from eos.core.errors import EOSValidationError
-from eos.runtime import control_fixture as fixture
+from eos.runtime.adapters import codex_control_fixture as fixture
 
 
 class ControlFixtureTests(unittest.TestCase):

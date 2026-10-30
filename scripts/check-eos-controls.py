@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from eos.core.errors import EOSValidationError
-from eos.runtime.control_fixture import prepare_fixture, execute_fixture
+from eos.runtime.adapters.codex_control_fixture import prepare_fixture, execute_fixture
 
 
 def main(argv=None):
