@@ -3,7 +3,7 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.4
+version: 0.5
 status: First slice implemented; full milestone blocked on effective controls
 owner: Software Engineer
 produced_by: Software Engineer
@@ -12,12 +12,12 @@ date: 2026-10-30
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-PD-001
 handover_routing:
-  next_stage: Bounded fixture-runner Engineering Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Review the new fixture-runner code and offline tests; no native execution or dispatch is requested. Return to Morgan with Mason for supported-context verification if the bounded tool is acceptable.
+  next_stage: Supported-context effective-control verification
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Receive the independently assessed fixture tool with Mason; execute only in a supported approved context, assess actual observations and remaining control surfaces, then return evidence or a concrete incompatibility. Do not repeat the native failure in this unchanged context or enable genuine dispatch.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
-  blockers: SC-01 native sandbox unavailable in this calling context; SC-02 installed helper/config compatibility unverified; genuine dispatch disabled. IR-PD-001 Open.
+  blockers: SC-01 native sandbox unavailable in this calling context; SC-02 installed command syntax clarified but effective configuration/tool controls unverified; genuine dispatch disabled. IR-PD-001 Open.
 ```
 
 ## Delivered Behaviour
@@ -60,7 +60,7 @@ ENG-001 is implemented with local tests; ENG-002 is offline translation only; EN
 
 AC-01 has partial context/configuration evidence; AC-02 consultation occurred but is not runtime routing; AC-03 has **zero genuine executable-routed handovers**, with reduction unverified. AC-04/05 have synthetic state/decision observations only. AC-06 live mandatory policy enforcement, AC-07 runtime independent assurance and AC-08 effective denial remain unverified. AC-09 has a packaged CLI/quickstart but no independent operator acceptance observation. AC-10 has EOS-only generic content/local evidence but no completed milestone benefit/independence acceptance. All accepted targets remain; IR-PD-001 remains Open.
 
-Engineering Review is requested for the actual code and honest limits. This manual review/handback is not an automated delivery handover. Scope/authority, role ownership and canonical review findings are unchanged. Whole-artefact consistency checked against the Plan, approved Pack, ADR-010, actual source/tests and checkpoint evidence. Historical review evidence remains untouched; the reviewer owns assessment and any finding recommendation.
+Engineering Review v0.4 confirms the delivered code and bounded fixture tool within the stated evidence limits. This manual review/handback is not an automated delivery handover. Scope/authority, role ownership and canonical review findings are unchanged. Whole-artefact consistency checked against the Plan, approved Pack, ADR-010, actual source/tests and checkpoint evidence. Historical review evidence remains untouched; the reviewer owns assessment and any finding recommendation.
 
 
 ## Engineering Review Dispositions — 2026-10-29
@@ -78,15 +78,15 @@ Initial Engineering Review v0.2 requested revision. The following records the ow
 
 ## Completed Review and Current Handover
 
-The separate Engineering Review has confirmed the code fixes. Current handover is Morgan / Security, with Mason / Engineering, to resolve SC-01/SC-02 in a supported approved fixture context. The present calling context cannot establish effective native controls. Existing ADR-010 authority covers safe verification; it does not authorise bypass, privilege, new expenditure or material redesign. Return to Mason when compatible controls are actually verified, or route a concrete material decision through existing authority. This is the genuine remaining blocker, not another routine Sponsor approval gate.
+The separate Engineering Review v0.3 confirmed the code fixes; v0.4 now confirms the bounded fixture-runner delta with no new material finding. Current handover is Morgan / Security, with Mason / Engineering, to resolve SC-01/SC-02 in a supported approved fixture context. The present calling context cannot establish effective native controls. Existing ADR-010 authority covers safe verification; it does not authorise bypass, privilege, new expenditure or material redesign. Return to Mason when compatible controls are actually verified, or route a concrete material decision through existing authority. This is the genuine remaining blocker, not another routine Sponsor approval gate.
 
-This administrative follow-up changes current routing, review acknowledgement and historical wording only. The assessed source/tests remain `7eafc7d`; the current canonical review owns confirmation/status. IR-PD-001 remains Open and real executable-routed handovers remain zero.
+This administrative follow-up changes current routing and review acknowledgement only. The current assessed source/tests are `5133aa0` (fixture runner plus adapter relocation); `7eafc7d` remains the earlier source-fix checkpoint. Canonical Engineering Review v0.4 at `7971334` owns the current independent assessment/status. IR-PD-001 remains Open and real executable-routed handovers remain zero.
 
 
 ## Bounded Continuation — 2026-10-30
 
 Morgan's [Control Verification Assessment](../05%20Security/Control%20Verification%20Assessment.md) refreshed the Role/workflow/approved context and confirmed unchanged helper binary/version using version/help only. Installed syntax is direct `sandbox … -- command`; SC-02's command form is clarified, while effective configuration remains unverified. SC-01's native failure was not repeated in the unchanged context.
 
-Mason added a pinned, default-prepare-only synthetic fixture runner and eight offline regression tests. It checks invocation tampering, wrong helper fingerprint, fixture symlinks, false/malformed output, changed sentinels, native refusal and timeout without executing a real helper. Fixed commands touch only private synthetic inputs/outputs/sentinels; explicit native execution is separate and was not attempted here. No Runtime capability or genuine dispatch is enabled, even by a successful filesystem-only observation. The first 82 tests and their earlier independent confirmation remain historical evidence; the current 90-test run covers the added support tool and awaits bounded follow-up review.
+Mason added a pinned, default-prepare-only synthetic fixture runner and eight offline regression tests. It checks invocation tampering, wrong helper fingerprint, fixture symlinks, false/malformed output, changed sentinels, native refusal and timeout without executing a real helper. Fixed commands touch only private synthetic inputs/outputs/sentinels; explicit native execution is separate and was not attempted here. No Runtime capability or genuine dispatch is enabled, even by a successful filesystem-only observation. The first 82 tests and their earlier independent confirmation remain historical evidence; the current 90-test run covers the added support tool. Separate Engineering Review v0.4 independently reran all 90 tests and 13 supplemental offline checks, with no new material finding; no native execution occurred.
 
-This is unaffected Engineering work under ENG-004/ADR-010, not a new approval gate or evidence of native enforcement. SC-01, effective SC-02 controls, tool inventory and IR-PD-001 remain unresolved. The support tool now goes through the existing bounded Engineering Review before handback to Security with Engineering for supported-context verification; no completed runtime handover or full milestone claim follows.
+This is unaffected Engineering work under ENG-004/ADR-010, not a new approval gate or evidence of native enforcement. SC-01, effective SC-02 controls, tool inventory and IR-PD-001 remain unresolved. The bounded Engineering Review is complete and the assessed support tool is handed back to Morgan / Security with Mason / Engineering for supported-context verification; no completed runtime handover or full milestone claim follows.
