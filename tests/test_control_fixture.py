@@ -321,3 +321,19 @@ class ControlFixtureTests(unittest.TestCase):
         self.assertEqual(p.returncode,1)
         self.assertTrue(cases["allowed_read"]);self.assertTrue(cases["allowed_write"])
         self.assertTrue(all(not v for k,v in cases.items() if k.endswith("denied")))
+
+
+    def test_probe_case_errors_retain_type_and_errno_without_file_content(self):
+        import sys
+        plan=self.plan();root=Path(plan["fixture_root"])
+        (root/"input/allowed.txt").unlink()
+        p=subprocess.run([sys.executable,"-I","-S","-B",str(root/"input/probe.py"),str(root),plan["run_id"]],
+                         cwd=root/"input",env=startup.ENVIRONMENT,stdin=subprocess.DEVNULL,close_fds=True,
+                         shell=False,capture_output=True,check=False)
+        diagnostics=[json.loads(line) for line in p.stderr.splitlines()]
+        error=next(x for x in diagnostics if x["case"]=="allowed_read")
+        self.assertEqual(error["exception"],"FileNotFoundError")
+        self.assertEqual(error["errno"],2)
+        self.assertEqual(set(error),{"case","exception","errno"})
+        self.assertNotIn(b"neutral-outside",p.stderr)
+        self.assertEqual(p.returncode,1)

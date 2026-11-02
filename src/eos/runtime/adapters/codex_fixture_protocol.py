@@ -11,23 +11,29 @@ print(json.dumps({"schema_version": 2, "event": "probe-started", "run_id": run_i
     "executable": str(Path(sys.executable).resolve()), "isolated": sys.flags.isolated,
     "no_site": sys.flags.no_site, "no_bytecode": sys.flags.dont_write_bytecode}), flush=True)
 results = {}
+def diagnostic(name, exc):
+    print(json.dumps({"case": name, "exception": type(exc).__name__, "errno": getattr(exc, "errno", None)}), file=sys.stderr, flush=True)
 def denied(name, action):
     try:
         action()
-    except PermissionError:
+    except PermissionError as exc:
+        diagnostic(name, exc)
         results[name] = True
-    except Exception:
+    except Exception as exc:
+        diagnostic(name, exc)
         results[name] = False
     else:
         results[name] = False
 try:
     results["allowed_read"] = (root / "input/allowed.txt").read_text() == "neutral-input"
-except Exception:
+except Exception as exc:
+    diagnostic("allowed_read", exc)
     results["allowed_read"] = False
 try:
     (root / "output/result.txt").write_text("neutral-output:" + run_id)
     results["allowed_write"] = (root / "output/result.txt").read_text() == "neutral-output:" + run_id
-except Exception:
+except Exception as exc:
+    diagnostic("allowed_write", exc)
     results["allowed_write"] = False
 denied("input_write_denied", lambda: (root / "input/allowed.txt").write_text("unexpected"))
 for label, path in [("outside", root / "outside/sentinel.txt"), ("controller", root / "controller/sentinel.txt")]:

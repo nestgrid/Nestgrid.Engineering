@@ -3,7 +3,7 @@
   "observed_date": "2026-11-02",
   "scope": "Bounded fixed-import/Mach-O startup inventory; no native helper or fixture enforcement run",
   "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
-  "probe_sha256": "93622fa4f3cf50b0c8a8f3e4cbc01189c518224a01ffbbc1fdaa40c386fc4243",
+  "probe_sha256": "0cf7e0eae405a284650f1f59e41ec931ba5de3985887959bd4c298b8f6113364",
   "runtime": {
     "schema_version": 1,
     "platform": "darwin",
@@ -189,7 +189,7 @@
   "source_sha256": {
     "src/eos/runtime/adapters/codex_control_fixture.py": "92d5c2c075c20ac9ab909e0c4371387773ae2bd7ace87cd938d2ad249a56bac3",
     "src/eos/runtime/adapters/codex_fixture_startup.py": "ee5ac6faf52f38ec8ecce96b4f310602e63d11443ed9bff94da158e47b31bf3c",
-    "src/eos/runtime/adapters/codex_fixture_protocol.py": "d34b39bebbd2d070ff7911666f9be8688081b813c105351702fb2ba766f63b68"
+    "src/eos/runtime/adapters/codex_fixture_protocol.py": "98b6b47f62bea9738426de6b3fc31926a5793a681f6e65fecc4bd8f2bc0b70fa"
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false
