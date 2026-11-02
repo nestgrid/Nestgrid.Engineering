@@ -3,7 +3,7 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.6
+version: 0.7
 status: First slice implemented; full milestone blocked on effective controls
 owner: Software Engineer
 produced_by: Software Engineer
@@ -12,10 +12,10 @@ date: 2026-11-02
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-PD-001
 handover_routing:
-  next_stage: Bounded diagnostic-preservation Engineering Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently assess private diagnostic preservation and offline tests and the fixture-only candidate pin under Security feedback v0.4; return to Mason for acknowledgement/disposition, then Morgan for a controlled Terminal observation. No native rerun is requested in this context.
+  next_stage: Controlled Terminal observation — awaiting external evidence
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Receive the separately assessed diagnostic repair and fixed helper candidate; arrange one controlled direct Terminal run under existing fixture authority, inspect retained private diagnostics locally, and return actual evidence or a specific incompatibility to Engineering. Do not repeat native execution in this calling context or enable dispatch.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
   blockers: SC-01 native sandbox unavailable in this calling context; SC-02 installed command syntax clarified but effective configuration/tool controls unverified; genuine dispatch disabled. IR-PD-001 Open.
 ```
@@ -56,11 +56,11 @@ SC-01/SC-02 disposition: keep genuine dispatch disabled; preserve working provid
 
 ## Product Acceptance and Remaining Work
 
-ENG-001 is implemented with local tests; ENG-002 is offline translation only; ENG-003 has fixture-tested records/recovery/preparation, without automatic genuine continuation; ENG-004 remains blocked; ENG-005 has quickstart/report and is submitted for independent Engineering Review. No task is presented as a fully accepted runtime capability merely because its tests pass.
+ENG-001 is implemented with local tests; ENG-002 is offline translation only; ENG-003 has fixture-tested records/recovery/preparation, without automatic genuine continuation; ENG-004 remains blocked; ENG-005 has quickstart/report and bounded independent Engineering Review v0.5; full milestone assurance remains incomplete. No task is presented as a fully accepted runtime capability merely because its tests pass.
 
 AC-01 has partial context/configuration evidence; AC-02 consultation occurred but is not runtime routing; AC-03 has **zero genuine executable-routed handovers**, with reduction unverified. AC-04/05 have synthetic state/decision observations only. AC-06 live mandatory policy enforcement, AC-07 runtime independent assurance and AC-08 effective denial remain unverified. AC-09 has a packaged CLI/quickstart but no independent operator acceptance observation. AC-10 has EOS-only generic content/local evidence but no completed milestone benefit/independence acceptance. All accepted targets remain; IR-PD-001 remains Open.
 
-Engineering Review v0.4 confirms the earlier delivered code and bounded fixture tool within its recorded limits; the diagnostic-preservation delta is now submitted for a separate bounded follow-up. This manual review/handback is not an automated delivery handover. Scope/authority, role ownership and canonical review findings are unchanged. Whole-artefact consistency checked against the Plan, approved Pack, ADR-010, actual source/tests and checkpoint evidence. Historical review evidence remains untouched; the reviewer owns assessment and any finding recommendation.
+Engineering Review v0.5 confirms the bounded diagnostic-preservation delta and fixture-only candidate with no new material finding; earlier delivered-code confirmation and its evidence limits remain historical. This manual review/handback is not an automated delivery handover. Scope/authority, role ownership and canonical review findings are unchanged. Whole-artefact consistency checked against the Plan, approved Pack, ADR-010, actual source/tests and checkpoint evidence. Historical review evidence remains untouched; the reviewer owns assessment and any finding recommendation.
 
 
 ## Engineering Review Dispositions — 2026-10-29
@@ -100,7 +100,10 @@ Owner disposition: agree that hashing and discarding diagnostics prevents requir
 
 98 local tests pass, including eight new offline regressions for byte-exact retention, invalid encoding, partial timeout output, unavailable launch, directory/symlink refusal, evidence-creation failure, replay refusal and script JSON/privacy. Existing successful-filesystem coverage still requires complete-control verification and genuine dispatch false. Testing used fake helpers/injected process results only. No native helper/model invocation, installation, environment change, consumer operation or control bypass occurred. Earlier packaged CLI results remain historical; the support script runs from source, and no new distribution/native compatibility claim is made.
 
-Engineering Assurance remains **Assured with conditions** for the delivered slice and bounded support-tool delta. SC-01/SC-02, alternate surfaces and IR-PD-001 remain unresolved; zero genuine executable-routed handovers remain. Current route is Sentinel for the existing bounded Engineering Review, then Mason acknowledgement/disposition and Morgan for actual controlled evidence. No routine Sponsor gate is added. Whole-artefact consistency checked against Security feedback, current source/tests, guide, approved Pack/ADR-010 and historical review; accepted Product targets and canonical finding ownership are unchanged.
+Engineering Assurance remains **Assured with conditions** for the delivered slice and bounded support-tool delta. SC-01/SC-02, alternate surfaces and IR-PD-001 remain unresolved; zero genuine executable-routed handovers remain. Canonical Engineering Review v0.5 at `5b32000` independently confirms 98 tests plus eight supplemental offline checks at each source checkpoint with no new material finding. Mason acknowledges that conditional recommendation; current handover is Morgan for one actual controlled Terminal observation. No routine Sponsor gate is added. Whole-artefact consistency checked against Security feedback, current source/tests, guide, approved Pack/ADR-010 and historical review; accepted Product targets and canonical finding ownership are unchanged.
 
 
-Morgan's changed-helper consultation in Security feedback v0.4 records successful version/help-only compatibility for bundled CLI `0.166.0-alpha.5.1`. Mason selects fingerprint `58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea` for the fixed support fixture, replacing the now-refused earlier binary fingerprint. This is a bounded test-candidate selection, not a permission relaxation, installation or effective-enforcement claim. The unchanged probe/command/grant remain subject to actual native configuration and control verification. The new version cannot diagnose the earlier binary's lost error; historical hashes/evidence are preserved. The pin delta is included in the same pending bounded Engineering Review.
+Morgan's changed-helper consultation in Security feedback v0.4 records successful version/help-only compatibility for bundled CLI `0.166.0-alpha.5.1`. Mason selects fingerprint `58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea` for the fixed support fixture, replacing the now-refused earlier binary fingerprint. This is a bounded test-candidate selection, not a permission relaxation, installation or effective-enforcement claim. The unchanged probe/command/grant remain subject to actual native configuration and control verification. The new version cannot diagnose the earlier binary's lost error; historical hashes/evidence are preserved. The pin delta is included in the completed bounded Engineering Review v0.5.
+
+
+Default preparation against the selected installed binary returned `prepared-only`, complete-control verification false and genuine dispatch false without launching a helper. Current assessed source remains `7270269`; this owner acknowledgement/routing change modifies no source/tests. Security retains the unresolved control assessment; the original failure cause remains unknown. This handback and review do not count as genuine runtime handovers.
