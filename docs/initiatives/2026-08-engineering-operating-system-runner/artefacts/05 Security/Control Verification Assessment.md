@@ -3,7 +3,7 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
-version: 0.3
+version: 0.4
 status: Terminal failure inconclusive; diagnostic preservation remediation required
 owner: Security Engineer
 produced_by: Security Engineer
@@ -15,7 +15,7 @@ handover_routing:
   next_stage: Bounded diagnostic-preservation remediation
   next_role: Software Engineer
   next_profile: Mason
-  next_action: Preserve helper stdout/stderr in private local evidence with fingerprints on failures/timeouts as well as success; offline-test privacy, integrity and fail-closed behaviour, submit the bounded delta for separate Engineering Review, then return to Morgan. No native rerun, installation or environment change is requested here.
+  next_action: Preserve helper stdout/stderr in private local evidence with fingerprints on failures/timeouts as well as success; update the fixture-only helper pin to the observed version/help candidate below; offline-test privacy, integrity and fail-closed behaviour, submit the bounded delta for separate Engineering Review, then return to Morgan. No native rerun, installation or environment change is requested here.
   approval_required: Existing ADR-010 covers fixture preparation/testing; no new routine gate. Broader permissions, privilege, new expenditure or material redesign require existing authority.
   blockers: SC-01 unchanged native-context blocker; SC-02 command form clarified but effective configuration/tool controls unverified. IR-PD-001 Open.
 ```
@@ -59,3 +59,10 @@ The failure did not match the runner's literal `sandbox_apply: Operation not per
 Handover to **Mason / Software Engineer** under ADR-010 for bounded diagnostic preservation, followed by a separate canonical Engineering Review and return to Morgan. Retain exact stdout/stderr bytes in private local files excluded from repository evidence/printed JSON; store paths, byte lengths and digests in the sanitised observation. Preserve output for non-zero exit, malformed/invalid-encoding output and timeout/unavailable launch, prevent overwrite/symlink redirection and refuse execution if private evidence cannot be prepared. Default preparation must still launch nothing. Do not alter fixed probe, grant, provider pin or production dispatch. Use offline fakes to verify these cases; do not repeat native execution in this calling context.
 
 SC-01 remains unresolved, SC-02 effective composition remains unverified, alternate surfaces remain unverified, and IR-PD-001 remains Open. Once the corrected tool is independently assessed, Morgan may request one controlled Terminal observation under existing fixture authority. No new approval gate or change to accepted scope/requirements is introduced. The directly affected owner Report will be reconciled by Mason during remediation; canonical review history remains reviewer-owned. Whole-artefact consistency checked, with the earlier handback explicitly historical.
+
+
+### Changed Helper Compatibility Consultation — 2026-11-02
+
+While Mason owns remediation, Morgan inspected the changed bundled helper through version/help only. [Preflight evidence](Evidence/Helper%20Preflight%202026-11-02.json) records `0.166.0-alpha.5.1`, binary SHA-256 **`58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea`**, and successful `--version`, `sandbox --help`, and `--strict-config sandbox --help`. The direct-command form, named permission profile, managed requirements, configuration overrides and working-directory options remain advertised. Additional sandbox-state flags are not used. No native command, model, control probe, installation, user-config inspection or environment change ran.
+
+The old pin correctly refuses this different binary. Recommend Mason select the newly observed fingerprint **only for the bounded diagnostic fixture**, retaining its fixed command/grant, separate review and explicit Terminal execution requirement. This is syntax compatibility evidence for a test candidate, not effective-policy schema/composition, complete controls, authenticity beyond the local bundled binary observation, or a Runtime verified capability. The candidate can still fail closed during actual configuration/enforcement. Original old-binary evidence and the unknown Terminal failure cause remain unchanged; no attempt is made to recover the cause by testing a different version. Consultation does not transfer Mason's ownership or complete the review/handover.
