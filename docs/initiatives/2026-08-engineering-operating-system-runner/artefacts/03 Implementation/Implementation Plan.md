@@ -3,8 +3,8 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.7
-status: Configuration correction implemented; focused review and native verification pending
+version: 0.8
+status: Configuration correction independently confirmed; scoped Security/native verification pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
@@ -19,7 +19,7 @@ handover_routing:
   blockers: No provider-free blocker; runtime control compatibility unverified. IR-PD-001 remains Open.
 ```
 
-## Readiness Assessment — Before Implementation
+## Original Readiness Assessment — 2026-10-29 (Historical)
 
 **Ready with conditions.** Read approved Product v0.3, Pack v0.2, TDR-003, ADR-010, canonical Architecture Review v0.2 and Product review v0.7. IR-LA-001/002 are resolved at design level; IR-PD-001 is Open with credible prospective coverage only. Installed Python 3.14.5 and SQLite 3.50.4 are available; the 3.12 floor needs a separate compatibility run where available. No existing source or state migration is required.
 
@@ -86,4 +86,4 @@ Before any worker, validate the exact pinned exec path with empty stdin and no p
 
 Morgan consultation permits only this bounded no-prompt configuration validation ahead of worker dispatch; it is not native enforcement or acceptance evidence. Complete tests, separate Independent Review and Morgan's scoped security readiness verdict before another direct-Terminal observation. IR-LE-004 remains Open until reviewer disposition; no self-approval or automatic genuine dispatch. Source-level containment stays until the corrected pre-launch contract replaces it through the existing workflow.
 
-Current correction status: shared inline override implementation and actual empty-input configuration checks are complete; Report v0.18 governs the focused Independent Review handover. The unconditional hold is replaced in the candidate by mandatory verified pre-launch prerequisites and loopback-only endpoint guards; workflow eligibility still requires separate review/Security assurance before another native request. This is within existing Pack/ADR-010, not a technology/authority change or a new gate.
+Current correction status: Review v0.11 (`6d39370`) independently confirms frozen source `a8f0aee`, resolves IR-LE-004 within configuration-binding scope and recommends proceeding with conditions. Mason acknowledges it; Report v0.19 governs Morgan's scoped Security readiness/native verification handover. The unconditional hold is replaced in the candidate by mandatory verified pre-launch prerequisites and loopback-only endpoint guards; the separate review condition is complete, while Morgan's scoped Security assurance is required before another native request. This is within existing Pack/ADR-010, not a technology/authority change or a new gate.

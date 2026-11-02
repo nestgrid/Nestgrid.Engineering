@@ -3,8 +3,8 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.18
-status: Configuration correction implemented; independent review and native observation pending
+version: 0.19
+status: Configuration binding independently confirmed; scoped Security/native verification pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-02
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-LE-004, IR-PD-001
 handover_routing:
-  next_stage: Focused Engineering Review of corrected configuration binding
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently assess the complete inline configuration correction, actual no-prompt CLI checks, endpoint guards, offline adapter reconciliation and regressions against IR-LE-004. Source correction does not close the finding or authorise genuine dispatch. If eligible, return to Mason and Morgan for scoped supported-context verification; no old-plan replay.
+  next_stage: Scoped Security readiness and supported-context native verification
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Morgan receives frozen source a8f0aee and canonical Review v0.11 for scoped Security readiness. If ready within ADR-010, obtain at most one fresh supported-context synthetic native observation, verify exact configuration/inventory/probe/operator evidence and return a bounded verdict to Mason. Preserve prior failures; no old-plan replay or genuine dispatch.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
-  blockers: IR-LE-004 High/Open pending reviewer disposition. Corrected configuration checks pass without a model turn; actual tool inventory/native enforcement and real provider identity remain unverified. No new Terminal request before separate review and Security assurance; IR-PD-001 Open.
+  blockers: IR-LE-004 resolved by Review v0.11 within configuration-binding scope only. Actual prompted local-peer route, tool inventory/native controls and real identity/production composition remain unverified. Security readiness precedes a new Terminal request; IR-PD-001 Open.
 ```
 
 ## Delivered Behaviour
@@ -190,7 +190,7 @@ No new Terminal observation is requested. Existing ADR-010 authorises bounded co
 
 ## Current IR-LE-004 Configuration Correction — 2026-11-02
 
-**Owner disposition: accept; source correction implemented, independent confirmation and native observation pending. IR-LE-004 remains High/Open in canonical Review v0.10.** The earlier unconditional hold contained the defect; this candidate replaces it with required configuration validation, not a self-approved capability. No new direct-Terminal observation is requested before separate Review and Morgan's Security readiness verdict. The provider-free slice, accepted targets, Product/Architecture authority, genuine dispatch false and zero genuine routed handovers remain unchanged.
+**Owner disposition: accepted and remediated; canonical Review v0.11 (`6d39370`) independently resolves IR-LE-004 within configuration-binding scope at frozen source `a8f0aee`. Mason acknowledges its conditional recommendation.** The earlier unconditional hold contained the defect; corrected mandatory configuration validation replaces that hold. No actual native-control or genuine dispatch capability is inferred. Morgan's scoped Security readiness verdict is required before a new direct-Terminal observation. The provider-free slice, accepted targets, Product/Architecture authority, genuine dispatch false and zero genuine routed handovers remain unchanged.
 
 Root cause is established by version-matched vendor loader/exec source and consistent installed behaviour: `ignore_user_config` is passed to both base and selected config-profile layers; both become empty. App-server explicitly refuses config-profile selection. Thus a separately read base file, even byte-identical to the named profile, did not establish actual exec configuration. The correction retains clean/strict flags and the named granular **permission** profile, while removing the ignored config-profile selector. A shared non-secret TOML-to-argv serializer places every trusted provider, filesystem, network, feature and environment setting in explicit `-c` arguments. The dormant offline adapter's same unsafe proposal is reconciled: its trusted generated policy is parsed into overrides, explicit provider/eos-worker bindings are required, secret-bearing auth/header settings refuse argv serialisation, and `invoke` still unconditionally refuses genuine dispatch. Its prior protocol-version pin and unverified capability statuses are not upgraded by fixture evidence.
 
@@ -200,4 +200,6 @@ Pre-launch safeguards: require the exact custom-provider ID and nonce-bound nume
 
 139 local tests pass. New regressions cover literal/Unicode/quoted configuration round-trip without a shell, credential-bearing argv refusal, complete explicit binding in the offline adapter, endpoint/guard-route rejection, source origins, telemetry/notification/auth-store widening refusal, exact pre-turn failure stages, interrupted/started/unexpected responses, helper changes and attempt replay. Earlier synthetic process/HTTP tests remain clearly mocked; failed prerequisites cannot reach the full execution call, including through the script entry point. Read-only preparation and actual no-prompt checks ran against the pinned local candidate; no listener, native worker, model turn, real provider/account query, consumer, privilege or environment installation was attempted. The original failed public-provider evidence is preserved in Security and remains the regression baseline.
 
-Engineering Assurance: **Assured with conditions for this source correction; native control verification and full milestone incomplete.** Current handover is Sentinel for the existing focused review, then Mason acknowledgement and Morgan's scoped supported-context verdict if recommended. No finding closure, execution approval or Sponsor decision is authored here. If supported controls fail, return precise evidence and the smallest appropriate recommendation to the owning Role; no broadened permission or blind retry. Whole-artefact consistency checked against Plan, guide, source/tests, actual configuration-only evidence, Security v0.13, canonical Review v0.10 and the historical hold; directly affected offline argument construction is reconciled. The historical source hold remains visible as provenance, not the current candidate's implementation.
+Engineering Assurance: **Assured with conditions for this source correction; native control verification and full milestone incomplete.** Canonical Review v0.11 independently passes 139 tests, verifies all 30 retained records and exact source/runtime bindings, and confirms the correction with no new finding. Current handover is Morgan for scoped Security readiness, then at most one fresh supported-context synthetic observation if ready under ADR-010. Finding confirmation belongs to Sentinel; this owner receipt supplies no Sponsor approval, native-control pass or genuine launch authority. If supported controls fail, return precise evidence and the smallest appropriate recommendation to the owning Role; no broadened permission or blind retry. Whole-artefact consistency checked against Plan, guide, source/tests, actual configuration-only evidence, Security v0.13, canonical Review v0.10 and the historical hold; directly affected offline argument construction is reconciled. The historical source hold remains visible as provenance, not the current candidate's implementation.
+
+Mason's post-review acknowledgement changes only current disposition/routing. Source/tests remain frozen at `a8f0aee`; no further test run or native observation is claimed by this documentation update. Directly affected Plan/guide are reconciled with Review v0.11 and the preserved failed-run history.
