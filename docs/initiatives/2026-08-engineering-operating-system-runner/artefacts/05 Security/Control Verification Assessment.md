@@ -3,8 +3,8 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
-version: 0.8
-status: Python loader denied runtime dependency; bounded fixture correction required
+version: 0.9
+status: Reviewed bounded startup checkpoint received; scoped native verdict pending
 owner: Security Engineer
 produced_by: Security Engineer
 consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-02
 related_decisions: ADR-010, TDR-003
 related_work_items: SC-01, SC-02, IR-PD-001
 handover_routing:
-  next_stage: Bounded fixture runtime-dependency correction
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Assess and enumerate the minimal Python runtime read dependencies, correct the omitted shared-library grant without broadening other access, validate proportionately and submit the bounded delta for separate Engineering Review before handback to Morgan. Diagnose/check dependencies before any further Terminal request; preserve blocked genuine dispatch.
+  next_stage: Scoped native startup and filesystem verification — awaiting evidence
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Obtain one scoped native observation of checkpoint 1318a64 following focused Review v0.7; verify start/completion, run/runtime identity, all allowed/denied cases, exit/output/sentinels and private diagnostics, then return a scoped verdict and limits to Mason. No native retry in this calling context or automatic genuine dispatch.
   approval_required: Existing ADR-010 covers fixture preparation/testing; no new routine gate. Broader permissions, privilege, new expenditure or material redesign require existing authority.
-  blockers: Python shared runtime denied at direct Terminal dyld startup; probe/control cases unexecuted. Original SC-01 calling-context limit and complete SC-02/tool controls remain unresolved; IR-PD-001 Open; genuine dispatch disabled.
+  blockers: SC-01 startup/case result for reviewed checkpoint pending native evidence, including OS :minimal compatibility. Full SC-02 configuration and remaining controls unverified; IR-PD-001 Open; genuine dispatch disabled.
 ```
 
 ## Original Preflight and Disposition — 2026-10-30
@@ -115,7 +115,9 @@ The next evidence is one controlled direct Terminal run of the **current** sourc
 SC-01 remains unresolved; SC-02 source correction has separate confirmation, while effective composition/native compatibility remain unverified. Complete tool/network/identity/controller controls and IR-PD-001 remain unverified/Open. Whole-artefact consistency checked against Report v0.9, Review v0.6, guide and unchanged approved Product/Pack/ADR-010. Earlier diagnosis/handover is explicitly historical with its source anchor preserved. The current route remains Morgan awaiting external evidence; no new gate, canonical finding closure, risk acceptance or genuine handover credit is inferred.
 
 
-## Current Python Loader Diagnosis and Engineering Handover — 2026-11-02
+<a id="current-python-loader-diagnosis-and-engineering-handover--2026-11-02"></a>
+
+## Python Loader Diagnosis and Engineering Handover — 2026-11-02 (Historical v0.8)
 
 Morgan privately inspected retained fixture `eos-control-fixture-ap0cgutm`. The [exact synthetic plan](Evidence/Terminal%20Python%20Loader%20Denial%20Plan.json) and [sanitised observation](Evidence/Terminal%20Python%20Loader%20Denial%20Observation.json) are archived; raw diagnostics remain private. Canonical sorted-plan SHA-256 matches `4bd54fd2b514ffda538923951145babfb9766e08500285926e0a3793439dd9b1`; all stream lengths/digests and sentinel hashes match. The recorded helper fingerprint is unchanged, `--strict-config` is absent, stdout/launch-error files are empty, stderr is 312 bytes, helper exit is 134 and no probe JSON or assigned output exists.
 
@@ -126,3 +128,16 @@ Sanitised diagnostic: macOS **dyld** reports `Library not loaded` for the instal
 Handover to **Mason / Software Engineer** under existing ADR-010 for a bounded fixture correction: inspect the runtime dependency chain and enumerate the smallest essential runtime **read-only** files/paths, including the evidenced shared library, before requesting more manual evidence. Derive/validate runtime paths against the selected interpreter; do not grant broad `/Library`, the entire filesystem or unrestricted framework writes, remove protected-path/network denials, alter host permissions, install a different runtime, or weaken the pin. This is an implementation of the already approved enumerated-essential-runtime-reads requirement, not a new general access grant. Keep safe fixed fixtures, exact-byte private diagnostics and disabled genuine dispatch. Add proportionate regression/dependency evidence, use the existing separate Engineering Review, then return to Morgan. No further Terminal run is requested by this diagnosis.
 
 The original SC-01 nested-calling-context limitation is not disproved by this external Terminal result; this new context has progressed beyond that observed startup failure. Complete SC-02/effective-control assessment remains unresolved because no probe cases have run. No finding closure, risk acceptance, milestone pass or genuine handover credit follows. Whole-artefact consistency checked against retained evidence, source, Report v0.9, Review v0.6 and approved Pack; the prior Terminal request is explicitly historical. Mason owns the directly affected Report/guide reconciliation when receiving this handover; canonical review ownership is unchanged.
+
+
+## Current Scoped Checkpoint Receipt and Verdict Boundary — 2026-11-02
+
+Morgan receives Engineering Report v0.11, frozen checkpoint `1318a64`, [startup inventory evidence](../03%20Implementation/Evidence/Python%20Startup%20Assessment.json) and canonical Engineering Review v0.7 (`1b51cb4`). The reviewer independently passed 114 tests, 12 initial supplemental checks and three final diagnostic scenarios, reproduced the 68-file/five-image inventory and confirmed source/probe seals with no new material finding. Source/default preparation is **ready with conditions for one scoped native observation**; this is not a native enforcement verdict or complete Security assessment.
+
+The startup correction now assesses fixed imports and the recursive non-system image chain before launch, rather than granting successive missing paths. Individual images are read-only, prior write/protected-resource/network restrictions remain, and site-packages are explicitly denied. OS CoreFoundation/libSystem shared-cache support through the existing `:minimal` facility remains an explicit compatibility assumption; neither its complete OS dependency closure nor effective native readability has been proven. Unresolved/external dependencies, unexpected imports or changed fingerprints refuse the checkpoint instead of widening access or installing a replacement. Inspection failures/partial output remain private with the helper diagnostics.
+
+One direct Terminal run of the current [fixture command](../../../../guides/Local%20EOS%20CLI.md#safe-control-fixture-preparation) is now the next authorised evidence. Preserve its new private plan, observation, startup-inspection command/output records and helper diagnostic bytes; share only printed JSON initially. For a scoped filesystem pass Morgan must verify: run-ID-bound start and completion; actual interpreter/isolation flags and runtime hashes; all seven permitted/prohibited cases true; zero exit; matching assigned output; unchanged sentinels; and diagnostic consistency. Startup alone, exit zero alone or a fabricated/malformed/incomplete result cannot pass. Case-level exception type/errno allows unexpected I/O to be distinguished from expected PermissionError without recording file contents. Any unknown result stays blocked for local diagnosis before another request.
+
+After actual evidence, Morgan returns a scoped pass/fail/unverified verdict and limits to Mason, tied to ENG-004 and the remaining authorised EOS execution/continuation requirements. A filesystem pass cannot establish full effective configuration, network, alternate tools/hooks, identity, actual controller/operator isolation or genuine runtime handovers; it cannot enable dispatch or close IR-PD-001. If the selected facilities demonstrably cannot enforce the boundary, stop dependent work and return the precise incompatibility and smallest viable Architecture recommendation to Gideon/Sponsor. Do not relax permissions, introduce isolation machinery or expand this milestone to obtain a pass.
+
+Actual native verdict remains **pending**. No native helper or genuine worker has run in this calling context; no new approval gate or risk acceptance is introduced. Whole-artefact consistency checked against Report v0.11, Review v0.7, guide, retained failure evidence and unchanged approved Product/Pack/ADR-010. The prior loader handover is historical with its source anchor preserved. Current routing remains Morgan awaiting the single scoped observation; all genuine-dispatch paths remain disabled.
