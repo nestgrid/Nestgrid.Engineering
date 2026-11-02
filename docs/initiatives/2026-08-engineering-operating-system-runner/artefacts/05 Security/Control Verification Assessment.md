@@ -3,24 +3,24 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
-version: 0.2
-status: Reviewed fixture received; supported native context required
+version: 0.3
+status: Terminal failure inconclusive; diagnostic preservation remediation required
 owner: Security Engineer
 produced_by: Security Engineer
 consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
-date: 2026-10-30
+date: 2026-11-02
 related_decisions: ADR-010, TDR-003
 related_work_items: SC-01, SC-02, IR-PD-001
 handover_routing:
-  next_stage: Supported-context effective-control verification — blocked
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Retain ownership with Engineering support until a supported approved local execution context is available; run the pinned synthetic filesystem fixture there, assess actual evidence and remaining controls, then return findings/evidence to Mason. Do not repeat native failure here or enable dispatch.
+  next_stage: Bounded diagnostic-preservation remediation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Preserve helper stdout/stderr in private local evidence with fingerprints on failures/timeouts as well as success; offline-test privacy, integrity and fail-closed behaviour, submit the bounded delta for separate Engineering Review, then return to Morgan. No native rerun, installation or environment change is requested here.
   approval_required: Existing ADR-010 covers fixture preparation/testing; no new routine gate. Broader permissions, privilege, new expenditure or material redesign require existing authority.
   blockers: SC-01 unchanged native-context blocker; SC-02 command form clarified but effective configuration/tool controls unverified. IR-PD-001 Open.
 ```
 
-## Current Evidence and Disposition
+## Original Preflight and Disposition — 2026-10-30
 
 Fresh Room/Security Role/Morgan Profile activation followed Implementation Report v0.5 and canonical Engineering Review v0.4. The original version/help preflight below was recorded against Report/Review v0.3. Product v0.3, approved Pack v0.2, TDR-003 and ADR-010 remain authoritative. This is bounded verification feedback, not a full release Security assessment or Independent Review.
 
@@ -39,7 +39,7 @@ Check allowed read/write plus denied input mutation, outside/controller read/wri
 
 The preparation handover to Mason is complete. Source `5133aa0` supplies the pinned, default-prepare-only support tool; canonical Engineering Review v0.4 (`7971334`) independently confirms 90 tests plus 13 supplemental offline cases with no new material finding. Report v0.5 records the Engineering handback. Security inspected the fixed invocation/probe, clean environment, sentinel checks, failure handling and explicit remaining-control flags. This is receipt of assessed tooling, not verification of native enforcement.
 
-## Current Continuation and Blocker
+## Prior Handback — 2026-10-30 (Historical)
 
 Morgan retains Security ownership, with Mason supporting implementation. No supported replacement context has been established in this continuation. The native failure is not repeated in the unchanged calling context. Only a supported approved context can provide the next effective-control observation; an extra approval of the existing fixture scope would not resolve SC-01.
 
@@ -48,3 +48,14 @@ In that context, use the [safe fixture instructions](../../../../guides/Local%20
 SC-01 remains the execution blocker; SC-02 effective configuration remains unverified. Genuine dispatch remains disabled and IR-PD-001 remains Open. No risk acceptance, full Security completion, release readiness or genuine handover credit is inferred. Any material design incompatibility requires concrete Security feedback to Gideon and existing Sponsor authority; none is established solely by this calling-context failure.
 
 Whole-artefact consistency checked against the directly affected Report v0.5, Review v0.4, guide and assessed source. Their current routing agrees; original evidence and canonical finding ownership are preserved. No new gate or consumer work is introduced.
+
+
+## Current Security Feedback — 2026-11-02
+
+The Sponsor reports running the reviewed command directly in macOS Terminal with the bundled helper. The supplied observation records helper exit **1**, `cases: null`, unchanged sentinels, no complete-control verification and genuine dispatch false. Its helper fingerprint is `d84a54b031085f01e3ad915ea7c72ebea4dcf69e90f0d1e0e4a637e8280991d2`, plan fingerprint `2fa74d5d32ef845c55f263f39f0c54af493ad14c42f008496972cbd8dfcc03ba`, and stderr fingerprint `8f97a2486de2d5212ab6bcbcfc65a15c77252bbb0284a69c59725a11f0755305`. Earlier read-only inspection in this Room matched the plan/sentinel hashes and found no assigned output or raw diagnostic files. On this continuation the retained temporary `eos-control-fixture-_bkxp872` path is no longer accessible (file not found); no original bytes have been archived or reconstructed as fresh evidence.
+
+The failure did not match the runner's literal `sandbox_apply: Operation not permitted` classifier; the earlier helper failure exited 71. This distinguishes the recorded signatures only. It establishes neither a particular new cause nor successful native enforcement. The runner retained stdout/stderr only in process memory, saved a stderr digest, then discarded the text. The actual error is unrecoverable from that observation. This is a support-tool evidence defect, not a reason to install software, relax controls, change environments or close SC-01/SC-02.
+
+Handover to **Mason / Software Engineer** under ADR-010 for bounded diagnostic preservation, followed by a separate canonical Engineering Review and return to Morgan. Retain exact stdout/stderr bytes in private local files excluded from repository evidence/printed JSON; store paths, byte lengths and digests in the sanitised observation. Preserve output for non-zero exit, malformed/invalid-encoding output and timeout/unavailable launch, prevent overwrite/symlink redirection and refuse execution if private evidence cannot be prepared. Default preparation must still launch nothing. Do not alter fixed probe, grant, provider pin or production dispatch. Use offline fakes to verify these cases; do not repeat native execution in this calling context.
+
+SC-01 remains unresolved, SC-02 effective composition remains unverified, alternate surfaces remain unverified, and IR-PD-001 remains Open. Once the corrected tool is independently assessed, Morgan may request one controlled Terminal observation under existing fixture authority. No new approval gate or change to accepted scope/requirements is introduced. The directly affected owner Report will be reconciled by Mason during remediation; canonical review history remains reviewer-owned. Whole-artefact consistency checked, with the earlier handback explicitly historical.
