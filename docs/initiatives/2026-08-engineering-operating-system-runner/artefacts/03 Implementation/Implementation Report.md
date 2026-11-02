@@ -3,7 +3,7 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.11
+version: 0.12
 status: First slice implemented; full milestone blocked on effective controls
 owner: Software Engineer
 produced_by: Software Engineer
@@ -12,12 +12,12 @@ date: 2026-11-02
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-PD-001
 handover_routing:
-  next_stage: Scoped native startup and filesystem verification — awaiting evidence
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Receive frozen checkpoint 1318a64 and focused Review v0.7; obtain one scoped native observation with confirmed probe execution and all intended cases, inspect private diagnostics and return actual evidence/limits to Mason for EOS execution and continuation. No native retry in this calling context, automatic dispatch or full-control claim.
+  next_stage: Focused actual-native-evidence review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Independently assess Morgan scoped Terminal pass and archived/retained evidence under the existing actual-evidence trigger; preserve its precise limits and return to Mason for remaining ENG-004 compatibility work. No new native run, automatic dispatch or full-control closure.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
-  blockers: SC-01 bounded startup checkpoint pending native verification; Python loader denial diagnosed and startup checkpoint separately reviewed at source level. Effective SC-02 configuration/tool controls unverified; genuine dispatch disabled. IR-PD-001 Open.
+  blockers: SC-01 bounded startup/filesystem checkpoint passed in direct Terminal context; original nested caller limitation remains. Effective SC-02 configuration/tool controls unverified; genuine dispatch disabled. IR-PD-001 Open.
 ```
 
 ## Delivered Behaviour
@@ -56,11 +56,11 @@ SC-01/SC-02 disposition: keep genuine dispatch disabled; preserve working provid
 
 ## Product Acceptance and Remaining Work
 
-ENG-001 is implemented with local tests; ENG-002 is offline translation only; ENG-003 has fixture-tested records/recovery/preparation, without automatic genuine continuation; ENG-004 remains blocked; ENG-005 has quickstart/report and focused Independent Review v0.7 of the bounded startup checkpoint; actual native evidence remains pending. Full milestone assurance remains incomplete. No task is presented as a fully accepted runtime capability merely because its tests pass.
+ENG-001 is implemented with local tests; ENG-002 is offline translation only; ENG-003 has fixture-tested records/recovery/preparation, without automatic genuine continuation; ENG-004 remains blocked; ENG-005 has quickstart/report and focused Independent Review v0.7 of the bounded startup checkpoint; actual native evidence is now scoped and submitted for the existing review follow-up. Full milestone assurance remains incomplete. No task is presented as a fully accepted runtime capability merely because its tests pass.
 
 AC-01 has partial context/configuration evidence; AC-02 consultation occurred but is not runtime routing; AC-03 has **zero genuine executable-routed handovers**, with reduction unverified. AC-04/05 have synthetic state/decision observations only. AC-06 live mandatory policy enforcement, AC-07 runtime independent assurance and AC-08 effective denial remain unverified. AC-09 has a packaged CLI/quickstart but no independent operator acceptance observation. AC-10 has EOS-only generic content/local evidence but no completed milestone benefit/independence acceptance. All accepted targets remain; IR-PD-001 remains Open.
 
-Engineering Review v0.5 confirmed the earlier diagnostic-preservation delta and fixture-only candidate. The subsequent actual Terminal rejection exposes an invocation defect; that earlier correction is separately confirmed at source level in Engineering Review v0.6. Subsequent Terminal evidence exposes a Python loader dependency omission; the bounded startup correction is separately assessed in focused Engineering Review v0.7, with native evidence pending. Earlier source confirmation is not native-control compatibility. This manual review/handback is not an automated delivery handover. Scope/authority, role ownership and canonical review findings are unchanged. Whole-artefact consistency checked against the Plan, approved Pack, ADR-010, actual source/tests and checkpoint evidence. Historical review evidence remains untouched; the reviewer owns assessment and any finding recommendation.
+Engineering Review v0.5 confirmed the earlier diagnostic-preservation delta and fixture-only candidate. The subsequent actual Terminal rejection exposes an invocation defect; that earlier correction is separately confirmed at source level in Engineering Review v0.6. Subsequent Terminal evidence exposes a Python loader dependency omission; the bounded startup correction is separately assessed in focused Engineering Review v0.7, with scoped native evidence now assessed by Security and submitted for follow-up. Earlier source confirmation is not native-control compatibility. This manual review/handback is not an automated delivery handover. Scope/authority, role ownership and canonical review findings are unchanged. Whole-artefact consistency checked against the Plan, approved Pack, ADR-010, actual source/tests and checkpoint evidence. Historical review evidence remains untouched; the reviewer owns assessment and any finding recommendation.
 
 
 ## Engineering Review Dispositions — 2026-10-29
@@ -125,7 +125,7 @@ Engineering Assurance remains **Assured with conditions** for the delivered slic
 Default preparation with the corrected command succeeded without launching the helper. Assessed source/tests remain `448dea5`; this acknowledgement modifies only owner routing/review status. Actual profile composition and native execution remain unverified. Preserve the earlier retained rejection and private diagnostics; any new observation must have its own plan/fingerprints and must not overwrite old evidence.
 
 
-## Bounded Startup Compatibility Checkpoint — Current Handover, 2026-11-02
+## Bounded Startup Compatibility Checkpoint — Source Handback, 2026-11-02 (Historical v0.11)
 
 The Sponsor directs completion of SC-01 as one bounded compatibility checkpoint, not successive missing-path patches. Morgan's Security feedback v0.8 records the actual 312-byte dyld failure: the interpreter binary was readable but its separate shared framework runtime was denied. This is a startup dependency omission, not evidence that the selected facilities cannot enforce the approved boundary. Owner disposition: assess the full fixed startup before another Terminal request, retaining all protected-resource restrictions and genuine-dispatch conditions.
 
@@ -140,3 +140,12 @@ Probe protocol now emits flushed, run-ID-bound start and completion records, inc
 Engineering Assurance remains **Assured with conditions** for the bounded checkpoint source. Canonical Engineering Review v0.7 (`1b51cb4`) independently confirms 114 tests, 12 initial supplemental checks and three final diagnostic scenarios with no new material finding. Mason acknowledges its conditional recommendation and hands frozen source `1318a64` to Morgan for one scoped native observation and actual verdict. No source/test remediation was needed after review. A native pass requires both confirmed probe execution and all intended operations; it cannot close full controls or enable dispatch. On success Morgan returns scoped evidence to Mason to continue ENG-004's remaining effective-control obligations and then authorised EOS execution/continuation. If supported facilities cannot enforce the boundary, stop dependent work and route the exact incompatibility plus the smallest viable Architecture recommendation to Gideon/Sponsor; do not widen access or the milestone. IR-PD-001 remains Open, genuine handovers zero. Whole-artefact consistency checked against current source/evidence, guide, Security v0.8 and unchanged approved Product/Pack/ADR-010. No new documentation programme, gate or requirement change.
 
 This owner acknowledgement changes current review/routing status only. Startup assessment source/probe seals remain bound to `1318a64`; all earlier native failures remain preserved. Actual evidence, rather than the next manual handback itself, must determine the remaining execution/continuation work.
+
+
+## Current Scoped Native Evidence Receipt — 2026-11-02
+
+Mason receives Morgan's [Security assessment v0.10](../05%20Security/Control%20Verification%20Assessment.md#current-scoped-native-verdict-and-engineering-handover--2026-11-02) and archived exact plan/sanitised observation. **SC-01 passes the bounded direct-Terminal startup/filesystem checkpoint.** Security verified run-bound start/completion, interpreter flags/runtime/helper/probe fingerprints, all seven allowed/denied cases, exit 0, matching assigned output and unchanged sentinels. Exactly five private diagnostic records show PermissionError/EPERM for the denied cases. No additional native run or source correction is required for this observation. The original nested-caller restriction remains and does not invalidate the distinct supported Terminal result.
+
+ENG-004 now has actual scoped filesystem/startup evidence. This is not full effective configuration/strict validation, worker network, alternate tools/hooks, provider identity, actual controller/operator isolation or forged-decision exclusion. Those remaining obligations must be verified before genuine adapter launch/routing is enabled; the shipped adapter still has no launch path. Current tests remain 114/source `1318a64`, independently confirmed in v0.7; no source/test change or new test run is claimed here. Complete-control verification and genuine dispatch stay false; IR-PD-001 stays Open and genuine handovers zero.
+
+Canonical Engineering Review v0.7 names actual native evidence as its next trigger. Route this bounded evidence follow-up to Sentinel, then return to Mason to continue the remaining ENG-004 compatibility/readiness work within ADR-010, tied to EOS execution/continuation. No new approval gate, routine rerun of the passed fixture, architecture redesign or milestone expansion is required. Engineering Assurance remains Assured with conditions for delivered scope, with full milestone still incomplete. Whole-artefact consistency checked against Security v0.10, current source/guide, evidence and unchanged approved Pack/Product; prior pending-checkpoint handback is historical. Reviewer-owned findings remain unchanged.
