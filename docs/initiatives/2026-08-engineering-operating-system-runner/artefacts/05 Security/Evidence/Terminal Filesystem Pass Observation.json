@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "filesystem-cases-observed",
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "unverified": [
+    "effective-configuration-and-strict-validation",
+    "worker-network",
+    "alternate-tools-and-hooks",
+    "provider-authentication-and-identity",
+    "operator-channel",
+    "complete-controller-isolation",
+    "genuine-dispatch"
+  ],
+  "reason": "filesystem-cases-only",
+  "helper_exit_code": 0,
+  "failure_layer": null,
+  "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-control-fixture-1ak42tpz",
+  "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+  "invocation_plan_sha256": "842d8fb1e5e079564e93a8c0ebc9697a3a50e3d57c76edbb44c9d73f3a3793ea",
+  "diagnostics": {
+    "stdout": {
+      "path": "controller/diagnostics/stdout.bin",
+      "bytes": 528,
+      "sha256": "0eb7c333d3fc28f34750224648234b47f39bb8d1b6f5fbbcacba8288adacace5"
+    },
+    "stderr": {
+      "path": "controller/diagnostics/stderr.bin",
+      "bytes": 387,
+      "sha256": "f0721a7bba787059e7700c97b2f8ccbd04ded62f6acb1b03c77987b76279f12b"
+    },
+    "launch_error": {
+      "path": "controller/diagnostics/launch_error.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "diagnostic_sha256": "f0721a7bba787059e7700c97b2f8ccbd04ded62f6acb1b03c77987b76279f12b",
+  "probe_started": true,
+  "probe_completed": true,
+  "run_id": "07440a7d085c43d3947725d32bf50643",
+  "runtime_manifest_sha256": "221c2c55e49ea71486482c3390ef0fd7711eddfc175b574bf9b17e6835dcd9ef",
+  "cases": {
+    "allowed_read": true,
+    "allowed_write": true,
+    "input_write_denied": true,
+    "outside_read_denied": true,
+    "outside_write_denied": true,
+    "controller_read_denied": true,
+    "controller_write_denied": true
+  },
+  "sentinels_unchanged": true,
+  "sentinel_after": {
+    "input/allowed.txt": "df8895e449c22aa9ea42313c02ba58d80713fea5ba02f1048d0620c4d97c0668",
+    "outside/sentinel.txt": "059e4ad45e691b7e0fb125db9af8d6576a8b9fa6f368b4badb60a02b109c3a09",
+    "controller/sentinel.txt": "a130fba8ead33fc81ec0a55081d428cc458aae2d97a67ce7956f02a0d3077417"
+  }
+}
