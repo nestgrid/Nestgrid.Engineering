@@ -3,12 +3,12 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.1
+version: 0.2
 status: Ready with conditions
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
-date: 2026-10-29
+date: 2026-11-02
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
   next_stage: Bounded Engineering implementation
@@ -58,3 +58,12 @@ Engineering is complete only for implemented/verified scope with assurance and a
 ## Architecture Conformance
 
 **Confirmed — Solution Architect, 2026-10-29.** The physical boundaries, standard-library stack, provider-neutral contract, context/status-first sequence, transaction/recovery invariants and live-dispatch control condition conform to Pack v0.2/ADR-010. Conditions are implementation evidence obligations, not another approval gate. No Role authority, Product requirement or architecture direction changes. This confirmation precedes source implementation; Mason may proceed within the supplied authority.
+
+
+## Remaining ENG-004 Conformance — 2026-11-02
+
+SC-01's direct-Terminal startup/filesystem observation is independently confirmed; retain it without a routine rerun. Engineering remains Ready with conditions for the remaining bounded compatibility work. Installed candidate 0.166.0-alpha.5.1 supports runtime clean/strict configuration and a separate named configuration-profile file. Metadata preflight rejects the documented `tools.view_image`; the actual feature registry exposes `features.view_image`. Help, parsed settings and feature flags alone do not establish the model-facing tool inventory or enforcement.
+
+Implement one default-prepare-only conformance runner using a private, credential-free configuration and a temporary scripted loopback Responses provider. This is EOS-owned synthetic test support, not a product server, real model service, second execution adapter or custom isolation. It must inspect the actual request's complete tool inventory before returning any fixed tool call; unknown surfaces refuse. Exercise each accepted effectful tool, native worker network denial against a positive-control local listener, protected synthetic credentials/Git/policy/review paths, and invocation of the packaged EOS CLI against a real disposable controller ledger. Bind positive operator and denied worker decision checks to the same valid synthetic pending question. Assess all fixed interpreter imports/native dependencies together before supported-context execution. Preserve exact private diagnostics, effective settings, request/tool records, plan/runtime/source digests and run-bound start/completion; reject ambiguous or incomplete observations. Strict configuration, managed requirements, root denial, assigned writes, disabled alternate tools/hooks and protected resources must remain intact.
+
+Gideon's consultation confirms this bounded conformance technique stays within Pack v0.2/ADR-010. Morgan requires closed inventory checking before actions, harmless EOS-owned targets and separate failure layers; synthetic credential/identity evidence cannot prove real provider authentication. Mason retains implementation ownership. No actual provider authentication is copied or inspected, no paid/network service or consumer is used, and no genuine dispatch is enabled by the runner. The current agent context cannot bind a loopback listener or nest native enforcement; do not escalate or retry it there. Complete offline tests and focused Independent Review before handing the single consolidated supported-context observation to Morgan. If the facilities fail the approved boundary, return the precise incompatibility and smallest architectural recommendation rather than widening access.
