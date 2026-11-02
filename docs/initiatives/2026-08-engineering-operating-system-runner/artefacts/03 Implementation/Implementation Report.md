@@ -3,7 +3,7 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.19
+version: 0.20
 status: Configuration binding independently confirmed; scoped Security/native verification pending
 owner: Software Engineer
 produced_by: Software Engineer
@@ -170,7 +170,7 @@ Primary configuration/protocol references consulted 2026-11-02: [CLI options](ht
 
 ## Actual-Evidence Disposition and Launch Hold — 2026-11-02 (Historical v0.17; candidate correction below)
 
-Mason accepts Morgan's [Security v0.13 diagnosis](../05%20Security/Control%20Verification%20Assessment.md#current-terminal-diagnosis-and-engineering-handover--2026-11-02) at `9cf7b9e`. The exact retained Terminal evidence shows CLI thread/turn startup, public OpenAI Responses WebSocket/HTTPS attempts rejected 401 for missing authentication, zero local-peer requests and no worker probe. Intended base/named profile bytes and the separately validated metadata match, but that proves neither actual exec configuration nor local-only routing. All sealed source/runtime/bootstrap and prepared/controller bytes match; native denial behaviour is untested. Do not infer an authenticated inference, credential exposure, host-wide incompatibility or a precise loader cause from these observations.
+Mason accepts Morgan's [Security v0.13 diagnosis](../05%20Security/Evidence/Terminal%20Execution%20Configuration%20Failure%20Diagnosis.json) at `9cf7b9e`. The exact retained Terminal evidence shows CLI thread/turn startup, public OpenAI Responses WebSocket/HTTPS attempts rejected 401 for missing authentication, zero local-peer requests and no worker probe. Intended base/named profile bytes and the separately validated metadata match, but that proves neither actual exec configuration nor local-only routing. All sealed source/runtime/bootstrap and prepared/controller bytes match; native denial behaviour is untested. Do not infer an authenticated inference, credential exposure, host-wide incompatibility or a precise loader cause from these observations.
 
 Owner disposition: the submitted launch was not adequately assured. Tests mocked the actual exec path and checked an adjacent metadata path; matching files/help are insufficient. The former local-only assertion and request to run source `9e9d49e` are withdrawn. A source-level hold now returns blocked/configuration/`execution-configuration-binding-unverified` **before** any listener, metadata process or worker launch; no CLI flag or supplied verification JSON can lift it. Default preparation remains read-only runtime assessment plus disposable staging. Existing synthetic plumbing tests explicitly inject past the hold without using Codex, transport or a real model; they are not eligibility evidence. This contains the defect; it does not correct or validate the actual launch contract.
 
@@ -203,3 +203,5 @@ Pre-launch safeguards: require the exact custom-provider ID and nonce-bound nume
 Engineering Assurance: **Assured with conditions for this source correction; native control verification and full milestone incomplete.** Canonical Review v0.11 independently passes 139 tests, verifies all 30 retained records and exact source/runtime bindings, and confirms the correction with no new finding. Current handover is Morgan for scoped Security readiness, then at most one fresh supported-context synthetic observation if ready under ADR-010. Finding confirmation belongs to Sentinel; this owner receipt supplies no Sponsor approval, native-control pass or genuine launch authority. If supported controls fail, return precise evidence and the smallest appropriate recommendation to the owning Role; no broadened permission or blind retry. Whole-artefact consistency checked against Plan, guide, source/tests, actual configuration-only evidence, Security v0.13, canonical Review v0.10 and the historical hold; directly affected offline argument construction is reconciled. The historical source hold remains visible as provenance, not the current candidate's implementation.
 
 Mason's post-review acknowledgement changes only current disposition/routing. Source/tests remain frozen at `a8f0aee`; no further test run or native observation is claimed by this documentation update. Directly affected Plan/guide are reconciled with Review v0.11 and the preserved failed-run history.
+
+Evidence-link reconciliation: the historical v0.13 diagnosis reference now targets its exact sanitised failure record, avoiding the older helper-diagnostic anchor. This changes no finding, source, validation or handover authority.
