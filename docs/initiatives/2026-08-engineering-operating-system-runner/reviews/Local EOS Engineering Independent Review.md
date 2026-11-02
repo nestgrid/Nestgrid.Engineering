@@ -4,29 +4,217 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
-version: 0.4
-status: Bounded fixture-runner review complete; genuine dispatch blocked
+version: 0.5
+status: Diagnostic-preservation and fixture-candidate review complete; genuine dispatch blocked
 owner: Independent Reviewer
 produced_by: Review
 consumed_by: Software Engineer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
-date: 2026-10-30
-supersedes: v0.3 current assessment and routing; earlier assessments retained as Historical
-review_scope: Fixture runner at c3e5871 plus adapter relocation/import-only delta at 5133aa0 under Security feedback 4acb773
+date: 2026-11-02
+supersedes: v0.4 current assessment and routing; earlier assessments retained as Historical
+review_scope: Diagnostic delta 85a4d55 versus 41be83f, plus fixture-only candidate selection 7270269 versus 9e0fcf1; Security feedback v0.3/v0.4 governs
 review_stage: Bounded Engineering Review
 review_type: Bounded follow-up
-recommendation: Proceed with bounded handback to Security; retain first-slice conditions and disabled genuine dispatch
-next_review_trigger: Material runner change or supported-control evidence and remaining implementation
+recommendation: Proceed with conditions for diagnostic source and fixture-only candidate; Mason acknowledgement then Morgan controlled Terminal observation; genuine dispatch disabled
+next_review_trigger: Material fixture change or actual candidate-control evidence and remaining implementation
 related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
 handover_routing:
-  next_stage: Engineering acknowledgement and tool handback to Security
+  next_stage: Engineering acknowledgement then controlled Terminal observation by Security
   next_role: Software Engineer
   next_profile: Mason
-  next_action: Acknowledge this confirming result and update owner routing separately; hand the assessed tool to Morgan / Security Engineer with Mason for supported-context verification under existing authority. Do not repeat native execution here or enable genuine dispatch.
+  next_action: Mason acknowledges/dispositions this result and reconciles owner routing separately, then hands to Morgan for one controlled Terminal observation of the fixed fixture candidate in a supported approved context under ADR-010. Preserve private plan, observation and raw diagnostics together. No native retry in this reviewer context or genuine dispatch.
   approval_required: ADR-010 supplies bounded authority; no routine Sponsor approval. Existing reserved decisions apply to material design change or unresolved risk acceptance.
-  blockers: SC-01 native-context blocker unchanged; SC-02 syntax clarified, effective policy/tool inventory unverified; genuine dispatch disabled. IR-PD-001 Medium/Open; zero genuine executable-routed handovers.
+  blockers: SC-01 unresolved; SC-02 effective configuration/tool controls unverified. Candidate version/help evidence is not native enforcement. Genuine dispatch disabled; IR-PD-001 Medium/Open; zero genuine executable-routed handovers.
 ```
 
-## Current bounded assessment — v0.4
+## Current bounded assessment — v0.5
+
+**No new material source finding. Proceed with conditions for diagnostic
+preservation and the fixture-only candidate selection.** This accepts the
+bounded support-tool source; it does not establish installed-helper native
+compatibility, effective enforcement, full milestone acceptance or release
+readiness. IR-LE-001–003 remain Resolved within their existing source/behaviour
+confirmation; first-slice conditions remain. Mason owns dispositions and
+implementation evidence; Morgan owns effective-control assessment; Sentinel
+owns findings and this independent recommendation. No risk is accepted/deferred.
+
+### Mandate, criteria and independent sequence
+
+Fresh isolated Sentinel / Independent Reviewer activation under the Sponsor's
+`@Continue` workflow and EOS 1.3.0. Read current Engineering Room, Independent
+Reviewer Role, actual `profiles/Sentinel.md`, Engineering Stage, Approved Product
+Brief v0.3, Local EOS scope v0.3, Pack v0.2, ADR-010 and TDR-003 before inspecting
+implementation or prior review narrative. The relevant criteria are FR-04,
+NFR-01/02, OR-02/04/05 and AC-07/08: retain accurate recoverable evidence without
+protected data disclosure; refuse unsupported execution; preserve independent
+assurance, owner boundaries and all accepted Product targets. Safe fixtures
+cannot establish genuine delivery or relax the effective-control prerequisite.
+
+Security feedback v0.3 at `41be83f` supplies the bounded remediation criteria:
+exact stdout/stderr bytes across success, failure, malformed/invalid-encoding
+output, timeout and unavailable launch; private evidence prepared before launch;
+no overwrite/symlink redirection; sanitised JSON; default preparation and disabled
+genuine dispatch unchanged. Inspected only its five-file diagnostic delta at
+**`85a4d556a57152888cc709b06d126cfd1853e5eb`** versus
+**`41be83f0e35bbaf0f3e891a27ecb3f55a4c1fd3e`**: adapter, fixture tests,
+guide, Report v0.6 and ignore change, with unchanged script context needed to
+assess invocation/JSON. Recorded the independent assessment before consulting
+canonical v0.4 for continuity; no prior conclusion framed the initial judgement.
+
+The Sponsor then explicitly added the frozen fixture-candidate selection at
+**`72702697d7aaf6369d07ba83802bcc3fecd2c9f8`** versus
+**`9e0fcf1d8265c26ef1baa1560583c4b75609eb8b`** to this same review. Read Security
+v0.4 consultation and its committed version/help evidence before that source
+delta. It changes one pin literal and guide/owner Report explanation only. No
+reviewer source, tests, owner artefacts, decisions or environment changes were
+made; owner remediation and reviewer confirmation are separate assignments and
+commits. Shared configured Git identity does not prove technical isolation.
+
+### Diagnostic evidence and safety assessment
+
+- Binary stream files retain exact stdout/stderr, including CRLF, NUL and invalid
+  UTF-8, without text conversion. Strict decoding affects interpretation only;
+  malformed output remains blocked with its original bytes retained. Non-zero
+  exit cannot pass even with valid-looking success JSON. Timeout/unavailable
+  launch retains partial streams plus a separate private exception diagnostic;
+  no retry or fallback occurs.
+- A new 0700 `controller/diagnostics/` directory and all three 0600 files are
+  prepared before launch. `O_CREAT | O_EXCL | O_NOFOLLOW` refuses existing files
+  and final-component symlinks; pre-existing diagnostic paths and each file's
+  creation failure refuse launch. Supplemental collision tests preserve original
+  file/symlink-target bytes; replay cannot replace prior diagnostics. Existing
+  private canonical-root and fixture-symlink checks remain. This is bounded
+  trusted local tooling, not proof against a compromised host administrator.
+- Sanitised observations contain relative diagnostic references, byte lengths
+  and SHA-256 digests; the existing fixture root and stderr-digest compatibility
+  field remain. Raw streams and exception detail stay in the private directory,
+  absent from printed/persisted observation JSON. The ignore rule covers the
+  disposable fixture tree. Security should inspect diagnostics locally before
+  sharing excerpts; they can contain sensitive host details.
+- Default preparation launches nothing. Fixed argv/probe, minimal child
+  environment, grant, deadline, one-attempt behaviour and production dispatch
+  are unchanged. Every returned result retains complete-control verification
+  and genuine dispatch false, including successful synthetic filesystem cases.
+  AST comparison confirms the initial delta changes only `execute_fixture`
+  among functions, with all initial constants unchanged. No new capability,
+  approval, genuine handover or runtime independent-assurance claim follows.
+
+### Fixture candidate and old-evidence boundary
+
+Security's [v0.4 consultation](../artefacts/05%20Security/Control%20Verification%20Assessment.md#changed-helper-compatibility-consultation--2026-11-02)
+and [committed preflight](../artefacts/05%20Security/Evidence/Helper%20Preflight%202026-11-02.json)
+record bundled CLI **`0.166.0-alpha.5.1`**, SHA-256
+**`58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea`**.
+Recorded `--version`, `sandbox --help` and `--strict-config sandbox --help` all
+exit 0. These are Security-owned version/help observations; this reviewer did
+not inspect the installed binary or launch it. They support selecting a fixed
+fixture test candidate only, not effective policy schema/composition, native
+runnability, enabled-tool exclusion, identity or full isolation.
+
+The new literal exactly matches that evidence. Restoring only that literal in
+an AST comparison makes the adapter identical to `85a4d55`; tests and ignore
+are unchanged. It remains a strict single-fingerprint guard, not a bypass or
+permissive fallback. Offline changed-helper checks still refuse launch. The old
+pin `d84a54b031085f01e3ad915ea7c72ebea4dcf69e90f0d1e0e4a637e8280991d2`
+correctly refused the reported changed installation before this explicit
+candidate selection. Historical old-binary evidence/hashes remain intact.
+
+Security v0.3 records the earlier Terminal exit 1, null cases and unchanged
+sentinels. Its raw diagnostics were discarded and the temporary fixture later
+became inaccessible. **The cause is unrecoverable from the lost diagnostics or
+their digest.** Its signature differs from the earlier exit-71 literal native
+refusal; that difference establishes no specific cause or successful
+control. A test of the new version cannot diagnose the old binary's lost error.
+
+## Current verification and acceptance limits
+
+Independently ran the full standard-library suite at both `85a4d55` and final
+`7270269`: **98 tests passed on Python 3.14.5** at each checkpoint. Also ran the
+same **eight supplemental temporary offline checks** at each checkpoint:
+exact-byte successful capture and private files present before launch;
+empty/malformed/invalid-UTF8/non-zero output refusal; timeout/unavailable capture;
+failure at each of three capture-file creations; collision/symlink refusal for
+each file; existing directory/file/symlink and replay refusal; script default
+preparation without launch; changed-helper pin refusal. Subcases passed, private
+references/hashes/lengths and JSON non-disclosure were checked, and real process
+launch was prohibited in supplemental checks. Repository script `--execute`
+coverage used a patched fake process only.
+
+Local Markdown links, both delta whitespace checks, diagnostic ignore matches,
+frozen-source bytes and AST scope/invariant checks passed. No native helper,
+actual script `--execute`, model, config/credential inspection, environment
+change or consumer operation occurred. No new live-control, Python 3.12 or remote
+CI evidence is claimed. Package checks in the suite remain offline; they do not
+prove native platform compatibility or supported-floor acceptance.
+
+**SC-01 remains unresolved. SC-02 effective configuration/tool controls remain
+unverified**, as do alternate surfaces (checkpoint SC-03), worker network,
+provider identity and complete controller/operator isolation. IR-PD-001 remains
+**Medium/Open**. AC-03 remains **zero genuine executable-routed handovers**;
+comparative savings remain unverified. Existing partial/synthetic acceptance
+limits, incomplete operator acceptance and milestone benefit are unchanged.
+This manual review supplies no runtime AC-07 proof or full acceptance verdict.
+
+## Current route and continuity
+
+**Mason / Software Engineer first:** acknowledge/disposition this independent
+assessment and reconcile owner Report/routing separately. **Then Morgan /
+Security Engineer**, with Mason, for **one controlled Terminal observation** of
+the fixed candidate in a supported approved context under existing ADR-010 safe
+fixture authority. Keep private `plan.json`, `observation.json` and raw
+`controller/diagnostics/` together with helper/plan/diagnostic fingerprints;
+Security assesses actual bytes and precise limits before sharing sanitised
+evidence. There is no new routine Sponsor approval gate and no native retry
+in this reviewer context. Repeated refusal remains blocked; filesystem success
+still cannot enable genuine dispatch or verify other controls. Changed helper,
+configuration or unexpected output requires reassessment, never fallback.
+
+Morgan returns actual evidence/limits or a concrete incompatibility to Mason;
+material Architecture incompatibility goes to Gideon and reserved design/risk
+decisions to the Sponsor through existing authority. Remaining implementation
+and separate review precede full Quality → Security → Platform obligations.
+Independent Quality validation of the provider-free slice remains within its
+existing conditions. This recommendation performs or schedules no native run.
+
+After recording the diagnostic assessment, consulted canonical v0.4 for
+continuity, regression and duplicates. Its IR-LE-001–003 source/behaviour
+confirmations and owner dispositions are preserved; this narrow pass neither
+repeats nor expands those confirmations. IR-LA-001/002 remain resolved at design
+level only. No new material finding or Engineering Handbook feedback. Product
+targets, finding ownership and historical evidence remain unchanged; current
+review/owner routing agrees on Mason acknowledgement then Morgan observation.
+Historical uses of “current” below refer only to their recorded review point;
+v0.5 above governs now.
+
+## Current findings register
+
+Stable IDs and original severities retained. Mason owns dispositions and fixes;
+Sentinel owns reviewer confirmation. v0.3 confirmation is retained; the bounded
+v0.5 diagnostic/candidate delta does not alter these fixes. Original observations remain below.
+
+| ID | Severity | Current status | Separate confirmation / evidence limit |
+| --- | --- | --- | --- |
+| IR-LE-001 | High | Resolved — source/behaviour confirmed | `resume` checks verified attempts and preserves handover-ready; `pause` retains completion. `dispatch` separately refuses any verified attempt for the initiative, including legacy blocked state. Regression completes once, resumes/pauses/reopens state and rejects another invocation; defensive-table regression rejects replay independently of the work-state label. No new assignment or automatic next dispatch is inferred. |
+| IR-LE-002 | Medium | Resolved — source/behaviour confirmed | Bootstrap records only an explicitly selected `workflow-choice` right with exact initiative, eligible source-role edges and pinned decision source; omission/legacy binding supplies no implicit right. Both request and answer call `_decision_right`; current snapshot revalidation binds source/configuration, and answer capture recomputes the pending-question hash. Tests reject unbound edge/outside scope without mutation, legacy rights and altered pending scope/edge/options; existing principal/stale-source/hash/atomic-consumption/replay checks pass. Local bootstrap is the declared trust root, not automatic authentication of Sponsor authority or worker containment. |
+| IR-LE-003 | Medium | Resolved — delivered CLI behaviour confirmed | String validation precedes mode enumeration. Fresh-process array/object/null/boolean/integer cases return structured `invalid-config`, exit **2**, no traceback/stdout and dispatch false. No provider attempt is enabled. |
+
+## Review history
+
+| Version | Date | Type | Scope / finding change | Recommendation |
+| --- | --- | --- | --- | --- |
+| 0.1 | 2026-10-29 | Initial | Frozen `51bf60b`; 76 tests independently pass; packaged actual/sample CLI verified; IR-LE-001–003 opened; genuine dispatch remains blocked | Revise |
+| 0.2 | 2026-10-29 | Targeted follow-up | Owner delta `bd85d0f`: actual EOS context selects Engineering Report/Sentinel; distinct binding labels and Python-support wording verified; code/tests unchanged; findings and security blocker unchanged | Revise |
+| 0.3 | 2026-10-29 | Separate confirmation | Owner remediation `7eafc7d`; 82 local tests independently pass; IR-LE-001–003 resolved at source/behaviour level; controls unchanged, IR-PD-001 Open and zero genuine handovers | Proceed with conditions for provider-free first slice; Morgan with Mason for supported-control verification under ADR-010 |
+| 0.4 | 2026-10-30 | Bounded follow-up | Runner `c3e5871` and relocation/import-only `5133aa0` under `4acb773`; 90 tests and 13 supplemental offline checks pass; no new finding; no native execution; existing IDs/statuses retained | Proceed to Mason acknowledgement/owner routing, then Morgan with Mason for supported-context verification; genuine dispatch stays disabled |
+| 0.5 | 2026-11-02 | Separate bounded follow-up | `85a4d55` diagnostic delta versus `41be83f`, plus `7270269` fixture-only pin versus `9e0fcf1`; 98 tests and eight supplemental offline checks independently pass at both source checkpoints; no new material finding; Security version/help evidence only for new candidate; earlier findings/statuses preserved | Proceed with conditions to Mason acknowledgement, then Morgan for one controlled Terminal observation under ADR-010; no new gate, native-enforcement claim or genuine dispatch |
+
+## Historical assessment — v0.4
+
+The following preserves v0.4's assessment, finding confirmations, evidence and
+then-current route. Its present-tense labels apply to that historical snapshot;
+v0.5 governs current assessment/routing. Original v0.4 metadata and fingerprints
+remain in commit `7971334`.
+
+### Bounded assessment at v0.4
 
 **No new material source finding. Proceed with the bounded tool handback.**
 IR-LE-001–003 remain Resolved; delivered first-slice conditions remain in force.
@@ -59,7 +247,7 @@ test, configuration or owner-evidence remediation was performed by this reviewer
   unconditionally refuses genuine dispatch. Fixture output mints no capability,
   approval, independent assurance or genuine handover evidence.
 
-## Current findings register
+### Current findings register
 
 Stable IDs and original severities retained. Mason owns dispositions and fixes;
 Sentinel owns reviewer confirmation. v0.3 confirmation is retained; the bounded
@@ -71,7 +259,7 @@ v0.4 delta does not alter these fixes. Original observations remain below.
 | IR-LE-002 | Medium | Resolved — source/behaviour confirmed | Bootstrap records only an explicitly selected `workflow-choice` right with exact initiative, eligible source-role edges and pinned decision source; omission/legacy binding supplies no implicit right. Both request and answer call `_decision_right`; current snapshot revalidation binds source/configuration, and answer capture recomputes the pending-question hash. Tests reject unbound edge/outside scope without mutation, legacy rights and altered pending scope/edge/options; existing principal/stale-source/hash/atomic-consumption/replay checks pass. Local bootstrap is the declared trust root, not automatic authentication of Sponsor authority or worker containment. |
 | IR-LE-003 | Medium | Resolved — delivered CLI behaviour confirmed | String validation precedes mode enumeration. Fresh-process array/object/null/boolean/integer cases return structured `invalid-config`, exit **2**, no traceback/stdout and dispatch false. No provider attempt is enabled. |
 
-## Verification and acceptance limits
+### Verification and acceptance limits
 
 Independently reran `PYTHONPATH=src python3 -m unittest discover -s tests -q`:
 **90 tests passed**. Thirteen supplemental temporary offline checks passed for
@@ -88,7 +276,7 @@ Live controls/policy, operator acceptance, supported-floor/distribution acceptan
 and milestone benefit remain incomplete. IR-LA-001/002 stay resolved at design
 level only. Filesystem fixture success alone cannot remove these limits.
 
-## Current route and unresolved controls
+### Current route and unresolved controls
 
 **Next Role: Software Engineer / Mason**, to acknowledge this confirmation and
 update the owner report/routing separately, then hand the assessed tool back to
@@ -113,19 +301,10 @@ permission relaxation, extra approval gate or risk acceptance is inferred.
 No new finding or Engineering Handbook feedback; IDs, dispositions and history
 are preserved. This manual review/handback earns no runtime handover credit.
 
-## Review history
-
-| Version | Date | Type | Scope / finding change | Recommendation |
-| --- | --- | --- | --- | --- |
-| 0.1 | 2026-10-29 | Initial | Frozen `51bf60b`; 76 tests independently pass; packaged actual/sample CLI verified; IR-LE-001–003 opened; genuine dispatch remains blocked | Revise |
-| 0.2 | 2026-10-29 | Targeted follow-up | Owner delta `bd85d0f`: actual EOS context selects Engineering Report/Sentinel; distinct binding labels and Python-support wording verified; code/tests unchanged; findings and security blocker unchanged | Revise |
-| 0.3 | 2026-10-29 | Separate confirmation | Owner remediation `7eafc7d`; 82 local tests independently pass; IR-LE-001–003 resolved at source/behaviour level; controls unchanged, IR-PD-001 Open and zero genuine handovers | Proceed with conditions for provider-free first slice; Morgan with Mason for supported-control verification under ADR-010 |
-| 0.4 | 2026-10-30 | Bounded follow-up | Runner `c3e5871` and relocation/import-only `5133aa0` under `4acb773`; 90 tests and 13 supplemental offline checks pass; no new finding; no native execution; existing IDs/statuses retained | Proceed to Mason acknowledgement/owner routing, then Morgan with Mason for supported-context verification; genuine dispatch stays disabled |
-
 ## Historical confirmation — v0.3
 
 The following preserves the separate confirmation at `7eafc7d` and its then-current
-route/evidence. v0.4 above governs current assessment and routing.
+route/evidence. v0.5 above governs current assessment and routing.
 
 ### Confirmation at v0.3
 
@@ -212,7 +391,7 @@ assessments/fingerprints remain historical and unchanged.
 
 Everything below preserves the previous canonical v0.2 record, including its
 initial evidence, Open statuses and return to Mason. Those statements describe
-the earlier snapshots; v0.4 above is the current assessment and routing.
+the earlier snapshots; v0.5 above is the current assessment and routing.
 
 ```yaml
 title: Local EOS Engineering Independent Review
