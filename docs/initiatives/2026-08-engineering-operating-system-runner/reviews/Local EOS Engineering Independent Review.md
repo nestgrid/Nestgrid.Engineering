@@ -60,9 +60,10 @@ guide, Report v0.6 and ignore change, with unchanged script context needed to
 assess invocation/JSON. Recorded the independent assessment before consulting
 canonical v0.4 for continuity; no prior conclusion framed the initial judgement.
 
-The Sponsor then explicitly added the frozen fixture-candidate selection at
+Mason / Engineering then included the frozen fixture-candidate selection at
 **`72702697d7aaf6369d07ba83802bcc3fecd2c9f8`** versus
-**`9e0fcf1d8265c26ef1baa1560583c4b75609eb8b`** to this same review. Read Security
+**`9e0fcf1d8265c26ef1baa1560583c4b75609eb8b`** in this same bounded review after
+Security consultation under existing ADR-010 authority. Read Security
 v0.4 consultation and its committed version/help evidence before that source
 delta. It changes one pin literal and guide/owner Report explanation only. No
 reviewer source, tests, owner artefacts, decisions or environment changes were
