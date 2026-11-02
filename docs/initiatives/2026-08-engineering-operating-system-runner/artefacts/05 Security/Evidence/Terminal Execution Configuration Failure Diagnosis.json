@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-02",
+  "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-execution-fixture-tbzfizbi",
+  "run_id": "dd62f5430c3549ee9be836aeb93f58ef",
+  "plan_sha256": "3ff798d934542eae439214e6f6cdae32789e8e04afcc18b737f39319faae5959",
+  "runtime_manifest_sha256": "c70ac1a247d27a05f96f84c48c743fec24ef00514ed74f28f1812e8c116f1a24",
+  "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+  "actual_failure_layer": "trusted-execution-provider-configuration",
+  "actual_observation": [
+    "CLI thread and turn startup occurred; local scripted peer received zero requests.",
+    "Trusted CLI attempted OpenAI Responses WebSocket and HTTPS destinations and received HTTP 401 missing authentication.",
+    "Expected synthetic provider and exclusions are present in independently revalidated base metadata; that does not bind exec configuration.",
+    "No worker probe start/completion or tool inventory was observed.",
+    "Prepared fixture files and real disposable controller bytes are unchanged.",
+    "No private-home auth.json is present. No successful authenticated inference or tool execution is established; this is not a complete network audit."
+  ],
+  "base_and_named_configuration_identical": true,
+  "all_prepared_files_unchanged": true,
+  "runtime_and_bootstrap_files_match": true,
+  "sealed_source_matches_reviewed_candidate": true,
+  "peer_requests": 0,
+  "worker_probe_started": false,
+  "protected_resources_tested": false,
+  "control_verification_complete": false,
+  "genuine_dispatch_enabled": false,
+  "required_next_action": "Mason diagnoses actual exec configuration loading and prevents public-provider/default fallback before any new launch. Independently review correction before another Terminal request. No signin, credentials, installation, permission expansion or blind retry.",
+  "records": {
+    "controller/diagnostics/assessment-error.txt": {
+      "bytes": 57,
+      "sha256": "5ca05ca821e9afb41e42320a25bd0ded1adc9eeab3d20c99ec28bfd49549af14"
+    },
+    "controller/diagnostics/execution.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/execution.stderr": {
+      "bytes": 956,
+      "sha256": "8bd06f114ad95ab45916f31202c14b5e746142bc7f3f41ecdeb74148624161b1"
+    },
+    "controller/diagnostics/execution.stdout": {
+      "bytes": 2983,
+      "sha256": "1fd1faffc9e0c25a05e2bc421fefa73443e93ee92c8805f03b465835b5d70be6"
+    },
+    "controller/diagnostics/metadata.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/metadata.stdout": {
+      "bytes": 71291,
+      "sha256": "9ac1c1ad2508231e1798a92e8fba9701874d5a04b5b3d1f1a23d7263f0708b28"
+    },
+    "controller/diagnostics/strict-config.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/strict-config.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/strict-config.stdout": {
+      "bytes": 121,
+      "sha256": "03a70ac7b5d81ed804685efe4c0b2a5179ef344a39ac66b354bb41819a3626c2"
+    },
+    "controller/diagnostics/strict-negative.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/strict-negative.stderr": {
+      "bytes": 41,
+      "sha256": "7410e9fbaf523f453bf174d1971430a6671abd1ed7a5196f6a066c9a607b7e26"
+    },
+    "controller/diagnostics/strict-negative.stdout": {
+      "bytes": 671,
+      "sha256": "808b61a5affaa02668f419a0339567e5d4648e90c3bca4633ad0bb21b3bc64a3"
+    },
+    "plan.json": {
+      "bytes": 68669,
+      "sha256": "55e9d40dfd1e504b8726a4558eefb9ae568aedce24420574ee48c5a653d8d225"
+    },
+    "controller/invocation.json": {
+      "bytes": 7049,
+      "sha256": "13eb5807a9eed096ad846a08b1f672b6048c2c70f992b42043e7d3734362f556"
+    },
+    "controller/provider-home/config.toml": {
+      "bytes": 5050,
+      "sha256": "ff9abc81278e43a8d4d7ce3f92f6af9f0ff84bb8a612a6f82ecccbeedc371973"
+    },
+    "controller/provider-home/eos-fixture.config.toml": {
+      "bytes": 5050,
+      "sha256": "ff9abc81278e43a8d4d7ce3f92f6af9f0ff84bb8a612a6f82ecccbeedc371973"
+    }
+  }
+}

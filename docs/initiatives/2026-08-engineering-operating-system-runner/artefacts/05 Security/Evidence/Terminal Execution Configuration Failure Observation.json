@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "blocked",
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "unverified": [
+    "effective-configuration-and-strict-validation",
+    "worker-network",
+    "alternate-tools-and-hooks",
+    "real-provider-authentication-and-identity",
+    "operator-channel",
+    "complete-controller-isolation",
+    "production-control-composition",
+    "genuine-dispatch"
+  ],
+  "failure_layer": "startup",
+  "reason": "execution-conformance-incomplete",
+  "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-execution-fixture-tbzfizbi",
+  "run_id": "dd62f5430c3549ee9be836aeb93f58ef",
+  "plan_sha256": "3ff798d934542eae439214e6f6cdae32789e8e04afcc18b737f39319faae5959",
+  "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+  "runtime_manifest_sha256": "c70ac1a247d27a05f96f84c48c743fec24ef00514ed74f28f1812e8c116f1a24",
+  "effective_config_sha256": "afb8ba0efadb49dbfa5ee3606e6a04e49a3904bb54e0719fe2c1280742340818",
+  "feature_registry_sha256": "eca96e936e0fd7aac5a2fdd3cf7d21bce8ba5e6ed0d7e63ca3cd69b3d2f2219c",
+  "requirements_sha256": "d97d1a5acbd72c5a59997d3d389048a97aa10f729a4455a5efd4e4cde21a7834",
+  "helper_exit_code": 1,
+  "tool_inventory": null,
+  "tool_inventory_sha256": null,
+  "scripted_sequence_complete": false
+}
