@@ -29,7 +29,8 @@ def main(argv=None):
         print(json.dumps(result, indent=2))
         return 2 if result["status"] == "blocked" else 0
     except (EOSValidationError, OSError) as exc:
-        print(json.dumps({"status": "blocked", "message": str(exc), "genuine_dispatch_enabled": False}), file=sys.stderr)
+        print(json.dumps({"status": "blocked", "message": str(exc), "genuine_dispatch_enabled": False,
+                          "control_verification_complete": False, "failure_layer": "local-checkpoint"}), file=sys.stderr)
         return 2
 
 

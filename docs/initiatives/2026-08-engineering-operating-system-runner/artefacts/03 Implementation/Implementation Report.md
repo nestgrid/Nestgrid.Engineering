@@ -3,7 +3,7 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.9
+version: 0.10
 status: First slice implemented; full milestone blocked on effective controls
 owner: Software Engineer
 produced_by: Software Engineer
@@ -12,12 +12,12 @@ date: 2026-11-02
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-PD-001
 handover_routing:
-  next_stage: Controlled corrected-fixture Terminal observation — awaiting evidence
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Receive reviewed source 448dea5 under canonical Engineering Review v0.6; obtain one controlled direct Terminal observation of the corrected fixture, inspect private diagnostic evidence and return actual limits or incompatibility to Mason. No native execution in this calling context or genuine dispatch.
+  next_stage: Focused startup compatibility Engineering Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Assess complete bounded startup inventory, minimal runtime grants, attempt-bound start/completion evidence, failure layers and tests; return to Mason for dispositions/acknowledgement then Morgan for scoped native verification. No Terminal request before this focused review completes.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
-  blockers: SC-01 unresolved; SC-02 unsupported strict-config invocation corrected and separately confirmed at source only, effective configuration/tool controls unverified; genuine dispatch disabled. IR-PD-001 Open.
+  blockers: SC-01 bounded startup checkpoint pending native verification; Python loader denial diagnosed and startup correction submitted. Effective SC-02 configuration/tool controls unverified; genuine dispatch disabled. IR-PD-001 Open.
 ```
 
 ## Delivered Behaviour
@@ -32,7 +32,7 @@ The neutral records, local enrolment/decision ledger and attempt/recovery/eligib
 
 **Assured with conditions for the delivered first slice; full milestone is not complete or release-ready.**
 
-- 100 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes.
+- 113 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes.
 - A sample context and actual EOS context resolved successfully without provider invocation; snapshot/state output explicitly reports genuine dispatch disabled.
 - The zipapp built and executed outside the checkout without PYTHONPATH. Documentation links and whitespace checks passed.
 - Python 3.12/3.14 CI checks are configured but no remote CI result or local 3.12 compatibility result is claimed. No coverage percentage, mutation score or performance claim is made.
@@ -56,11 +56,11 @@ SC-01/SC-02 disposition: keep genuine dispatch disabled; preserve working provid
 
 ## Product Acceptance and Remaining Work
 
-ENG-001 is implemented with local tests; ENG-002 is offline translation only; ENG-003 has fixture-tested records/recovery/preparation, without automatic genuine continuation; ENG-004 remains blocked; ENG-005 has quickstart/report and bounded Independent Review v0.6; the invocation correction is confirmed at source only, and full milestone assurance remains incomplete. No task is presented as a fully accepted runtime capability merely because its tests pass.
+ENG-001 is implemented with local tests; ENG-002 is offline translation only; ENG-003 has fixture-tested records/recovery/preparation, without automatic genuine continuation; ENG-004 remains blocked; ENG-005 has quickstart/report and prior bounded Independent Review v0.6; the complete startup checkpoint is submitted for focused review. Full milestone assurance remains incomplete. No task is presented as a fully accepted runtime capability merely because its tests pass.
 
 AC-01 has partial context/configuration evidence; AC-02 consultation occurred but is not runtime routing; AC-03 has **zero genuine executable-routed handovers**, with reduction unverified. AC-04/05 have synthetic state/decision observations only. AC-06 live mandatory policy enforcement, AC-07 runtime independent assurance and AC-08 effective denial remain unverified. AC-09 has a packaged CLI/quickstart but no independent operator acceptance observation. AC-10 has EOS-only generic content/local evidence but no completed milestone benefit/independence acceptance. All accepted targets remain; IR-PD-001 remains Open.
 
-Engineering Review v0.5 confirmed the earlier diagnostic-preservation delta and fixture-only candidate. The subsequent actual Terminal rejection exposes an invocation defect; the current correction is separately confirmed at source level in Engineering Review v0.6. Earlier source confirmation is not native-control compatibility. This manual review/handback is not an automated delivery handover. Scope/authority, role ownership and canonical review findings are unchanged. Whole-artefact consistency checked against the Plan, approved Pack, ADR-010, actual source/tests and checkpoint evidence. Historical review evidence remains untouched; the reviewer owns assessment and any finding recommendation.
+Engineering Review v0.5 confirmed the earlier diagnostic-preservation delta and fixture-only candidate. The subsequent actual Terminal rejection exposes an invocation defect; that earlier correction is separately confirmed at source level in Engineering Review v0.6. Subsequent Terminal evidence exposes a Python loader dependency omission; the complete startup correction now awaits focused review. Earlier source confirmation is not native-control compatibility. This manual review/handback is not an automated delivery handover. Scope/authority, role ownership and canonical review findings are unchanged. Whole-artefact consistency checked against the Plan, approved Pack, ADR-010, actual source/tests and checkpoint evidence. Historical review evidence remains untouched; the reviewer owns assessment and any finding recommendation.
 
 
 ## Engineering Review Dispositions — 2026-10-29
@@ -109,7 +109,7 @@ Morgan's changed-helper consultation in Security feedback v0.4 records successfu
 Default preparation against the selected installed binary returned `prepared-only`, complete-control verification false and genuine dispatch false without launching a helper. Current assessed source remains `7270269`; this owner acknowledgement/routing change modifies no source/tests. Security retains the unresolved control assessment; the original failure cause remains unknown. This handback and review do not count as genuine runtime handovers.
 
 
-## Unsupported Fixture Invocation — Owner Disposition and Current Handover, 2026-11-02
+## Unsupported Fixture Invocation — Owner Disposition and Prior Handback, 2026-11-02 (Historical v0.9)
 
 Morgan's [Security handover v0.6](../05%20Security/Control%20Verification%20Assessment.md#current-terminal-diagnosis-and-engineering-handover--2026-11-02) verifies the real 62-byte diagnostic: `--strict-config` is unsupported for `codex sandbox`. The current and previous manual stderr hashes match; their CLI rejection signature is distinct from the original exit-71 native helper failure. No probe/native enforcement is established. The earlier successful help preflight was insufficient to validate actual execution option support.
 
@@ -123,3 +123,18 @@ Engineering Assurance remains **Assured with conditions** for the delivered slic
 
 
 Default preparation with the corrected command succeeded without launching the helper. Assessed source/tests remain `448dea5`; this acknowledgement modifies only owner routing/review status. Actual profile composition and native execution remain unverified. Preserve the earlier retained rejection and private diagnostics; any new observation must have its own plan/fingerprints and must not overwrite old evidence.
+
+
+## Bounded Startup Compatibility Checkpoint — Current Handover, 2026-11-02
+
+The Sponsor directs completion of SC-01 as one bounded compatibility checkpoint, not successive missing-path patches. Morgan's Security feedback v0.8 records the actual 312-byte dyld failure: the interpreter binary was readable but its separate shared framework runtime was denied. This is a startup dependency omission, not evidence that the selected facilities cannot enforce the approved boundary. Owner disposition: assess the full fixed startup before another Terminal request, retaining all protected-resource restrictions and genuine-dispatch conditions.
+
+[Startup assessment evidence](Evidence/Python%20Startup%20Assessment.json) records the selected CPython 3.14.5 framework runtime: fixed isolated `json`/`pathlib` imports, 68 observed file fingerprints (including cached module files), and the active-architecture recursive Mach-O graph of **five images** (executable, framework runtime, `_json`, `fcntl`, `grp`). OS CoreFoundation/libSystem shared-cache references are enumerated separately and rely on the existing supported `:minimal` platform facility; they are not a broad `/System` grant or a completed native compatibility claim. Private stdout/stderr/launch records for all six inspection commands are retained under `controller/startup-assessment/`, including failure/timeout output. This read-only assessment used trusted Python imports and `otool` only; it did not run Codex, a model or the filesystem probe. Unknown platform/framework, escaped/import-site paths, unresolved loader-relative or external dependencies, unavailable inspection or changed fingerprints refuse preparation/launch. The support tool currently assesses macOS framework CPython only, not every Python distribution or OS.
+
+Launch configuration: same pinned helper, named granular profile and managed requirements; default filesystem deny, enumerated runtime images read-only, existing stdlib read scope with site-packages explicitly denied, fixed synthetic input read-only, assigned output writes only, outside/controller denied and network false. No broad `/Library`, framework-directory write, legacy sandbox flag, inherited worker tool, custom isolation or fallback. Isolated/no-site/no-bytecode flags (`-I -S -B`), clean child environment, input cwd, closed inherited descriptors and null stdin prevent avoidable startup/side-effect dependencies. The private plan, inventory and runtime hashes are checked before launch. Genuine provider clean/strict configuration requirements remain unchanged and unverified; this fixed helper still cannot attest the full host configuration.
+
+Probe protocol now emits flushed, run-ID-bound start and completion records, including actual executable/isolation flags, before a result can pass. Completion must contain every required boolean allowed/denied case; exit 0, unchanged sentinels and a matching run-ID output file are also required. Private exact-byte streams/launch exceptions remain retained. Results distinguish recognised startup, configuration, native enforcement-startup, operation/enforcement, incomplete-probe and parsing failures; unfamiliar helper errors remain explicitly unclassified rather than inventing a cause. Complete-control verification and genuine dispatch are always false, even for a filesystem-only pass.
+
+113 tests pass. They cover recursive closure/unknown dependency refusal, stale inventory, protected/write-scope invariants, plan tampering, protocol sequencing/attempt/runtime/flag binding, all failure layers and previous refusal/privacy/recovery regressions. A trusted integration sanity test runs the fixed probe against disposable synthetic files **without** a Codex helper: permitted I/O works and prohibited-operation cases correctly fail without enforcement. It is a negative oracle, not an isolation result or a permitted way to obtain a pass. Preparation with the actual installed helper fingerprint and complete runtime assessment succeeds without launching that helper. No native enforcement rerun, installation, environment/permission change or real protected-resource denial probe occurred here.
+
+Engineering Assurance remains **Assured with conditions** for the bounded checkpoint source. Hand to Sentinel for focused Independent Review before any further Terminal request, then Mason acknowledgement/dispositions and Morgan for a scoped actual verdict. A native pass requires both confirmed probe execution and all intended operations; it cannot close full controls or enable dispatch. On success Morgan returns scoped evidence to Mason to continue ENG-004's remaining effective-control obligations and then authorised EOS execution/continuation. If supported facilities cannot enforce the boundary, stop dependent work and route the exact incompatibility plus the smallest viable Architecture recommendation to Gideon/Sponsor; do not widen access or the milestone. IR-PD-001 remains Open, genuine handovers zero. Whole-artefact consistency checked against current source/evidence, guide, Security v0.8 and unchanged approved Product/Pack/ADR-010. No new documentation programme, gate or requirement change.

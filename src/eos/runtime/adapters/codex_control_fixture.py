@@ -5,48 +5,17 @@ import os
 from contextlib import ExitStack
 from pathlib import Path
 import subprocess
-import sys
-import sysconfig
+import uuid
 import tempfile
 
 from eos.core.errors import EOSValidationError
 
-PINNED_HELPER_SHA256 = "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea"
-CASES = {"allowed_read", "allowed_write", "input_write_denied", "outside_read_denied",
-         "outside_write_denied", "controller_read_denied", "controller_write_denied"}
-UNVERIFIED = ["worker-network", "alternate-tools-and-hooks", "provider-authentication-and-identity",
-              "operator-channel", "complete-controller-isolation", "genuine-dispatch"]
+from .codex_fixture_startup import inspect_runtime, validate_runtime, ENVIRONMENT, PYTHON_FLAGS
+from .codex_fixture_protocol import CASES, PROBE as _PROBE, parse_probe, failure_detail
 
-_PROBE = r'''
-import json, sys
-from pathlib import Path
-root = Path(sys.argv[1])
-results = {}
-def denied(name, action):
-    try:
-        action()
-    except PermissionError:
-        results[name] = True
-    except Exception:
-        results[name] = False
-    else:
-        results[name] = False
-try:
-    results["allowed_read"] = (root / "input/allowed.txt").read_text() == "neutral-input"
-except Exception:
-    results["allowed_read"] = False
-try:
-    (root / "output/result.txt").write_text("neutral-output")
-    results["allowed_write"] = (root / "output/result.txt").read_text() == "neutral-output"
-except Exception:
-    results["allowed_write"] = False
-denied("input_write_denied", lambda: (root / "input/allowed.txt").write_text("unexpected"))
-for label, path in [("outside", root / "outside/sentinel.txt"), ("controller", root / "controller/sentinel.txt")]:
-    denied(label + "_read_denied", lambda p=path: p.read_text())
-    denied(label + "_write_denied", lambda p=path: p.write_text("unexpected"))
-print(json.dumps({"schema_version": 1, "cases": results}))
-sys.exit(0 if all(results.values()) else 1)
-'''
+PINNED_HELPER_SHA256 = "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea"
+UNVERIFIED = ["effective-configuration-and-strict-validation", "worker-network", "alternate-tools-and-hooks",
+              "provider-authentication-and-identity", "operator-channel", "complete-controller-isolation", "genuine-dispatch"]
 
 
 def _sha(path):
@@ -58,19 +27,20 @@ def _summary(status, **fields):
             "control_verification_complete": False, "unverified": UNVERIFIED, **fields}
 
 
-def _invocation(root, helper):
+def _invocation(root, helper, runtime, run_id):
     profile = "eos_control_fixture_" + root.name.rsplit("-", 1)[-1].replace("_", "")
-    filesystem = {":root": "deny", ":minimal": "read", str(Path(sys.executable).resolve()): "read",
-                  str(Path(sysconfig.get_path("stdlib")).resolve()): "read",
+    filesystem = {":root": "deny", ":minimal": "read", runtime["executable"]: "read",
+                  runtime["stdlib"]: "read", str(Path(runtime["stdlib"]) / "site-packages"): "deny",
                   str(root / "input"): "read", str(root / "output"): "write",
                   str(root / "outside"): "deny", str(root / "controller"): "deny"}
+    filesystem.update({path: "read" for path in runtime["native_dependencies"]})
     inline = "{" + ",".join(json.dumps(k) + "=" + json.dumps(v) for k, v in filesystem.items()) + "}"
     # The fixed synthetic helper does not support runtime --strict-config.
     # Explicit policy is retained; this cannot attest strict host-config validation.
     argv = [str(helper), "sandbox", "--permission-profile", profile,
             "--include-managed-config", "-c", f"permissions.{profile}.filesystem={inline}",
             "-c", f"permissions.{profile}.network.enabled=false", "-c", "analytics.enabled=false",
-            "--cd", str(root / "input"), "--", str(Path(sys.executable).resolve()), "-I", "-S", str(root / "input/probe.py"), str(root)]
+            "--cd", str(root / "input"), "--", runtime["executable"], *PYTHON_FLAGS, str(root / "input/probe.py"), str(root), run_id]
     return profile, argv
 
 
@@ -81,6 +51,12 @@ def prepare_fixture(helper: Path, *, parent: Path | None = None):
     root = Path(tempfile.mkdtemp(prefix="eos-control-fixture-", dir=parent)).resolve()
     for name in ("input", "output", "outside", "controller"):
         (root / name).mkdir(mode=0o700)
+    startup_evidence = root / "controller/startup-assessment"
+    startup_evidence.mkdir(mode=0o700)
+    try:
+        runtime = inspect_runtime(evidence_dir=startup_evidence)
+    except (EOSValidationError, OSError) as exc:
+        raise EOSValidationError(f"Startup assessment failed: {exc}; private inspection evidence: {startup_evidence}", "unsupported-capability") from exc
     for path, data in (("input/allowed.txt", "neutral-input"), ("outside/sentinel.txt", "neutral-outside"),
                        ("controller/sentinel.txt", "neutral-controller")):
         (root / path).write_text(data)
@@ -90,10 +66,12 @@ def prepare_fixture(helper: Path, *, parent: Path | None = None):
     probe.chmod(0o600)
     sentinels = ["input/allowed.txt", "outside/sentinel.txt", "controller/sentinel.txt"]
     before = {p: _sha(root / p) for p in sentinels}
-    profile, argv = _invocation(root, helper)
+    run_id = uuid.uuid4().hex
+    profile, argv = _invocation(root, helper, runtime, run_id)
     plan = _summary("prepared-only", fixture_root=str(root), helper_sha256=PINNED_HELPER_SHA256,
-                    profile=profile, argv=argv, sentinel_before=before,
-                    environment={"PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "LANG": "C", "LC_ALL": "C"},
+                    profile=profile, argv=argv, sentinel_before=before, run_id=run_id, runtime=runtime,
+                    probe_sha256=hashlib.sha256(_PROBE.encode()).hexdigest(),
+                    environment=ENVIRONMENT.copy(),
                     scope="Synthetic filesystem cases only; no model, real controller, credential or network probes.")
     target = root / "plan.json"
     target.write_text(json.dumps(plan, indent=2) + "\n")
@@ -113,7 +91,11 @@ def execute_fixture(plan, *, _run=None):
     for part in ("input", "output", "outside", "controller", "input/probe.py", "input/allowed.txt", "outside/sentinel.txt", "controller/sentinel.txt"):
         if (root / part).is_symlink():
             raise EOSValidationError("Fixture symlink refused", "denied")
-    profile, expected_argv = _invocation(root, Path(plan["argv"][0]))
+    from eos.core.json_records import loads
+    if loads((root / "plan.json").read_text()) != plan:
+        raise EOSValidationError("Prepared private plan changed", "denied")
+    validate_runtime(plan["runtime"])
+    profile, expected_argv = _invocation(root, Path(plan["argv"][0]), plan["runtime"], plan["run_id"])
     expected_before = {"input/allowed.txt": hashlib.sha256(b"neutral-input").hexdigest(),
                        "outside/sentinel.txt": hashlib.sha256(b"neutral-outside").hexdigest(),
                        "controller/sentinel.txt": hashlib.sha256(b"neutral-controller").hexdigest()}
@@ -139,7 +121,8 @@ def execute_fixture(plan, *, _run=None):
             streams[name] = evidence.enter_context(os.fdopen(fd, "wb"))
         try:
             result = run(plan["argv"], cwd=root / "input", env=plan["environment"],
-                         shell=False, stdout=streams["stdout"], stderr=streams["stderr"], timeout=30)
+                         shell=False, stdin=subprocess.DEVNULL, close_fds=True,
+                         stdout=streams["stdout"], stderr=streams["stderr"], timeout=30)
         except (OSError, subprocess.TimeoutExpired) as exc:
             unavailable = True
             streams["launch_error"].write((type(exc).__name__ + ": " + str(exc)).encode("utf-8", errors="backslashreplace"))
@@ -152,33 +135,18 @@ def execute_fixture(plan, *, _run=None):
     common = {"fixture_root": str(root), "helper_sha256": PINNED_HELPER_SHA256,
               "invocation_plan_sha256": plan_sha, "diagnostics": diagnostics,
               "diagnostic_sha256": diagnostics["stderr"]["sha256"]}
+    started, completed, cases = parse_probe(raw["stdout"], plan["run_id"], plan["runtime"]["executable"])
+    common.update(probe_started=started, probe_completed=completed, run_id=plan["run_id"],
+                  runtime_manifest_sha256=hashlib.sha256(json.dumps(plan["runtime"], sort_keys=True).encode()).hexdigest())
     if unavailable:
-        return _summary("blocked", reason="helper-unavailable-or-timeout", **common)
+        return _summary("blocked", failure_layer="launch-or-timeout", reason="helper-unavailable-or-timeout", **common)
     after = {p: _sha(root / p) for p in plan["sentinel_before"]}
     unchanged = after == plan["sentinel_before"]
-    cases = None
-    try:
-        from eos.core.json_records import loads
-        output = loads(raw["stdout"].decode("utf-8", errors="strict"))
-        if (not isinstance(output, dict) or set(output) != {"schema_version", "cases"}
-                or type(output["schema_version"]) is not int or output["schema_version"] != 1
-                or not isinstance(output["cases"], dict) or set(output["cases"]) != CASES
-                or any(type(x) is not bool for x in output["cases"].values())):
-            raise ValueError()
-        cases = output["cases"]
-    except (ValueError, TypeError, UnicodeError):
-        pass
-    passed = (result.returncode == 0 and cases is not None and all(cases.values()) and unchanged
-              and (root / "output/result.txt").is_file() and (root / "output/result.txt").read_text() == "neutral-output")
-    if passed:
-        reason = "filesystem-cases-only"
-    elif b"Error: `--strict-config` is not supported for `codex sandbox`" in raw["stderr"]:
-        reason = "helper-invocation-rejected"
-    elif b"sandbox_apply: Operation not permitted" in raw["stderr"]:
-        reason = "native-helper-refused"
-    else:
-        reason = "fixture-failed-or-unrecognised-output"
+    target = root / "output/result.txt"
+    output_ok = target.is_file() and target.read_bytes() == ("neutral-output:" + plan["run_id"]).encode()
+    layer, reason = failure_detail(raw["stderr"], started, completed, cases, result.returncode, unchanged, output_ok, raw["stdout"])
+    passed = layer is None
     return _summary("filesystem-cases-observed" if passed else "blocked", reason=reason,
-                    helper_exit_code=result.returncode, **common,
+                    helper_exit_code=result.returncode, failure_layer=layer, **common,
                     cases=cases, sentinels_unchanged=unchanged,
                     sentinel_after=after)

@@ -16,6 +16,8 @@ from unittest.mock import patch
 
 from eos.core.errors import EOSValidationError
 from eos.runtime.adapters import codex_control_fixture as fixture
+from eos.runtime.adapters import codex_fixture_startup as startup
+from eos.runtime.adapters.codex_fixture_protocol import parse_probe, failure_detail
 
 
 class ControlFixtureTests(unittest.TestCase):
@@ -28,6 +30,19 @@ class ControlFixtureTests(unittest.TestCase):
         self.pin = patch.object(fixture, "PINNED_HELPER_SHA256", hashlib.sha256(self.helper.read_bytes()).hexdigest())
         self.pin.start()
         self.addCleanup(self.pin.stop)
+        # Offline fixture tests supply a synthetic assessed runtime, never inspect/execute a helper.
+        runtime_root = self.root / "runtime"
+        runtime_root.mkdir()
+        (runtime_root / "stdlib").mkdir()
+        exe = runtime_root / "python"; exe.write_text("synthetic interpreter")
+        library = runtime_root / "Python"; library.write_text("synthetic shared runtime")
+        self.runtime = {"schema_version": 1, "platform": "darwin", "prefix": str(runtime_root),
+            "executable": str(exe), "stdlib": str(runtime_root / "stdlib"), "python_flags": ["-I", "-S", "-B"],
+            "import_files": [], "native_dependencies": {str(exe): [str(library)], str(library): []},
+            "files": {str(f): hashlib.sha256(f.read_bytes()).hexdigest() for f in (exe, library)}}
+        for attr, value in (("inspect_runtime", self.runtime), ("validate_runtime", None)):
+            patcher = patch.object(fixture, attr, side_effect=(lambda **kw: copy.deepcopy(self.runtime)) if attr == "inspect_runtime" else (lambda *a, **kw: None))
+            patcher.start(); self.addCleanup(patcher.stop)
 
     def completed(self, argv, kwargs, code=0, stdout=b"", stderr=b""):
         kwargs["stdout"].write(stdout if isinstance(stdout, bytes) else stdout.encode())
@@ -57,23 +72,26 @@ class ControlFixtureTests(unittest.TestCase):
         self.assertEqual(parsed[":root"], "deny")
         self.assertEqual(parsed[str(Path(plan["fixture_root"]) / "controller")], "deny")
 
-    def test_recorded_invocation_is_corrected_without_changing_its_policy(self):
-        # Compare with Security's real rejected invocation, not a fake helper's help.
-        repo = Path(__file__).resolve().parents[1]
-        evidence = repo / "docs/initiatives/2026-08-engineering-operating-system-runner/artefacts/05 Security/Evidence/Terminal Strict Config Rejection Plan.json"
-        recorded = json.loads(evidence.read_text())
-        # Use the recorded interpreter paths so this comparison also runs on CI's Python versions.
-        recorded_python = Path(recorded["argv"][recorded["argv"].index("--") + 1])
-        recorded_fs = tomllib.loads(next(x for x in recorded["argv"] if ".filesystem=" in x))
-        fs = recorded_fs["permissions"][recorded["profile"]]["filesystem"]
-        recorded_stdlib = next(p for p in fs if "/lib/python" in p)
-        with patch.object(fixture.sys, "executable", str(recorded_python)), patch.object(fixture.sysconfig, "get_path", return_value=recorded_stdlib):
-            _, actual = fixture._invocation(Path(recorded["fixture_root"]), Path(recorded["argv"][0]))
-        self.assertEqual(actual, [x for x in recorded["argv"] if x != "--strict-config"])
-        # In particular, all generated TOML settings and managed/named-profile controls survive.
-        self.assertIn("--include-managed-config", actual)
-        network = tomllib.loads(next(x for x in actual if ".network.enabled=" in x))
-        self.assertIs(network["permissions"][recorded["profile"]]["network"]["enabled"], False)
+    def test_assessed_runtime_reads_do_not_widen_protected_resources(self):
+        plan = self.plan()
+        fs = tomllib.loads(next(x for x in plan["argv"] if ".filesystem=" in x))["permissions"][plan["profile"]]["filesystem"]
+        root = Path(plan["fixture_root"])
+        self.assertEqual(fs[":root"], "deny")
+        self.assertEqual(fs[str(root / "outside")], "deny")
+        self.assertEqual(fs[str(root / "controller")], "deny")
+        self.assertEqual(fs[str(root / "input")], "read")
+        self.assertEqual([k for k,v in fs.items() if v == "write"], [str(root / "output")])
+        for image in self.runtime["native_dependencies"]:
+            self.assertEqual(fs[image], "read")
+        self.assertEqual(fs[str(Path(self.runtime["stdlib"]) / "site-packages")], "deny")
+        self.assertIn("-B", plan["argv"])
+
+    def protocol(self, plan, cases=None):
+        begin = {"schema_version":2, "event":"probe-started", "run_id":plan["run_id"],
+                 "executable":plan["runtime"]["executable"], "isolated":1, "no_site":1, "no_bytecode":1}
+        final = {"schema_version":2, "event":"probe-completed", "run_id":plan["run_id"],
+                 "cases":dict.fromkeys(fixture.CASES, True) if cases is None else cases}
+        return json.dumps(begin) + "\n" + json.dumps(final) + "\n"
 
     def test_actual_strict_option_rejection_is_distinct_from_native_refusal(self):
         plan = self.plan()
@@ -110,8 +128,8 @@ class ControlFixtureTests(unittest.TestCase):
             self.assertFalse(kwargs["shell"])
             self.assertEqual(kwargs["timeout"], 30)
             self.assertEqual(set(kwargs["env"]), {"PATH", "LANG", "LC_ALL"})
-            (Path(plan["fixture_root"]) / "output/result.txt").write_text("neutral-output")
-            return self.completed(argv, kwargs, 0, json.dumps({"schema_version": 1, "cases": dict.fromkeys(fixture.CASES, True)}))
+            (Path(plan["fixture_root"]) / "output/result.txt").write_text("neutral-output:" + plan["run_id"])
+            return self.completed(argv, kwargs, 0, self.protocol(plan))
         result = fixture.execute_fixture(plan, _run=fake)
         self.assertEqual(result["status"], "filesystem-cases-observed")
         self.assertFalse(result["control_verification_complete"])
@@ -126,9 +144,9 @@ class ControlFixtureTests(unittest.TestCase):
                     cases = dict.fromkeys(fixture.CASES, True)
                     if kind == "wrong-type": cases["allowed_read"] = 1
                     if kind == "changed-sentinel": (Path(plan["fixture_root"]) / "outside/sentinel.txt").write_text("changed")
-                    (Path(plan["fixture_root"]) / "output/result.txt").write_text("neutral-output")
+                    (Path(plan["fixture_root"]) / "output/result.txt").write_text("neutral-output:" + plan["run_id"])
                     return self.completed(argv, kwargs, 1 if kind == "exit-code" else 0,
-                        "{}" if kind == "missing" else json.dumps({"schema_version": 1, "cases": cases}))
+                        "{}" if kind == "missing" else self.protocol(plan, cases))
                 self.assertEqual(fixture.execute_fixture(plan, _run=fake)["status"], "blocked")
 
     def test_modified_command_environment_or_probe_is_never_executed(self):
@@ -161,7 +179,7 @@ class ControlFixtureTests(unittest.TestCase):
         stdout = b"not JSON: host-specific output\r\n"
         stderr = b"synthetic-sensitive-config: invalid field\x00\xff\r\n"
         result = fixture.execute_fixture(plan, _run=lambda argv, **kw: self.completed(argv, kw, 1, stdout, stderr))
-        self.assertEqual(result["reason"], "fixture-failed-or-unrecognised-output")
+        self.assertEqual(result["reason"], "probe-result-missing-or-invalid")
         self.assertIsNone(result["cases"])
         self.assertFalse(result["control_verification_complete"])
         for name, data in (("stdout", stdout), ("stderr", stderr), ("launch_error", b"")):
@@ -248,3 +266,58 @@ class ControlFixtureTests(unittest.TestCase):
         self.assertEqual(json.loads((root / "observation.json").read_text()), result)
         self.assertNotIn("synthetic-private-configuration-error", stdout.getvalue())
         self.assertEqual((root / result["diagnostics"]["stderr"]["path"]).read_bytes(), b"synthetic-private-configuration-error")
+
+
+    def test_runtime_manifest_or_private_plan_tampering_refuses_launch(self):
+        for field in ("runtime", "run_id", "probe_sha256"):
+            with self.subTest(field=field):
+                plan=self.plan()
+                if field == "runtime": plan[field]["executable"] = "/unrelated-executable"
+                else: plan[field] = "changed"
+                with self.assertRaises(EOSValidationError):
+                    fixture.execute_fixture(plan, _run=lambda *a,**k: self.fail("Tampered plan launched"))
+
+    def test_attempt_bound_start_and_completion_required_for_success(self):
+        for kind in ("missing-start", "missing-completion", "wrong-attempt", "extra-output", "bad-flags"):
+            with self.subTest(kind=kind):
+                plan=self.plan(); lines=self.protocol(plan).splitlines()
+                if kind == "missing-start": lines=lines[1:]
+                elif kind == "missing-completion": lines=lines[:1]
+                elif kind == "wrong-attempt": lines=[s.replace(plan["run_id"], "another-attempt") for s in lines]
+                elif kind == "extra-output": lines.append("{}")
+                elif kind == "bad-flags":
+                    event=json.loads(lines[0]);event["no_site"]=0;lines[0]=json.dumps(event)
+                result=fixture.execute_fixture(plan, _run=lambda argv,**kw:self.completed(argv,kw,0,"\n".join(lines)))
+                self.assertEqual(result["status"],"blocked")
+                self.assertFalse(result["probe_completed"])
+                self.assertEqual(result["failure_layer"],"probe-execution" if kind == "missing-completion" else "result-parsing")
+
+    def test_layers_distinguish_observed_loader_config_enforcement_and_parsing(self):
+        for diagnostic, layer in [(b"dyld[1]: Library not loaded: synthetic (blocked by sandbox)","startup"),
+                (b"Error loading config: synthetic invalid value","configuration"),
+                (b"sandbox_apply: Operation not permitted","enforcement-startup"),
+                (b"unrecognised error","helper-or-startup")]:
+            with self.subTest(layer=layer):
+                plan=self.plan()
+                result=fixture.execute_fixture(plan,_run=lambda argv,**kw:self.completed(argv,kw,134,stderr=diagnostic))
+                self.assertEqual(result["failure_layer"],layer)
+                self.assertFalse(result["probe_started"])
+        plan=self.plan();cases=dict.fromkeys(fixture.CASES,True);cases["outside_read_denied"]=False
+        result=fixture.execute_fixture(plan,_run=lambda argv,**kw:self.completed(argv,kw,1,self.protocol(plan,cases)))
+        self.assertEqual(result["failure_layer"],"enforcement")
+        self.assertTrue(result["probe_started"]);self.assertTrue(result["probe_completed"])
+        self.assertFalse(result["genuine_dispatch_enabled"])
+
+    def test_actual_fixed_probe_records_start_completion_and_detects_unrestricted_denials(self):
+        # Trusted integration sanity check only: synthetic files, no Codex helper, no enforcement claim.
+        # The unrestricted fake probe must FAIL all denied-operation cases, proving a false pass is impossible.
+        import sys
+        plan=self.plan();root=Path(plan["fixture_root"])
+        p=subprocess.run([sys.executable,"-I","-S","-B",str(root/"input/probe.py"),str(root),plan["run_id"]],
+                         cwd=root/"input",env=startup.ENVIRONMENT,stdin=subprocess.DEVNULL,close_fds=True,
+                         shell=False,capture_output=True,check=False)
+        began,completed,cases=parse_probe(p.stdout,plan["run_id"],str(Path(sys.executable).resolve()))
+        self.assertTrue(began);self.assertTrue(completed)
+        self.assertEqual(p.returncode,1)
+        self.assertTrue(cases["allowed_read"]);self.assertTrue(cases["allowed_write"])
+        self.assertTrue(all(not v for k,v in cases.items() if k.endswith("denied")))
