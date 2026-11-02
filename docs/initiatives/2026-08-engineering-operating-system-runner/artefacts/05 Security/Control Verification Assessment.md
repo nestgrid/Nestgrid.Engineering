@@ -3,8 +3,8 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
-version: 0.4
-status: Terminal failure inconclusive; diagnostic preservation remediation required
+version: 0.5
+status: Reviewed diagnostic repair received; controlled Terminal evidence required
 owner: Security Engineer
 produced_by: Security Engineer
 consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
@@ -12,10 +12,10 @@ date: 2026-11-02
 related_decisions: ADR-010, TDR-003
 related_work_items: SC-01, SC-02, IR-PD-001
 handover_routing:
-  next_stage: Bounded diagnostic-preservation remediation
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Preserve helper stdout/stderr in private local evidence with fingerprints on failures/timeouts as well as success; update the fixture-only helper pin to the observed version/help candidate below; offline-test privacy, integrity and fail-closed behaviour, submit the bounded delta for separate Engineering Review, then return to Morgan. No native rerun, installation or environment change is requested here.
+  next_stage: Controlled Terminal observation — awaiting external evidence
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Obtain one controlled direct Terminal observation of the reviewed fixed candidate under existing fixture authority; inspect its retained private stdout/stderr/launch error locally and return actual evidence or a specific incompatibility to Mason. No native retry in this calling context, installation, environment change or genuine dispatch.
   approval_required: Existing ADR-010 covers fixture preparation/testing; no new routine gate. Broader permissions, privilege, new expenditure or material redesign require existing authority.
   blockers: SC-01 unchanged native-context blocker; SC-02 command form clarified but effective configuration/tool controls unverified. IR-PD-001 Open.
 ```
@@ -50,7 +50,7 @@ SC-01 remains the execution blocker; SC-02 effective configuration remains unver
 Whole-artefact consistency checked against the directly affected Report v0.5, Review v0.4, guide and assessed source. Their current routing agrees; original evidence and canonical finding ownership are preserved. No new gate or consumer work is introduced.
 
 
-## Current Security Feedback — 2026-11-02
+## Security Feedback for Remediation — 2026-11-02 (Completed Handback Below)
 
 The Sponsor reports running the reviewed command directly in macOS Terminal with the bundled helper. The supplied observation records helper exit **1**, `cases: null`, unchanged sentinels, no complete-control verification and genuine dispatch false. Its helper fingerprint is `d84a54b031085f01e3ad915ea7c72ebea4dcf69e90f0d1e0e4a637e8280991d2`, plan fingerprint `2fa74d5d32ef845c55f263f39f0c54af493ad14c42f008496972cbd8dfcc03ba`, and stderr fingerprint `8f97a2486de2d5212ab6bcbcfc65a15c77252bbb0284a69c59725a11f0755305`. Earlier read-only inspection in this Room matched the plan/sentinel hashes and found no assigned output or raw diagnostic files. On this continuation the retained temporary `eos-control-fixture-_bkxp872` path is no longer accessible (file not found); no original bytes have been archived or reconstructed as fresh evidence.
 
@@ -66,3 +66,18 @@ SC-01 remains unresolved, SC-02 effective composition remains unverified, altern
 While Mason owns remediation, Morgan inspected the changed bundled helper through version/help only. [Preflight evidence](Evidence/Helper%20Preflight%202026-11-02.json) records `0.166.0-alpha.5.1`, binary SHA-256 **`58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea`**, and successful `--version`, `sandbox --help`, and `--strict-config sandbox --help`. The direct-command form, named permission profile, managed requirements, configuration overrides and working-directory options remain advertised. Additional sandbox-state flags are not used. No native command, model, control probe, installation, user-config inspection or environment change ran.
 
 The old pin correctly refuses this different binary. Recommend Mason select the newly observed fingerprint **only for the bounded diagnostic fixture**, retaining its fixed command/grant, separate review and explicit Terminal execution requirement. This is syntax compatibility evidence for a test candidate, not effective-policy schema/composition, complete controls, authenticity beyond the local bundled binary observation, or a Runtime verified capability. The candidate can still fail closed during actual configuration/enforcement. Original old-binary evidence and the unknown Terminal failure cause remain unchanged; no attempt is made to recover the cause by testing a different version. Consultation does not transfer Mason's ownership or complete the review/handover.
+
+
+## Current Receipt and Continuation — 2026-11-02
+
+Engineering Report v0.7 hands back assessed source `7270269`. Separate canonical Engineering Review v0.5 confirms the diagnostic repair and fixture-only candidate with no new material finding, 98 tests plus eight supplemental offline checks at each checkpoint. Morgan has received that conditional recommendation. The raw-byte stream files and launch exception stay in a private 0700/0600 tree; sanitised observations retain their paths, lengths and digests. Default preparation against the observed installed candidate succeeds without any helper launch. These are support-tool/source observations, not successful native-control evidence.
+
+The remaining action requires the Sponsor/operator to run the reviewed fixture **once directly in macOS Terminal**, using the same existing approved safe-fixture scope:
+
+```sh
+/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 /Users/knight/Projects/nestgrid/engineering/scripts/check-eos-controls.py --codex "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex" --execute
+```
+
+Return only the printed observation JSON and retain the newly reported `fixture_root`, including `plan.json`, `observation.json` and `controller/diagnostics/{stdout,stderr,launch_error}.bin`. Morgan can inspect the raw diagnostics locally and sanitise any excerpt before durable repository evidence. Do not paste raw configuration/diagnostics or alter/install the helper to force a result. A new fingerprint mismatch requires reassessment. An unknown failure remains blocked pending its actual diagnostic, not a recommendation to change environments. The earlier lost error cannot be recovered or diagnosed by a different helper version.
+
+No native execution was repeated in this agent context. SC-01 remains unresolved, SC-02 effective configuration remains unverified, complete tool/network/identity/controller controls remain unverified, genuine dispatch stays disabled and IR-PD-001 stays Open. No additional routine Sponsor approval is required; actual external execution evidence is the blocker. Whole-artefact consistency checked against Report v0.7, canonical Review v0.5, guide, source and preserved original evidence; current Security ownership/routing agrees. No accepted requirement, canonical finding ownership or release decision changes.
