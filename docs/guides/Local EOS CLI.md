@@ -1,6 +1,6 @@
 # Local EOS CLI
 
-The optional local application now resolves context/configuration, stores durable snapshots and reports status without invoking a provider. It also supplies local pause/resume/decision records and offline Codex contract translation. **Genuine dispatch is disabled.** Effective native enforcement could not be verified in the current execution context; neither a config flag nor enrolment enables it.
+The optional local application now resolves context/configuration, stores durable snapshots and reports status without invoking a provider. It also supplies local pause/resume/decision records and offline Codex contract translation. **Genuine dispatch is disabled.** A scoped direct-Terminal startup/filesystem pass is recorded; remaining agent-wide controls are unverified. Neither a config flag nor enrolment enables dispatch.
 
 ## Start with the neutral sample
 
@@ -62,3 +62,16 @@ Focused Engineering Review v0.7 is complete for source `1318a64`. Morgan has now
 A valid pass requires run-bound probe-start and completion records, the expected interpreter/isolation flags, every allowed/denied case true, exit zero, unchanged sentinels and the matching assigned output. `probe_started`, `probe_completed`, `failure_layer`, case results, private diagnostic references/digests and the runtime-manifest digest distinguish startup, configuration, enforcement, parsing and incomplete-result failures. Unknown errors remain unclassified for local diagnosis. An already attempted plan cannot overwrite its evidence or replay.
 
 Even a filesystem pass leaves effective full configuration, network, alternate tools/hooks, identity and controller/operator boundaries unverified. `control_verification_complete` and `genuine_dispatch_enabled` always remain false. No path from this support tool enables production dispatch. Morgan's scoped verdict returns to Mason for the remaining EOS execution/continuation work; evidence of a genuine incompatibility goes through existing Architecture authority, without widening this milestone.
+
+
+## Remaining execution-control checkpoint
+
+The separate `scripts/check-eos-execution.py` prepares one consolidated synthetic checkpoint for the remaining execution path. It uses no real model service or credentials. Default preparation inventories the fixed Python/packaged EOS CLI and native handler/shell startup, stages a private source archive and creates a disposable EOS controller with a synthetic pending choice. It opens no listener and runs no Codex process or worker:
+
+```sh
+python3 scripts/check-eos-execution.py --codex "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+```
+
+After focused Independent Review, Morgan may request one direct-Terminal observation under existing fixture authority by adding `--execute`. The runner creates a temporary loopback scripted test peer and checks strict positive/negative configuration, effective metadata and actual request tool inventory before fixed actions. Unexpected tools, unsupported transport, startup failures, denied permitted actions, successful prohibited actions, malformed/incomplete results, changed protected/controller files or a failed trusted operator positive control all block. It exercises the command/poll pair and, if exposed, the patch and in-memory planning handlers. It never grants a bypass or calls a real model/provider.
+
+Preserve the whole private fixture directory, including `plan.json`, `observation.json`, `controller/{startup,bootstrap,diagnostics,provider-home}`, resolved metadata and invocation. CLI stdout/stderr and raw scripted-peer tool results stay private; share the printed JSON initially. Never replay an attempted plan or replace earlier evidence. The runtime/profile digests and run-bound probe records identify what was tested; a filesystem-only pass is not inherited as proof of these other surfaces. Synthetic protected credentials are harmless sentinels, not a copy of account material. Configuration-only metadata is not native enforcement, and this mock-provider test cannot authenticate the real provider identity. Both complete-control verification and genuine dispatch always remain false. Morgan owns the scoped verdict; Mason owns subsequent implementation within ADR-010.

@@ -22,6 +22,9 @@ print(json.dumps({"executable": sys.executable, "prefix": sys.prefix,
 "files": sorted({p for m in sys.modules.values() for p in
 (getattr(m, "__file__", None), getattr(m, "__cached__", None))
 if p and not p.startswith("<")})}))'''
+_EXECUTION_AUDIT = _AUDIT.replace("import sys, json, pathlib", """import sys, json, pathlib
+import argparse, contextlib, datetime, hashlib, os, re, socket, sqlite3, stat
+import subprocess, time, uuid, zipfile, zipimport, runpy""")
 
 
 def sha(path):
@@ -58,7 +61,7 @@ def _inspect_run(argv, evidence_dir=None):
         _unsupported("Unrecognised startup inspection encoding")
 
 
-def inspect_runtime(evidence_dir=None):
+def inspect_runtime(evidence_dir=None, *, execution=False):
     """Inspect fixed imports and the active Mach-O dependency closure; never run a probe."""
     if sys.platform != "darwin" or not sysconfig.get_config_var("PYTHONFRAMEWORK"):
         _unsupported("Fixture startup assessment supports macOS framework CPython only")
@@ -66,7 +69,7 @@ def inspect_runtime(evidence_dir=None):
     prefix = Path(sys.base_prefix).resolve(strict=True)
     stdlib = Path(sysconfig.get_path("stdlib")).resolve(strict=True)
     try:
-        output = _inspect_run([str(executable), *PYTHON_FLAGS, "-c", _AUDIT], evidence_dir)
+        output = _inspect_run([str(executable), *PYTHON_FLAGS, "-c", _EXECUTION_AUDIT if execution else _AUDIT], evidence_dir)
         audit = loads(output)
     except (OSError, subprocess.SubprocessError, ValueError):
         _unsupported("Fixed Python import assessment failed; no native fixture launch")
@@ -94,16 +97,16 @@ def inspect_runtime(evidence_dir=None):
                 "python_version": audit["version"], "python_flags": PYTHON_FLAGS.copy(),
                 "import_path": audit["path"], "import_files": sorted(origins),
                 "native_dependencies": graph, "system_dependencies": sorted(system), "files": files,
-                "scope": "Fixed json/pathlib startup and active Mach-O closure; OS shared-cache dependencies use :minimal. Native enforcement unverified."}
+                "scope": ("Fixed execution-probe/packaged-CLI imports" if execution else "Fixed json/pathlib startup") + " and active Mach-O closure; OS shared-cache dependencies use :minimal. Native enforcement unverified."}
     validate_runtime(manifest)
     return manifest
 
 
-def macho_closure(roots, prefix, *, _inspect=None, evidence_dir=None):
+def macho_closure(roots, prefix, *, _inspect=None, evidence_dir=None, architecture=None):
     """Reject unfamiliar loader-relative/external dependencies rather than widen reads."""
     def inspect(path):
         try:
-            output = _inspect_run(["/usr/bin/otool", "-arch", platform.machine(), "-L", path], evidence_dir)
+            output = _inspect_run(["/usr/bin/otool", "-arch", architecture or platform.machine(), "-L", path], evidence_dir)
         except (OSError, subprocess.SubprocessError):
             _unsupported("Mach-O dependency inspection unavailable")
         found = re.findall(r"^\s+(.+?) \(compatibility version ", output, flags=re.MULTILINE)

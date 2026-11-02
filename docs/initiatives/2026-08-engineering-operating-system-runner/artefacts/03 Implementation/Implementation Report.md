@@ -3,7 +3,7 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.13
+version: 0.14
 status: First slice implemented; full milestone blocked on effective controls
 owner: Software Engineer
 produced_by: Software Engineer
@@ -12,10 +12,10 @@ date: 2026-11-02
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-PD-001
 handover_routing:
-  next_stage: Remaining execution-control compatibility and implementation
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Continue remaining ENG-004 effective configuration/strict validation, network, tools/hooks, provider identity and actual controller/operator compatibility within ADR-010, then authorised EOS execution/continuation and existing assurance. Preserve confirmed SC-01 evidence; no routine fixture rerun or automatic dispatch.
+  next_stage: Focused Engineering Review of remaining-control conformance runner
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Independently review the bounded synthetic execution-conformance runner, configuration metadata and offline tests against approved Product/Pack/ADR-010. If eligible, return to Mason for acknowledgement and Morgan for one consolidated supported-context observation; no real provider or genuine dispatch.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
   blockers: SC-01 bounded startup/filesystem checkpoint passed in direct Terminal context; original nested caller limitation remains. Effective SC-02 configuration/tool controls unverified; genuine dispatch disabled. IR-PD-001 Open.
 ```
@@ -32,7 +32,7 @@ The neutral records, local enrolment/decision ledger and attempt/recovery/eligib
 
 **Assured with conditions for the delivered first slice; full milestone is not complete or release-ready.**
 
-- 114 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes.
+- 129 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes.
 - A sample context and actual EOS context resolved successfully without provider invocation; snapshot/state output explicitly reports genuine dispatch disabled.
 - The zipapp built and executed outside the checkout without PYTHONPATH. Documentation links and whitespace checks passed.
 - Python 3.12/3.14 CI checks are configured but no remote CI result or local 3.12 compatibility result is claimed. No coverage percentage, mutation score or performance claim is made.
@@ -142,7 +142,7 @@ Engineering Assurance remains **Assured with conditions** for the bounded checkp
 This owner acknowledgement changes current review/routing status only. Startup assessment source/probe seals remain bound to `1318a64`; all earlier native failures remain preserved. Actual evidence, rather than the next manual handback itself, must determine the remaining execution/continuation work.
 
 
-## Current Scoped Native Evidence Receipt — 2026-11-02
+## Scoped Native Evidence Receipt — 2026-11-02 (Historical v0.13)
 
 Mason receives Morgan's [Security assessment v0.10](../05%20Security/Control%20Verification%20Assessment.md#current-scoped-native-verdict-and-engineering-handover--2026-11-02) and archived exact plan/sanitised observation. **SC-01 passes the bounded direct-Terminal startup/filesystem checkpoint.** Security verified run-bound start/completion, interpreter flags/runtime/helper/probe fingerprints, all seven allowed/denied cases, exit 0, matching assigned output and unchanged sentinels. Exactly five private diagnostic records show PermissionError/EPERM for the denied cases. No additional native run or source correction is required for this observation. The original nested-caller restriction remains and does not invalidate the distinct supported Terminal result.
 
@@ -151,3 +151,18 @@ ENG-004 now has actual scoped filesystem/startup evidence. This is not full effe
 The actual-evidence follow-up is complete: canonical Engineering Review v0.8 (`eb6f99d`) independently accepts the scoped result, preserves its limits and reports no new material finding. Mason acknowledges that conditional recommendation and owns the remaining ENG-004 compatibility/readiness work within ADR-010, tied to EOS execution/continuation. No new approval gate, routine rerun of the passed fixture, architecture redesign or milestone expansion is required. Engineering Assurance remains Assured with conditions for delivered scope, with full milestone still incomplete. Whole-artefact consistency checked against Security v0.10, current source/guide, evidence and unchanged approved Pack/Product; prior pending-checkpoint handback is historical. Reviewer-owned findings remain unchanged.
 
 Current source/tests remain unchanged at `1318a64`. This evidence acknowledgement changes only current status/routing; no new suite or native run is claimed. No Sponsor decision or additional manual evidence is required to preserve the passed checkpoint; remaining unsupported controls still block genuine dispatch.
+
+
+## Remaining Execution-Control Conformance — 2026-11-02
+
+Mason continues ENG-004 under the updated Implementation Plan, approved Pack v0.2 and ADR-010. The new default-prepare-only `scripts/check-eos-execution.py` and adapter-local support modules implement one synthetic execution checkpoint: a private credential-free profile, ephemeral scripted loopback Responses peer, actual closed model-facing tool-inventory check before any fixed call, command/session-poll and optional patch/planning handler checks, native network denial against the same positive-control local listener, synthetic credential/Git/policy/review protection, and the packaged production EOS CLI attempting a valid decision against a disposable real SQLite controller. The trusted operator must subsequently answer the exact same pending question; source/sentinels/controller bytes must be unchanged before that intentional operator mutation. This is test support, not a production adapter launch path, real model call, delivered continuation or genuine handover.
+
+The [configuration preflight evidence](Evidence/Execution%20Configuration%20Preflight.json) records actual read-only strict/metadata checks on the pinned 0.166.0-alpha.5.1 candidate. Valid settings are accepted and an unknown field is rejected for the expected structured configLoad reason. The real feature registry, resolved granular profile, disabled alternate surfaces and synthetic provider/environment are compared with the trusted configuration; their digests and private diagnostic hashes are retained. The documented `tools.view_image` is unsupported in this build; the actual `features.view_image` exclusion is used. Stable `unified_exec` and `worktrees` are reported enabled despite false requests: no flag-based exclusion is claimed. The bounded fixture explicitly tests the command/poll pair, requests no worktree, and refuses any unexpected actual tool before actions. Actual tool inventory, worker enforcement and genuine provider identity are still unverified.
+
+Startup is assessed as a whole: fixed probe/packaged-CLI imports and recursive active Python loader closure (148 files, 21 native images), plus the exact pinned Codex handler and observed system-shell images (three additional images). System shells expose native arm64e slices on this Mac; read-only `lipo` selects the compatible native slice before dependency inspection rather than assuming arm64 or widening path grants. Exact image reads, standard-library read/site-packages denial, input read-only, assigned output writes only, controller/protected denial, command-network false, strict/clean profile composition, no shell login/environment inheritance, null stdin and closed descriptors preserve the intended boundary. No custom isolation, control bypass, broad-read fallback, installation, consumer work or privileged execution is introduced.
+
+129 tests pass, including 15 new offline tests with closed/unknown/changing tool inventories, call/session binding, configuration widening/exclusion refusal, nonce/runtime/result typing, immutable-source/controller checks, single-attempt/tamper refusal, positive operator behaviour and an unenforced negative oracle. The mock full-run tests prove refusal/result plumbing only; the trusted unrestricted probe correctly fails prohibited-operation cases. The read-only preflight opens no listener and creates no thread/turn/worker. The agent caller's known native/loopback restrictions were not retried or escalated. Exact CLI streams, raw scripted-peer requests/tool results, inspection records and structured failures remain private; printed results contain only scope, identities, cases, hashes and failure stage. Preparation never executes Codex, a worker or a listener. Even a future synthetic pass leaves full-control verification and genuine dispatch false pending Security assessment and the actual production composition/identity obligations.
+
+Engineering Assurance: **Assured with conditions** for this bounded conformance support; full milestone remains incomplete. Current handover is Sentinel for the existing focused Engineering Review, then Mason acknowledgement and Morgan's scoped supported-context verification if recommended. Do not request another Terminal observation before that review. No extra Sponsor approval gate is created. A demonstrated incompatibility must return through Gideon with the precise failing control and smallest architectural recommendation; do not relax permissions or extend the milestone. IR-PD-001 remains Open, genuine transfers zero, accepted requirements and approvals unchanged. Whole-artefact consistency checked across the Plan, current Report, guide, evidence, source/tests and preserved historical SC-01 record. Security's preceding scoped assessment remains valid for its frozen observation and is not overwritten by Engineering.
+
+Primary configuration/protocol references consulted 2026-11-02: [CLI options](https://learn.chatgpt.com/docs/cli/reference), [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), [custom providers](https://learn.chatgpt.com/docs/config-file/config-advanced), [hooks](https://learn.chatgpt.com/docs/hooks), and [vendor Responses test protocol](https://github.com/openai/codex/blob/main/codex-rs/core/tests/common/responses.rs). The installed candidate's actual preflight controls compatibility; current documentation is not enforcement evidence. App-server is used only as ephemeral metadata tooling, not adopted as the product execution interface.
