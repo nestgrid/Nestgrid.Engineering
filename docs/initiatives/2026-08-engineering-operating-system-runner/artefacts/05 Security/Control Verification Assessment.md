@@ -3,8 +3,8 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
-version: 0.11
-status: SC-01 scoped Terminal startup/filesystem pass; full controls incomplete
+version: 0.12
+status: Reviewed remaining-control fixture received; supported-context observation required; full controls incomplete
 owner: Security Engineer
 produced_by: Security Engineer
 consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-02
 related_decisions: ADR-010, TDR-003
 related_work_items: SC-01, SC-02, IR-PD-001
 handover_routing:
-  next_stage: Remaining execution-control compatibility and implementation
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Continue remaining ENG-004 compatibility after the accepted scoped SC-01 pass and canonical Review v0.8; preserve exact evidence and return remaining control results through normal assurance before genuine EOS execution/continuation. No routine rerun or automatic dispatch/full-control closure.
+  next_stage: Supported-context synthetic execution-conformance verification
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Morgan awaits one direct-Terminal observation of reviewed execution-conformance source 9e9d49e using a fresh plan. Inspect retained configuration, actual tool inventory, native probe and exact process/peer/operator evidence; issue a scoped verdict to Mason. Diagnose a blocked result before another run. No automatic genuine dispatch.
   approval_required: Existing ADR-010 covers fixture preparation/testing; no new routine gate. Broader permissions, privilege, new expenditure or material redesign require existing authority.
-  blockers: SC-01 passed only for the recorded direct Terminal context; original nested caller remains unsupported. Full SC-02 configuration, network/tools/identity/controller/operator controls unverified; IR-PD-001 Open; genuine dispatch disabled.
+  blockers: Actual supported-context execution observation unavailable to this agent caller; native enforcement and loopback listener cannot run here. SC-01 prior scoped pass preserved; remaining controls and real provider identity unverified; IR-PD-001 Open; genuine dispatch disabled.
 ```
 
 ## Original Preflight and Disposition — 2026-10-30
@@ -143,7 +143,9 @@ After actual evidence, Morgan returns a scoped pass/fail/unverified verdict and 
 Actual native verdict remains **pending**. No native helper or genuine worker has run in this calling context; no new approval gate or risk acceptance is introduced. Whole-artefact consistency checked against Report v0.11, Review v0.7, guide, retained failure evidence and unchanged approved Product/Pack/ADR-010. The prior loader handover is historical with its source anchor preserved. Current routing remains Morgan awaiting the single scoped observation; all genuine-dispatch paths remain disabled.
 
 
-## Current Scoped Native Verdict and Engineering Handover — 2026-11-02
+<a id="current-scoped-native-verdict-and-engineering-handover--2026-11-02"></a>
+
+## Scoped Native Verdict and Engineering Handover — 2026-11-02 (Historical v0.11)
 
 **PASS — SC-01 bounded startup and seven filesystem cases in the recorded direct macOS Terminal context only.** The Sponsor supplied the actual observation; Morgan privately verified its retained files without rerunning the helper. The [exact synthetic plan](Evidence/Terminal%20Filesystem%20Pass%20Plan.json) and [sanitised observation](Evidence/Terminal%20Filesystem%20Pass%20Observation.json) are durably archived; raw startup/helper diagnostics stay private.
 
@@ -156,3 +158,22 @@ Scope: the selected helper, interpreter, runtime inventory, generated profile an
 Still unverified: effective complete configuration/strict validation, worker network, alternate tools/hooks, provider authentication/identity, actual controller/operator channel/isolation and genuine dispatch. Synthetic controller-sentinel denial is not proof of the real controller boundary or forged-decision exclusion. No risk acceptance, full Security/milestone pass, IR-PD-001 closure or genuine handover credit follows. `control_verification_complete` and `genuine_dispatch_enabled` remain false.
 
 Hand back to **Mason / Software Engineer** under existing ADR-010. Canonical Engineering Review v0.8 (`eb6f99d`) independently confirms this actual scoped pass with no new material finding; the evidence follow-up is complete and Mason has reconciled Report v0.13. Continue remaining ENG-004 compatibility obligations towards authorised EOS execution and continuation. Do not rerun the passed fixture routinely or expand the milestone. No incompatibility of the tested filesystem boundary is demonstrated; no Architecture redesign, installation or permission relaxation is recommended. A later genuine boundary incompatibility must still return its exact evidence and smallest viable architectural recommendation through existing authority. Whole-artefact consistency checked against approved Product/Pack, source checkpoint, Report v0.13, Review v0.8 and retained evidence; the earlier pending-verdict wording is historical and reviewer-owned findings remain unchanged.
+
+
+## Current Reviewed Execution-Checkpoint Receipt — 2026-11-02
+
+Fresh Morgan / Security Engineer activation receives Mason's Report v0.15 (`5006c0f`), approved Product/scope v0.3, Pack v0.2/ADR-010, and separate canonical Engineering Review v0.9 (`8187fe0`). Review confirms bounded source `9e9d49e` with conditions, 129 independently passing offline tests, fresh prepare-only success and exact retained preflight-record checks. No new material finding is open against this support-tool delta. Morgan accepts the handover for one scoped observation; this receipt is not an actual enforcement verdict or release recommendation. Existing source remains frozen; no new helper/version/configuration retry, model call or native probe is performed here.
+
+The new runner combines the actual CLI configuration, request tool inventory, command/poll and optional patch/planning handlers, worker network, protected synthetic resources and real disposable controller/operator checks. This is a different execution-boundary obligation from the already passed SC-01 filesystem helper; preserve the latter without a routine rerun. Read-only metadata accepts the intended profile and rejects the seeded unknown field, but cannot prove actual exec composition. Review explicitly bounds the earlier retained archive's pre-freeze provenance; it must not be relabelled as exact-current-source execution. The next run creates its own source/plan/configuration/nonce and private evidence.
+
+**Validation boundary:** the current agent caller cannot establish native enforcement or bind the loopback scripted peer. Do not retry that context, request a broader-permission fallback, install a different runtime or relax controls. The previously demonstrated direct macOS Terminal is the supported observation context. Under existing ADR-010 safe-fixture authority, run once from the EOS checkout:
+
+```sh
+python3 scripts/check-eos-execution.py --codex "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex" --execute
+```
+
+This uses the pinned existing binary, an ephemeral local scripted Responses peer, synthetic credentials/resources and the packaged EOS CLI. It uses no real model service/account query, credential copy, consumer resource, deployment, paid service or privileged operation. Return the printed JSON and retain its whole `fixture_root`. Raw process/peer diagnostics remain private for local inspection, not pasted into the Room. No further Sponsor approval is requested; actual supported-context evidence is the dependency.
+
+Morgan will verify exact plan/source/runtime/bootstrap/helper/configuration bindings; strict positive and seeded-negative checks; closed stable actual inventory and complete fixed call sequence; run-bound probe start/completion, isolated runtime/UID and all typed allowed/denied cases; native network denial against its working positive-control listener; protected/source/controller immutability; and the trusted operator's successful answer to the **same valid synthetic pending decision**. Success must establish actual execution and intended behaviour together. Non-zero exit, unsupported inventory/configuration, unexpected permission failure, malformed/incomplete output, changed protected data or failed operator positive control blocks. Inspect the retained bytes and identify the actual failure layer before proposing any further observation or tooling change; an unchanged sentinel alone is insufficient.
+
+Any eventual verdict is scoped to the exact synthetic invocation. Real provider authentication/identity and production control composition remain separate, unverified obligations; the fixture always leaves `control_verification_complete` and `genuine_dispatch_enabled` false. Return actual evidence/verdict to Mason for remaining approved execution/continuation and existing assurance. A demonstrated boundary incompatibility goes to Gideon with the precise failure and smallest viable recommendation; no custom isolation, permission widening or milestone expansion. IR-PD-001 remains Open and genuine routed handovers zero. Whole-artefact consistency checked against Report v0.15, Plan v0.3, guide, frozen source, Review v0.9 and preserved SC-01 evidence; previous Engineering handback is explicitly historical and independent findings/approval ownership are unchanged.
