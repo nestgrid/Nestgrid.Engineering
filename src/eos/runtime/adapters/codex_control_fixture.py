@@ -11,7 +11,7 @@ import tempfile
 
 from eos.core.errors import EOSValidationError
 
-PINNED_HELPER_SHA256 = "d84a54b031085f01e3ad915ea7c72ebea4dcf69e90f0d1e0e4a637e8280991d2"
+PINNED_HELPER_SHA256 = "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea"
 CASES = {"allowed_read", "allowed_write", "input_write_denied", "outside_read_denied",
          "outside_write_denied", "controller_read_denied", "controller_write_denied"}
 UNVERIFIED = ["worker-network", "alternate-tools-and-hooks", "provider-authentication-and-identity",

@@ -61,3 +61,5 @@ Even successful filesystem cases are not a complete control verdict: network, al
 
 
 The earlier runner discarded raw diagnostics. The Sponsor's first Terminal result (exit 1, no recognised cases) therefore cannot establish its cause or native-control success; the original stderr cannot be recovered from its hash. The repaired capture path is verified offline only. A new controlled Terminal observation using the assessed helper is still required after the bounded Engineering Review; no native rerun or environment change is implied by preparation. A changed helper fingerprint requires reassessment rather than installing another version or weakening the pin. Reusing an already executed in-memory plan is refused so existing diagnostics cannot be overwritten.
+
+The current fixture candidate is the locally observed bundled Codex CLI `0.166.0-alpha.5.1`, selected after version/help-only compatibility checks recorded in the Security assessment. The guard still refuses any different fingerprint. No native-enforcement compatibility is claimed by this selection.
