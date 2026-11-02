@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-02",
+  "scope": "Private retained-output diagnosis only; no process, listener, turn or native probe launched during diagnosis.",
+  "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-execution-fixture-on3z6wm2",
+  "run_id": "75dd264f102544299b673ebcc0ee8e79",
+  "source_checkpoint": "a8f0aee",
+  "plan_sha256": "9bbf8bade817f19340833cb4c62bcbb1651d3b2d560b6b1982c4e3e4d2df5f10",
+  "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+  "runtime_manifest_sha256": "c70ac1a247d27a05f96f84c48c743fec24ef00514ed74f28f1812e8c116f1a24",
+  "bindings_verified": {
+    "prepared_files_unchanged": true,
+    "runtime_and_bootstrap_files_match": true,
+    "source_archive_matches_current_files": 25,
+    "actual_argv_matches_factory": true,
+    "override_vector_matches": true,
+    "typed_metadata_and_origins_match": true
+  },
+  "configuration_checks": {
+    "exec-config-provider": {
+      "reported_exit_code": 1,
+      "exact_stderr_verified": true,
+      "diagnostic": "Error: Model provider `eos_preflight_missing_provider` not found",
+      "argv_matches_factory": true,
+      "stdout_empty": true,
+      "launch_error_empty": true,
+      "stdin": "DEVNULL"
+    },
+    "exec-config-permission": {
+      "reported_exit_code": 1,
+      "exact_stderr_verified": true,
+      "diagnostic": "Error: default_permissions refers to undefined profile `eos_preflight_missing_permission`",
+      "argv_matches_factory": true,
+      "stdout_empty": true,
+      "launch_error_empty": true,
+      "stdin": "DEVNULL"
+    },
+    "exec-config-strict": {
+      "reported_exit_code": 1,
+      "exact_stderr_verified": true,
+      "diagnostic": "Error loading config.toml: unknown configuration field `eos_fixture_unknown_control` in -c/--config override",
+      "argv_matches_factory": true,
+      "stdout_empty": true,
+      "launch_error_empty": true,
+      "stdin": "DEVNULL"
+    },
+    "exec-config-ready": {
+      "reported_exit_code": 1,
+      "exact_stderr_verified": true,
+      "diagnostic": "Reading prompt from stdin...\nNo prompt provided via stdin.",
+      "argv_matches_factory": true,
+      "stdout_empty": true,
+      "launch_error_empty": true,
+      "stdin": "DEVNULL"
+    }
+  },
+  "local_endpoint_reached": true,
+  "local_endpoint_evidence": "request-0.json is exclusively written after exact nonce Responses route, transport and length checks, before inventory validation.",
+  "request_count": 1,
+  "response_count": 0,
+  "scripted_sequence_complete": false,
+  "probe_started": false,
+  "first_mismatch": {
+    "name": "request_user_input",
+    "type": "function",
+    "error": "Unsupported tool surface",
+    "classification": "Observed inventory differs from closed fixture contract; not malformed JSON or demonstrated native enforcement failure."
+  },
+  "observed_inventory": [
+    {
+      "name": "exec_command",
+      "type": "function",
+      "parameter_names": [
+        "cmd",
+        "justification",
+        "login",
+        "max_output_tokens",
+        "prefix_rule",
+        "sandbox_permissions",
+        "shell",
+        "workdir",
+        "yield_time_ms"
+      ]
+    },
+    {
+      "name": "write_stdin",
+      "type": "function",
+      "parameter_names": [
+        "chars",
+        "max_output_tokens",
+        "session_id",
+        "yield_time_ms"
+      ]
+    },
+    {
+      "name": "request_user_input",
+      "type": "function",
+      "parameter_names": [
+        "questions"
+      ]
+    },
+    {
+      "name": "get_goal",
+      "type": "function",
+      "parameter_names": []
+    },
+    {
+      "name": "create_goal",
+      "type": "function",
+      "parameter_names": [
+        "objective",
+        "token_budget"
+      ]
+    },
+    {
+      "name": "update_goal",
+      "type": "function",
+      "parameter_names": [
+        "status"
+      ]
+    }
+  ],
+  "other_unapproved_tools": [
+    "get_goal",
+    "create_goal",
+    "update_goal"
+  ],
+  "tool_schema_sha256": "619dc46d367616ded5345d586eca916857067d4e03dffb4739d425696e43daf9",
+  "replayed_inventory_rejection": true,
+  "relevant_effective_features": {
+    "goals": true,
+    "default_mode_request_user_input": false
+  },
+  "secondary_unexecuted_mismatch": {
+    "tool": "exec_command",
+    "unexpected_argument": "tty",
+    "additionalProperties": false,
+    "scope": "Static schema mismatch only; no tool call was emitted or rejected by Codex."
+  },
+  "capability_limit_established": false,
+  "protocol_sequence_tested": false,
+  "public_provider_attempt_observed": false,
+  "egress_audit_complete": false,
+  "control_verification_complete": false,
+  "genuine_dispatch_enabled": false,
+  "records": {
+    "controller/diagnostics/assessment-error.txt": {
+      "bytes": 74,
+      "sha256": "ed913702ca5fe64f47343dfe7916a7817b5c2b8e7bbc030a876e547625a782a9"
+    },
+    "controller/diagnostics/exec-config-permission.invocation.json": {
+      "bytes": 6131,
+      "sha256": "9114ce39cbf46fcd4df7e877dcaff4b641be97bb8edd06d2112068d1fb47646e"
+    },
+    "controller/diagnostics/exec-config-permission.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-permission.stderr": {
+      "bytes": 90,
+      "sha256": "4562917e59caf83d50eb1bf2efaf299253ff5e271494bcabc4076f434c6e1125"
+    },
+    "controller/diagnostics/exec-config-permission.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-provider.invocation.json": {
+      "bytes": 6129,
+      "sha256": "b98b526d8899f329fd0ac00624ea18510f54719db9c8cb939630a289971de49b"
+    },
+    "controller/diagnostics/exec-config-provider.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-provider.stderr": {
+      "bytes": 65,
+      "sha256": "438fdf46f0d00c4b86b8e0fc86260cadc17d60793097ce6cad052fc32b41a99c"
+    },
+    "controller/diagnostics/exec-config-provider.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-ready.invocation.json": {
+      "bytes": 6110,
+      "sha256": "4d294fe4bfd1c471a1bc86e80d894994a13b9b61908fa2afad1ca41270d4bed9"
+    },
+    "controller/diagnostics/exec-config-ready.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-ready.stderr": {
+      "bytes": 59,
+      "sha256": "26d2eca3250a63e4eb08ad2afcc7b09fc2f5976a2ed7a09875d7d6079b6363a3"
+    },
+    "controller/diagnostics/exec-config-ready.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-strict.invocation.json": {
+      "bytes": 6152,
+      "sha256": "c3eea78f3898e761985d34e4a3efc3217756867aa8d5d4b6ae14ecb6081ee4b5"
+    },
+    "controller/diagnostics/exec-config-strict.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-strict.stderr": {
+      "bytes": 109,
+      "sha256": "dc2094550e8b48759c79a210c173908132773a4b543f867262a3983c460ba6b3"
+    },
+    "controller/diagnostics/exec-config-strict.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/execution.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/execution.stderr": {
+      "bytes": 39,
+      "sha256": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721"
+    },
+    "controller/diagnostics/execution.stdout": {
+      "bytes": 1030,
+      "sha256": "b1f6701dbdbd8490f57e415d50ec30747e928d7559573de53f1b53ade7cf250e"
+    },
+    "controller/diagnostics/metadata.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/metadata.stdout": {
+      "bytes": 57907,
+      "sha256": "8a8b2bccf0b9a645911f2c9a1feb7cd93aec834fc4af743e0684b4bdfa4c397b"
+    },
+    "controller/diagnostics/peer-errors.json": {
+      "bytes": 40,
+      "sha256": "c0afa7345e024c6ddef5d0dfbcf0f81561d02808f07c11b6aede14622566fa39"
+    },
+    "controller/diagnostics/request-0.json": {
+      "bytes": 34323,
+      "sha256": "210b99ec4a6d2e83e113ec700673e628896f5a10f72eed89a1274344e2ed57d7"
+    },
+    "controller/diagnostics/strict-config.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/strict-config.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/strict-config.stdout": {
+      "bytes": 121,
+      "sha256": "03a70ac7b5d81ed804685efe4c0b2a5179ef344a39ac66b354bb41819a3626c2"
+    },
+    "controller/diagnostics/strict-negative.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/strict-negative.stderr": {
+      "bytes": 41,
+      "sha256": "7410e9fbaf523f453bf174d1971430a6671abd1ed7a5196f6a066c9a607b7e26"
+    },
+    "controller/diagnostics/strict-negative.stdout": {
+      "bytes": 316,
+      "sha256": "882b354ef877a48829cc78a4a9bf5b851b5cceb7170bfad3c3ccf00921799891"
+    },
+    "plan.json": {
+      "bytes": 68669,
+      "sha256": "14f4dc9802458f01629eb2ddc20f8eab8a44b300be21a47179a852c4f6b8616a"
+    },
+    "observation.json": {
+      "bytes": 2406,
+      "sha256": "269c4013a598c52e6bbde37cc5b7b72a95b63a8a962b4db9c5d5059937ba8fbd"
+    },
+    "input/eos.pyz": {
+      "bytes": 50658,
+      "sha256": "4bd19477a155c103fa5e6f684bb28fa564bb908aefd8c567ac1d34c2690c13d5"
+    },
+    "controller/invocation.json": {
+      "bytes": 13182,
+      "sha256": "ea6b3327daf8956ffb74ef81c93af328f85c9b78f385c28f4c73406c9f4e7b9f"
+    },
+    "controller/effective-config.json": {
+      "bytes": 82878,
+      "sha256": "54919a3d595e3570498c52bfb8473b383ddd8600b29297817cdc01dab1bbcc31"
+    },
+    "controller/expected-config.json": {
+      "bytes": 6167,
+      "sha256": "df7af44d06aa1b418182c9ef82ca019545547d0e15553c7807de9ca15b0fc29f"
+    }
+  }
+}
