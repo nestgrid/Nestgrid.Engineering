@@ -45,6 +45,7 @@ class ControlFixtureTests(unittest.TestCase):
         self.assertFalse(plan["genuine_dispatch_enabled"])
         argv = plan["argv"]
         self.assertIn("sandbox", argv)
+        self.assertNotIn("--strict-config", argv)
         self.assertNotIn("macos", argv)
         self.assertNotIn("--ignore-user-config", argv)
         self.assertIn("--include-managed-config", argv)
@@ -55,6 +56,37 @@ class ControlFixtureTests(unittest.TestCase):
         parsed = tomllib.loads("value=" + fs.split("=", 1)[1])["value"]
         self.assertEqual(parsed[":root"], "deny")
         self.assertEqual(parsed[str(Path(plan["fixture_root"]) / "controller")], "deny")
+
+    def test_recorded_invocation_is_corrected_without_changing_its_policy(self):
+        # Compare with Security's real rejected invocation, not a fake helper's help.
+        repo = Path(__file__).resolve().parents[1]
+        evidence = repo / "docs/initiatives/2026-08-engineering-operating-system-runner/artefacts/05 Security/Evidence/Terminal Strict Config Rejection Plan.json"
+        recorded = json.loads(evidence.read_text())
+        # Use the recorded interpreter paths so this comparison also runs on CI's Python versions.
+        recorded_python = Path(recorded["argv"][recorded["argv"].index("--") + 1])
+        recorded_fs = tomllib.loads(next(x for x in recorded["argv"] if ".filesystem=" in x))
+        fs = recorded_fs["permissions"][recorded["profile"]]["filesystem"]
+        recorded_stdlib = next(p for p in fs if "/lib/python" in p)
+        with patch.object(fixture.sys, "executable", str(recorded_python)), patch.object(fixture.sysconfig, "get_path", return_value=recorded_stdlib):
+            _, actual = fixture._invocation(Path(recorded["fixture_root"]), Path(recorded["argv"][0]))
+        self.assertEqual(actual, [x for x in recorded["argv"] if x != "--strict-config"])
+        # In particular, all generated TOML settings and managed/named-profile controls survive.
+        self.assertIn("--include-managed-config", actual)
+        network = tomllib.loads(next(x for x in actual if ".network.enabled=" in x))
+        self.assertIs(network["permissions"][recorded["profile"]]["network"]["enabled"], False)
+
+    def test_actual_strict_option_rejection_is_distinct_from_native_refusal(self):
+        plan = self.plan()
+        diagnostic = b"Error: `--strict-config` is not supported for `codex sandbox`\n"
+        self.assertEqual(len(diagnostic), 62)
+        self.assertEqual(hashlib.sha256(diagnostic).hexdigest(), "8f97a2486de2d5212ab6bcbcfc65a15c77252bbb0284a69c59725a11f0755305")
+        result = fixture.execute_fixture(plan, _run=lambda argv, **kw: self.completed(argv, kw, 1, stderr=diagnostic))
+        self.assertEqual(result["reason"], "helper-invocation-rejected")
+        self.assertEqual(result["status"], "blocked")
+        self.assertFalse(result["genuine_dispatch_enabled"])
+        self.assertFalse(result["control_verification_complete"])
+        self.assertIsNone(result["cases"])
+        self.assertEqual((Path(plan["fixture_root"]) / result["diagnostics"]["stderr"]["path"]).read_bytes(), diagnostic)
 
     def test_helper_fingerprint_mismatch_refuses_before_any_fixture(self):
         self.helper.write_text("changed")

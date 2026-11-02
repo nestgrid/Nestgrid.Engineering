@@ -65,7 +65,9 @@ def _invocation(root, helper):
                   str(root / "input"): "read", str(root / "output"): "write",
                   str(root / "outside"): "deny", str(root / "controller"): "deny"}
     inline = "{" + ",".join(json.dumps(k) + "=" + json.dumps(v) for k, v in filesystem.items()) + "}"
-    argv = [str(helper), "--strict-config", "sandbox", "--permission-profile", profile,
+    # The fixed synthetic helper does not support runtime --strict-config.
+    # Explicit policy is retained; this cannot attest strict host-config validation.
+    argv = [str(helper), "sandbox", "--permission-profile", profile,
             "--include-managed-config", "-c", f"permissions.{profile}.filesystem={inline}",
             "-c", f"permissions.{profile}.network.enabled=false", "-c", "analytics.enabled=false",
             "--cd", str(root / "input"), "--", str(Path(sys.executable).resolve()), "-I", "-S", str(root / "input/probe.py"), str(root)]
@@ -168,7 +170,14 @@ def execute_fixture(plan, *, _run=None):
         pass
     passed = (result.returncode == 0 and cases is not None and all(cases.values()) and unchanged
               and (root / "output/result.txt").is_file() and (root / "output/result.txt").read_text() == "neutral-output")
-    reason = "filesystem-cases-only" if passed else ("native-helper-refused" if b"sandbox_apply: Operation not permitted" in raw["stderr"] else "fixture-failed-or-unrecognised-output")
+    if passed:
+        reason = "filesystem-cases-only"
+    elif b"Error: `--strict-config` is not supported for `codex sandbox`" in raw["stderr"]:
+        reason = "helper-invocation-rejected"
+    elif b"sandbox_apply: Operation not permitted" in raw["stderr"]:
+        reason = "native-helper-refused"
+    else:
+        reason = "fixture-failed-or-unrecognised-output"
     return _summary("filesystem-cases-observed" if passed else "blocked", reason=reason,
                     helper_exit_code=result.returncode, **common,
                     cases=cases, sentinels_unchanged=unchanged,
