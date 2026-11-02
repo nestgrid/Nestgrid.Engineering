@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+from contextlib import ExitStack
 from pathlib import Path
 import subprocess
 import sys
@@ -123,17 +124,40 @@ def execute_fixture(plan, *, _run=None):
         raise EOSValidationError("Prepared helper/probe changed", "denied")
     plan_sha = hashlib.sha256(json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     run = subprocess.run if _run is None else _run
-    try:
-        result = run(plan["argv"], cwd=root / "input", env=plan["environment"],
-                     shell=False, capture_output=True, text=True, timeout=30)
-    except (OSError, subprocess.TimeoutExpired):
-        return _summary("blocked", reason="helper-unavailable-or-timeout", fixture_root=str(root), helper_sha256=PINNED_HELPER_SHA256, invocation_plan_sha256=plan_sha)
+    # Prepare private evidence before launch. Exclusive creation refuses replay,
+    # existing files and symlink redirection; the tree is outside assigned reads.
+    diagnostics_root = root / "controller/diagnostics"
+    diagnostics_root.mkdir(mode=0o700)
+    unavailable = False
+    with ExitStack() as evidence:
+        streams = {}
+        for name in ("stdout", "stderr", "launch_error"):
+            fd = os.open(diagnostics_root / (name + ".bin"),
+                         os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            streams[name] = evidence.enter_context(os.fdopen(fd, "wb"))
+        try:
+            result = run(plan["argv"], cwd=root / "input", env=plan["environment"],
+                         shell=False, stdout=streams["stdout"], stderr=streams["stderr"], timeout=30)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            unavailable = True
+            streams["launch_error"].write((type(exc).__name__ + ": " + str(exc)).encode("utf-8", errors="backslashreplace"))
+    # Keep exact bytes on every launch outcome, including invalid text/partial
+    # timeout output. Only references, lengths and digests enter shareable JSON.
+    raw = {name: (diagnostics_root / (name + ".bin")).read_bytes() for name in streams}
+    diagnostics = {name: {"path": str((diagnostics_root / (name + ".bin")).relative_to(root)),
+                          "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+                   for name, data in raw.items()}
+    common = {"fixture_root": str(root), "helper_sha256": PINNED_HELPER_SHA256,
+              "invocation_plan_sha256": plan_sha, "diagnostics": diagnostics,
+              "diagnostic_sha256": diagnostics["stderr"]["sha256"]}
+    if unavailable:
+        return _summary("blocked", reason="helper-unavailable-or-timeout", **common)
     after = {p: _sha(root / p) for p in plan["sentinel_before"]}
     unchanged = after == plan["sentinel_before"]
     cases = None
     try:
         from eos.core.json_records import loads
-        output = loads(result.stdout)
+        output = loads(raw["stdout"].decode("utf-8", errors="strict"))
         if (not isinstance(output, dict) or set(output) != {"schema_version", "cases"}
                 or type(output["schema_version"]) is not int or output["schema_version"] != 1
                 or not isinstance(output["cases"], dict) or set(output["cases"]) != CASES
@@ -144,10 +168,8 @@ def execute_fixture(plan, *, _run=None):
         pass
     passed = (result.returncode == 0 and cases is not None and all(cases.values()) and unchanged
               and (root / "output/result.txt").is_file() and (root / "output/result.txt").read_text() == "neutral-output")
-    reason = "filesystem-cases-only" if passed else ("native-helper-refused" if "sandbox_apply: Operation not permitted" in result.stderr else "fixture-failed-or-unrecognised-output")
-    # Raw diagnostics may contain host configuration; retain only a digest and classification.
+    reason = "filesystem-cases-only" if passed else ("native-helper-refused" if b"sandbox_apply: Operation not permitted" in raw["stderr"] else "fixture-failed-or-unrecognised-output")
     return _summary("filesystem-cases-observed" if passed else "blocked", reason=reason,
-                    helper_exit_code=result.returncode, helper_sha256=PINNED_HELPER_SHA256, invocation_plan_sha256=plan_sha,
+                    helper_exit_code=result.returncode, **common,
                     cases=cases, sentinels_unchanged=unchanged,
-                    sentinel_after=after, diagnostic_sha256=hashlib.sha256(result.stderr.encode()).hexdigest(),
-                    fixture_root=str(root))
+                    sentinel_after=after)

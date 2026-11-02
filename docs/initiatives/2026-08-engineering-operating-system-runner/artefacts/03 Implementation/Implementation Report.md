@@ -3,19 +3,19 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.5
+version: 0.6
 status: First slice implemented; full milestone blocked on effective controls
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
-date: 2026-10-30
+date: 2026-11-02
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-PD-001
 handover_routing:
-  next_stage: Supported-context effective-control verification
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Receive the independently assessed fixture tool with Mason; execute only in a supported approved context, assess actual observations and remaining control surfaces, then return evidence or a concrete incompatibility. Do not repeat the native failure in this unchanged context or enable genuine dispatch.
+  next_stage: Bounded diagnostic-preservation Engineering Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Independently assess private diagnostic preservation and offline tests under Security feedback v0.3; return to Mason for acknowledgement/disposition, then Morgan for a controlled Terminal observation. No native rerun is requested in this context.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
   blockers: SC-01 native sandbox unavailable in this calling context; SC-02 installed command syntax clarified but effective configuration/tool controls unverified; genuine dispatch disabled. IR-PD-001 Open.
 ```
@@ -32,7 +32,7 @@ The neutral records, local enrolment/decision ledger and attempt/recovery/eligib
 
 **Assured with conditions for the delivered first slice; full milestone is not complete or release-ready.**
 
-- 90 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes.
+- 98 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes.
 - A sample context and actual EOS context resolved successfully without provider invocation; snapshot/state output explicitly reports genuine dispatch disabled.
 - The zipapp built and executed outside the checkout without PYTHONPATH. Documentation links and whitespace checks passed.
 - Python 3.12/3.14 CI checks are configured but no remote CI result or local 3.12 compatibility result is claimed. No coverage percentage, mutation score or performance claim is made.
@@ -60,7 +60,7 @@ ENG-001 is implemented with local tests; ENG-002 is offline translation only; EN
 
 AC-01 has partial context/configuration evidence; AC-02 consultation occurred but is not runtime routing; AC-03 has **zero genuine executable-routed handovers**, with reduction unverified. AC-04/05 have synthetic state/decision observations only. AC-06 live mandatory policy enforcement, AC-07 runtime independent assurance and AC-08 effective denial remain unverified. AC-09 has a packaged CLI/quickstart but no independent operator acceptance observation. AC-10 has EOS-only generic content/local evidence but no completed milestone benefit/independence acceptance. All accepted targets remain; IR-PD-001 remains Open.
 
-Engineering Review v0.4 confirms the delivered code and bounded fixture tool within the stated evidence limits. This manual review/handback is not an automated delivery handover. Scope/authority, role ownership and canonical review findings are unchanged. Whole-artefact consistency checked against the Plan, approved Pack, ADR-010, actual source/tests and checkpoint evidence. Historical review evidence remains untouched; the reviewer owns assessment and any finding recommendation.
+Engineering Review v0.4 confirms the earlier delivered code and bounded fixture tool within its recorded limits; the diagnostic-preservation delta is now submitted for a separate bounded follow-up. This manual review/handback is not an automated delivery handover. Scope/authority, role ownership and canonical review findings are unchanged. Whole-artefact consistency checked against the Plan, approved Pack, ADR-010, actual source/tests and checkpoint evidence. Historical review evidence remains untouched; the reviewer owns assessment and any finding recommendation.
 
 
 ## Engineering Review Dispositions — 2026-10-29
@@ -76,17 +76,28 @@ Initial Engineering Review v0.2 requested revision. The following records the ow
 82 local tests pass after these changes. Canonical Engineering Review v0.3, committed separately in `c61bcb1`, confirms IR-LE-001/002/003 resolved at source/behaviour level and recommends proceeding with conditions for the delivered provider-free slice only. No control failure is waived and no live functionality, new authority or milestone acceptance claim is introduced.
 
 
-## Completed Review and Current Handover
+## Completed Review and Prior Handover — 2026-10-30 (Historical)
 
 The separate Engineering Review v0.3 confirmed the code fixes; v0.4 now confirms the bounded fixture-runner delta with no new material finding. Current handover is Morgan / Security, with Mason / Engineering, to resolve SC-01/SC-02 in a supported approved fixture context. The present calling context cannot establish effective native controls. Existing ADR-010 authority covers safe verification; it does not authorise bypass, privilege, new expenditure or material redesign. Return to Mason when compatible controls are actually verified, or route a concrete material decision through existing authority. This is the genuine remaining blocker, not another routine Sponsor approval gate.
 
 This administrative follow-up changes current routing and review acknowledgement only. The current assessed source/tests are `5133aa0` (fixture runner plus adapter relocation); `7eafc7d` remains the earlier source-fix checkpoint. Canonical Engineering Review v0.4 at `7971334` owns the current independent assessment/status. IR-PD-001 remains Open and real executable-routed handovers remain zero.
 
 
-## Bounded Continuation — 2026-10-30
+## Bounded Continuation — 2026-10-30 (Historical)
 
 Morgan's [Control Verification Assessment](../05%20Security/Control%20Verification%20Assessment.md) refreshed the Role/workflow/approved context and confirmed unchanged helper binary/version using version/help only. Installed syntax is direct `sandbox … -- command`; SC-02's command form is clarified, while effective configuration remains unverified. SC-01's native failure was not repeated in the unchanged context.
 
 Mason added a pinned, default-prepare-only synthetic fixture runner and eight offline regression tests. It checks invocation tampering, wrong helper fingerprint, fixture symlinks, false/malformed output, changed sentinels, native refusal and timeout without executing a real helper. Fixed commands touch only private synthetic inputs/outputs/sentinels; explicit native execution is separate and was not attempted here. No Runtime capability or genuine dispatch is enabled, even by a successful filesystem-only observation. The first 82 tests and their earlier independent confirmation remain historical evidence; the current 90-test run covers the added support tool. Separate Engineering Review v0.4 independently reran all 90 tests and 13 supplemental offline checks, with no new material finding; no native execution occurred.
 
 This is unaffected Engineering work under ENG-004/ADR-010, not a new approval gate or evidence of native enforcement. SC-01, effective SC-02 controls, tool inventory and IR-PD-001 remain unresolved. The bounded Engineering Review is complete and the assessed support tool is handed back to Morgan / Security with Mason / Engineering for supported-context verification; no completed runtime handover or full milestone claim follows.
+
+
+## Diagnostic-Preservation Remediation and Current Handover — 2026-11-02
+
+Morgan's [Security feedback v0.3](../05%20Security/Control%20Verification%20Assessment.md) records the Sponsor's direct Terminal observation: helper exit 1, no recognised cases, unchanged synthetic sentinels, and missing raw stdout/stderr. Its signature differs from the original exit-71 literal helper refusal, but its cause and native enforcement remain unknown. The prior temporary directory is no longer accessible in this continuation. No original evidence has been regenerated or represented as a fresh observation.
+
+Owner disposition: agree that hashing and discarding diagnostics prevents required diagnosis. The bounded repair streams exact stdout/stderr to exclusive private 0600 files under `controller/diagnostics/` before launching the fixed probe; local launch/timeout exceptions are retained separately. Only relative paths, byte lengths and digests enter sanitised results. Existing diagnostic directories/files/symlinks or inability to prepare private evidence refuse launch; a completed plan cannot overwrite its prior diagnostic files or replay the helper. No provider flag, pin, grant, probe, production Runtime or accepted requirement changes.
+
+98 local tests pass, including eight new offline regressions for byte-exact retention, invalid encoding, partial timeout output, unavailable launch, directory/symlink refusal, evidence-creation failure, replay refusal and script JSON/privacy. Existing successful-filesystem coverage still requires complete-control verification and genuine dispatch false. Testing used fake helpers/injected process results only. No native helper/model invocation, installation, environment change, consumer operation or control bypass occurred. Earlier packaged CLI results remain historical; the support script runs from source, and no new distribution/native compatibility claim is made.
+
+Engineering Assurance remains **Assured with conditions** for the delivered slice and bounded support-tool delta. SC-01/SC-02, alternate surfaces and IR-PD-001 remain unresolved; zero genuine executable-routed handovers remain. Current route is Sentinel for the existing bounded Engineering Review, then Mason acknowledgement/disposition and Morgan for actual controlled evidence. No routine Sponsor gate is added. Whole-artefact consistency checked against Security feedback, current source/tests, guide, approved Pack/ADR-010 and historical review; accepted Product targets and canonical finding ownership are unchanged.

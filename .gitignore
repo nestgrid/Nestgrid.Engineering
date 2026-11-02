@@ -41,3 +41,6 @@ __pycache__/
 .venv/
 *.pyz
 .eos-state/
+
+# Private synthetic control fixtures and raw local diagnostics
+eos-control-fixture-*/
