@@ -3,21 +3,21 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.17
-status: Provider-free slice retained; execution held; IR-LE-004 High/Open
+version: 0.18
+status: Configuration correction implemented; independent review and native observation pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
 date: 2026-11-02
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
-related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-PD-001
+related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-LE-004, IR-PD-001
 handover_routing:
-  next_stage: Engineering correction of actual runtime binding; execution held
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Mason owns accepted Open IR-LE-004; correct and validate exact supported exec configuration and local-only prelaunch guarantees while retaining the source hold. Return corrected source/evidence to Sentinel and Morgan before another Terminal request. Route any material supported-facility limitation to Gideon; no blind retry or new credentials.
+  next_stage: Focused Engineering Review of corrected configuration binding
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Independently assess the complete inline configuration correction, actual no-prompt CLI checks, endpoint guards, offline adapter reconciliation and regressions against IR-LE-004. Source correction does not close the finding or authorise genuine dispatch. If eligible, return to Mason and Morgan for scoped supported-context verification; no old-plan replay.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
-  blockers: Actual Terminal exec contacted OpenAI and failed 401 instead of using the loopback peer. Base metadata did not bind exec; worker never started. Execution is now held at source pending a verified correction; all controls and IR-PD-001 remain incomplete.
+  blockers: IR-LE-004 High/Open pending reviewer disposition. Corrected configuration checks pass without a model turn; actual tool inventory/native enforcement and real provider identity remain unverified. No new Terminal request before separate review and Security assurance; IR-PD-001 Open.
 ```
 
 ## Delivered Behaviour
@@ -32,7 +32,7 @@ The neutral records, local enrolment/decision ledger and attempt/recovery/eligib
 
 **Assured with conditions for the delivered first slice; full milestone is not complete or release-ready.**
 
-- 131 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes.
+- 139 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes.
 - A sample context and actual EOS context resolved successfully without provider invocation; snapshot/state output explicitly reports genuine dispatch disabled.
 - The zipapp built and executed outside the checkout without PYTHONPATH. Documentation links and whitespace checks passed.
 - Python 3.12/3.14 CI checks are configured but no remote CI result or local 3.12 compatibility result is claimed. No coverage percentage, mutation score or performance claim is made.
@@ -168,7 +168,7 @@ Engineering Assurance: **Assured with conditions** for this bounded conformance 
 Primary configuration/protocol references consulted 2026-11-02: [CLI options](https://learn.chatgpt.com/docs/cli/reference), [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), [custom providers](https://learn.chatgpt.com/docs/config-file/config-advanced), [hooks](https://learn.chatgpt.com/docs/hooks), and [vendor Responses test protocol](https://github.com/openai/codex/blob/main/codex-rs/core/tests/common/responses.rs). The installed candidate's actual preflight controls compatibility; current documentation is not enforcement evidence. App-server is used only as ephemeral metadata tooling, not adopted as the product execution interface.
 
 
-## Current Actual-Evidence Disposition and Launch Hold — 2026-11-02
+## Actual-Evidence Disposition and Launch Hold — 2026-11-02 (Historical v0.17; candidate correction below)
 
 Mason accepts Morgan's [Security v0.13 diagnosis](../05%20Security/Control%20Verification%20Assessment.md#current-terminal-diagnosis-and-engineering-handover--2026-11-02) at `9cf7b9e`. The exact retained Terminal evidence shows CLI thread/turn startup, public OpenAI Responses WebSocket/HTTPS attempts rejected 401 for missing authentication, zero local-peer requests and no worker probe. Intended base/named profile bytes and the separately validated metadata match, but that proves neither actual exec configuration nor local-only routing. All sealed source/runtime/bootstrap and prepared/controller bytes match; native denial behaviour is untested. Do not infer an authenticated inference, credential exposure, host-wide incompatibility or a precise loader cause from these observations.
 
@@ -186,3 +186,18 @@ Canonical Engineering Review v0.10 (`aa86960`) independently confirms 131 tests 
 | IR-LE-004 High/Open | Accept; remain Open. Containment completed, primary correction unresolved. No risk acceptance or launch approval. | Source hold `43e7c91` separately confirmed in Review v0.10; 131 offline tests independently pass. Retained Terminal source `9e9d49e` reached public Responses and produced no local inventory/worker evidence. Need supported actual-runtime configuration binding and prevention of public/default fallback before restoring eligibility, plus separate Independent Review and Morgan's Security assurance. |
 
 No new Terminal observation is requested. Existing ADR-010 authorises bounded correction; no Sponsor action, new credentials, installation, permission expansion or broad EOS reassessment is needed to receive this finding. Native dependent work is blocked by the unresolved configuration/control defect. The next owner/action is explicit above; finding closure belongs to Sentinel after actual completion evidence. This receipt changes only disposition/routing, not source, tests or the failed evidence. Plan/guide/Security and canonical current review have been reconciled; source/runtime claims retain their exact scope.
+
+
+## Current IR-LE-004 Configuration Correction — 2026-11-02
+
+**Owner disposition: accept; source correction implemented, independent confirmation and native observation pending. IR-LE-004 remains High/Open in canonical Review v0.10.** The earlier unconditional hold contained the defect; this candidate replaces it with required configuration validation, not a self-approved capability. No new direct-Terminal observation is requested before separate Review and Morgan's Security readiness verdict. The provider-free slice, accepted targets, Product/Architecture authority, genuine dispatch false and zero genuine routed handovers remain unchanged.
+
+Root cause is established by version-matched vendor loader/exec source and consistent installed behaviour: `ignore_user_config` is passed to both base and selected config-profile layers; both become empty. App-server explicitly refuses config-profile selection. Thus a separately read base file, even byte-identical to the named profile, did not establish actual exec configuration. The correction retains clean/strict flags and the named granular **permission** profile, while removing the ignored config-profile selector. A shared non-secret TOML-to-argv serializer places every trusted provider, filesystem, network, feature and environment setting in explicit `-c` arguments. The dormant offline adapter's same unsafe proposal is reconciled: its trusted generated policy is parsed into overrides, explicit provider/eos-worker bindings are required, secret-bearing auth/header settings refuse argv serialisation, and `invoke` still unconditionally refuses genuine dispatch. Its prior protocol-version pin and unverified capability statuses are not upgraded by fixture evidence.
+
+Pre-launch safeguards: require the exact custom-provider ID and nonce-bound numeric-loopback URL, no auth/environment-key/catalog extensions, HTTP Responses transport, no provider retries and no WebSockets; pin the built-in OpenAI endpoint to a distinct **rejected** loopback guard route. Unexpected GET/POST routes refuse and are retained without headers. No public/default inference endpoint is an allowed fallback. Disable notification commands, telemetry exporters, update checks and inherited alternate tools/hooks; preserve managed requirements, root deny, minimal/enumerated runtime/input reads, assigned output writes only, protected/controller denials, command network false and clean/no-login worker environment. The supported native facilities and fixed harmless probe are unchanged; no new isolation layer, external service, credentials, installation, permissions or milestone scope is introduced.
+
+[Actual configuration-only evidence](Evidence/Exec%20Configuration%20Binding%20Checks.json) binds the same complete override vector to resolved metadata and **the actual pinned exec path**. Metadata values/exclusions must match and leaf origins must be the one CLI session-flags layer; the pinned API normalises some feature origins to `.enabled` and omits empty-array origins, whose effective values are checked separately. With deliberately invalid user TOML still present, actual exec rejects an undefined provider, an undefined permission profile and a strict unknown override at the expected configuration stages; complete valid settings reach exactly the empty-input stop. Version-matched source places that stop before in-process app-server/thread/turn creation. Each check has exclusive private argv/stdin/timeout records plus exact stdout/stderr/launch diagnostics, and rechecks the helper pin. A different exit, partial/unexpected diagnostic, started event, changed helper, missing origin or replay blocks before a model-bearing invocation. The final invocation must equal the trusted factory output and retain the same override digest. These checks do not prove native enforcement, tool inventory or real authentication.
+
+139 local tests pass. New regressions cover literal/Unicode/quoted configuration round-trip without a shell, credential-bearing argv refusal, complete explicit binding in the offline adapter, endpoint/guard-route rejection, source origins, telemetry/notification/auth-store widening refusal, exact pre-turn failure stages, interrupted/started/unexpected responses, helper changes and attempt replay. Earlier synthetic process/HTTP tests remain clearly mocked; failed prerequisites cannot reach the full execution call, including through the script entry point. Read-only preparation and actual no-prompt checks ran against the pinned local candidate; no listener, native worker, model turn, real provider/account query, consumer, privilege or environment installation was attempted. The original failed public-provider evidence is preserved in Security and remains the regression baseline.
+
+Engineering Assurance: **Assured with conditions for this source correction; native control verification and full milestone incomplete.** Current handover is Sentinel for the existing focused review, then Mason acknowledgement and Morgan's scoped supported-context verdict if recommended. No finding closure, execution approval or Sponsor decision is authored here. If supported controls fail, return precise evidence and the smallest appropriate recommendation to the owning Role; no broadened permission or blind retry. Whole-artefact consistency checked against Plan, guide, source/tests, actual configuration-only evidence, Security v0.13, canonical Review v0.10 and the historical hold; directly affected offline argument construction is reconciled. The historical source hold remains visible as provenance, not the current candidate's implementation.

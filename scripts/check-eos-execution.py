@@ -14,7 +14,7 @@ from eos.runtime.adapters.codex_execution_fixture import prepare_execution_fixtu
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--codex", type=Path, required=True, help="Exact assessed Codex executable.")
-    parser.add_argument("--execute", action="store_true", help="Currently held: actual exec configuration/local-only binding must be corrected and reviewed first.")
+    parser.add_argument("--execute", action="store_true", help="Supported-context synthetic execution only after review; exact configuration checks must pass first. Never enables genuine dispatch.")
     args = parser.parse_args(argv)
     try:
         plan = prepare_execution_fixture(args.codex)

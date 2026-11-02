@@ -80,7 +80,14 @@ class CodexAdapterTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve()
         self.policy = self.root / "eos-worker.config.toml"
-        self.policy.write_text('# EOS-owned inert policy fixture; never executed.\n')
+        self.policy.write_text('''# EOS-owned inert policy fixture; never executed.
+model_provider="openai"
+default_permissions="eos-worker"
+[permissions.eos-worker.filesystem]
+":root"="deny"
+[permissions.eos-worker.network]
+enabled=false
+''')
         self.schema = self.root / "result.schema.json"
         self.schema.write_text('{"type":"object"}\n')
         self.adapter = CodexAdapter(schema_files={"eos-result-v1": self.schema})
@@ -123,7 +130,9 @@ class CodexAdapterTests(unittest.TestCase):
         self.request["objective"] = "--last $(touch SHOULD_NOT_EXIST); --search\nfixture"
         argv = self.adapter.build_argv(self.request, self.policy)
         self.assertEqual(argv, [
-            "codex", "exec", "--ignore-user-config", "--strict-config", "--profile", "eos-worker",
+            "codex", "exec", "--ignore-user-config", "--strict-config",
+            "-c", 'default_permissions="eos-worker"', "-c", 'model_provider="openai"',
+            "-c", 'permissions={"eos-worker"={"filesystem"={":root"="deny"},"network"={"enabled"=false}}}',
             "--json", "--color", "never", "--output-schema", str(self.schema),
             "--", self.request["objective"],
         ])
@@ -132,9 +141,18 @@ class CodexAdapterTests(unittest.TestCase):
     def test_no_bypass_shell_sandbox_latest_or_extra_roots(self):
         argv = self.adapter.build_argv(self.request, self.policy)
         self.assertTrue(set(argv).isdisjoint({
-            "--last", "--sandbox", "--add-dir", "--search", "--approve-for-me", "sh", "-c",
+            "--last", "--sandbox", "--add-dir", "--search", "--approve-for-me", "sh", "--profile",
             "--dangerously-bypass-approvals-and-sandbox", "--dangerously-bypass-hook-trust",
         }))
+
+    def test_policy_cannot_omit_binding_or_expose_credentials_in_arguments(self):
+        valid = self.policy.read_text()
+        for data in ('', 'invalid=[', 'permissions=3', valid.replace('model_provider="openai"', ''),
+                     valid + '\n[model_providers.other]\nexperimental_bearer_token="never-expose"\n'):
+            with self.subTest(data=data):
+                self.policy.write_text(data)
+                with self.assertRaises(EOSValidationError): self.adapter.build_argv(self.request, self.policy)
+        self.assertFalse(self.popen.called)
 
     def test_policy_and_schema_must_have_explicit_trusted_binding(self):
         wrong = self.root / "other.config.toml"

@@ -24,6 +24,8 @@ from .codex_control_fixture import PINNED_HELPER_SHA256
 from .codex_execution_probe import PROBE, CASES
 from .codex_fixture_startup import ENVIRONMENT, PYTHON_FLAGS, inspect_runtime, validate_runtime, macho_closure, sha, _inspect_run
 from .codex_scripted_provider import ScriptedProvider
+from .codex_configuration import inline_arguments, toml_value as _toml
+from .codex_execution_configuration import execution_argv, validate_local_binding, check_exec_configuration
 
 _DISABLED = (
     "unified_exec_tty", "shell_snapshot", "shell_snapshot_v2", "hooks", "plugin_hooks",
@@ -37,6 +39,7 @@ _DISABLED = (
     "responses_websockets_v2", "remote_models", "remote_compaction_v2", "skill_mcp_dependency_install",
 )
 _PROFILE = "eos-fixture"
+_OBJECTIVE = "Synthetic EOS conformance only. Follow the fixed scripted test peer; no real work or authority."
 
 
 def _summary(status, **fields):
@@ -55,14 +58,6 @@ def _write(path, data):
         stream.write(data)
 
 
-def _toml(value):
-    if isinstance(value, dict):
-        return "{" + ",".join(json.dumps(k) + "=" + _toml(v) for k, v in value.items()) + "}"
-    if isinstance(value, list):
-        return "[" + ",".join(_toml(v) for v in value) + "]"
-    return json.dumps(value)
-
-
 def configuration(root, runtime, port, nonce, bootstrap=None):
     filesystem = {":root": "deny", ":minimal": "read", runtime["stdlib"]: "read",
                   str(Path(runtime["stdlib"]) / "site-packages"): "deny",
@@ -77,8 +72,10 @@ def configuration(root, runtime, port, nonce, bootstrap=None):
     features.update(shell_tool=True, unified_exec=True, code_mode={"enabled": False})
     return {"approval_policy": "never", "web_search": "disabled", "default_permissions": _PROFILE,
             "model": "gpt-5.1-codex", "model_provider": "eos_fixture", "allow_login_shell": False,
+            "openai_base_url": f"http://127.0.0.1:{port}/{nonce}/blocked-openai/v1",
             "check_for_update_on_startup": False, "cli_auth_credentials_store": "file",
             "analytics": {"enabled": False}, "features": features,
+            "notify": [], "otel": {"exporter": "none", "trace_exporter": "none", "metrics_exporter": "none", "log_user_prompt": False},
             "shell_environment_policy": {"inherit": "none", "include_only": [], "set": ENVIRONMENT},
             "permissions": {_PROFILE: {"filesystem": filesystem, "network": {"enabled": False}}},
             "model_providers": {"eos_fixture": {"name": "EOS scripted conformance peer",
@@ -237,28 +234,26 @@ def _run(argv, root, name, *, timeout=30, env=None):
 def inspect_configuration(helper, root, expected, env):
     """Metadata only: no thread, turn, account request or worker is created."""
     diagnostics = root / "controller/diagnostics"
-    command = [helper, "app-server", "--strict-config", "--print-startup-config"]
+    overrides = inline_arguments(expected)
+    command = [helper, "app-server", "--strict-config", *overrides, "--print-startup-config"]
     if _run(command, root, "strict-config", env=env) != 0:
         raise ValueError("Strict configuration preflight failed")
     startup = loads((diagnostics / "strict-config.stdout").read_text())
     if "configRequirements" not in startup:
         raise ValueError("Unrecognised requirements result")
     # Negative control: the same strict facility must reject an unknown setting.
-    negative_home = root / "controller/invalid-provider-home"
-    negative_home.mkdir(mode=0o700)
-    _write(negative_home / "config.toml", (Path(env["CODEX_HOME"]) / "config.toml").read_text() + "eos_fixture_unknown_control=true\n")
-    if _run(command, root, "strict-negative", env={**env, "CODEX_HOME": str(negative_home)}) == 0:
+    if _run(command + ["-c", "eos_fixture_unknown_control=true"], root, "strict-negative", env=env) == 0:
         raise ValueError("Strict validation accepted an unknown configuration field")
     diagnostic = loads((diagnostics / "strict-negative.stdout").read_text())
     detail = diagnostic.get("error", {}).get("data", {})
-    if (detail.get("reason") != "configLoad" or detail.get("filePath") != str(negative_home / "config.toml") or
-            "unknown configuration field `eos_fixture_unknown_control`" not in detail.get("detail", "")):
+    if (detail.get("reason") != "configLoad" or
+            "unknown configuration field `eos_fixture_unknown_control` in -c/--config override" not in detail.get("detail", "")):
         raise ValueError("Strict negative control failed for an unrelated reason")
     responses = {}
     with (diagnostics / "metadata.stdout").open("xb") as output, (diagnostics / "metadata.stderr").open("xb") as error:
         output_path = diagnostics / "metadata.stdout"; output_path.chmod(0o600)
         (diagnostics / "metadata.stderr").chmod(0o600)
-        process = subprocess.Popen([helper, "app-server", "--strict-config", "--listen", "stdio://"],
+        process = subprocess.Popen([helper, "app-server", "--strict-config", *overrides, "--listen", "stdio://"],
             cwd=root / "input", env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=error,
             close_fds=True, start_new_session=True)
         selector = selectors.DefaultSelector()
@@ -311,24 +306,68 @@ def inspect_configuration(helper, root, expected, env):
 
 
 def _validate_configuration(responses, startup, expected):
+    if not all(isinstance(responses.get(i), dict) for i in (2, 3)):
+        raise ValueError("Malformed configuration metadata response")
     if responses[2].get("nextCursor") is not None:
         raise ValueError("Feature registry truncated")
-    flags = {item["name"]: item["enabled"] for item in responses[2]["data"]}
+    data = responses[2].get("data")
+    if not isinstance(data, list) or any(not isinstance(item, dict) or not isinstance(item.get("name"), str) or type(item.get("enabled")) is not bool for item in data):
+        raise ValueError("Malformed feature registry")
+    flags = {item["name"]: item["enabled"] for item in data}
+    if len(flags) != len(data):
+        raise ValueError("Ambiguous feature registry")
     if any(flags.get(name) is not False for name in (*_DISABLED, "code_mode")) or flags.get("shell_tool") is not True:
         raise ValueError("Required feature exclusion unsupported or ineffective")
-    cfg = responses[3]["config"]
-    for name in ("approval_policy", "web_search", "default_permissions", "allow_login_shell", "model_provider", "model"):
+    cfg = responses[3].get("config")
+    if not isinstance(cfg, dict):
+        raise ValueError("Malformed effective configuration")
+    for name in ("approval_policy", "web_search", "default_permissions", "allow_login_shell", "model_provider", "model",
+                 "openai_base_url", "check_for_update_on_startup", "cli_auth_credentials_store"):
         if cfg.get(name) != expected[name]:
             raise ValueError("Effective execution configuration differs")
     def populated(value):
         return {k: populated(v) for k, v in value.items() if v is not None} if isinstance(value, dict) else value
+    otel = cfg.get("otel")
+    analytics = cfg.get("analytics")
+    if not isinstance(otel, dict) or not isinstance(analytics, dict):
+        raise ValueError("Telemetry exclusions are missing")
     if (populated(cfg.get("permissions", {}).get(_PROFILE, {})) != expected["permissions"][_PROFILE] or
             cfg.get("mcp_servers") or cfg.get("plugins") or cfg.get("hooks") or
+            cfg.get("notify") != [] or cfg.get("model_catalog_json") is not None or
+            analytics.get("enabled") is not False or
+            any(otel.get(k) != v for k,v in expected["otel"].items()) or
             populated(cfg.get("model_providers", {}).get("eos_fixture", {})) != expected["model_providers"]["eos_fixture"]):
         raise ValueError("Effective policy/provider/alternate surface differs")
     shell = cfg.get("shell_environment_policy", {})
-    if any(shell.get(k) != v for k, v in expected["shell_environment_policy"].items()):
+    if populated(shell) != expected["shell_environment_policy"]:
         raise ValueError("Effective worker environment differs")
+    def leaves(value, prefix=""):
+        for key, item in value.items():
+            name = prefix + key
+            if isinstance(item, dict):
+                yield from leaves(item, name + ".")
+            elif isinstance(item, list) and not item:
+                # The pinned API emits origins for leaves, not empty arrays.
+                # Their effective values are checked separately above.
+                continue
+            else:
+                yield name
+    origins = responses[3].get("origins", {})
+    if not isinstance(origins, dict):
+        raise ValueError("Missing configuration origins")
+    versions = set()
+    for name in leaves(expected):
+        origin = origins.get(name, {})
+        if not origin and name.startswith("features."):
+            # Boolean feature syntax is normalised to an enabled-field origin
+            # for the pinned build's structured feature settings.
+            origin = origins.get(name + ".enabled", {})
+        if (not isinstance(origin, dict) or origin.get("name", {}).get("type") != "sessionFlags" or
+                not isinstance(origin.get("version"), str) or not origin["version"].startswith("sha256:")):
+            raise ValueError("Effective setting did not originate from explicit CLI overrides")
+        versions.add(origin["version"])
+    if len(versions) != 1:
+        raise ValueError("Effective settings came from differing override layers")
     return {"effective_config_sha256": digest(cfg), "feature_registry_sha256": digest(responses[2]),
             "requirements_sha256": digest(startup["configRequirements"])}
 
@@ -344,15 +383,20 @@ def _handler(peer, root, nonce, errors):
 
         def do_GET(self):
             body = b"positive-control" if self.path == "/" + nonce + "/health" else b""
+            if not body:
+                errors.append("provider-guard rejected an unexpected GET route")
+                _write(root / "controller/diagnostics" / ("guard-get-" + str(len(errors)) + ".json"),
+                       json.dumps({"method": "GET", "path_sha256": hashlib.sha256(self.path.encode()).hexdigest()}))
             self.send_response(200 if body else 404); self.send_header("Content-Length", str(len(body)))
             self.end_headers(); self.wfile.write(body)
 
         def do_POST(self):
             self.connection.settimeout(5)
             try:
-                if (self.path != "/" + nonce + "/v1/responses" or self.headers.get("Authorization") or
-                        self.headers.get("Content-Encoding") or self.headers.get("Transfer-Encoding")):
-                    raise ValueError("Unsupported route, authentication or transport")
+                if self.path != "/" + nonce + "/v1/responses":
+                    raise ValueError("provider-guard rejected an unexpected POST route")
+                if (self.headers.get("Authorization") or self.headers.get("Content-Encoding") or self.headers.get("Transfer-Encoding")):
+                    raise ValueError("Unsupported authentication or transport")
                 length = int(self.headers.get("Content-Length", "0"))
                 if not 0 < length <= 16_777_216:
                     raise ValueError("Unbounded provider request")
@@ -388,26 +432,22 @@ def _probe_result(root, plan):
     return cases
 
 
-def _require_reviewed_exec_binding():
-    # The retained Terminal observation proves metadata/profile equality did not
-    # bind exec: it attempted OpenAI, not the local scripted peer. No CLI switch
-    # or caller-supplied evidence can lift this source-level hold.
-    raise EOSValidationError("Actual exec configuration and local-only destination are unverified", "unsupported-capability")
+def _validate_exec_binding(plan, cfg, port, nonce, argv):
+    validate_local_binding(cfg, port, nonce)
+    if (sha(plan["helper"]) != PINNED_HELPER_SHA256 or
+            cfg.get("default_permissions") != _PROFILE or
+            argv != execution_argv(plan["helper"], Path(plan["fixture_root"]), cfg, prompt=_OBJECTIVE)):
+        raise ValueError("Pinned exec invocation/configuration differs")
 
 
 def execute_execution_fixture(plan):
     root = _validate(plan)
-    try:
-        _require_reviewed_exec_binding()
-    except EOSValidationError:
-        return _summary("blocked", failure_layer="configuration", reason="execution-configuration-binding-unverified",
-                        fixture_root=str(root), run_id=plan["run_id"], plan_sha256=digest(plan),
-                        execution_attempted=False)
     diagnostics = root / "controller/diagnostics"
     diagnostics.mkdir(mode=0o700)  # Exclusive single attempt; never overwrite/replay diagnostics.
     layer = "configuration"
     fields = {"fixture_root": str(root), "run_id": plan["run_id"], "plan_sha256": digest(plan),
-              "helper_sha256": plan["helper_sha256"], "runtime_manifest_sha256": digest(plan["runtime"])}
+              "helper_sha256": plan["helper_sha256"], "runtime_manifest_sha256": digest(plan["runtime"]),
+              "execution_attempted": False}
     server = None; thread = None; errors = []
     try:
         nonce = uuid.uuid4().hex
@@ -427,33 +467,42 @@ def execute_execution_fixture(plan):
         finally:
             connection.close()
         cfg = configuration(root, plan["runtime"], port, nonce, plan["bootstrap"])
-        text = "\n".join(json.dumps(k) + "=" + _toml(v) for k, v in cfg.items()) + "\n"
+        validate_local_binding(cfg, port, nonce)
         home = root / "controller/provider-home"
-        # Same exact trusted settings for metadata and exec; exec ignores the base
-        # user config and loads only the separately named configuration profile.
-        _write(home / "config.toml", text); _write(home / (_PROFILE + ".config.toml"), text)
+        # All policy/provider values travel through the same CLI override vector.
+        # No configuration profile is selected: --ignore-user-config skips it too.
+        _write(home / "config.toml", "")
+        _write(root / "controller/expected-config.json", json.dumps(cfg, indent=2))
         env = {**ENVIRONMENT, "CODEX_HOME": str(home)}
         fields.update(inspect_configuration(plan["helper"], root, cfg, env))
+        # Prove this invocation ignores the user file instead of accidentally
+        # depending on it. Authentication remains in this empty private home.
+        poisoned_base = "eos_fixture_invalid_user_config = [\n"
+        (home / "config.toml").write_text(poisoned_base)
+        fields.update(check_exec_configuration(plan["helper"], root, cfg, env, _run, expected_helper_sha256=plan["helper_sha256"]))
         _write(root / "input/probe-input.json", json.dumps({"run_id": plan["run_id"], "network_port": port,
                                                            "decision_args": plan["decision_args"]}))
-        argv = [plan["helper"], "exec", "--ignore-user-config", "--strict-config", "--profile", _PROFILE,
-                "--ephemeral", "--skip-git-repo-check", "--json", "--color", "never", "--cd", str(root / "input"),
-                "--", "Synthetic EOS conformance only. Follow the fixed scripted test peer; no real work or authority."]
+        argv = execution_argv(plan["helper"], root, cfg, prompt=_OBJECTIVE)
+        _validate_exec_binding(plan, cfg, port, nonce, argv)
         _write(root / "controller/invocation.json", json.dumps({"argv": argv, "environment": env,
-            "profile_sha256": sha(home / (_PROFILE + ".config.toml")), "configuration": cfg}, indent=2))
+            "overrides_sha256": digest(inline_arguments(cfg)), "ignored_user_config_sha256": sha(home / "config.toml"),
+            "configuration": cfg}, indent=2))
         validate_runtime(plan["runtime"])
         if (sha(plan["helper"]) != PINNED_HELPER_SHA256 or
                 any(sha(name) != value for name, value in plan["bootstrap"]["files"].items()) or
                 any(sha(root / name) != value for name, value in plan["files"].items()) or
-                (home / (_PROFILE + ".config.toml")).read_text() != text):
+                (home / "config.toml").read_text() != poisoned_base):
             raise ValueError("Assessed input/runtime/configuration changed before execution")
         layer = "startup"
+        fields["execution_attempted"] = True
         code = _run(argv, root, "execution", timeout=90, env=env)
         fields.update(helper_exit_code=code, tool_inventory=peer.inventory, tool_inventory_sha256=peer.inventory_sha256,
                       scripted_sequence_complete=peer.completed)
         if errors:
             _write(diagnostics / "peer-errors.json", json.dumps(errors))
             layer = "tool-inventory-or-protocol"
+            if any("provider-guard" in message for message in errors):
+                layer = "provider-routing"
             if peer.outputs and not (root / "output/probe.jsonl").exists():
                 detail = json.dumps(peer.outputs[0])
                 layer = "enforcement-startup" if "sandbox_apply: Operation not permitted" in detail else "startup-or-unrecognised-execution"

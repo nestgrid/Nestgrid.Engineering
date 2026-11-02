@@ -25,6 +25,14 @@ def tools():
             {"type": "custom", "name": "apply_patch"}, {"type": "function", "name": "update_plan"}]
 
 
+def origins(config, prefix=""):
+    result = {}
+    for key, value in config.items():
+        if isinstance(value, dict): result.update(origins(value, prefix + key + "."))
+        else: result[prefix + key] = {"name": {"type": "sessionFlags"}, "version": "sha256:" + "a" * 64}
+    return result
+
+
 class ExecutionFixtureTests(unittest.TestCase):
     def setUp(self):
         self.temp = TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
@@ -84,9 +92,22 @@ class ExecutionFixtureTests(unittest.TestCase):
         for name in fixture._DISABLED: self.assertIs(cfg["features"][name], False)
         self.assertFalse(cfg["model_providers"]["eos_fixture"]["requires_openai_auth"])
 
+    def test_public_provider_guard_route_is_rejected_and_recorded_without_tool_call(self):
+        plan = self.plan(); root = Path(plan["fixture_root"])
+        (root / "controller/diagnostics").mkdir(mode=0o700)
+        peer = MagicMock(); errors = []; nonce = "a" * 32
+        handler_class = fixture._handler(peer, root, nonce, errors)
+        for path, status in (("/" + nonce + "/health", 200), ("/" + nonce + "/blocked-openai/v1/responses", 404)):
+            handler = object.__new__(handler_class); handler.path = path; handler.wfile = io.BytesIO()
+            handler.send_response = MagicMock(); handler.send_header = MagicMock(); handler.end_headers = MagicMock()
+            handler.do_GET(); handler.send_response.assert_called_once_with(status)
+        self.assertEqual(errors, ["provider-guard rejected an unexpected GET route"])
+        peer.respond.assert_not_called()
+        self.assertTrue((root / "controller/diagnostics/guard-get-1.json").is_file())
+
     def test_unsupported_current_listener_context_stops_before_provider_or_worker(self):
         plan = self.plan()
-        with patch.object(fixture, "_require_reviewed_exec_binding"), patch.object(fixture, "HTTPServer", side_effect=PermissionError("synthetic listener denied")), patch.object(fixture, "_run") as run:
+        with patch.object(fixture, "HTTPServer", side_effect=PermissionError("synthetic listener denied")), patch.object(fixture, "_run") as run:
             result = fixture.execute_execution_fixture(plan)
         run.assert_not_called()
         self.assertEqual(result["status"], "blocked")
@@ -94,29 +115,39 @@ class ExecutionFixtureTests(unittest.TestCase):
         self.assertFalse(result["control_verification_complete"])
         with self.assertRaises(EOSValidationError): fixture.execute_execution_fixture(plan)
 
-    def test_current_source_hold_blocks_before_any_transport_metadata_or_worker(self):
-        plan = self.plan()
-        with patch.object(fixture, "HTTPServer") as server, patch.object(fixture, "_run") as run, \
-                patch.object(fixture, "inspect_configuration") as inspect:
-            for _ in range(2):
-                result = fixture.execute_execution_fixture(plan)
-                self.assertEqual(result["status"], "blocked")
-                self.assertEqual(result["reason"], "execution-configuration-binding-unverified")
-                self.assertFalse(result["execution_attempted"])
-                self.assertFalse(result["genuine_dispatch_enabled"])
-                self.assertFalse(result["control_verification_complete"])
-        server.assert_not_called(); run.assert_not_called(); inspect.assert_not_called()
-        self.assertFalse((Path(plan["fixture_root"]) / "controller/diagnostics").exists())
+    def prerequisites(self):
+        from contextlib import ExitStack
+        stack = ExitStack()
+        server = MagicMock(server_address=("127.0.0.1", 12345))
+        connection = MagicMock(); connection.getresponse.return_value.status = 200
+        connection.getresponse.return_value.read.return_value = b"positive-control"
+        thread = MagicMock(); thread.is_alive.return_value = False
+        stack.enter_context(patch.object(fixture, "HTTPServer", return_value=server))
+        stack.enter_context(patch.object(fixture.threading, "Thread", return_value=thread))
+        stack.enter_context(patch.object(fixture.http.client, "HTTPConnection", return_value=connection))
+        stack.enter_context(patch.object(fixture, "inspect_configuration", return_value={"fixture": "metadata-only"}))
+        return stack
 
-    def test_execute_entrypoint_cannot_lift_the_current_hold(self):
+    def test_actual_exec_check_failure_blocks_worker_even_if_metadata_passes(self):
+        plan = self.plan()
+        with self.prerequisites(), patch.object(fixture, "check_exec_configuration", side_effect=ValueError("Actual exec config failed")), \
+                patch.object(fixture, "_run") as run:
+            result = fixture.execute_execution_fixture(plan)
+        self.assertEqual(result["status"], "blocked"); self.assertEqual(result["failure_layer"], "configuration")
+        self.assertFalse(result["execution_attempted"])
+        self.assertFalse(result["genuine_dispatch_enabled"]); self.assertFalse(result["control_verification_complete"])
+        run.assert_not_called()
+
+    def test_execute_entrypoint_cannot_bypass_failed_configuration_checks(self):
         plan = self.plan(); output = io.StringIO()
         namespace = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/check-eos-execution.py"))
-        with patch.dict(namespace["main"].__globals__, prepare_execution_fixture=lambda *a: plan), \
-                patch.object(fixture, "HTTPServer") as server, patch.object(fixture, "_run") as run, redirect_stdout(output):
+        with patch.dict(namespace["main"].__globals__, prepare_execution_fixture=lambda *a: plan), self.prerequisites(), \
+                patch.object(fixture, "check_exec_configuration", side_effect=ValueError("Actual exec config failed")), \
+                patch.object(fixture, "_run") as run, redirect_stdout(output):
             code = namespace["main"](["--codex", str(self.helper), "--execute"])
         self.assertEqual(code, 2)
         self.assertFalse(json.loads(output.getvalue())["execution_attempted"])
-        server.assert_not_called(); run.assert_not_called()
+        run.assert_not_called()
 
     def test_metadata_validation_does_not_accept_widened_or_incomplete_controls(self):
         plan = self.plan(); root = Path(plan["fixture_root"])
@@ -124,9 +155,9 @@ class ExecutionFixtureTests(unittest.TestCase):
         cfg.update(mcp_servers={}, plugins={}, hooks=None)
         flags = [{"name": n, "enabled": False} for n in (*fixture._DISABLED, "code_mode")]
         flags.append({"name": "shell_tool", "enabled": True})
-        valid = {2: {"data": flags, "nextCursor": None}, 3: {"config": cfg}}
+        valid = {2: {"data": flags, "nextCursor": None}, 3: {"config": cfg, "origins": origins(cfg)}}
         startup = {"configRequirements": {"requirements": None}}
-        for kind in (None, "flag", "missing-flag", "pagination", "filesystem", "network", "hook", "mcp", "provider", "environment"):
+        for kind in (None, "flag", "missing-flag", "pagination", "filesystem", "network", "hook", "mcp", "provider", "environment", "file-origin", "missing-origin", "notify", "exporter", "analytics", "auth-store", "updates"):
             with self.subTest(kind=kind):
                 result = copy.deepcopy(valid); config = result[3]["config"]
                 if kind == "flag": result[2]["data"][0]["enabled"] = True
@@ -138,6 +169,13 @@ class ExecutionFixtureTests(unittest.TestCase):
                 if kind == "mcp": config["mcp_servers"] = {"unexpected": {}}
                 if kind == "provider": config["model_providers"]["eos_fixture"]["base_url"] = "https://outside.invalid"
                 if kind == "environment": config["shell_environment_policy"]["inherit"] = "all"
+                if kind == "file-origin": result[3]["origins"]["model_provider"]["name"]["type"] = "user"
+                if kind == "missing-origin": del result[3]["origins"]["openai_base_url"]
+                if kind == "notify": config["notify"] = ["unapproved-command"]
+                if kind == "exporter": config["otel"]["trace_exporter"] = "otlp-http"
+                if kind == "analytics": config["analytics"]["enabled"] = True
+                if kind == "auth-store": config["cli_auth_credentials_store"] = "auto"
+                if kind == "updates": config["check_for_update_on_startup"] = True
                 if kind is None:
                     self.assertIn("effective_config_sha256", fixture._validate_configuration(result, startup, cfg))
                 else:
@@ -157,10 +195,13 @@ class ExecutionFixtureTests(unittest.TestCase):
                 def run(argv, run_root, name, **kwargs):
                     if name == "execution":
                         self.assertIn("--ignore-user-config", argv); self.assertIn("--strict-config", argv)
-                        self.assertIn("--profile", argv); self.assertNotIn("--sandbox", argv)
+                        self.assertNotIn("--profile", argv); self.assertNotIn("--sandbox", argv)
                         self.assertFalse(any("bypass" in s for s in argv))
                         home = root / "controller/provider-home"
-                        self.assertEqual((home / "config.toml").read_bytes(), (home / "eos-fixture.config.toml").read_bytes())
+                        self.assertIn('invalid_user_config', (home / "config.toml").read_text())
+                        pairs = [argv[i+1] for i,v in enumerate(argv) if v == "-c"]
+                        self.assertIn('model_provider="eos_fixture"', pairs)
+                        self.assertTrue(any(p.startswith('openai_base_url="http://127.0.0.1:') for p in pairs))
                         begin = {"event": "started", "run_id": plan["run_id"], "executable": self.runtime["executable"],
                                  "uid": os.getuid(), "isolated": 1, "no_site": 1, "no_bytecode": 1}
                         end = {"event": "completed", "run_id": plan["run_id"], "cases": dict.fromkeys(CASES, True)}
@@ -175,9 +216,8 @@ class ExecutionFixtureTests(unittest.TestCase):
                         "question_sha256": plan["decision_args"][-2], "option_id": "yes"}))
                     return 1 if failure == "operator" else 0
 
-                # Trusted offline injection exercises dormant plumbing, never the
-                # source-level launch eligibility or actual Codex configuration.
-                with patch.object(fixture, "_require_reviewed_exec_binding"), \
+                # These fake prerequisites test plumbing, not actual configuration.
+                with patch.object(fixture, "check_exec_configuration", return_value={"fixture": "exec-config-only"}), \
                         patch.object(fixture, "HTTPServer", return_value=server), patch.object(fixture.threading, "Thread", return_value=thread), \
                         patch.object(fixture.http.client, "HTTPConnection", return_value=connection), \
                         patch.object(fixture, "ScriptedProvider", return_value=peer), \

@@ -15,11 +15,13 @@ import os
 from pathlib import Path, PurePosixPath
 import signal
 import subprocess
+import tomllib
 import uuid
 
 from eos.core.contracts import validate_record
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import canonical, loads
+from .codex_configuration import inline_arguments
 
 
 _MAX_LINE_BYTES = 1_048_576
@@ -102,9 +104,10 @@ class CodexAdapter:
 
     ``schema_files`` is a trusted Runtime mapping from neutral schema IDs to
     controller-owned JSON schema files. ``policy_file`` must be the generated
-    ``eos-worker.config.toml`` inside a clean, trusted CODEX_HOME. Any future
-    launcher must bind that directory, executable/version, workspace, policy and
-    effective controls independently; an argv list supplies none of that proof.
+    ``eos-worker.config.toml``. Its complete non-secret settings become explicit
+    CLI overrides: --ignore-user-config suppresses named profile files as well.
+    Any future launcher must bind the clean home, executable/version, workspace,
+    policy and effective controls independently; argv supplies no such proof.
     """
 
     adapter_id = "codex"
@@ -173,7 +176,7 @@ class CodexAdapter:
         """Build fixed arguments only; never accept flags from a request.
 
         The schema ID is resolved by Runtime configuration, never used as a path.
-        The profile's parent must be the future launcher's clean CODEX_HOME.
+        Authentication is separate from this generated, non-secret configuration.
         """
         self._request(request)
         if request["attempt_id"] in self._cancelled_attempts:
@@ -185,9 +188,18 @@ class CodexAdapter:
         if schema is None:
             raise EOSValidationError("Output schema ID has no trusted file binding")
         schema = self._trusted_file(schema)
+        try:
+            configuration = tomllib.loads(policy.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, tomllib.TOMLDecodeError) as exc:
+            raise EOSValidationError("Generated Codex configuration is invalid") from exc
+        permissions = configuration.get("permissions")
+        if (configuration.get("default_permissions") != "eos-worker" or not isinstance(permissions, dict) or
+                not isinstance(permissions.get("eos-worker"), dict) or
+                not isinstance(configuration.get("model_provider"), str) or not configuration["model_provider"]):
+            raise EOSValidationError("Explicit provider and generated eos-worker permissions are required")
         argv = [
             self._executable, "exec", "--ignore-user-config", "--strict-config",
-            "--profile", "eos-worker", "--json", "--color", "never",
+            *inline_arguments(configuration), "--json", "--color", "never",
             "--output-schema", str(schema),
         ]
         continuation = request.get("continuation")
