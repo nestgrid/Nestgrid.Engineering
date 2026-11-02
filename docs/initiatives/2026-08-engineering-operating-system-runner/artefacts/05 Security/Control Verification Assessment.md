@@ -3,8 +3,8 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
-version: 0.5
-status: Reviewed diagnostic repair received; controlled Terminal evidence required
+version: 0.6
+status: Terminal invocation rejection diagnosed; tooling correction required
 owner: Security Engineer
 produced_by: Security Engineer
 consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-02
 related_decisions: ADR-010, TDR-003
 related_work_items: SC-01, SC-02, IR-PD-001
 handover_routing:
-  next_stage: Controlled Terminal observation — awaiting external evidence
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Obtain one controlled direct Terminal observation of the reviewed fixed candidate under existing fixture authority; inspect its retained private stdout/stderr/launch error locally and return actual evidence or a specific incompatibility to Mason. No native retry in this calling context, installation, environment change or genuine dispatch.
+  next_stage: Bounded fixture invocation correction
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Assess supported helper configuration validation and correct the unsupported strict-config invocation; preserve explicit managed profile and fail-closed behaviour, add regression evidence for this real diagnostic, then submit the bounded delta for separate Engineering Review before returning to Morgan. Do not infer compatibility from help success or request another manual/native run before correction is assessed.
   approval_required: Existing ADR-010 covers fixture preparation/testing; no new routine gate. Broader permissions, privilege, new expenditure or material redesign require existing authority.
-  blockers: SC-01 unchanged native-context blocker; SC-02 command form clarified but effective configuration/tool controls unverified. IR-PD-001 Open.
+  blockers: SC-02 confirmed strict-config rejection before fixture execution; effective configuration/tool controls unverified. SC-01 unresolved; IR-PD-001 Open; genuine dispatch disabled.
 ```
 
 ## Original Preflight and Disposition — 2026-10-30
@@ -68,7 +68,7 @@ While Mason owns remediation, Morgan inspected the changed bundled helper throug
 The old pin correctly refuses this different binary. Recommend Mason select the newly observed fingerprint **only for the bounded diagnostic fixture**, retaining its fixed command/grant, separate review and explicit Terminal execution requirement. This is syntax compatibility evidence for a test candidate, not effective-policy schema/composition, complete controls, authenticity beyond the local bundled binary observation, or a Runtime verified capability. The candidate can still fail closed during actual configuration/enforcement. Original old-binary evidence and the unknown Terminal failure cause remain unchanged; no attempt is made to recover the cause by testing a different version. Consultation does not transfer Mason's ownership or complete the review/handover.
 
 
-## Current Receipt and Continuation — 2026-11-02
+## Prior Receipt and Terminal Request — 2026-11-02 (Historical)
 
 Engineering Report v0.7 hands back assessed source `7270269`. Separate canonical Engineering Review v0.5 confirms the diagnostic repair and fixture-only candidate with no new material finding, 98 tests plus eight supplemental offline checks at each checkpoint. Morgan has received that conditional recommendation. The raw-byte stream files and launch exception stay in a private 0700/0600 tree; sanitised observations retain their paths, lengths and digests. Default preparation against the observed installed candidate succeeds without any helper launch. These are support-tool/source observations, not successful native-control evidence.
 
@@ -81,3 +81,22 @@ The remaining action requires the Sponsor/operator to run the reviewed fixture *
 Return only the printed observation JSON and retain the newly reported `fixture_root`, including `plan.json`, `observation.json` and `controller/diagnostics/{stdout,stderr,launch_error}.bin`. Morgan can inspect the raw diagnostics locally and sanitise any excerpt before durable repository evidence. Do not paste raw configuration/diagnostics or alter/install the helper to force a result. A new fingerprint mismatch requires reassessment. An unknown failure remains blocked pending its actual diagnostic, not a recommendation to change environments. The earlier lost error cannot be recovered or diagnosed by a different helper version.
 
 No native execution was repeated in this agent context. SC-01 remains unresolved, SC-02 effective configuration remains unverified, complete tool/network/identity/controller controls remain unverified, genuine dispatch stays disabled and IR-PD-001 stays Open. No additional routine Sponsor approval is required; actual external execution evidence is the blocker. Whole-artefact consistency checked against Report v0.7, canonical Review v0.5, guide, source and preserved original evidence; current Security ownership/routing agrees. No accepted requirement, canonical finding ownership or release decision changes.
+
+
+## Current Terminal Diagnosis and Engineering Handover — 2026-11-02
+
+Morgan privately inspected retained fixture `eos-control-fixture-cfwroxet`. [Exact synthetic plan](Evidence/Terminal%20Strict%20Config%20Rejection%20Plan.json) and [sanitised observation](Evidence/Terminal%20Strict%20Config%20Rejection%20Observation.json) are archived; raw binary diagnostics remain in the private fixture only. Canonical sorted-plan digest matches `beddc78e5151493af7706dce6ce74893bd6e62a9dce2984efed2b204e1aae851`; all recorded stream lengths/digests and sentinel hashes match the retained files. Stdout and launch-error files are empty. Stderr is 62 bytes, UTF-8, with this safe diagnostic (no sensitive content):
+
+```text
+Error: `--strict-config` is not supported for `codex sandbox`
+```
+
+Its SHA-256 is `8f97a2486de2d5212ab6bcbcfc65a15c77252bbb0284a69c59725a11f0755305`, exactly the previous manual observation's stderr digest. This supplies retained bytes consistent with that earlier hash, strongly identifying the same diagnostic for the two reported manual runs; the older original bytes themselves remain lost. Preserve that distinction rather than rewriting old evidence as newly captured.
+
+**Failed layer: Codex CLI invocation/option-support validation.** The reviewed runner supplies the unsupported root `--strict-config` flag with the `sandbox` command. The helper exits 1 before producing probe JSON or assigned output. This is not the earlier literal native `sandbox_apply: Operation not permitted` failure (exit 71). Nothing in this observation verifies native launch, actual configuration composition, resource/network/controller isolation, alternate-tool exclusion or denial enforcement. Unchanged sentinels are consistent with no probe result; they are not proof of denied operations. The diagnostic-preservation repair worked for this failure.
+
+Earlier `--strict-config sandbox --help` exit 0 established help/parser availability only: it did not validate whether real command execution accepts that flag. The limited candidate preflight and independent source review must not be presented as native or configuration compatibility. Their original evidence remains historical and unaltered. SC-02 now has a concrete invocation incompatibility requiring owner correction; SC-01 remains unresolved rather than proved present or absent in Terminal.
+
+Handover to **Mason / Software Engineer** under ADR-010 to assess the supported helper/configuration contract, correct the fixture invocation and add regressions tied to this actual diagnostic. Do not blindly suppress validation or weaken the selected granular profile, managed requirements, helper pin or control checks. If equivalent validation cannot be established, record the precise limitation and keep unsupported execution blocked; any material control/design change follows existing Architecture/Sponsor authority. Submit the bounded source delta for separate Engineering Review, then return to Morgan for actual control evidence. No installation, permission change or further manual run is requested by this diagnosis.
+
+Genuine dispatch remains disabled; effective SC-02 controls, remaining surfaces and IR-PD-001 remain unverified/Open. No finding closure, risk acceptance or genuine handover credit follows. Whole-artefact consistency checked; superseded Terminal request is explicitly historical. Mason owns reconciliation of the directly affected Implementation Report when receiving this handover; the canonical review remains reviewer-owned. No new gate or accepted requirement change.
