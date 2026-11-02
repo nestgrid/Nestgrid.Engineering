@@ -3,7 +3,7 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.8
+version: 0.9
 status: First slice implemented; full milestone blocked on effective controls
 owner: Software Engineer
 produced_by: Software Engineer
@@ -12,12 +12,12 @@ date: 2026-11-02
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-PD-001
 handover_routing:
-  next_stage: Bounded fixture-invocation Engineering Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently assess unsupported-option correction, preserved fixed policy and regression evidence against Morgan handover v0.6; return to Mason for acknowledgement/disposition, then Morgan for any controlled Terminal observation. Do not request a Terminal run before this review completes or execute native probes here.
+  next_stage: Controlled corrected-fixture Terminal observation — awaiting evidence
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Receive reviewed source 448dea5 under canonical Engineering Review v0.6; obtain one controlled direct Terminal observation of the corrected fixture, inspect private diagnostic evidence and return actual limits or incompatibility to Mason. No native execution in this calling context or genuine dispatch.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
-  blockers: SC-01 unresolved; SC-02 unsupported strict-config invocation diagnosed and owner correction submitted, effective configuration/tool controls unverified; genuine dispatch disabled. IR-PD-001 Open.
+  blockers: SC-01 unresolved; SC-02 unsupported strict-config invocation corrected and separately confirmed at source only, effective configuration/tool controls unverified; genuine dispatch disabled. IR-PD-001 Open.
 ```
 
 ## Delivered Behaviour
@@ -56,11 +56,11 @@ SC-01/SC-02 disposition: keep genuine dispatch disabled; preserve working provid
 
 ## Product Acceptance and Remaining Work
 
-ENG-001 is implemented with local tests; ENG-002 is offline translation only; ENG-003 has fixture-tested records/recovery/preparation, without automatic genuine continuation; ENG-004 remains blocked; ENG-005 has quickstart/report and earlier bounded Independent Review v0.5; the invocation delta is submitted for follow-up, and full milestone assurance remains incomplete. No task is presented as a fully accepted runtime capability merely because its tests pass.
+ENG-001 is implemented with local tests; ENG-002 is offline translation only; ENG-003 has fixture-tested records/recovery/preparation, without automatic genuine continuation; ENG-004 remains blocked; ENG-005 has quickstart/report and bounded Independent Review v0.6; the invocation correction is confirmed at source only, and full milestone assurance remains incomplete. No task is presented as a fully accepted runtime capability merely because its tests pass.
 
 AC-01 has partial context/configuration evidence; AC-02 consultation occurred but is not runtime routing; AC-03 has **zero genuine executable-routed handovers**, with reduction unverified. AC-04/05 have synthetic state/decision observations only. AC-06 live mandatory policy enforcement, AC-07 runtime independent assurance and AC-08 effective denial remain unverified. AC-09 has a packaged CLI/quickstart but no independent operator acceptance observation. AC-10 has EOS-only generic content/local evidence but no completed milestone benefit/independence acceptance. All accepted targets remain; IR-PD-001 remains Open.
 
-Engineering Review v0.5 confirmed the earlier diagnostic-preservation delta and fixture-only candidate. The subsequent actual Terminal rejection exposes an invocation defect; the current correction awaits separate bounded follow-up. Earlier source confirmation is not native-control compatibility. This manual review/handback is not an automated delivery handover. Scope/authority, role ownership and canonical review findings are unchanged. Whole-artefact consistency checked against the Plan, approved Pack, ADR-010, actual source/tests and checkpoint evidence. Historical review evidence remains untouched; the reviewer owns assessment and any finding recommendation.
+Engineering Review v0.5 confirmed the earlier diagnostic-preservation delta and fixture-only candidate. The subsequent actual Terminal rejection exposes an invocation defect; the current correction is separately confirmed at source level in Engineering Review v0.6. Earlier source confirmation is not native-control compatibility. This manual review/handback is not an automated delivery handover. Scope/authority, role ownership and canonical review findings are unchanged. Whole-artefact consistency checked against the Plan, approved Pack, ADR-010, actual source/tests and checkpoint evidence. Historical review evidence remains untouched; the reviewer owns assessment and any finding recommendation.
 
 
 ## Engineering Review Dispositions — 2026-10-29
@@ -119,4 +119,7 @@ Required fixture controls are preserved byte-for-byte: same helper pin, explicit
 
 100 local tests pass. Two new offline regressions bind the exact Security-archived invocation (corrected argv is identical except the unsupported flag), and the actual 62-byte diagnostic/hash with blocked state/private retention. They exercise the supported fixed contract and observed failure rather than treating help success as execution evidence. Existing false/malformed/non-zero output, pin/tamper, privacy, timeout, symlink, replay and disabled-dispatch tests remain. No native/model execution, installation, environment or permission change ran here. Preparation-only smoke is not effective-policy proof.
 
-Engineering Assurance remains **Assured with conditions** for the delivered slice and bounded correction. Current handover is Sentinel for separate canonical Engineering Review, then Mason acknowledgement/disposition and Morgan for actual evidence if acceptable. SC-01 remains unresolved; SC-02 has a diagnosed invocation defect with source correction submitted, while effective configuration and other control surfaces remain unverified. IR-PD-001 stays Open; genuine dispatch remains disabled and real routed handovers remain zero. Whole-artefact consistency checked against Security v0.6, unchanged approved Pack/Product/ADR-010, source/tests and guide; earlier handbacks are historical. No new gate or approved requirement change.
+Engineering Assurance remains **Assured with conditions** for the delivered slice and bounded correction. Canonical Engineering Review v0.6 at `26b2d33` independently confirms the bounded correction with no new material finding, 100 tests and eight supplemental offline checks. Mason acknowledges the conditional recommendation; current handover is Morgan for one controlled Terminal observation. SC-01 remains unresolved; SC-02 has a diagnosed invocation defect with source correction independently confirmed, while effective configuration and other control surfaces remain unverified. IR-PD-001 stays Open; genuine dispatch remains disabled and real routed handovers remain zero. Whole-artefact consistency checked against Security v0.6, unchanged approved Pack/Product/ADR-010, source/tests and guide; earlier handbacks are historical. No new gate or approved requirement change.
+
+
+Default preparation with the corrected command succeeded without launching the helper. Assessed source/tests remain `448dea5`; this acknowledgement modifies only owner routing/review status. Actual profile composition and native execution remain unverified. Preserve the earlier retained rejection and private diagnostics; any new observation must have its own plan/fingerprints and must not overwrite old evidence.
