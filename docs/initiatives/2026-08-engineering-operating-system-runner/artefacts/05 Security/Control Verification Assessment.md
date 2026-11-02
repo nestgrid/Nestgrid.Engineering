@@ -3,7 +3,7 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
-version: 0.10
+version: 0.11
 status: SC-01 scoped Terminal startup/filesystem pass; full controls incomplete
 owner: Security Engineer
 produced_by: Security Engineer
@@ -12,10 +12,10 @@ date: 2026-11-02
 related_decisions: ADR-010, TDR-003
 related_work_items: SC-01, SC-02, IR-PD-001
 handover_routing:
-  next_stage: Engineering receipt of scoped native evidence
+  next_stage: Remaining execution-control compatibility and implementation
   next_role: Software Engineer
   next_profile: Mason
-  next_action: Receive the SC-01 scoped Terminal pass and preserved evidence, reconcile the Implementation Report and obtain the existing canonical review follow-up triggered by actual native evidence. Continue remaining ENG-004 control compatibility work within ADR-010; no automatic genuine dispatch or full-control closure.
+  next_action: Continue remaining ENG-004 compatibility after the accepted scoped SC-01 pass and canonical Review v0.8; preserve exact evidence and return remaining control results through normal assurance before genuine EOS execution/continuation. No routine rerun or automatic dispatch/full-control closure.
   approval_required: Existing ADR-010 covers fixture preparation/testing; no new routine gate. Broader permissions, privilege, new expenditure or material redesign require existing authority.
   blockers: SC-01 passed only for the recorded direct Terminal context; original nested caller remains unsupported. Full SC-02 configuration, network/tools/identity/controller/operator controls unverified; IR-PD-001 Open; genuine dispatch disabled.
 ```
@@ -155,4 +155,4 @@ Scope: the selected helper, interpreter, runtime inventory, generated profile an
 
 Still unverified: effective complete configuration/strict validation, worker network, alternate tools/hooks, provider authentication/identity, actual controller/operator channel/isolation and genuine dispatch. Synthetic controller-sentinel denial is not proof of the real controller boundary or forged-decision exclusion. No risk acceptance, full Security/milestone pass, IR-PD-001 closure or genuine handover credit follows. `control_verification_complete` and `genuine_dispatch_enabled` remain false.
 
-Hand back to **Mason / Software Engineer** under existing ADR-010. Reconcile the directly affected owner report and use canonical Review v0.7's actual-evidence follow-up trigger, then continue remaining ENG-004 compatibility obligations towards authorised EOS execution and continuation. Do not rerun the passed fixture routinely or expand the milestone. No incompatibility of the tested filesystem boundary is demonstrated; no Architecture redesign, installation or permission relaxation is recommended. A later genuine boundary incompatibility must still return its exact evidence and smallest viable architectural recommendation through existing authority. Whole-artefact consistency checked against approved Product/Pack, source checkpoint, Report v0.11, Review v0.7 and retained evidence; the earlier pending-verdict wording is historical and reviewer-owned findings remain unchanged.
+Hand back to **Mason / Software Engineer** under existing ADR-010. Canonical Engineering Review v0.8 (`eb6f99d`) independently confirms this actual scoped pass with no new material finding; the evidence follow-up is complete and Mason has reconciled Report v0.13. Continue remaining ENG-004 compatibility obligations towards authorised EOS execution and continuation. Do not rerun the passed fixture routinely or expand the milestone. No incompatibility of the tested filesystem boundary is demonstrated; no Architecture redesign, installation or permission relaxation is recommended. A later genuine boundary incompatibility must still return its exact evidence and smallest viable architectural recommendation through existing authority. Whole-artefact consistency checked against approved Product/Pack, source checkpoint, Report v0.13, Review v0.8 and retained evidence; the earlier pending-verdict wording is historical and reviewer-owned findings remain unchanged.
