@@ -3,7 +3,7 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.5
+version: 0.6
 status: Provider-free scope retained; actual execution not ready pending configuration correction
 owner: Software Engineer
 produced_by: Software Engineer
@@ -76,3 +76,12 @@ Current implementation status and sequential handover are owned by the [Implemen
 **Not ready for actual execution.** Security v0.13 (`9cf7b9e`) demonstrates unintended public-provider routing and 401 before any worker/tool request. Earlier metadata-only readiness and the v0.9 source review do not prove actual exec configuration. Mason contains this with a source-level hold, reconciles the Report/guide and routes actual counterevidence plus containment to focused Independent Review. Further bounded work must establish the exact supported clean/strict invocation and prevent public/default fallback before launch; preserve all existing resource/tool/network/controller restrictions. No new Terminal observation until correction/validation/review. The provider-free slice, prior scoped SC-01 evidence, accepted scope and ADR-010 authority remain intact. Follow the current Implementation Report for the authoritative next participant; do not repeat the historical native run instruction.
 
 Canonical Review v0.10 (`aa86960`) confirms the hold at `43e7c91` and opens IR-LE-004 High/Open. Mason accepts and owns correction; containment is not completion. The current Report v0.17 governs remaining work and review routing. No new Terminal request is eligible.
+
+
+## IR-LE-004 Correction Plan — 2026-11-02
+
+Version-matched vendor source (`rust-v0.166.0-alpha.5.1`, config loader `load_user_config_layer`) passes `ignore_user_config` to both base and selected profile layers; each becomes empty. This explains the observed default provider. The pinned CLI also explicitly rejects profile selection for app-server, so the old metadata command could not validate the selected runtime profile. The smallest conforming correction retains `--ignore-user-config`/`--strict-config` and the named granular permission profile, removes reliance on a named config file, and serialises every trusted configuration value into shared explicit `-c` overrides. Reconcile the dormant offline adapter's same unsafe argv proposal as well; production invocation remains disabled.
+
+Before any worker, validate the exact pinned exec path with empty stdin and no prompt. Version-matched exec source exits on the absent prompt before starting its in-process app-server/thread/model; seeded invalid provider, permission and unknown-field cases must fail in configuration first. Actual local probes already confirm unknown-provider and strict unknown-override errors, with empty stdout. Extend those checks to the full generated configuration and retain all private streams. Compare resolved metadata using the same complete overrides, not policy copied into another file. Pin both the custom provider and built-in OpenAI endpoint to distinct loopback routes; the latter is a rejected guard route, not an allowed fallback. Validate exact canonical URLs, argv/configuration digest, helper/version, private environment, source/runtime and managed requirements before launch. Missing or changed prerequisites block. Existing root/resource/tool/network/controller constraints stay unchanged; no custom isolation, new provider adapter, auth material, installation or expanded milestone.
+
+Morgan consultation permits only this bounded no-prompt configuration validation ahead of worker dispatch; it is not native enforcement or acceptance evidence. Complete tests, separate Independent Review and Morgan's scoped security readiness verdict before another direct-Terminal observation. IR-LE-004 remains Open until reviewer disposition; no self-approval or automatic genuine dispatch. Source-level containment stays until the corrected pre-launch contract replaces it through the existing workflow.
