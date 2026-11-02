@@ -3,8 +3,8 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.3
-status: Ready with conditions
+version: 0.4
+status: Provider-free scope retained; actual execution not ready pending configuration correction
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
@@ -60,7 +60,7 @@ Engineering is complete only for implemented/verified scope with assurance and a
 **Confirmed — Solution Architect, 2026-10-29.** The physical boundaries, standard-library stack, provider-neutral contract, context/status-first sequence, transaction/recovery invariants and live-dispatch control condition conform to Pack v0.2/ADR-010. Conditions are implementation evidence obligations, not another approval gate. No Role authority, Product requirement or architecture direction changes. This confirmation precedes source implementation; Mason may proceed within the supplied authority.
 
 
-## Remaining ENG-004 Conformance — 2026-11-02
+## Remaining ENG-004 Conformance — 2026-11-02 (Historical preparation direction)
 
 SC-01's direct-Terminal startup/filesystem observation is independently confirmed; retain it without a routine rerun. Engineering remains Ready with conditions for the remaining bounded compatibility work. Installed candidate 0.166.0-alpha.5.1 supports runtime clean/strict configuration and a separate named configuration-profile file. Metadata preflight rejects the documented `tools.view_image`; the actual feature registry exposes `features.view_image`. Help, parsed settings and feature flags alone do not establish the model-facing tool inventory or enforcement.
 
@@ -69,3 +69,8 @@ Implement one default-prepare-only conformance runner using a private, credentia
 Gideon's consultation confirms this bounded conformance technique stays within Pack v0.2/ADR-010. Morgan requires closed inventory checking before actions, harmless EOS-owned targets and separate failure layers; synthetic credential/identity evidence cannot prove real provider authentication. Mason retains implementation ownership. No actual provider authentication is copied or inspected, no paid/network service or consumer is used, and no genuine dispatch is enabled by the runner. The current agent context cannot bind a loopback listener or nest native enforcement; do not escalate or retry it there. Complete offline tests and focused Independent Review before handing the single consolidated supported-context observation to Morgan. If the facilities fail the approved boundary, return the precise incompatibility and smallest architectural recommendation rather than widening access.
 
 Current implementation status and sequential handover are owned by the [Implementation Report](Implementation%20Report.md). Engineering Review v0.9 (`8187fe0`) confirms frozen conformance source `9e9d49e` with conditions; Mason has acknowledged it and routed the single scoped supported-context observation to Morgan. This updates plan status only, not implementation, readiness authority or acceptance.
+
+
+## Current ENG-004 Readiness — 2026-11-02
+
+**Not ready for actual execution.** Security v0.13 (`9cf7b9e`) demonstrates unintended public-provider routing and 401 before any worker/tool request. Earlier metadata-only readiness and the v0.9 source review do not prove actual exec configuration. Mason contains this with a source-level hold, reconciles the Report/guide and routes actual counterevidence plus containment to focused Independent Review. Further bounded work must establish the exact supported clean/strict invocation and prevent public/default fallback before launch; preserve all existing resource/tool/network/controller restrictions. No new Terminal observation until correction/validation/review. The provider-free slice, prior scoped SC-01 evidence, accepted scope and ADR-010 authority remain intact. Follow the current Implementation Report for the authoritative next participant; do not repeat the historical native run instruction.

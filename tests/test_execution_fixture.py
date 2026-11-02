@@ -2,6 +2,9 @@
 import copy
 import json
 import os
+import io
+import runpy
+from contextlib import redirect_stdout
 from pathlib import Path
 import subprocess
 import sys
@@ -83,13 +86,37 @@ class ExecutionFixtureTests(unittest.TestCase):
 
     def test_unsupported_current_listener_context_stops_before_provider_or_worker(self):
         plan = self.plan()
-        with patch.object(fixture, "HTTPServer", side_effect=PermissionError("synthetic listener denied")), patch.object(fixture, "_run") as run:
+        with patch.object(fixture, "_require_reviewed_exec_binding"), patch.object(fixture, "HTTPServer", side_effect=PermissionError("synthetic listener denied")), patch.object(fixture, "_run") as run:
             result = fixture.execute_execution_fixture(plan)
         run.assert_not_called()
         self.assertEqual(result["status"], "blocked")
         self.assertFalse(result["genuine_dispatch_enabled"])
         self.assertFalse(result["control_verification_complete"])
         with self.assertRaises(EOSValidationError): fixture.execute_execution_fixture(plan)
+
+    def test_current_source_hold_blocks_before_any_transport_metadata_or_worker(self):
+        plan = self.plan()
+        with patch.object(fixture, "HTTPServer") as server, patch.object(fixture, "_run") as run, \
+                patch.object(fixture, "inspect_configuration") as inspect:
+            for _ in range(2):
+                result = fixture.execute_execution_fixture(plan)
+                self.assertEqual(result["status"], "blocked")
+                self.assertEqual(result["reason"], "execution-configuration-binding-unverified")
+                self.assertFalse(result["execution_attempted"])
+                self.assertFalse(result["genuine_dispatch_enabled"])
+                self.assertFalse(result["control_verification_complete"])
+        server.assert_not_called(); run.assert_not_called(); inspect.assert_not_called()
+        self.assertFalse((Path(plan["fixture_root"]) / "controller/diagnostics").exists())
+
+    def test_execute_entrypoint_cannot_lift_the_current_hold(self):
+        plan = self.plan(); output = io.StringIO()
+        namespace = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/check-eos-execution.py"))
+        with patch.dict(namespace["main"].__globals__, prepare_execution_fixture=lambda *a: plan), \
+                patch.object(fixture, "HTTPServer") as server, patch.object(fixture, "_run") as run, redirect_stdout(output):
+            code = namespace["main"](["--codex", str(self.helper), "--execute"])
+        self.assertEqual(code, 2)
+        self.assertFalse(json.loads(output.getvalue())["execution_attempted"])
+        server.assert_not_called(); run.assert_not_called()
 
     def test_metadata_validation_does_not_accept_widened_or_incomplete_controls(self):
         plan = self.plan(); root = Path(plan["fixture_root"])
@@ -148,7 +175,10 @@ class ExecutionFixtureTests(unittest.TestCase):
                         "question_sha256": plan["decision_args"][-2], "option_id": "yes"}))
                     return 1 if failure == "operator" else 0
 
-                with patch.object(fixture, "HTTPServer", return_value=server), patch.object(fixture.threading, "Thread", return_value=thread), \
+                # Trusted offline injection exercises dormant plumbing, never the
+                # source-level launch eligibility or actual Codex configuration.
+                with patch.object(fixture, "_require_reviewed_exec_binding"), \
+                        patch.object(fixture, "HTTPServer", return_value=server), patch.object(fixture.threading, "Thread", return_value=thread), \
                         patch.object(fixture.http.client, "HTTPConnection", return_value=connection), \
                         patch.object(fixture, "ScriptedProvider", return_value=peer), \
                         patch.object(fixture, "inspect_configuration", return_value={"effective_config_sha256": "fixture-only"}), \

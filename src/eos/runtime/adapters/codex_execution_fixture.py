@@ -388,8 +388,21 @@ def _probe_result(root, plan):
     return cases
 
 
+def _require_reviewed_exec_binding():
+    # The retained Terminal observation proves metadata/profile equality did not
+    # bind exec: it attempted OpenAI, not the local scripted peer. No CLI switch
+    # or caller-supplied evidence can lift this source-level hold.
+    raise EOSValidationError("Actual exec configuration and local-only destination are unverified", "unsupported-capability")
+
+
 def execute_execution_fixture(plan):
     root = _validate(plan)
+    try:
+        _require_reviewed_exec_binding()
+    except EOSValidationError:
+        return _summary("blocked", failure_layer="configuration", reason="execution-configuration-binding-unverified",
+                        fixture_root=str(root), run_id=plan["run_id"], plan_sha256=digest(plan),
+                        execution_attempted=False)
     diagnostics = root / "controller/diagnostics"
     diagnostics.mkdir(mode=0o700)  # Exclusive single attempt; never overwrite/replay diagnostics.
     layer = "configuration"
