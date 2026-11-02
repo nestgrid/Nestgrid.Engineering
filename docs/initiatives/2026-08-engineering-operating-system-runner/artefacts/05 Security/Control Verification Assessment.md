@@ -3,8 +3,8 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
-version: 0.13
-status: Actual execution configuration defect diagnosed; public-provider fallback observed; correction required
+version: 0.14
+status: Corrected configuration binding ready for one scoped native observation; full controls incomplete
 owner: Security Engineer
 produced_by: Security Engineer
 consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-02
 related_decisions: ADR-010, TDR-003
 related_work_items: SC-01, SC-02, IR-PD-001
 handover_routing:
-  next_stage: Engineering correction of execution-configuration binding and local-only launch
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Mason receives the retained diagnosed observation; correct the actual exec configuration binding and prevent public-provider/default fallback before a new launch. Preserve all controls, validate exact startup semantics and obtain focused Independent Review before another Terminal request. Return revised evidence to Morgan; genuine dispatch disabled.
+  next_stage: Scoped supported-context synthetic native verification
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Morgan awaits at most one fresh direct-Terminal observation of reviewed source a8f0aee. Verify the exact new plan, CLI override and pre-turn checks, actual peer route/inventory, native probe and operator evidence; return a scoped verdict to Mason. Diagnose retained failure before any further run; no replay or genuine dispatch.
   approval_required: Existing ADR-010 covers fixture preparation/testing; no new routine gate. Broader permissions, privilege, new expenditure or material redesign require existing authority.
-  blockers: Trusted CLI contacted OpenAI instead of the credential-free loopback peer and failed 401 before tool/probe execution. Separate metadata validation did not bind exec configuration. Further native observation withheld pending correction and review; full controls and real identity unverified.
+  blockers: Corrected configuration binding confirmed in Review v0.11, but actual prompted local-peer/native controls remain unverified. This agent caller cannot perform native enforcement or loopback binding. IR-PD-001 Open; genuine dispatch and complete-control verification false.
 ```
 
 ## Original Preflight and Disposition — 2026-10-30
@@ -179,7 +179,7 @@ Morgan will verify exact plan/source/runtime/bootstrap/helper/configuration bind
 Any eventual verdict is scoped to the exact synthetic invocation. Real provider authentication/identity and production control composition remain separate, unverified obligations; the fixture always leaves `control_verification_complete` and `genuine_dispatch_enabled` false. Return actual evidence/verdict to Mason for remaining approved execution/continuation and existing assurance. A demonstrated boundary incompatibility goes to Gideon with the precise failure and smallest viable recommendation; no custom isolation, permission widening or milestone expansion. IR-PD-001 remains Open and genuine routed handovers zero. Whole-artefact consistency checked against Report v0.15, Plan v0.3, guide, frozen source, Review v0.9 and preserved SC-01 evidence; previous Engineering handback is explicitly historical and independent findings/approval ownership are unchanged.
 
 
-## Current Terminal Diagnosis and Engineering Handover — 2026-11-02
+## Terminal Execution Configuration Diagnosis — 2026-11-02 (Historical v0.13; corrected readiness below)
 
 Morgan privately inspected the retained `eos-execution-fixture-tbzfizbi` bytes, without launching a helper or model. The [exact plan](Evidence/Terminal%20Execution%20Configuration%20Failure%20Plan.json), [printed observation](Evidence/Terminal%20Execution%20Configuration%20Failure%20Observation.json) and [sanitised diagnosis/record hashes](Evidence/Terminal%20Execution%20Configuration%20Failure%20Diagnosis.json) are archived. Canonical plan digest `3ff798d934542eae439214e6f6cdae32789e8e04afcc18b737f39319faae5959`, runtime digest `c70ac1a247d27a05f96f84c48c743fec24ef00514ed74f28f1812e8c116f1a24`, pinned helper, all runtime/bootstrap hashes and archived code match the reviewed candidate. All prepared files, including the real disposable controller, remain byte-identical. Base and named profile files are identical. Revalidating the actual retained metadata reproduces all three reported configuration/feature/requirements digests and confirms the intended synthetic provider there.
 
@@ -190,3 +190,22 @@ The support tool's local-only promise failed at its trusted launch/configuration
 **Handover: Mason / Software Engineer**, under existing ADR-010, for a bounded correction of the full execution configuration/launch contract, including provider destination, permissions, disabled surfaces and retry policy. Validate the exact clean/strict runtime path rather than another adjacent metadata path; retain negative/default-fallback coverage and sufficient private configuration/startup/transport/enforcement/parsing evidence. Focused Independent Review must assess the correction and this observed defect before another supported-context request. If supported facilities cannot enforce that prerequisite, stop dependent execution and route the precise limitation plus smallest viable recommendation to Gideon through existing authority. This feedback approves neither implementation risk nor a new run.
 
 Current status: blocked before worker/tool execution; genuine dispatch and full-control verification remain false. Prior SC-01 scoped filesystem/startup evidence remains valid for its own invocation; it cannot establish this exec boundary. IR-PD-001 remains Open and genuine handovers zero. Whole-artefact consistency checked against frozen source, Report v0.15, current canonical Review v0.9, retained bytes and earlier history. Engineering must reconcile its Report/guide receipt; Sentinel owns any resulting canonical finding/confirmation. No new Sponsor gate, Role change or broader milestone is introduced.
+
+
+## Current Corrected Configuration Readiness — 2026-11-02
+
+Fresh Morgan / Security Engineer activation receives Mason's Report v0.20 (review receipt `e6525b5`, exact historical-evidence reference `7ced3d3`), Plan v0.8, frozen source `a8f0aee` and canonical Engineering Review v0.11 (`6d39370`). Approved Product/scope v0.3, Pack v0.2, TDR-003 and ADR-010 remain the authority. Sentinel independently resolves IR-LE-004 within actual configuration-binding/local-only synthetic scope, with 139 offline tests, no new finding and native/full controls explicitly unverified. This review confirmation is not a native pass, risk acceptance or genuine launch approval.
+
+**Readiness: Ready with conditions for one fresh EOS-owned synthetic native observation.** Morgan revalidated all **30** retained configuration-check record lengths/hashes, exact loopback/guard settings and typed metadata/origins against [Exec Configuration Binding Checks](../03%20Implementation/Evidence/Exec%20Configuration%20Binding%20Checks.json), and confirmed no authentication file is present in that private fixture home. No CLI/helper, model/account query, listener, native worker or permission change was run during this Security receipt. Earlier failed public-provider evidence and SC-01's separate scoped native filesystem pass remain preserved.
+
+Security rationale: version-matched loader source explains that ignoring user configuration also suppresses selected config-profile files. The correction supplies the complete trusted provider/resource/tool/environment policy as explicit overrides. Actual pinned exec configuration-only cases, with no prompt and invalid user TOML, establish selection/strict failure handling before any thread/turn; metadata values and their CLI origins are checked using the same vector. The intended custom provider is bound to numeric loopback and the built-in provider to a distinct rejected guard route. Unknown provider/permission, unsupported settings, pin drift, missing/changed evidence, unintended route and failed pre-turn checks block. Notification commands and telemetry exports are disabled; real credentials, external model inference and arbitrary worker instructions are not part of this test. Native read/write, command network, actual handlers, controller/decision containment and production identity remain the empirical obligations being tested or separately deferred from this synthetic scope, never assumed from those flags.
+
+The known agent-caller restrictions remain; do not rerun native enforcement or bind the peer here, bypass policy, install a different runtime, sign in or copy credentials. The existing supported direct macOS Terminal is the required observation context. Under ADR-010 safe-fixture authority, execute **once**, which creates its own fresh sealed plan:
+
+```sh
+python3 /Users/knight/Projects/nestgrid/engineering/scripts/check-eos-execution.py --codex "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex" --execute
+```
+
+Share the printed JSON and retain the whole new `fixture_root`. Do not load/replay the failed or configuration-only plans. Retain pre-turn argv/stdin/timeout and exact process records, complete override/configuration/origin digests, actual peer request/tool results, start/completion/runtime identity and all allowed/denied probe evidence. Confirm the working positive-control listener, protected/source/controller immutability and the trusted operator's successful answer to the same valid pending synthetic choice. The prior stdin-stop checks are expected exit-1 **configuration evidence**; actual complete fixture success additionally requires the real command/poll/optional handler sequence, exit 0 and every intended case. No script claim alone establishes the Security verdict.
+
+A blocked, ambiguous or unfamiliar result returns to Morgan for private retained-output diagnosis and then Mason's owned correction if needed, before any new observation. A demonstrated material supported-facility limitation goes to Gideon with exact evidence and the smallest viable recommendation; no custom isolation or widened permission is authorised. Following actual evidence, return a bounded verdict to Mason and the existing independent assurance route. Real provider authentication/identity, production composition, full controls, IR-PD-001 and genuine execution/continuation remain incomplete; both capability flags stay false and genuine routed handovers zero. No additional Sponsor approval, new gate, consumer work, expenditure or deployment is introduced. Whole-artefact consistency checked against source, Review v0.11, Report v0.20, Plan v0.8, guide, current evidence and retained failure history; old diagnosis and withdrawn invocation are clearly historical.
