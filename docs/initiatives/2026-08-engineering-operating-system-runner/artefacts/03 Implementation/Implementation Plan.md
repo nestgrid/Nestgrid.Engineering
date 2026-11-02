@@ -3,7 +3,7 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.2
+version: 0.3
 status: Ready with conditions
 owner: Software Engineer
 produced_by: Software Engineer
@@ -14,7 +14,7 @@ handover_routing:
   next_stage: Bounded Engineering implementation
   next_role: Software Engineer
   next_profile: Mason
-  next_action: Implement ENG-001 first, then the remaining bounded scope; fail closed before genuine dispatch if controls are unverified.
+  next_action: Preserve completed ENG-001 and follow current Implementation Report routing for remaining ENG-004 verification and subsequent bounded execution/continuation; genuine dispatch requires verified controls.
   approval_required: ADR-010 grants bounded implementation; readiness/plan/conformance precede code; genuine dispatch requires independently verifiable effective control evidence.
   blockers: No provider-free blocker; runtime control compatibility unverified. IR-PD-001 remains Open.
 ```
@@ -67,3 +67,5 @@ SC-01's direct-Terminal startup/filesystem observation is independently confirme
 Implement one default-prepare-only conformance runner using a private, credential-free configuration and a temporary scripted loopback Responses provider. This is EOS-owned synthetic test support, not a product server, real model service, second execution adapter or custom isolation. It must inspect the actual request's complete tool inventory before returning any fixed tool call; unknown surfaces refuse. Exercise each accepted effectful tool, native worker network denial against a positive-control local listener, protected synthetic credentials/Git/policy/review paths, and invocation of the packaged EOS CLI against a real disposable controller ledger. Bind positive operator and denied worker decision checks to the same valid synthetic pending question. Assess all fixed interpreter imports/native dependencies together before supported-context execution. Preserve exact private diagnostics, effective settings, request/tool records, plan/runtime/source digests and run-bound start/completion; reject ambiguous or incomplete observations. Strict configuration, managed requirements, root denial, assigned writes, disabled alternate tools/hooks and protected resources must remain intact.
 
 Gideon's consultation confirms this bounded conformance technique stays within Pack v0.2/ADR-010. Morgan requires closed inventory checking before actions, harmless EOS-owned targets and separate failure layers; synthetic credential/identity evidence cannot prove real provider authentication. Mason retains implementation ownership. No actual provider authentication is copied or inspected, no paid/network service or consumer is used, and no genuine dispatch is enabled by the runner. The current agent context cannot bind a loopback listener or nest native enforcement; do not escalate or retry it there. Complete offline tests and focused Independent Review before handing the single consolidated supported-context observation to Morgan. If the facilities fail the approved boundary, return the precise incompatibility and smallest architectural recommendation rather than widening access.
+
+Current implementation status and sequential handover are owned by the [Implementation Report](Implementation%20Report.md). Engineering Review v0.9 (`8187fe0`) confirms frozen conformance source `9e9d49e` with conditions; Mason has acknowledged it and routed the single scoped supported-context observation to Morgan. This updates plan status only, not implementation, readiness authority or acceptance.
