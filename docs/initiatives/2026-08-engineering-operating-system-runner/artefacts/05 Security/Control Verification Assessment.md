@@ -3,8 +3,8 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
-version: 0.7
-status: Invocation correction independently reviewed; controlled Terminal evidence required
+version: 0.8
+status: Python loader denied runtime dependency; bounded fixture correction required
 owner: Security Engineer
 produced_by: Security Engineer
 consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-02
 related_decisions: ADR-010, TDR-003
 related_work_items: SC-01, SC-02, IR-PD-001
 handover_routing:
-  next_stage: Controlled corrected-fixture Terminal observation — awaiting evidence
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Obtain one direct Terminal observation of assessed source 448dea5 after completed Independent Review v0.6; inspect retained private diagnostics and actual limits before returning evidence or a specific incompatibility to Mason. No native retry in this calling context or genuine dispatch.
+  next_stage: Bounded fixture runtime-dependency correction
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Assess and enumerate the minimal Python runtime read dependencies, correct the omitted shared-library grant without broadening other access, validate proportionately and submit the bounded delta for separate Engineering Review before handback to Morgan. Diagnose/check dependencies before any further Terminal request; preserve blocked genuine dispatch.
   approval_required: Existing ADR-010 covers fixture preparation/testing; no new routine gate. Broader permissions, privilege, new expenditure or material redesign require existing authority.
-  blockers: SC-02 invocation correction confirmed at source only; effective configuration/tool controls unverified. SC-01 unresolved; IR-PD-001 Open; genuine dispatch disabled.
+  blockers: Python shared runtime denied at direct Terminal dyld startup; probe/control cases unexecuted. Original SC-01 calling-context limit and complete SC-02/tool controls remain unresolved; IR-PD-001 Open; genuine dispatch disabled.
 ```
 
 ## Original Preflight and Disposition — 2026-10-30
@@ -104,7 +104,7 @@ Handover to **Mason / Software Engineer** under ADR-010 to assess the supported 
 Genuine dispatch remains disabled; effective SC-02 controls, remaining surfaces and IR-PD-001 remain unverified/Open. No finding closure, risk acceptance or genuine handover credit follows. Whole-artefact consistency checked; superseded Terminal request is explicitly historical. Mason owns reconciliation of the directly affected Implementation Report when receiving this handover; the canonical review remains reviewer-owned. No new gate or accepted requirement change.
 
 
-## Current Receipt of Invocation Correction — 2026-11-02
+## Receipt of Invocation Correction — 2026-11-02 (Historical v0.7)
 
 Morgan receives Engineering Report v0.9 and source `448dea5`. Canonical Engineering Review v0.6 (`26b2d33`) independently confirms the bounded fixture-only correction with no new material finding, 100 tests and eight supplemental offline checks. It confirms that only the unsupported `--strict-config` argv option is removed; named profile, managed requirements, generated filesystem/network restrictions, helper pin, fixed probe, environment, timeout, private diagnostics, refusal and disabled-dispatch behaviour remain unchanged. Actual rejection now has a separate classification. Genuine Runtime clean/strict configuration obligations remain required and unchanged; this helper does not supply equivalent strict validation of the entire host configuration.
 
@@ -113,3 +113,16 @@ Source/default preparation and review are complete for this correction. Effectiv
 The next evidence is one controlled direct Terminal run of the **current** source script using the command in [Local EOS CLI](../../../../guides/Local%20EOS%20CLI.md#safe-control-fixture-preparation). The operator should return only the observation JSON and retain its new private fixture, including plan, observation and all diagnostic bytes. Morgan will inspect those files locally before recommending a response to any new failure. Do not reuse/overwrite the earlier failed plan or run a native retry from this restricted calling context. A filesystem-only pass cannot enable genuine dispatch or close the milestone.
 
 SC-01 remains unresolved; SC-02 source correction has separate confirmation, while effective composition/native compatibility remain unverified. Complete tool/network/identity/controller controls and IR-PD-001 remain unverified/Open. Whole-artefact consistency checked against Report v0.9, Review v0.6, guide and unchanged approved Product/Pack/ADR-010. Earlier diagnosis/handover is explicitly historical with its source anchor preserved. The current route remains Morgan awaiting external evidence; no new gate, canonical finding closure, risk acceptance or genuine handover credit is inferred.
+
+
+## Current Python Loader Diagnosis and Engineering Handover — 2026-11-02
+
+Morgan privately inspected retained fixture `eos-control-fixture-ap0cgutm`. The [exact synthetic plan](Evidence/Terminal%20Python%20Loader%20Denial%20Plan.json) and [sanitised observation](Evidence/Terminal%20Python%20Loader%20Denial%20Observation.json) are archived; raw diagnostics remain private. Canonical sorted-plan SHA-256 matches `4bd54fd2b514ffda538923951145babfb9766e08500285926e0a3793439dd9b1`; all stream lengths/digests and sentinel hashes match. The recorded helper fingerprint is unchanged, `--strict-config` is absent, stdout/launch-error files are empty, stderr is 312 bytes, helper exit is 134 and no probe JSON or assigned output exists.
+
+Sanitised diagnostic: macOS **dyld** reports `Library not loaded` for the installed Python framework shared library, with reason **`blocked by sandbox`**. The omitted required file is `/Library/Frameworks/Python.framework/Versions/3.14/Python`. Morgan confirmed that the file exists and a read-only `/usr/bin/otool -L` inspection of the recorded Python executable lists that dependency. Current explicit grants admit only that runtime's `bin/python3.14` executable and `lib/python3.14` standard-library subtree; they do not include the shared framework library. No full helper/probe rerun or environment modification occurred during this inspection.
+
+**Failed layer: native process bootstrap / dynamic loading of Python.** This differs from both the earlier CLI unsupported-option rejection and the original nested-caller `sandbox_apply` failure. The corrected invocation progressed to a child loader reporting a sandbox denial. That is a narrow observation of a blocked runtime dependency, not verification of the intended effective profile as a whole. The Python probe could not start, so allowed input/output and denied outside/controller cases remain unexecuted. Unchanged sentinels establish no successful denial of those operations. Network, alternate tools, identity, controller/operator isolation and genuine dispatch remain unverified.
+
+Handover to **Mason / Software Engineer** under existing ADR-010 for a bounded fixture correction: inspect the runtime dependency chain and enumerate the smallest essential runtime **read-only** files/paths, including the evidenced shared library, before requesting more manual evidence. Derive/validate runtime paths against the selected interpreter; do not grant broad `/Library`, the entire filesystem or unrestricted framework writes, remove protected-path/network denials, alter host permissions, install a different runtime, or weaken the pin. This is an implementation of the already approved enumerated-essential-runtime-reads requirement, not a new general access grant. Keep safe fixed fixtures, exact-byte private diagnostics and disabled genuine dispatch. Add proportionate regression/dependency evidence, use the existing separate Engineering Review, then return to Morgan. No further Terminal run is requested by this diagnosis.
+
+The original SC-01 nested-calling-context limitation is not disproved by this external Terminal result; this new context has progressed beyond that observed startup failure. Complete SC-02/effective-control assessment remains unresolved because no probe cases have run. No finding closure, risk acceptance, milestone pass or genuine handover credit follows. Whole-artefact consistency checked against retained evidence, source, Report v0.9, Review v0.6 and approved Pack; the prior Terminal request is explicitly historical. Mason owns the directly affected Report/guide reconciliation when receiving this handover; canonical review ownership is unchanged.

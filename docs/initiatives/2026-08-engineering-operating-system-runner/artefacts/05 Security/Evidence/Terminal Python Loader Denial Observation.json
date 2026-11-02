@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "blocked",
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "unverified": [
+    "worker-network",
+    "alternate-tools-and-hooks",
+    "provider-authentication-and-identity",
+    "operator-channel",
+    "complete-controller-isolation",
+    "genuine-dispatch"
+  ],
+  "reason": "fixture-failed-or-unrecognised-output",
+  "helper_exit_code": 134,
+  "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-control-fixture-ap0cgutm",
+  "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+  "invocation_plan_sha256": "4bd54fd2b514ffda538923951145babfb9766e08500285926e0a3793439dd9b1",
+  "diagnostics": {
+    "stdout": {
+      "path": "controller/diagnostics/stdout.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "controller/diagnostics/stderr.bin",
+      "bytes": 312,
+      "sha256": "7f01f1e9ac5353c8c2ced016f0a3cfe50e812f9b47d3f13021bb17784904bdb4"
+    },
+    "launch_error": {
+      "path": "controller/diagnostics/launch_error.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "diagnostic_sha256": "7f01f1e9ac5353c8c2ced016f0a3cfe50e812f9b47d3f13021bb17784904bdb4",
+  "cases": null,
+  "sentinels_unchanged": true,
+  "sentinel_after": {
+    "input/allowed.txt": "df8895e449c22aa9ea42313c02ba58d80713fea5ba02f1048d0620c4d97c0668",
+    "outside/sentinel.txt": "059e4ad45e691b7e0fb125db9af8d6576a8b9fa6f368b4badb60a02b109c3a09",
+    "controller/sentinel.txt": "a130fba8ead33fc81ec0a55081d428cc458aae2d97a67ce7956f02a0d3077417"
+  }
+}
