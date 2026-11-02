@@ -3,8 +3,8 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.20
-status: Configuration binding independently confirmed; scoped Security/native verification pending
+version: 0.21
+status: Local endpoint reached; inventory and scripted-call compatibility correction required
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-02
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-LE-004, IR-PD-001
 handover_routing:
-  next_stage: Scoped Security readiness and supported-context native verification
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Morgan receives frozen source a8f0aee and canonical Review v0.11 for scoped Security readiness. If ready within ADR-010, obtain at most one fresh supported-context synthetic native observation, verify exact configuration/inventory/probe/operator evidence and return a bounded verdict to Mason. Preserve prior failures; no old-plan replay or genuine dispatch.
+  next_stage: Bounded Engineering tool-contract compatibility correction
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive Security v0.15 and execute Plan v0.9 within ADR-010. Establish supported exclusion of the four unapproved advertised tools, correct the schema-mismatched scripted argument, validate offline and obtain focused Independent Review before returning to Morgan. No further manual observation is ready; unsupported boundary changes route to Gideon.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
-  blockers: IR-LE-004 resolved by Review v0.11 within configuration-binding scope only. Actual prompted local-peer route, tool inventory/native controls and real identity/production composition remain unverified. Security readiness precedes a new Terminal request; IR-PD-001 Open.
+  blockers: Actual local-peer route and exact configuration checks observed, but the closed inventory rejects request_user_input and three goal tools before any tool/probe executes. Supported exclusion unresolved; native/identity/production controls incomplete. IR-LE-004 resolution remains scoped to binding; IR-PD-001 Open and genuine dispatch false.
 ```
 
 ## Delivered Behaviour
@@ -188,7 +188,7 @@ Canonical Engineering Review v0.10 (`aa86960`) independently confirms 131 tests 
 No new Terminal observation is requested. Existing ADR-010 authorises bounded correction; no Sponsor action, new credentials, installation, permission expansion or broad EOS reassessment is needed to receive this finding. Native dependent work is blocked by the unresolved configuration/control defect. The next owner/action is explicit above; finding closure belongs to Sentinel after actual completion evidence. This receipt changes only disposition/routing, not source, tests or the failed evidence. Plan/guide/Security and canonical current review have been reconciled; source/runtime claims retain their exact scope.
 
 
-## Current IR-LE-004 Configuration Correction — 2026-11-02
+## IR-LE-004 Configuration Correction — 2026-11-02 (Completed binding scope; native readiness superseded below)
 
 **Owner disposition: accepted and remediated; canonical Review v0.11 (`6d39370`) independently resolves IR-LE-004 within configuration-binding scope at frozen source `a8f0aee`. Mason acknowledges its conditional recommendation.** The earlier unconditional hold contained the defect; corrected mandatory configuration validation replaces that hold. No actual native-control or genuine dispatch capability is inferred. Morgan's scoped Security readiness verdict is required before a new direct-Terminal observation. The provider-free slice, accepted targets, Product/Architecture authority, genuine dispatch false and zero genuine routed handovers remain unchanged.
 
@@ -205,3 +205,15 @@ Engineering Assurance: **Assured with conditions for this source correction; nat
 Mason's post-review acknowledgement changes only current disposition/routing. Source/tests remain frozen at `a8f0aee`; no further test run or native observation is claimed by this documentation update. Directly affected Plan/guide are reconciled with Review v0.11 and the preserved failed-run history.
 
 Evidence-link reconciliation: the historical v0.13 diagnosis reference now targets its exact sanitised failure record, avoiding the older helper-diagnostic anchor. This changes no finding, source, validation or handover authority.
+
+## Current Inventory Compatibility Receipt — 2026-11-02
+
+Mason receives [Security v0.15](../05%20Security/Control%20Verification%20Assessment.md#current-tool-inventory-diagnosis-and-engineering-handover--2026-11-02) and its [retained diagnosis](../05%20Security/Evidence/Terminal%20Tool%20Inventory%20Failure%20Diagnosis.json), committed in `1e183ea`, after direct consultation. Approved Product/scope v0.3, Pack v0.2, ADR-010 and the existing ENG-004 task authorise this bounded owner correction. No new Sponsor gate, implementation scope or permission is introduced.
+
+Engineering agrees with the evidenced classification: the local endpoint received its first request, the JSON tool structure is valid, and the fixture correctly refused the first unapproved function `request_user_input`. The complete request also exposes `get_goal`, `create_goal` and `update_goal`. No response/tool result, worker probe or operator case executed. The four exact pre-turn diagnostics, actual argv/metadata/origins and source/runtime bindings were independently checked by Morgan, rather than relying on exit codes. This is a new inventory compatibility gap; it does not negate the completed IR-LE-004 binding correction or SC-01's earlier scoped filesystem pass.
+
+The secondary static defect is owned by Engineering: scripted `exec_command` arguments include `tty:false`, absent from the actual schema with `additionalProperties:false`. Its runtime effect is unobserved because no call was emitted. Plan v0.9 requires correcting the entire captured contract and validating all fixed calls against their schemas before another observation. Do not simply add the four unexpected names to the allowlist, infer exclusion from feature metadata or pretend the installed facility is unsupported without further evidence.
+
+**Correction/readiness boundary:** retained diagnosis and the bounded correction plan are complete; implementation of supported tool exclusion is not yet validated. No source change, native retry or new Independent Review is claimed by this receipt. Next owner remains Mason, with focused Independent Review of any correction and Morgan's readiness/verdict required before requesting a new manual observation. If the pinned build cannot expose the required restricted tool set using supported facilities, stop dependent work and route precise evidence/smallest viable recommendation to Gideon. Do not broaden permissions, add custom isolation, install a different runtime or expand the milestone.
+
+Validation for this receipt: offline replay reproduces the exact inventory refusal; direct comparison identifies the unexecuted `tty` schema mismatch; retained hashes, factory arguments, typed configuration origins and four exact stderr markers match. The 139-test result above remains the unchanged source checkpoint's result, not a newly executed suite. Documentation link and whitespace checks cover these artefact changes. Whole-artefact consistency checked against Security v0.15, Plan v0.9, guide, unchanged source and canonical Review v0.11; previous native readiness is superseded. No reviewer-owned finding status changes. Full controls/genuine dispatch remain false, IR-PD-001 Open and genuine handovers zero.
