@@ -3,8 +3,8 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.16
-status: First slice implemented; full milestone blocked on effective controls
+version: 0.17
+status: Provider-free slice retained; execution held; IR-LE-004 High/Open
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
@@ -12,10 +12,10 @@ date: 2026-11-02
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-PD-001
 handover_routing:
-  next_stage: Focused actual-evidence and containment review; configuration correction still required
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently assess the actual provider-routing defect and source-level launch hold, then return findings/conditions to Mason for the real execution-configuration correction. No new Terminal request until binding and local-only fallback prevention are corrected, validated and independently reviewed.
+  next_stage: Engineering correction of actual runtime binding; execution held
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Mason owns accepted Open IR-LE-004; correct and validate exact supported exec configuration and local-only prelaunch guarantees while retaining the source hold. Return corrected source/evidence to Sentinel and Morgan before another Terminal request. Route any material supported-facility limitation to Gideon; no blind retry or new credentials.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
   blockers: Actual Terminal exec contacted OpenAI and failed 401 instead of using the loopback peer. Base metadata did not bind exec; worker never started. Execution is now held at source pending a verified correction; all controls and IR-PD-001 remain incomplete.
 ```
@@ -176,4 +176,13 @@ Owner disposition: the submitted launch was not adequately assured. Tests mocked
 
 131 local tests pass, including direct entry-point and public execution-function regressions proving the hold cannot start the peer, metadata helper or worker, and cannot enable genuine dispatch. Documentation/whitespace checks pass. No new native run, model/provider/account call, credential copy, installation, privilege or permission change occurred in this diagnosis/remediation. Engineering Assurance is **Not assured for execution**; the working provider-free slice remains unchanged and the containment delta is Assured with conditions pending separate review. No accepted target, Role authority, Product scope or canonical finding status is changed by Engineering.
 
-Current handover: Sentinel for focused review of the actual counterevidence and containment, then Mason for correction of the complete actual runtime binding (provider/destination, permissions, feature exclusions, retry/transport and clean/strict semantics). Source-level hold must stay until an exact supported invocation and pre-launch prevention of default/public fallback are justified and independently reviewed. Current official CLI documentation describes highest-precedence `-c` overrides and separate profile loading but does not settle the observed interaction with `--ignore-user-config`; do not replace this missing evidence with another assumption. A material supported-facility limitation must be routed to Gideon with the smallest viable recommendation, rather than custom isolation or a broader grant. No new Terminal request or routine Sponsor gate follows from this receipt. Full controls/genuine dispatch remain false, IR-PD-001 Open, real transfers zero. Whole-artefact consistency checked against Plan, guide, Security diagnosis, source/tests and historical review scope.
+Canonical Engineering Review v0.10 (`aa86960`) independently confirms 131 tests and the source hold at `43e7c91`, opens IR-LE-004 High/Open and recommends **Revise**. Mason accepts that assessment. Current responsible participant is Mason for correction of the complete actual runtime binding (provider/destination, permissions, feature exclusions, retry/transport and clean/strict semantics). Source-level hold must stay until an exact supported invocation and pre-launch prevention of default/public fallback are justified and independently reviewed. Current official CLI documentation describes highest-precedence `-c` overrides and separate profile loading but does not settle the observed interaction with `--ignore-user-config`; do not replace this missing evidence with another assumption. A material supported-facility limitation must be routed to Gideon with the smallest viable recommendation, rather than custom isolation or a broader grant. No new Terminal request or routine Sponsor gate follows from this receipt. Full controls/genuine dispatch remain false, IR-PD-001 Open, real transfers zero. Whole-artefact consistency checked against Plan, guide, Security diagnosis, source/tests and historical review scope.
+
+
+### IR-LE-004 Owner Disposition — 2026-11-02
+
+| Finding | Disposition | Evidence / remaining obligation |
+| --- | --- | --- |
+| IR-LE-004 High/Open | Accept; remain Open. Containment completed, primary correction unresolved. No risk acceptance or launch approval. | Source hold `43e7c91` separately confirmed in Review v0.10; 131 offline tests independently pass. Retained Terminal source `9e9d49e` reached public Responses and produced no local inventory/worker evidence. Need supported actual-runtime configuration binding and prevention of public/default fallback before restoring eligibility, plus separate Independent Review and Morgan's Security assurance. |
+
+No new Terminal observation is requested. Existing ADR-010 authorises bounded correction; no Sponsor action, new credentials, installation, permission expansion or broad EOS reassessment is needed to receive this finding. Native dependent work is blocked by the unresolved configuration/control defect. The next owner/action is explicit above; finding closure belongs to Sentinel after actual completion evidence. This receipt changes only disposition/routing, not source, tests or the failed evidence. Plan/guide/Security and canonical current review have been reconciled; source/runtime claims retain their exact scope.

@@ -3,7 +3,7 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.4
+version: 0.5
 status: Provider-free scope retained; actual execution not ready pending configuration correction
 owner: Software Engineer
 produced_by: Software Engineer
@@ -74,3 +74,5 @@ Current implementation status and sequential handover are owned by the [Implemen
 ## Current ENG-004 Readiness — 2026-11-02
 
 **Not ready for actual execution.** Security v0.13 (`9cf7b9e`) demonstrates unintended public-provider routing and 401 before any worker/tool request. Earlier metadata-only readiness and the v0.9 source review do not prove actual exec configuration. Mason contains this with a source-level hold, reconciles the Report/guide and routes actual counterevidence plus containment to focused Independent Review. Further bounded work must establish the exact supported clean/strict invocation and prevent public/default fallback before launch; preserve all existing resource/tool/network/controller restrictions. No new Terminal observation until correction/validation/review. The provider-free slice, prior scoped SC-01 evidence, accepted scope and ADR-010 authority remain intact. Follow the current Implementation Report for the authoritative next participant; do not repeat the historical native run instruction.
+
+Canonical Review v0.10 (`aa86960`) confirms the hold at `43e7c91` and opens IR-LE-004 High/Open. Mason accepts and owns correction; containment is not completion. The current Report v0.17 governs remaining work and review routing. No new Terminal request is eligible.
