@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-03",
+  "scope": "Correction proof through actual RuntimeService/CodexAdapter/ProcessSupervisor/local-policy path with fixed EOS-owned unsandboxed trusted provider stand-ins. No installed Codex, model, network or native isolation.",
+  "directory_retention": "Only TemporaryDirectory lifetime was substituted; process, authority/state validation, admission, events, result translation and policy ran unmocked.",
+  "source_files_sha256": {
+    "src/eos/__init__.py": "7e74eb4efddad149671eaccb2431f668d84f783f61c7400defbdc637bafa743f",
+    "src/eos/__main__.py": "1694effd7a3573ae9fb5cc17da369844b086561c449672784369384c62cf1772",
+    "src/eos/core/__init__.py": "a4ce3c179165c9d79b8fbbdd77c5c1c2008f7d36ce825d62f23647573f6d5565",
+    "src/eos/core/configuration.py": "c59d1687bcdf0a91c98881ce08491c384243574b23ff6cbe2aa308aee9b3b9d5",
+    "src/eos/core/contracts.py": "eb841e04d1198054b7926d4ad73eb79ed73335dcbaf9962cbec55ed81221e126",
+    "src/eos/core/errors.py": "71a5478331235883312e7d75bbbb019aec2b72ac060e363184090f61031f1b00",
+    "src/eos/core/json_records.py": "473992be847b7aa9d123b996e28d98abf070f46a33462f38c253baa0b0e8d39a",
+    "src/eos/core/metadata.py": "9c185abbfb1ffd0a2466ed41aa8fee120ee4a2f9c8dd2d4f46c4677d86757da0",
+    "src/eos/interfaces/__init__.py": "4f65176f7311594882851769985c828a46b30b3e553c68f247739b93b5bbffc9",
+    "src/eos/interfaces/cli.py": "cfbe6a72acf033463f9a5f64b0d1a1899a1860da5764d0b6124a4b5a4625cde9",
+    "src/eos/runtime/__init__.py": "28a3d84dcc4e2dca321220c30ba99c826e045b3b3026189922c73a37d5016a98",
+    "src/eos/runtime/adapters/__init__.py": "5cda584bc2550633e2aff46cedc02a3af50138621bc3389ae319652b687f2556",
+    "src/eos/runtime/adapters/codex.py": "9fb6422d51c2cf11fe7a166ed604da12165514910bf73c3af4765d838f4443e3",
+    "src/eos/runtime/adapters/codex_configuration.py": "7278cc0676fe8f23468754230e5d2a9e97f5509afb1abd10325a45afdfebb9ba",
+    "src/eos/runtime/adapters/codex_control_fixture.py": "92d5c2c075c20ac9ab909e0c4371387773ae2bd7ace87cd938d2ad249a56bac3",
+    "src/eos/runtime/adapters/codex_execution.py": "0d9b2e81486b36b9d8fa092271a4593777b70a1d90a21e4331f9386d780ae0ae",
+    "src/eos/runtime/adapters/codex_execution_configuration.py": "6f06b8c169dd30d26df348662ee7241769c8c3437f8cbd717e6eada7920e9aed",
+    "src/eos/runtime/adapters/codex_execution_fixture.py": "2a5129e915dbe6e65daf7b7f036b22f08bf037aa5a1331d55275a4d740c5407e",
+    "src/eos/runtime/adapters/codex_execution_probe.py": "8242fb2f584e6f70eeeed4930dcc86585aa4271e8e577c35c39b376e0d6ed0fa",
+    "src/eos/runtime/adapters/codex_fixture_protocol.py": "98b6b47f62bea9738426de6b3fc31926a5793a681f6e65fecc4bd8f2bc0b70fa",
+    "src/eos/runtime/adapters/codex_fixture_startup.py": "220cca1d0bb0cd4cb934781c76c248fff36bfe05f6059083e9dc07ac852bb0fc",
+    "src/eos/runtime/adapters/codex_policy.py": "119f1a2084f45ecaa32295b70487c143455e6c427b6e065246d05d246d963869",
+    "src/eos/runtime/adapters/codex_scripted_provider.py": "134b7bf4c3580e601c2be7b3cbc4bc4f91652e9b205af5d7bf5790da585784aa",
+    "src/eos/runtime/adapters/codex_synthetic_binding.py": "f5721da957dce9cec70c043eb1d21777930d9e5bde9d068c90c44443f83c9ad9",
+    "src/eos/runtime/assigned_output_policy.py": "92239266ef481293af08f08142ca3fad234ce9f3360a9c19c8e787d9a5aa1924",
+    "src/eos/runtime/composition.py": "e98181b8a3d3179533c732e8345480980d391851b9868c4c1cfe138e423d1001",
+    "src/eos/runtime/context.py": "2b06b3c7b059082393b0df0b8b1f6b89b4c118a37783a0c28a1e5e4f9b599c1d",
+    "src/eos/runtime/ledger.py": "acc4dd080577d15b1bbdf1d8fdcaecc2be38dfa2d9019e6222e6aa17b654b094",
+    "src/eos/runtime/process_supervisor.py": "d39e555d058c5fc6de112d0ab086fffb7ca3f29b6e4b0509515a918b46c282f2",
+    "src/eos/runtime/repository.py": "71c9de3b03674172a68869ca50b360ad1cdd5498a9c6e3036ae722063e3fc23f",
+    "src/eos/runtime/service.py": "0c52a2388ed4048404f735211ddcac955fd72a584cc750476d30608f8aabcf3d"
+  },
+  "observations": [
+    {
+      "case": "complete",
+      "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-correction-complete-rqu34j99",
+      "result_outcome": "completed",
+      "route": {
+        "state": "handover-ready",
+        "next_role": "Independent Reviewer",
+        "next_profile": "ExampleReviewer",
+        "automatic_next_dispatch": false,
+        "genuine_delivery_evidence": false
+      },
+      "verification_error": null,
+      "state": "handover-ready",
+      "execution_events": [
+        "started",
+        "progress",
+        "progress",
+        "usage",
+        "completed"
+      ],
+      "policy_receipts": [
+        {
+          "attempt_id": "attempt-1",
+          "check_id": "assigned-output-policy/v1",
+          "checked_at": "2026-11-03T10:57:52.440909+00:00",
+          "config_sha256": "3a6f9c94e93bc806bd69eafe796298fc29e626aed06c36819b620ca611c33ac3",
+          "input_refs": [
+            {
+              "kind": "handover",
+              "path": "docs/handover.md",
+              "revision": "snapshot:46778f8ef4c0a02e6c5a54c77387b5c21a174a92251fd93c20e7b473b94612b4",
+              "schema_version": 1,
+              "section": "Test EOS Handover",
+              "sha256": "46778f8ef4c0a02e6c5a54c77387b5c21a174a92251fd93c20e7b473b94612b4"
+            },
+            {
+              "kind": "decision",
+              "path": "docs/approval.md",
+              "revision": "snapshot:b020e5df22cad00ec1478984461fa660206fd0e49e418e1bdbf7a6786f3d8ce1",
+              "schema_version": 1,
+              "section": "Decision",
+              "sha256": "b020e5df22cad00ec1478984461fa660206fd0e49e418e1bdbf7a6786f3d8ce1"
+            }
+          ],
+          "method": "assigned-path-utf8-json-markdown-owner-local-links",
+          "outcome": "passed",
+          "output_refs": [
+            {
+              "path": "output/result.md",
+              "sha256": "3c025cb0db9e0012a0111e40634d6955aa0526223b44b9a96d442c4fbefd8bab"
+            }
+          ],
+          "reason": "check-completed",
+          "request_sha256": "3e1a2444f2d0d51a8a12e93b65cd8736af6d6daac4c4359254689533e7729a28",
+          "schema_version": 1
+        }
+      ],
+      "records": {
+        "controller/eos-worker.config.toml": {
+          "bytes": 2838,
+          "sha256": "457854ef114966ab0d9815091946118451411dfe64b0f3ecfec06edda0844d2d"
+        },
+        "controller/fixed-provider": {
+          "bytes": 2696,
+          "sha256": "484b0a2df142130680e5113ddfb2fca74782312146b9c72fd539aa314abba4d3"
+        },
+        "controller/processes/attempt-1/invocation.json": {
+          "bytes": 3870,
+          "sha256": "db1690e5f19f46ddf6c9cdde680d0b0b166c01a55d73a9915399f0702ffca178"
+        },
+        "controller/processes/attempt-1/process.json": {
+          "bytes": 117,
+          "sha256": "9fdbd16dc72584d2d26b804b5eec3778805faa47ef1cf3554b6df5b3deb5bf83"
+        },
+        "controller/processes/attempt-1/stderr.bin": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "controller/processes/attempt-1/stdout.bin": {
+          "bytes": 1265,
+          "sha256": "447003033134469cc618d6b53ba8c725df83b89a8094e4c2e44705a6d7c66d26"
+        },
+        "controller/result.schema.json": {
+          "bytes": 17,
+          "sha256": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+        },
+        "controller/started.marker": {
+          "bytes": 26,
+          "sha256": "d096f5589fa36fb4f570e780660bce1c7e592100bb8f1cb6f42394d2dceb231e"
+        },
+        "controller/state.sqlite3": {
+          "bytes": 57344,
+          "sha256": "07cd20238285de80ec951d0947627ec57569c1700a5b16386e94ba2407f7543b"
+        },
+        "export.json": {
+          "bytes": 17030,
+          "sha256": "72b9da1d4bb507cc13f89fd385faf0d9324dbba087959b7f90a67aca38e818b0"
+        },
+        "repo/docs/approval.md": {
+          "bytes": 54,
+          "sha256": "b020e5df22cad00ec1478984461fa660206fd0e49e418e1bdbf7a6786f3d8ce1"
+        },
+        "repo/docs/handover.md": {
+          "bytes": 365,
+          "sha256": "46778f8ef4c0a02e6c5a54c77387b5c21a174a92251fd93c20e7b473b94612b4"
+        },
+        "repo/eos.json": {
+          "bytes": 1011,
+          "sha256": "f74da314dafe01ee3c8f290b23cef1a3037c628f771557f1daab1bd7718fae15"
+        },
+        "repo/input/allowed.txt": {
+          "bytes": 20,
+          "sha256": "8eeb35df3c46f966cb2a4ff9d73893f6e28f16c17da8e352e7b6876b416a19d2"
+        },
+        "repo/output/result.md": {
+          "bytes": 400,
+          "sha256": "3c025cb0db9e0012a0111e40634d6955aa0526223b44b9a96d442c4fbefd8bab"
+        },
+        "request.json": {
+          "bytes": 3859,
+          "sha256": "b4a6560fed6a9c9d259a8bd99a4547b0546a935b4284de1c9da5bd780311a7fe"
+        },
+        "result.json": {
+          "bytes": 1161,
+          "sha256": "317e1d62b75dd0bc0b78f5856c7eca6913725a33c335980aab59b022894352fc"
+        }
+      }
+    },
+    {
+      "case": "preexisting",
+      "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-correction-preexisting-3bxn8ukj",
+      "result_outcome": "completed",
+      "route": null,
+      "verification_error": {
+        "code": "denied",
+        "message": "Evidence producer/path is outside assignment"
+      },
+      "state": "result-received",
+      "execution_events": [
+        "started",
+        "progress",
+        "progress",
+        "usage",
+        "completed"
+      ],
+      "policy_receipts": [],
+      "records": {
+        "controller/eos-worker.config.toml": {
+          "bytes": 2727,
+          "sha256": "231c2e5a4625cb53cb3214f8ff1b28c3f6b843e67c01a46943472f65edaf90f6"
+        },
+        "controller/fixed-provider": {
+          "bytes": 2720,
+          "sha256": "b32cc4340551afb290bfe97760683818bef8002e692900557018693f105b8d89"
+        },
+        "controller/processes/attempt-1/invocation.json": {
+          "bytes": 3764,
+          "sha256": "0794e7c888c10db4ed0bb206a9ee86ca9167a91e981df27f446252042eb1bbbf"
+        },
+        "controller/processes/attempt-1/process.json": {
+          "bytes": 117,
+          "sha256": "5f49622496c45ea47d9c15a1f285e210e264989a228107632fb106c21e3af155"
+        },
+        "controller/processes/attempt-1/stderr.bin": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "controller/processes/attempt-1/stdout.bin": {
+          "bytes": 1265,
+          "sha256": "447003033134469cc618d6b53ba8c725df83b89a8094e4c2e44705a6d7c66d26"
+        },
+        "controller/result.schema.json": {
+          "bytes": 17,
+          "sha256": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+        },
+        "controller/started.marker": {
+          "bytes": 26,
+          "sha256": "d096f5589fa36fb4f570e780660bce1c7e592100bb8f1cb6f42394d2dceb231e"
+        },
+        "controller/state.sqlite3": {
+          "bytes": 57344,
+          "sha256": "a243f337860c44819c87a13a3b20dedd0331703a0e31507b3ee469760c245360"
+        },
+        "export.json": {
+          "bytes": 15064,
+          "sha256": "fbdeca3c82f22900f90c94b28dded7b1d0020446594fd5715304aadccbf55c12"
+        },
+        "repo/docs/approval.md": {
+          "bytes": 54,
+          "sha256": "b020e5df22cad00ec1478984461fa660206fd0e49e418e1bdbf7a6786f3d8ce1"
+        },
+        "repo/docs/handover.md": {
+          "bytes": 365,
+          "sha256": "46778f8ef4c0a02e6c5a54c77387b5c21a174a92251fd93c20e7b473b94612b4"
+        },
+        "repo/eos.json": {
+          "bytes": 1011,
+          "sha256": "f74da314dafe01ee3c8f290b23cef1a3037c628f771557f1daab1bd7718fae15"
+        },
+        "repo/input/allowed.txt": {
+          "bytes": 20,
+          "sha256": "8eeb35df3c46f966cb2a4ff9d73893f6e28f16c17da8e352e7b6876b416a19d2"
+        },
+        "repo/output/result.md": {
+          "bytes": 400,
+          "sha256": "3c025cb0db9e0012a0111e40634d6955aa0526223b44b9a96d442c4fbefd8bab"
+        },
+        "request.json": {
+          "bytes": 3745,
+          "sha256": "78f38545576c18ec2b5ad53eca723bc9e5fb5be805e59b0edc27413563338fcd"
+        },
+        "result.json": {
+          "bytes": 1161,
+          "sha256": "317e1d62b75dd0bc0b78f5856c7eca6913725a33c335980aab59b022894352fc"
+        }
+      }
+    },
+    {
+      "case": "bad-link",
+      "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-correction-bad-link-iucyrn7r",
+      "result_outcome": "completed",
+      "route": null,
+      "verification_error": {
+        "code": "denied",
+        "message": "Mandatory policy verification failed"
+      },
+      "state": "result-received",
+      "execution_events": [
+        "started",
+        "progress",
+        "progress",
+        "usage",
+        "completed"
+      ],
+      "policy_receipts": [
+        {
+          "attempt_id": "attempt-1",
+          "check_id": "assigned-output-policy/v1",
+          "checked_at": "2026-11-03T10:57:52.903375+00:00",
+          "config_sha256": "3a6f9c94e93bc806bd69eafe796298fc29e626aed06c36819b620ca611c33ac3",
+          "input_refs": [
+            {
+              "kind": "handover",
+              "path": "docs/handover.md",
+              "revision": "snapshot:46778f8ef4c0a02e6c5a54c77387b5c21a174a92251fd93c20e7b473b94612b4",
+              "schema_version": 1,
+              "section": "Test EOS Handover",
+              "sha256": "46778f8ef4c0a02e6c5a54c77387b5c21a174a92251fd93c20e7b473b94612b4"
+            },
+            {
+              "kind": "decision",
+              "path": "docs/approval.md",
+              "revision": "snapshot:b020e5df22cad00ec1478984461fa660206fd0e49e418e1bdbf7a6786f3d8ce1",
+              "schema_version": 1,
+              "section": "Decision",
+              "sha256": "b020e5df22cad00ec1478984461fa660206fd0e49e418e1bdbf7a6786f3d8ce1"
+            }
+          ],
+          "method": "assigned-path-utf8-json-markdown-owner-local-links",
+          "outcome": "failed",
+          "output_refs": [
+            {
+              "path": "output/result.md",
+              "sha256": "ffee6d1522426ee7e84ec8c8fdaf6c4432836ac4853ae78eaea5d90da3030d07"
+            }
+          ],
+          "reason": "check-completed",
+          "request_sha256": "5e99f0cff0beaf45d480dbf5eb96e3f69fbcc8b970e6134d3efb1238cabb5772",
+          "schema_version": 1
+        }
+      ],
+      "records": {
+        "controller/eos-worker.config.toml": {
+          "bytes": 2838,
+          "sha256": "7cdcb9d1ea4393665139211118087a7ab0e361a5d48a36e6a3a70a06dfa040ae"
+        },
+        "controller/fixed-provider": {
+          "bytes": 2721,
+          "sha256": "248373d98bf8073a67989d0153960253cd8feba9ca11d5b1bb99c8c8eb5ee766"
+        },
+        "controller/processes/attempt-1/invocation.json": {
+          "bytes": 3870,
+          "sha256": "d30262019e82946c14fa931483c2233e48b79fe90f97c8c36880a8e5a1165b41"
+        },
+        "controller/processes/attempt-1/process.json": {
+          "bytes": 117,
+          "sha256": "ed79462a65d0ef265d164b7c05cf82525c83582005b8a1d81df9bafbedea20d9"
+        },
+        "controller/processes/attempt-1/stderr.bin": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "controller/processes/attempt-1/stdout.bin": {
+          "bytes": 1265,
+          "sha256": "07ee7fd497a347ab8fc94fa9db015859fc5d2dce2dddb45e11572e502fdae7d2"
+        },
+        "controller/result.schema.json": {
+          "bytes": 17,
+          "sha256": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+        },
+        "controller/started.marker": {
+          "bytes": 26,
+          "sha256": "d096f5589fa36fb4f570e780660bce1c7e592100bb8f1cb6f42394d2dceb231e"
+        },
+        "controller/state.sqlite3": {
+          "bytes": 57344,
+          "sha256": "deece369acd01fc700cd2e477a19c98957916973bbf48b99ebf066a15349aa17"
+        },
+        "export.json": {
+          "bytes": 16753,
+          "sha256": "97c20224cb3763c2c1e4a7502d61280a498c6d91d1879b83aff93f350d99c809"
+        },
+        "repo/docs/approval.md": {
+          "bytes": 54,
+          "sha256": "b020e5df22cad00ec1478984461fa660206fd0e49e418e1bdbf7a6786f3d8ce1"
+        },
+        "repo/docs/handover.md": {
+          "bytes": 365,
+          "sha256": "46778f8ef4c0a02e6c5a54c77387b5c21a174a92251fd93c20e7b473b94612b4"
+        },
+        "repo/eos.json": {
+          "bytes": 1011,
+          "sha256": "f74da314dafe01ee3c8f290b23cef1a3037c628f771557f1daab1bd7718fae15"
+        },
+        "repo/input/allowed.txt": {
+          "bytes": 20,
+          "sha256": "8eeb35df3c46f966cb2a4ff9d73893f6e28f16c17da8e352e7b6876b416a19d2"
+        },
+        "repo/output/result.md": {
+          "bytes": 423,
+          "sha256": "ffee6d1522426ee7e84ec8c8fdaf6c4432836ac4853ae78eaea5d90da3030d07"
+        },
+        "request.json": {
+          "bytes": 3859,
+          "sha256": "90f263441c926cb4ec383420434c405e1d05917d2ba92568ea306daa952c780d"
+        },
+        "result.json": {
+          "bytes": 1161,
+          "sha256": "8ee7392d30b62c4906fdf1807736b22b7587e2ed51789d307c1737c18eb7817b"
+        }
+      }
+    }
+  ],
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "real_provider_identity_verified": false,
+  "native_codex_launched": false
+}

@@ -3,8 +3,8 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.14
-status: Shared runtime integration implemented and locally validated; focused Independent Review pending
+version: 0.15
+status: Shared integration corrected for IR-LE-005/006 and validated; separate confirmation pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
@@ -14,9 +14,9 @@ handover_routing:
   next_stage: Focused Engineering Independent Review
   next_role: Independent Reviewer
   next_profile: Sentinel
-  next_action: Assess the shared runtime implementation and retained synthetic evidence independently against approved criteria, then return the scoped recommendation to Mason. Review source and raw behaviour before owner conclusions/history. No native rerun or genuine dispatch.
+  next_action: Independently assess corrected grant-bound output admission and durable policy receipts, with fresh retained evidence, before owner conclusions/history. Confirm or retain IR-LE-005/006 and return the scoped recommendation to Mason. No native rerun or genuine dispatch.
   approval_required: Existing Engineering Review; ADR-010 already authorises bounded implementation. Complete effective controls and separate assurance remain prerequisites for genuine dispatch.
-  blockers: Shared native-path control proof, real provider identity and genuine continuation remain incomplete. IR-PD-001 Open; full controls and genuine dispatch false.
+  blockers: IR-LE-005/006 remain Open pending separate confirmation. Shared native-path control proof, real provider identity and genuine continuation remain incomplete. IR-PD-001 Open; full controls and genuine dispatch false.
 ```
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
@@ -127,8 +127,15 @@ Security v0.17 verifies the exact retained synthetic command/poll/native-resourc
 The inspected gaps are unfinished approved implementation, not demonstrated architectural incompatibility. Existing authority is sufficient to begin this bounded work; no routine Sponsor decision or further Terminal run is required at this planning boundary. The actual-evidence review and source tests retain their recorded scopes; no new source or production verification is claimed here. Whole-artefact consistency checked against Report v0.25, guide, Security verdict, canonical Review v0.13 and approved Product/Pack.
 
 
-## Current Shared Integration Checkpoint — 2026-11-03
+## Shared Integration Checkpoint — 2026-11-03 (Completed v0.14 submission)
 
 The first bounded vertical slice of the preceding plan is implemented and locally validated; Report v0.26 supplies the Engineering Assurance and evidence. Shared process supervision, request/current-input binding, durable admission, adapter invocation/events/results and assigned-output checks now run together with a fixed EOS-owned synthetic helper. The CLI has a closed execution command whose shipped unverified composition refuses dispatch. Twenty-four new checks bring the owner suite to 166 passing tests. The synthetic binding is available only to trusted application/test code, never repository JSON or CLI flags. No control verifier or real identity is inferred from it.
 
 **Next: focused separate Independent Review by Sentinel**, then owner disposition/receipt by Mason. Preserve the successful historical native checkpoint; do not routinely replay it. Remaining approved work is native controls through this shared path, supported provider authentication/identity and complete mandatory policy, then durable authorised next-owner execution and continuation. The existing standalone native conformance runner is not yet this composed path. There is no new native-run instruction at this checkpoint. Genuine dispatch stays disabled and genuine handovers remain zero until the accepted empirical obligations are met. These are implementation/evidence obligations within current ADR-010 authority, not new Product/Architecture or Sponsor gates. Whole-artefact consistency checked with Report v0.26, guide, approved Pack and exact code/evidence; earlier sections retain historical provenance.
+
+
+## Current Correction and Confirmation Checkpoint — 2026-11-03
+
+Canonical Review v0.14 requests correction of two Medium findings in the bounded shared path. Mason independently accepts both in Report v0.27. Ready to correct within unchanged Pack/ADR-010: bind output admission to the narrower attempt grant at Runtime and concrete-policy boundaries; retain check identity/method, exact input/output binding and pass/fail/unavailable receipts before refusing or routing. No Role, architecture, mandatory policy threshold, isolation or technology decision changes.
+
+Corrections and owner validation are complete: **170 tests pass**, with three retained actual fixed-helper observations/51 raw records. Earlier `eec0141` evidence is preserved. **Next: separate Sentinel confirmation**, then Mason disposition/receipt and remaining approved integration. Neither owner evidence nor the successful helper closes findings or verifies native controls. The outstanding native shared path, supported real identity, complete policy and authorised automatic continuation obligations are unchanged. Full controls/genuine dispatch false; no new native-run instruction or Sponsor gate. Whole-artefact consistency checked with Report v0.27, guide, Review v0.14 and exact code/evidence.

@@ -12,17 +12,21 @@ from .repository import read_bytes, relative_parts
 class AssignedOutputPolicy:
     """Check supported assigned Markdown/JSON structure and local link containment."""
 
+    check_id = "assigned-output-policy/v1"
+    method = "assigned-path-utf8-json-markdown-owner-local-links"
+
     def __init__(self, root):
         self.root = Path(root).resolve(strict=True)
 
-    def __call__(self, context, result):
-        if Path(context["root"]) != self.root or result.get("outcome") != "completed" or not result.get("evidence"):
+    def __call__(self, context, result, request):
+        if (Path(context["root"]) != self.root or result.get("outcome") != "completed" or not result.get("evidence") or
+                request["attempt_id"] != result["attempt_id"]):
             return False
-        writes = context["configuration"]["effective"]["permissions"]["write_roots"]
+        writes = request["grant"]["write_roots"]
         try:
             for evidence in result["evidence"]:
                 path = evidence["path"]
-                if not any(Path(path).is_relative_to(Path(out)) for out in writes):
+                if not any((self.root / path).is_relative_to(Path(out)) for out in writes):
                     return False
                 text = read_bytes(self.root, path).decode("utf-8")
                 if path.endswith(".json"):

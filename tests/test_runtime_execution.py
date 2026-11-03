@@ -13,6 +13,7 @@ from unittest.mock import patch
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import digest, loads
 from eos.runtime.service import RuntimeService
+from eos.runtime.assigned_output_policy import AssignedOutputPolicy
 from eos.runtime.composition import compose_synthetic_codex
 from eos.runtime.adapters.codex import CodexAdapter
 from eos.runtime.adapters.codex_synthetic_binding import CodexSyntheticBinding
@@ -65,6 +66,8 @@ class RuntimeExecutionTests(unittest.TestCase):
             "next_profile: ExampleEngineer", "next_profile: ExampleReviewer").replace("next_stage: Engineering", "next_stage: Engineering Review")
         if mode == "bad-link": handover += "\n[missing](missing.md)\n"
         raw = handover.encode()
+        if mode == "preexisting":
+            (self.f.root / "output/result.md").write_bytes(raw)
         result = {"schema_version": 1, "attempt_id": self.request["attempt_id"], "outcome": "completed",
             "evidence": [{"schema_version": 1, "artifact_id": "synthetic-result", "producer_id": "test-performer",
                 "attempt_id": self.request["attempt_id"], "path": "output/result.md", "sha256": hashlib.sha256(raw).hexdigest(),
@@ -86,7 +89,7 @@ if {mode!r} == "malformed":
     print("invalid-json", flush=True); sys.exit(0)
 if {mode!r} == "input-mutation":
     pathlib.Path({str(self.f.root / 'input/allowed.txt')!r}).write_text("changed by synthetic stand-in")
-pathlib.Path({str(self.f.root / 'output/result.md')!r}).write_text({handover!r})
+if {mode!r} != "preexisting": pathlib.Path({str(self.f.root / 'output/result.md')!r}).write_text({handover!r})
 emit({{"type":"item.completed","item":{{"type":"agent_message","text":{json.dumps(result)!r}}}}})
 emit({{"type":"turn.completed","usage":{{"input_tokens":0,"output_tokens":0}}}})
 if {mode!r} == "conflicting-exit": sys.exit(7)
@@ -114,6 +117,11 @@ if {mode!r} == "conflicting-exit": sys.exit(7)
         self.assertFalse(routed["automatic_next_dispatch"])
         self.assertFalse(routed["genuine_delivery_evidence"])
         self.assertFalse(self.service.status("test")["genuine_dispatch_enabled"])
+        receipt = [e["payload"] for e in self.service.export("test")["events"] if e["kind"] == "policy-checked"][-1]
+        self.assertEqual(receipt["outcome"], "passed")
+        self.assertEqual(receipt["request_sha256"], digest(self.request))
+        self.assertEqual(receipt["input_refs"], self.request["input_refs"])
+        self.assertEqual(receipt["output_refs"], [{"path": e["path"], "sha256": e["sha256"]} for e in result["evidence"]])
         invocation = loads((binding.diagnostics / "invocation.json").read_text())
         self.assertIn("--ignore-user-config", invocation["argv"])
         self.assertIn("--strict-config", invocation["argv"])
@@ -285,6 +293,73 @@ if {mode!r} == "conflicting-exit": sys.exit(7)
         with self.assertRaisesRegex(EOSValidationError, "policy"):
             self.service.verify_and_route("test", "attempt-1", "engineering-review")
         self.assertEqual(self.service.status("test")["state"], "result-received")
+        receipt = self.service.export("test")["events"][-1]
+        self.assertEqual(receipt["kind"], "policy-checked")
+        self.assertEqual(receipt["payload"]["outcome"], "failed")
+        self.assertEqual(receipt["payload"]["check_id"], AssignedOutputPolicy.check_id)
+        self.assertEqual(receipt["payload"]["method"], AssignedOutputPolicy.method)
+        self.service.close()
+        self.service = RuntimeService(self.f.root, self.f.state); self.addCleanup(self.service.close)
+        self.assertEqual(self.service.export("test")["events"][-1], receipt)
+
+    def test_preexisting_output_outside_narrowed_attempt_grant_is_not_credited(self):
+        self.request["grant"]["write_roots"] = []
+        self.request["envelope"]["grant_sha256"] = digest(self.request["grant"])
+        self.write_policy()
+        _, adapter = self.prepare("preexisting")
+        result = self.service.dispatch("test", self.request, adapter)
+        self.assertEqual(result["outcome"], "completed")
+        self.assertFalse(self.service.policy_check(self.context, result, self.request))
+        with self.assertRaisesRegex(EOSValidationError, "outside assignment"):
+            self.service.verify_and_route("test", "attempt-1", "engineering-review")
+        self.assertEqual(self.service.status("test")["state"], "result-received")
+
+    def test_unavailable_policy_receipt_survives_restart_and_safe_recheck(self):
+        _, adapter = self.prepare()
+        self.service.dispatch("test", self.request, adapter)
+        self.service.policy_check = None
+        with self.assertRaises(EOSValidationError) as raised:
+            self.service.verify_and_route("test", "attempt-1", "engineering-review")
+        self.assertEqual(raised.exception.code, "unavailable")
+        receipt = self.service.export("test")["events"][-1]
+        self.assertEqual(receipt["payload"]["outcome"], "unavailable")
+        self.service.close()
+        self.service = RuntimeService(self.f.root, self.f.state); self.addCleanup(self.service.close)
+        self.assertEqual(self.service.export("test")["events"][-1], receipt)
+        self.service.policy_check = AssignedOutputPolicy(self.f.root)
+        self.assertEqual(self.service.verify_and_route("test", "attempt-1", "engineering-review")["state"], "handover-ready")
+        records = self.service.export("test")["events"]
+        self.assertEqual([e["payload"]["outcome"] for e in records if e["kind"] == "policy-checked"], ["unavailable", "passed"])
+        self.assertEqual(len([e for e in records if e["kind"] == "intent-recorded"]), 1)
+
+    def test_checker_error_or_invalid_return_is_durably_unavailable_and_sanitised(self):
+        _, adapter = self.prepare()
+        self.service.dispatch("test", self.request, adapter)
+        def broken(context, result, request):
+            raise RuntimeError("private-test-diagnostic-do-not-export")
+        for checker, reason in ((broken, "checker-error"), (lambda c,r,q: "passed", "invalid-check-result")):
+            self.service.policy_check = checker
+            with self.assertRaises(EOSValidationError) as raised:
+                self.service.verify_and_route("test", "attempt-1", "engineering-review")
+            self.assertEqual(raised.exception.code, "unavailable")
+            receipt = self.service.export("test")["events"][-1]
+            self.assertEqual(receipt["payload"]["outcome"], "unavailable")
+            self.assertEqual(receipt["payload"]["reason"], reason)
+            self.assertNotIn("private-test-diagnostic", json.dumps(receipt))
+            self.assertEqual(self.service.status("test")["state"], "result-received")
+
+    def test_output_changed_during_policy_check_cannot_publish_success(self):
+        _, adapter = self.prepare()
+        self.service.dispatch("test", self.request, adapter)
+        def changing(context, result, request):
+            (self.f.root / "output/result.md").write_text("changed after validation")
+            return True
+        self.service.policy_check = changing
+        with self.assertRaises(EOSValidationError):
+            self.service.verify_and_route("test", "attempt-1", "engineering-review")
+        receipt = self.service.export("test")["events"][-1]["payload"]
+        self.assertEqual(receipt["outcome"], "failed")
+        self.assertEqual(receipt["reason"], "evidence-changed-during-check")
 
     def test_partial_or_conflicting_events_cannot_publish_completion(self):
         _, adapter = self.prepare()

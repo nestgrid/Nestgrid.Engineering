@@ -326,12 +326,12 @@ class RuntimeService:
             raise EOSValidationError("Completion evidence is missing", "denied")
         if payload["request"]["envelope"]["edge_id"] != edge_id:
             raise EOSValidationError("Result is bound to another edge", "denied")
-        permitted = context["configuration"]["effective"]["permissions"]["write_roots"]
+        permitted = payload["request"]["grant"]["write_roots"]
         handovers = []
         for evidence in result["evidence"]:
             if evidence["input_refs"] != context["authority_refs"] or evidence["producer_id"] != payload["request"]["envelope"]["performer_id"]:
                 raise EOSValidationError("Evidence identity/input mismatch", "denied")
-            if evidence["attempt_id"] != attempt_id or not any(Path(evidence["path"]).is_relative_to(Path(r)) for r in permitted):
+            if evidence["attempt_id"] != attempt_id or not any((self.root / evidence["path"]).is_relative_to(Path(r)) for r in permitted):
                 raise EOSValidationError("Evidence producer/path is outside assignment", "denied")
             raw = read_bytes(self.root, evidence["path"])
             if evidence["path"].endswith(".md"):
@@ -341,8 +341,8 @@ class RuntimeService:
                     pass
             if hashlib.sha256(raw).hexdigest() != evidence["sha256"]:
                 raise EOSValidationError("Evidence content mismatch", "denied")
-        if self.policy_check is None or self.policy_check(context, result) is not True:
-            raise EOSValidationError("Mandatory policy verification unavailable", "unavailable")
+        self._check_output_policy(initiative, payload["request"], context, result)
+        self._snapshot(work["snapshot_id"])
         edges = [e for e in context["configuration"].get("edges", []) if e["edge_id"] == edge_id and e["source_role"] == context["route"]["next_role"]]
         if len(edges) != 1:
             raise EOSValidationError("Unknown or ineligible workflow edge")
@@ -364,6 +364,46 @@ class RuntimeService:
                                                          "next_role": edge["target_role"], "next_profile": edge["target_profile"]})
         return {"state": "handover-ready", "next_role": edge["target_role"], "next_profile": edge["target_profile"],
                 "automatic_next_dispatch": False, "genuine_delivery_evidence": False}
+
+    def _check_output_policy(self, initiative, request, context, result):
+        """Retain trusted check outcomes, including refusal, without changing work state."""
+        check = self.policy_check
+        outcome, reason = "unavailable", "checker-unavailable"
+        check_id, method = "mandatory-output-policy", "trusted-runtime-policy-port"
+        if check is not None:
+            try:
+                check_id = getattr(check, "check_id", check_id)
+                method = getattr(check, "method", method)
+                if any(not isinstance(v, str) or not v or len(v) > 256 for v in (check_id, method)):
+                    raise ValueError("Invalid trusted check identity")
+                value = check(loads(canonical(context)), loads(canonical(result)), loads(canonical(request)))
+                if type(value) is bool:
+                    outcome = "passed" if value else "failed"
+                    reason = "check-completed"
+                else:
+                    reason = "invalid-check-result"
+            except Exception:
+                # Diagnostic text may contain private file contents or credentials.
+                outcome, reason = "unavailable", "checker-error"
+                check_id, method = "mandatory-output-policy", "trusted-runtime-policy-port"
+        if outcome == "passed":
+            try:
+                # A successful checker must refer to the same bytes validated above.
+                if any(hashlib.sha256(read_bytes(self.root, e["path"])).hexdigest() != e["sha256"]
+                       for e in result["evidence"]):
+                    outcome, reason = "failed", "evidence-changed-during-check"
+            except (EOSValidationError, OSError):
+                outcome, reason = "failed", "evidence-changed-during-check"
+        receipt = {"schema_version": 1, "attempt_id": request["attempt_id"],
+            "check_id": check_id, "method": method, "outcome": outcome, "reason": reason,
+            "checked_at": datetime.now(timezone.utc).isoformat(), "request_sha256": digest(request),
+            "config_sha256": context["config_sha256"], "input_refs": request["input_refs"],
+            "output_refs": [{"path": e["path"], "sha256": e["sha256"]} for e in result["evidence"]]}
+        with self.ledger.transaction():
+            self.ledger.event(initiative, "policy-checked", receipt)
+        if outcome != "passed":
+            raise EOSValidationError("Mandatory policy verification " + outcome,
+                                     "denied" if outcome == "failed" else "unavailable")
 
     def export(self, initiative):
         self._snapshot(self.ledger.work(initiative)["snapshot_id"])

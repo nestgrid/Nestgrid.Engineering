@@ -27,7 +27,7 @@ class RuntimeStateTests(unittest.TestCase):
     def fixture_ports(self):
         # Explicit trusted fixture injection, never a production verification path.
         self.service.control_check = lambda request, context: True
-        self.service.policy_check = lambda context, result: True
+        self.service.policy_check = lambda context, result, request: True
 
     def result(self, request, *, handover=True):
         data = HANDOVER.replace("next_role: Software Engineer", "next_role: Independent Reviewer").replace("next_profile: ExampleEngineer", "next_profile: ExampleReviewer").replace("next_stage: Engineering", "next_stage: Engineering Review") if handover else "ordinary output"
@@ -114,7 +114,7 @@ class RuntimeStateTests(unittest.TestCase):
         self.service.dispatch("test", self.f.request(self.service), self.adapter(self.result))
         self.service.policy_check = None
         with self.assertRaisesRegex(EOSValidationError, "policy"): self.service.verify_and_route("test", "attempt-1", "engineering-review")
-        self.service.policy_check = lambda c, r: True
+        self.service.policy_check = lambda c, r, q: True
         result = self.service.verify_and_route("test", "attempt-1", "engineering-review")
         self.assertEqual(result["next_role"], "Independent Reviewer")
         self.assertFalse(result["genuine_delivery_evidence"])
