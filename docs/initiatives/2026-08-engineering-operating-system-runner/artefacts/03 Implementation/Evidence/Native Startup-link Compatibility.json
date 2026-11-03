@@ -59,9 +59,9 @@
     "native_account_keyring_or_model_invoked": false
   },
   "routing": {
-    "next_role": "Security Engineer",
-    "next_profile": "Morgan",
-    "then": "Mason receipt of scoped verdict; only eligible operator-owned action"
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Await exactly one operator-owned unbound metadata observation under Security v0.24; then receive sanitised evidence before further action"
   },
   "limitations": [
     "Source/shape correspondence does not attest creator provenance against a malicious same-UID operator",
@@ -91,5 +91,12 @@
     "native_launched": false,
     "private_receipt": "post-login-provider-status-receipt.json",
     "private_receipt_sha256": "c99ce7647bab266628f5d11feefdd815f0a8472f00db6f3ff9fe75891017e839"
+  },
+  "scoped_security_verdict": {
+    "version": "0.24",
+    "commit": "37efbb3",
+    "verdict": "Ready with conditions for exactly one operator-owned unbound metadata observation",
+    "binding_or_dispatch_authorised": false,
+    "native_operation_performed": false
   }
 }

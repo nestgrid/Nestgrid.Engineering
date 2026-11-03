@@ -3,18 +3,18 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.28
-status: Startup correction independently reviewed and exact status accepted; scoped post-login Security handover
+version: 0.29
+status: Scoped post-login verdict received; one operator-owned unbound observation is the next dependency
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Scoped post-login Security verification
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Morgan assesses Review v0.20, exact post-login provider-free status/private receipt and preserved instance prerequisites, then records the bounded verification verdict and eligible operator-owned next step. No repeat login, account query by this caller, automatic binding or dispatch.
+  next_stage: One operator-owned unbound metadata observation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive Security v0.24 and provide the single exact-profile operator-owned provider-observe instruction in the supported context; await its sanitised outcome before any further native action or binding. Preserve pinned authority/instance/history; no repeat login, automatic retry or dispatch.
   approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
   blockers: Real account/keyring/authentication, complete production controls/policy and genuine continuation remain unverified; both flags false, IR-PD-001 Open and genuine handovers zero.
 ```
@@ -244,10 +244,19 @@ Test the legitimate pair and mutated target, leaf, ancestor, ownership, lock and
 **Handover: Independent Reviewer / Sentinel**, focused source/behaviour assurance, then Mason receipt and Morgan scoped post-login verdict under existing Engineering workflow. No new gate or scope expansion. No account/credential/keyring/model/native helper/listener operation, profile update or state mutation was used for this correction. Full controls/genuine dispatch false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide consistency and directly affected authority applicability checked; historical native and loader evidence retain their exact scope.
 
 
-## Startup Review Receipt and Exact-instance Status — 2026-11-03 (Current v0.28)
+## Startup Review Receipt and Exact-instance Status — 2026-11-03 (Received v0.28)
 
 Received separate canonical **Review v0.20**, `ae51393`, Proceed with conditions/no unresolved material finding for frozen `03e5635`. Reviewer independently passed 40 focused tests, 221 permitted suite tests and seven supplemental cases; both native opt-in and connecting oracle were excluded. Owner count remains 221 passes plus one native opt-in skip. No source change follows that review.
 
 One fresh `provider-status` now succeeds with exit 0 for the retained instance, launching no provider. Private `post-login-provider-status-receipt.json` preserves the exact sanitised status and unchanged bindings: same UID 501/principal/profile, current snapshot `af0b4ba33ee705230c7c9b0dc98032ce6f274b2460b2309153aaa9e900c2623c`, v2 configuration and byte seal, blocked generation 4, eight events, zero attempts, no question, expected identity/observation/failure/pending operation all null. State remains **identity-unobserved**, keyring namespace/availability and identity unverified, both flags false. This accepts supported startup links without resetting, deleting or resealing anything; no credential contents or native account data were read. Operator-reported login success remains its distinct evidence source.
 
 **Handover: Security Engineer / Morgan** for the scoped post-login verdict before any further native instruction. Existing trusted native maintenance authority and operator-only action boundaries apply; no new routine Sponsor decision. Pinned Report v0.38/configuration/enrolment remain untouched, with operational progress in these non-selected receipts. The old login and review requests are completed historical handovers. IR-PD-001 remains Open, genuine handovers zero, full controls/genuine dispatch false. Whole Plan/guide/evidence applicability and review/authority relationships checked; no source/test rerun is needed after receipt-only edits.
+
+
+## Scoped Post-login Verdict Receipt — 2026-11-03 (Current v0.29)
+
+Received **Security v0.24**, `37efbb3`: ready with conditions for exactly one operator-owned unbound metadata observation. Morgan independently corroborates current/frozen source, the successful no-provider status and exact preserved instance prerequisites. No new material finding, Sponsor decision or Architecture change. Review v0.20 and owner/reviewer test scopes remain unchanged. Source/tests, pinned Report v0.38 and enrolled authority/profile/configuration remain untouched; no routine test/native rerun.
+
+Mason supplies the private **Unbound Provider Observation Instructions.v1.txt**, mirrors it in the existing Operator Next Actions file, and retains its exact fingerprint/provenance in **unbound-observation-instruction-receipt.json**. The operator alone may invoke the reviewed fixed-protocol `provider-observe`, exact initiative/state/profile and explicit --confirm, with existing operation/principal/authority/seal checks still required. No --reconcile is indicated on this clear initial state. Supported native maintenance/service traffic may occur; the observation is not promised offline or effect-free. Return only sanitised EOS JSON/exit outcome; stop on success, failure or uncertainty before binding or another native operation. No automatic retry, authentication repair, fallback or permission widening.
+
+**Next responsible Role/Profile remains Software Engineer / Mason**, awaiting this explicit operator-only input under Security v0.24, then scoped evidence handback. No account query or worker dispatch ran in this caller. Successful future observation would remain unbound/unverified; keyring backend, identity/entitlement, full controls/policy and genuine continuation remain incomplete. Both flags false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide/evidence/Review/Security routing reconciled; old login/review/verification requests are historical completed steps. No further Sponsor approval is required for this one eligible operator action.
