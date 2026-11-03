@@ -1,4 +1,4 @@
-"""Bounded native metadata transport. No inference, login, refresh or raw logging."""
+"""Fixed metadata RPCs, no raw logging; native authentication maintenance may occur."""
 import os
 import selectors
 import signal

@@ -3,8 +3,8 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.34
-status: Protected provider identity foundation implemented and locally validated; focused Independent Review pending
+version: 0.35
+status: Identity foundation independently reviewed; owner receipt complete; scoped Security readiness pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-03
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-LE-004, IR-PD-001
 handover_routing:
-  next_stage: Focused Engineering Independent Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently assess the protected provider-profile and metadata-only identity increment against approved Product and Architecture criteria before reading owner conclusions. Review source, fixed-helper behaviour, privacy, authority, drift and recovery; update the canonical Engineering Review, then return to Mason for disposition and Morgan scoped readiness. No real account operation or native fixture rerun is requested.
+  next_stage: Scoped Security readiness for provider identity observation
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Assess the reviewed identity candidate and narrow native startup/keyring evidence for the exact trusted-operator metadata boundary. Define minimal supported operator setup/selection and scoped observation prerequisites; return precise Security feedback or readiness without enabling dispatch. No routine fixture replay or new Sponsor gate.
   approval_required: Existing approved Product/Pack and ADR-010; no new routine Sponsor gate. Complete applicable verified controls and independent assurance precede genuine dispatch; reserved material decisions retain existing authority.
-  blockers: Focused source assurance and Security readiness are pending for the new identity increment. Real provider identity, keyring availability and isolation, complete controls/policy and genuine continuation remain unverified; both capability flags false, IR-PD-001 Open and genuine handovers zero.
+  blockers: Source Review v0.18 is received; scoped Security readiness and exact native operator setup remain pending for the new identity increment. Real provider identity, keyring availability and isolation, complete controls/policy and genuine continuation remain unverified; both capability flags false, IR-PD-001 Open and genuine handovers zero.
 ```
 
 ## Delivered Behaviour
@@ -363,7 +363,7 @@ Preserve all limits: pre-positive/dispatch timing and same-listener health order
 **Next Role/Profile: Software Engineer / Mason.** No new Sponsor approval, Terminal observation or routine fixture rerun is required at this receipt/next-Execute boundary. Later material implementation and real-control evidence still require existing assurance and downstream Quality/Security/Platform gates. Both capability flags remain false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked across Report, Plan v0.21, guide, Review v0.17, Security verdict/index, approved Product/Pack and unchanged source `52c5acd`. Engineering Assurance stays Assured with conditions for the delivered slice; full milestone incomplete. The historic 182 owner / 181 selected reviewer test results were not repeated.
 
 
-## Current Protected Provider Identity Submission — 2026-11-03
+## Protected Provider Identity Submission — 2026-11-03 (Reviewed v0.34)
 
 **Engineering Assurance: Assured with conditions for this bounded foundation; full milestone incomplete.** Mason implements the next approved identity prerequisite under Pack v0.2 / ADR-010, without adding a gate or changing the execution boundary. Morgan's scoped consultation supports a dedicated protected home, native keyring-only mode, fixed non-proactive-refresh metadata methods, strict active-user/workspace selection, separate expected identity, sticky drift and explicit operator reconciliation. No credential import, login, switch, logout, forced workspace/login setting or real account query occurred here.
 
@@ -378,3 +378,14 @@ Only profile-scoped hashes of native user, workspace and backend routing plus sa
 **Current limits:** no real account was inspected and no keyring availability/namespace, native automatic-refresh behaviour, authentication, entitlement, full controls, production composition or genuine continuation is verified. The native operator owns account setup/selection outside worker input; EOS must not copy protected credentials or silently select an account. Unsupported supported-facility behaviour must return exact evidence/minimal Architecture routing, without fallback credentials, permission widening or custom isolation. See the [official native account protocol](https://learn.chatgpt.com/docs/app-server) and [credential-store behaviour](https://learn.chatgpt.com/docs/auth); installed public schemas remain the pinned compatibility input, not execution evidence.
 
 **Next Role/Profile: Independent Reviewer / Sentinel**, separately performed and criteria-first; then Mason disposition/receipt and Morgan's scoped Security readiness before any real operator account observation. No manual run is requested at this submission. Remaining current production control/policy and authorised next-owner execution/continuation stay within the approved plan after applicable assurance. Both flags false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked across Report/Plan, CLI guide, current Product/Pack, canonical review and Security handover; earlier sections remain historical receipts.
+
+
+## Current Identity Review Receipt and Security Handover — 2026-11-03
+
+Fresh Mason activation/authority reconciliation receives canonical **Review v0.18 (`971f772`)**: Proceed with conditions at `78e14e6`, no new material finding and no finding status change. The separate reviewer passes **198 selected tests**, including all 17 identity tests, plus **eight additional fixed-helper transport-boundary cases**; exactly the existing connecting negative oracle was excluded. Owner 199 tests and reviewer results retain distinct scopes. Public schema/source fingerprints and the configuration-only observation were checked, with incomplete raw invocation/configuration receipts explicitly limiting reconstruction of that no-auth transport check. It is not real keyring/OpenAI or native account evidence. No unchanged tests or successful native fixture are replayed.
+
+Mason accepts the scoped recommendation and preserves all conditions. Morgan's public-source consultation confirms supported native authentication/service traffic/renewal is within the approved trusted-runtime boundary, not a new reserved decision. The fixed metadata RPC sequence requests no login, switch, logout or proactive refresh; **supported native authentication maintenance may occur**, including startup workspace/catalogue discovery and unauthorized recovery. Neither false request parameters nor validation after startup promises offline, credential-immutable or side-effect-free observation. The [capability appendix](Evidence/Provider%20Identity%20Capability.json) preserves narrow tag-addressed source references and limits, without claiming binary reproducibility, effective host storage or authentication. One transport module docstring is clarified accordingly; its remaining AST is identical to reviewed source. No executable logic or test changes follow the review.
+
+**Handover to Morgan / Security Engineer** for the existing scoped readiness verdict before real account observation. Determine the supported effective keyring backend/no-fallback behaviour, exact current private instance bindings and ordinary native operator setup/selection using existing approved resources. No credential dump/import, destructive keyring probe, automatic login/selection or extra proof of zero native renewal is required or authorised. No actual account/keyring/model operation is requested by this owner receipt. Any genuinely evidenced supported-facility incompatibility routes precise feedback through Mason to Gideon; ordinary native renewal alone establishes none.
+
+Full controls/genuine dispatch remain false; real identity/entitlement, complete production control/policy and genuine continuation remain unverified; IR-PD-001 Open and genuine handovers zero. This manual source-review handback earns no delivery target credit. Whole-artefact consistency checked across Report v0.35, Plan v0.23, guide, canonical Review v0.18, Security v0.21 and capability appendix; earlier pending-review wording is historical. No Product/Architecture/Role change, new Sponsor gate, consumer work or expenditure.

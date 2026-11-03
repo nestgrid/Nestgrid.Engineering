@@ -3,20 +3,20 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.22
-status: Protected provider identity foundation implemented and validated; focused Independent Review pending
+version: 0.23
+status: Identity foundation independently reviewed and received; scoped Security readiness pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused Engineering Independent Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Review the protected provider identity increment independently; return canonical findings/recommendation to Mason, then Morgan scoped readiness before real account observation. No native fixture replay or real account operation is requested now.
+  next_stage: Scoped Security readiness for provider identity observation
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Assess reviewed source and native startup/storage scope, define minimum supported exact-home operator setup and observation prerequisites, and return scoped readiness or precise feedback. No account operation or successful native fixture replay is requested by this handover.
   approval_required: Existing ADR-010 and workflow; no new routine Sponsor gate. Complete applicable verified controls and separate assurance precede genuine dispatch.
-  blockers: Focused source assurance and Security readiness are pending for the new identity increment. Real identity, keyring availability/isolation, complete controls/policy and genuine continuation remain unverified; IR-PD-001 Open, genuine handovers zero and both capability flags false.
+  blockers: Review v0.18 and owner receipt are complete; scoped Security readiness and exact native operator setup remain pending. Real identity, keyring availability/isolation, complete controls/policy and genuine continuation remain unverified; IR-PD-001 Open, genuine handovers zero and both capability flags false.
 ```
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
@@ -187,8 +187,13 @@ Implement a provider-neutral opaque identity value and protected profile/identit
 Expose working provider preparation/status and explicit operator observation through the existing CLI. Preparation/status invoke no account or model; account setup remains the native trusted operator's action, with no copied credentials, automatic login, forced logout, fallback store, new subscription or permission widening. Consult Morgan on storage/account-boundary details before wiring observation. Use safe fixed local stdio oracles for actual protocol/process/ledger/CLI tests; no real account query, native fixture, listener or inference in this caller. Validate success, null/unsupported/malformed identity, stale bindings, unsolicited requests, bounded transport, redaction and restart/drift handling. Obtain focused separate source review and scoped Security readiness before any real operator account observation. Genuine dispatch and full-control flags stay false; production control/policy and genuine continuation remain unfinished. No new Sponsor gate or architecture/Role change.
 
 
-## Current Identity Assurance Handover — 2026-11-03
+## Identity Assurance Handover — 2026-11-03 (Received v0.22)
 
 The bounded increment above is implemented and owner-validated: 199 tests pass, package build/outside-checkout CLI works, and public installed schemas plus a zero-account no-auth configuration-only transport check have their exact scopes recorded in Report v0.34 and capability evidence. Native account selection uses the pinned `accountSession/list` method with `refreshWorkspaceMetadata=false` between two `account/read refreshToken=false` responses. This foundation supplies explicit expected binding/drift, never identity verification or execution capability. Morgan's consultation conditions are incorporated; dedicated home does not prove a distinct keyring namespace and false refresh parameters do not guarantee no native startup refresh.
 
 **Next: separate Sentinel focused source review, Mason receipt, then Morgan scoped readiness.** No actual account query, keyring operation, model, native worker or listener ran here. Full controls/genuine dispatch remain false, IR-PD-001 Open and genuine handovers zero. The earlier native pass is preserved historically; production control/policy and executable authorised continuation remain unfinished. No new Sponsor gate, Role/Architecture change, installation, expenditure or consumer work. Whole-artefact consistency and directly affected Report/guide reconciliation are complete for this submission.
+
+
+## Current Identity Security Readiness Handover — 2026-11-03
+
+Report v0.35 receives separate Review v0.18 (`971f772`), Proceed with conditions/no new material finding at `78e14e6`; 198 selected tests and eight supplemental boundary cases retain their reviewer scope alongside owner 199. The exact source receives only a module-docstring clarification; remaining AST is unchanged. No routine test/native rerun. **Next: Morgan scoped readiness** for exact private home/effective keyring backend and normal native operator setup before one eligible unbound observation. Fixed RPCs request no proactive refresh; supported native auth/service traffic/renewal may occur under the existing trusted-runtime boundary, with no credential export or widened worker access. No Sponsor approval is needed solely for ordinary native maintenance. Source/configuration-only evidence cannot establish host availability, authenticated identity, entitlement or complete controls. Both flags false, IR-PD-001 Open, genuine handovers zero; production control/policy and authorised executable continuation remain unfinished. Whole-artefact consistency checked with Report, guide, review and native-source appendix; no new gate/Role/architecture/scope decision.
