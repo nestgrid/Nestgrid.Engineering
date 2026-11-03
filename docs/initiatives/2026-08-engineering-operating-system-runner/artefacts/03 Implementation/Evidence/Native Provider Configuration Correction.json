@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-03",
+  "scope": "Native built-in provider compatibility correction and exact prepared-only repair, not authentication or complete controls",
+  "reported_failure": {
+    "layer": "configuration",
+    "reason": "reserved-built-in-provider-openai",
+    "exit_code": 1,
+    "source": "Sponsor supplied Terminal output; original stream not independently retained"
+  },
+  "private_correction_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-native-profile-correction-7e6xlex9",
+  "private_paired_loader_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-native-loader-regression-efq9ijzs",
+  "helper_version": "0.166.0-alpha.5.1",
+  "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+  "paired_loader": {
+    "schema_version": 1,
+    "argv": [
+      "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+      "sandbox",
+      "--permission-profile",
+      "eos_native_validation_missing",
+      "--",
+      "/usr/bin/false"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "CODEX_HOME": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-native-loader-regression-efq9ijzs/home"
+    },
+    "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+    "cases": {
+      "legacy": {
+        "exit_code": 1,
+        "configuration_sha256": "b975418fd907b78e0901176bf7b528bda0d6ef402620886701972c2df3c784c5",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "56b97357d63e8cc476f2b72dc1f505308f4839063d0275dba5ff932f85a3458f"
+      },
+      "builtin": {
+        "exit_code": 1,
+        "configuration_sha256": "aae1888c8a4cf20cbbb2737cf212f0c308f0da0d2681e9d606e75804976d0417",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c40070144ae55addae2404d603df52767399024caa1ab7921874cb9aee8966e"
+      }
+    },
+    "scope": "Actual shared unmanaged CLI bootstrap/configuration builder only, stopped at the deliberately absent selected permission profile.",
+    "limits": "Managed requirements deliberately excluded only by this validation invocation. No native helper/command, sign-in, keyring, model, account RPC or enforcement. No production setting/storage changed. Later login/managed/default-profile validation unproven.",
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false
+  },
+  "actual_existing_before": {
+    "argv": [
+      "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+      "sandbox",
+      "--permission-profile",
+      "eos_native_validation_missing",
+      "--",
+      "/usr/bin/false"
+    ],
+    "env": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "CODEX_HOME": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz/providers/codex/home"
+    },
+    "stdin": "DEVNULL",
+    "timeout_seconds": 15,
+    "exit_code": 1,
+    "configuration_sha256": "f50b52100e270902b5b61eea68aba53850522239299b20a66e3dfe7a3d3ea7ad",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "4f4a2ac480f716dfaf48b69df033aaba783aa8103987ebd8cbc5af3f36ed0247",
+    "scope": "Public version or no-auth unmanaged configuration-builder negative selection only; no login/model/helper command/enforcement."
+  },
+  "retained_correction_sha256": {
+    "actual-before-configload.json": "cef0fa57193e14d00dccaf0dec31d23bd6cb031d56527c7a93fc136909b6d978",
+    "actual-before-configload.stderr": "4f4a2ac480f716dfaf48b69df033aaba783aa8103987ebd8cbc5af3f36ed0247",
+    "actual-before-configload.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before-config.toml": "f50b52100e270902b5b61eea68aba53850522239299b20a66e3dfe7a3d3ea7ad",
+    "before-state.sqlite3": "2cb4b53a9899ccab53a8d94f0de8cac02f7d142eedf01d0e1b8519501a980928",
+    "receipt.json": "f064ab7a9306286001aec38b27d2ff7d1b530b5cd8c35554fd48e14b76f6f01e",
+    "version.json": "862c35ed3303ac645da1199fb860274ee9465f1f866425eb5afaec3c877912ad",
+    "version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "version.stdout": "be0e6ff319c54a10bf765d5095e195f8600fc242efac27050d7aec00a00ddfa5"
+  },
+  "owner_test_scope": {
+    "full_suite": {
+      "discovered": 212,
+      "passed": 211,
+      "skipped": 1,
+      "skip": "Explicit opt-in actual bundled CLI loader test; separately executed and passed once"
+    },
+    "new_repair_tests": 12,
+    "native_loader_tests": 1,
+    "no_login_model_or_account_operation": true,
+    "actual_native_loader_regression": "1 passed separately, exact legacy and corrected diagnostics"
+  },
+  "repair_state": "Existing instance unchanged; source assurance precedes authorised supported update",
+  "limits": "Unmanaged bootstrap and config builder only. Managed loading excluded by validation invocation; nonexistent selected profile stops before native helper. Native authentication, keyring, enforcement, remaining startup semantics and full controls unproven. Empty-input exec is not pre-auth evidence for real keyring profiles.",
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "IR-PD-001": "Open",
+  "genuine_handovers": 0,
+  "source_sha256": {
+    "src/eos/__init__.py": "7e74eb4efddad149671eaccb2431f668d84f783f61c7400defbdc637bafa743f",
+    "src/eos/__main__.py": "1694effd7a3573ae9fb5cc17da369844b086561c449672784369384c62cf1772",
+    "src/eos/core/__init__.py": "a4ce3c179165c9d79b8fbbdd77c5c1c2008f7d36ce825d62f23647573f6d5565",
+    "src/eos/core/configuration.py": "c59d1687bcdf0a91c98881ce08491c384243574b23ff6cbe2aa308aee9b3b9d5",
+    "src/eos/core/contracts.py": "eb841e04d1198054b7926d4ad73eb79ed73335dcbaf9962cbec55ed81221e126",
+    "src/eos/core/errors.py": "71a5478331235883312e7d75bbbb019aec2b72ac060e363184090f61031f1b00",
+    "src/eos/core/json_records.py": "473992be847b7aa9d123b996e28d98abf070f46a33462f38c253baa0b0e8d39a",
+    "src/eos/core/metadata.py": "9c185abbfb1ffd0a2466ed41aa8fee120ee4a2f9c8dd2d4f46c4677d86757da0",
+    "src/eos/core/provider_identity.py": "57640a13840b944d9087695d33570856a7c16c5efe451bfef5bcaf9e573688ed",
+    "src/eos/interfaces/__init__.py": "4f65176f7311594882851769985c828a46b30b3e553c68f247739b93b5bbffc9",
+    "src/eos/interfaces/cli.py": "5ae265e71c6b3174ec77738236014cde5318c3bfb09e2470ff2da5efbc158f71",
+    "src/eos/runtime/__init__.py": "28a3d84dcc4e2dca321220c30ba99c826e045b3b3026189922c73a37d5016a98",
+    "src/eos/runtime/adapters/__init__.py": "5cda584bc2550633e2aff46cedc02a3af50138621bc3389ae319652b687f2556",
+    "src/eos/runtime/adapters/codex.py": "590bfc80312994f7ec3877724c6ea01327e1e7344379c84c86212f1ea105dee4",
+    "src/eos/runtime/adapters/codex_account_identity.py": "9ed39df0d9e4ace7eccbea757a1fb06c2f74078daf1a9e7c78805637a953ae7b",
+    "src/eos/runtime/adapters/codex_account_probe.py": "fe5307851d0df0bfafb4c511d52238477aac19f7e4d9d2774dbdc9ec03ad7f31",
+    "src/eos/runtime/adapters/codex_configuration.py": "7278cc0676fe8f23468754230e5d2a9e97f5509afb1abd10325a45afdfebb9ba",
+    "src/eos/runtime/adapters/codex_configuration_check.py": "53a56753dcbe56b8b95d2abf60d1cec091a8f2b92b29df441bb3486bf6d49929",
+    "src/eos/runtime/adapters/codex_control_fixture.py": "7384cbed1bc864d2fe4476a3595c65bb639fa2bd26b6b279da28278d3779c3db",
+    "src/eos/runtime/adapters/codex_execution.py": "0d9b2e81486b36b9d8fa092271a4593777b70a1d90a21e4331f9386d780ae0ae",
+    "src/eos/runtime/adapters/codex_execution_configuration.py": "98ee453a17838f96576e8a6917f72a120037cf6418d0d700b0f96bb7eab8cf8f",
+    "src/eos/runtime/adapters/codex_execution_fixture.py": "03ca409c922ac7f018176ca24fada0a983a5146f6766187f6e4d3025e142705a",
+    "src/eos/runtime/adapters/codex_execution_probe.py": "801ce6eee1bd17210c133fe940c5e849c2a9dd520cce9190d2529e7d26a9fd61",
+    "src/eos/runtime/adapters/codex_fixture_protocol.py": "98b6b47f62bea9738426de6b3fc31926a5793a681f6e65fecc4bd8f2bc0b70fa",
+    "src/eos/runtime/adapters/codex_fixture_startup.py": "28c7334171c2fe07b273f838ff47f7cd9f5c82d61b530e2e604ab1f42156d58f",
+    "src/eos/runtime/adapters/codex_identity_configuration.py": "1339338342efecb5f2bb44e4d2854aaee3e811af4b2fc9593064579e84d83f6e",
+    "src/eos/runtime/adapters/codex_native_runtime.py": "86cb1862f487df8059426ef62af74219c80c6f369c04df6432c69e7aaeeec83f",
+    "src/eos/runtime/adapters/codex_policy.py": "079c765c3e889490d5617c489a2429d4f8d7e7ca27319d134b38a88d669367fd",
+    "src/eos/runtime/adapters/codex_provider_profile.py": "5d53696b592198798bba459d2aa00cce4f4347d50eeede70dfb243d8e37b4497",
+    "src/eos/runtime/adapters/codex_runtime_fixture.py": "2e4e246e325affd02f5597b0e6a78fe020d31bca5adf10df1a6a5f50f7af8bae",
+    "src/eos/runtime/adapters/codex_scripted_provider.py": "87862d7351a7552634383b4c8cb30164c0fdb404c9601b35ca6f1e4861c038ff",
+    "src/eos/runtime/adapters/codex_synthetic_binding.py": "5ee8dc6af50a0ce9c662f282cc745c048cfcb2fb944ef981d49126b4e630e339",
+    "src/eos/runtime/assigned_output_policy.py": "92239266ef481293af08f08142ca3fad234ce9f3360a9c19c8e787d9a5aa1924",
+    "src/eos/runtime/composition.py": "69668a68f47419d76ddf7bcbf74bf8a224c948e546a7831e9f197eb04247e4bd",
+    "src/eos/runtime/context.py": "2b06b3c7b059082393b0df0b8b1f6b89b4c118a37783a0c28a1e5e4f9b599c1d",
+    "src/eos/runtime/ledger.py": "acc4dd080577d15b1bbdf1d8fdcaecc2be38dfa2d9019e6222e6aa17b654b094",
+    "src/eos/runtime/process_supervisor.py": "3eff08fc8f1c5f7d198b957d69481d29d671d07fca5ae109354185f4509b1ffd",
+    "src/eos/runtime/provider_profile_update.py": "0da86df9eeee565f5d0b9778bbe3333ea25f47c9568ca78a335eb886ad17d634",
+    "src/eos/runtime/provider_profiles.py": "edf357e35c91cf5747edf128be29e7709d36bfb31b9a9a57363239957f91a427",
+    "src/eos/runtime/repository.py": "71c9de3b03674172a68869ca50b360ad1cdd5498a9c6e3036ae722063e3fc23f",
+    "src/eos/runtime/service.py": "765893faecfe715bc274bd8d6e513a40c3c35b226e5fe512ef31499b854b344a"
+  },
+  "vendor_source_paths": [
+    "cli/src/debug_sandbox.rs",
+    "cli/src/debug_sandbox/cloud_config.rs",
+    "config/src/cloud_config_bundle.rs",
+    "core/src/config/mod.rs",
+    "exec/src/lib.rs",
+    "cloud-config/src/bundle_loader.rs"
+  ],
+  "vendor_source_base": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/"
+}

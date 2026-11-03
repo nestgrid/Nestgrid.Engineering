@@ -3,8 +3,8 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.36
-status: Identity foundation reviewed and conditionally Security-ready; exact instance awaits operator bootstrap and native setup
+version: 0.37
+status: Native built-in provider correction and supported exact repair implemented; focused review before repair and corrected login
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-03
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-LE-004, IR-PD-001
 handover_routing:
-  next_stage: Explicit local operator bootstrap and profile preparation dependency
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Retain Engineering ownership while the authorised operator explicitly enrols the selected unbound instance against ADR-010 and prepares its protected provider profile. Receive the sanitised profile/status, establish exact supported storage and operator-native setup, then use Security v0.22 for one eligible unbound observation. No worker bootstrap or genuine dispatch.
-  approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
-  blockers: The selected instance has no enrolled operator or prepared profile at this receipt; native account selection, effective keyring/backend availability and real identity remain unevidenced. Full controls, production policy and genuine continuation remain incomplete; both flags false, IR-PD-001 Open and genuine handovers zero.
+  next_stage: Focused native provider correction Independent Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Assess built-in provider separation, bounded versioned prepared-instance repair and actual configuration-loader evidence independently; return findings/recommendation to Mason. Existing enrolment/evidence must survive supported reconciliation. No sign-in or native account observation before applicable assurance.
+  approval_required: Explicit Sponsor correction assignment under ADR-010 and current workflow; no new routine Sponsor gate. Focused assurance and scoped Security conditions precede one corrected operator login.
+  blockers: Corrected login is held pending focused correction assurance and supported repair. Native identity/keyring availability, full controls and genuine continuation remain unverified; both capability flags false, IR-PD-001 Open and genuine handovers zero.
 ```
 
 ## Delivered Behaviour
@@ -33,7 +33,7 @@ The operator CLI now accepts an execution request through the same admission ser
 
 **Assured with conditions for the delivered first slice; full milestone is not complete or release-ready.**
 
-- 199 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4, including 17 new provider identity tests using fixed local stdio helpers and pure metadata oracles. No real account, keyring or model operation is made by these new tests. The previous 182-test checkpoint retains its historical scope. Existing coverage is retained; 24 integration tests, four correction regressions and twelve native-checkpoint oracles cover the composed synthetic path, current admission/input binding, retained events, output policy, launch/deadline/pause failures, cancellation intent and fail-closed CLI. No native Codex or model is launched by the new tests.
+- The previous 199-test identity checkpoint retains its frozen-source scope. Current native-provider correction test evidence is recorded below, including actual CLI loader limitations. No real account, keyring or model operation is made by these new tests. The previous 182-test checkpoint retains its historical scope. Existing coverage is retained; 24 integration tests, four correction regressions and twelve native-checkpoint oracles cover the composed synthetic path, current admission/input binding, retained events, output policy, launch/deadline/pause failures, cancellation intent and fail-closed CLI. No native Codex or model is launched by the new tests.
 - A sample context and actual EOS context resolved successfully without provider invocation; snapshot/state output explicitly reports genuine dispatch disabled.
 - The zipapp built and executed outside the checkout without PYTHONPATH. Documentation links and whitespace checks passed.
 - Python 3.12/3.14 CI checks are configured but no remote CI result or local 3.12 compatibility result is claimed. No coverage percentage, mutation score or performance claim is made.
@@ -391,7 +391,7 @@ Mason accepts the scoped recommendation and preserves all conditions. Morgan's p
 Full controls/genuine dispatch remain false; real identity/entitlement, complete production control/policy and genuine continuation remain unverified; IR-PD-001 Open and genuine handovers zero. This manual source-review handback earns no delivery target credit. Whole-artefact consistency checked across Report v0.35, Plan v0.23, guide, canonical Review v0.18, Security v0.21 and capability appendix; earlier pending-review wording is historical. No Product/Architecture/Role change, new Sponsor gate, consumer work or expenditure.
 
 
-## Current Security Receipt and Operator Dependency — 2026-11-03
+## Security Receipt and Operator Dependency — 2026-11-03 (Received v0.36)
 
 Fresh Mason / Software Engineer activation receives **Security v0.22 (`47a59a9`)**, conditional scoped readiness for trusted-operator metadata under the existing Pack/ADR-010 boundary. Source review and the formal scoped readiness step are complete; their conditions are accepted, not represented as completed host/account verification. Morgan independently confirms the post-review docstring-only delta has identical remaining AST. No new material finding or evidenced Architecture incompatibility; no new Sponsor decision is required.
 
@@ -400,3 +400,20 @@ The explicit intended local instance is **`/private/var/folders/s9/wssr33gj1r10r
 **The next required action is the authorised local operator's explicit enrolment**, followed by no-provider `provider-prepare` and sanitised status. The operator must confirm the exact approval/principal/scope locally; neither this conversation nor a Git name substitutes for that act. Mason retains Engineering ownership and can receive the resulting profile/status. The exact supported keyring backend/availability and normal native account setup/selection remain prerequisites to the one eligible unbound metadata observation under Security v0.22. No real account observation, login, credential operation or new Terminal native-fixture run is requested now. No automatic account selection or repeat follows an aborted observation.
 
 No-provider instance preparation and private instructions are operational application output, not a new lifecycle artefact/gate or acceptance result. The [CLI guide](../../../../guides/Local%20EOS%20CLI.md#protected-provider-identity-foundation) records the explicit enrol/prepare sequence. Remaining production controls/policy and genuine authorised continuation stay unfinished under the approved plan; unaffected Engineering is not prohibited, but cannot substitute for the actual operator identity input. Both flags false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked with Plan v0.24, guide, capability record, Review v0.18, Security v0.22 and approved Product/Pack. Historical pending-review/readiness statements are completed receipts. Tests retain their recorded scopes and are not repeated for this administrative handback.
+
+
+## Current Native Provider Correction Submission — 2026-11-03
+
+**Engineering Assurance: Assured with conditions for the bounded correction; real login remains held.** The Sponsor's exact native login failed at configuration loading before authentication: reserved `model_providers.openai`, exit 1. Operator enrolment and preparation were already completed for profile `9799a211ab2a4886ac3e56e0813f9ce5`, principal `a95b1ead-31e6-4acc-9872-fc28b09e58d9`, UID 501. Private retained ledger/status corroborate snapshot `73aaaa46a16856ab40670e0c4aedcb243efafd70b0c38396bee58607a0bbde38`, generation 2, zero attempts and unobserved/unbound identity. That failure establishes no authentication or keyring result. The earlier no-auth/custom-provider transport check and source Review v0.18 did not validate the real login configuration; their precise limitations remain historical.
+
+**Cause and correction:** the native profile builder incorrectly copied a custom-provider definition for the reserved built-in ID. The corrected v2 native configuration selects built-in `openai` with no `model_providers` table. Endpoints, native ChatGPT mode, keyring-only storage, exclusions and resource permissions are unchanged. No provider rename, custom auth, loopback guard or fallback is introduced. The common pure checker now distinguishes an absent native custom-provider catalogue from the synthetic path's explicit custom provider. `eos_fixture` and its rejected built-in-endpoint loopback guard remain in their existing credential-free conformance path; historical successful evidence is neither rewritten nor promoted to native-login proof. Exact v1 bytes are retained only to recognise/repair the rejected profile.
+
+**Supported repair:** `provider-update` requires explicit current profile/confirmation, the already enrolled UID/principal, exact v1 configuration/executable/home seals, idle work, no attempt/decision/question/identity history and the provider-operation lease. It cannot re-enrol or repair an observed identity. An explicitly selected new snapshot may reconcile only the identified owner-handover record; complete resolved configuration/permissions/workflow, decision and all other authority, metadata ownership and routed Role/Profile/adapter/gate state remain identical. Normal stale-snapshot refusal remains unchanged. Old snapshots/events and the exact binding are preserved.
+
+A durable update intent precedes the exclusive private old-configuration archive and same-directory durable atomic replacement. Profile supersession and work snapshot finalise together in SQLite. Pending repair blocks observation; explicit interruption recovery accepts only the exact intent, generation, old/new bytes, archive and unchanged authority. Unknown files, stale/concurrent state, credentials, prior work or changed authority refuse without reset/overwrite. Concurrent pause is preserved and requires trusted inspection rather than blind replay. No database schema migration, login, account selection, credential handling or capability promotion is performed by the updater.
+
+**Actual compatibility evidence:** the installed helper is independently rehashed as `58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea` and reports **codex-cli 0.166.0-alpha.5.1**. The opt-in paired regression uses the exact generated legacy/corrected form in one clean private home, unchanged command/environment and keyring-only configuration. The inspected named-missing-profile path selects the unmanaged bootstrap loader, whose default cloud loader is ready(None); configuration-builder failure precedes any native helper/command. Legacy produces the specific reserved-provider error; v2 produces exactly the deliberately absent selected-profile error. Both have empty stdout and exit 1, with actual private invocation/configuration/stream receipts. The selected existing instance's original configuration independently reproduces the same reserved-ID rejection through that bounded path. See [correction evidence](Evidence/Native%20Provider%20Configuration%20Correction.json).
+
+**Validation limit:** this is actual shared unmanaged CLI configuration ingestion and builder progress only. The validation invocation deliberately excludes managed requirements and replaces only its selected permission-profile argument with a nonexistent sentinel so it cannot launch. It proves neither managed loading, actual selected eos-worker semantics beyond that stop, sign-in, keyring availability, native enforcement nor complete startup. Production configuration/store/permissions are not weakened. The older empty-input exec path is not used as pre-authentication proof: pinned source loads managed authentication before the no-prompt stop. Public docs also forbid redefining built-ins: [official advanced configuration](https://learn.chatgpt.com/docs/config-file/config-advanced). Exact bundled behaviour and primary version-tagged source determine the bounded test claim.
+
+Automated regressions cover native/synthetic separation, exact successful repair and immutable enrolment/history, stale/forbidden authority, interruption before/after replacement, third states, concurrent pause, live lease, prior work and actual fresh CLI repair with fixed helpers. The real CLI test is explicit opt-in and never signs in or calls a model. Owner full-suite and separate actual-loader counts are recorded in correction evidence; package/link/whitespace checks accompany submission. Existing native conformance is not rerun. **Next: separate Sentinel focused review, Mason disposition/receipt, then the reviewed supported repair and Morgan scoped verification/readiness before one corrected login instruction.** Both flags false, IR-PD-001 Open, genuine handovers zero. Whole-artefact consistency checked against Plan v0.25, guide, exact source/evidence, approved Product/Pack and historical review/Security limits.

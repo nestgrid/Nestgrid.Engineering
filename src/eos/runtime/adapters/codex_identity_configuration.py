@@ -14,8 +14,14 @@ def identity_configuration(controller):
         "notify": [], "otel": {"exporter": "none", "trace_exporter": "none", "metrics_exporter": "none", "log_user_prompt": False},
         "shell_environment_policy": {"inherit": "none", "include_only": [], "set": ENVIRONMENT},
         "permissions": {"eos-worker": {"filesystem": {":root": "deny", ":minimal": "read", str(controller): "deny"},
-                                       "network": {"enabled": False}}},
-        "model_providers": {"openai": {"name": "OpenAI", "base_url": "https://api.openai.com/v1",
-            "wire_api": "responses", "requires_openai_auth": True, "supports_websockets": False,
-            "supports_standalone_web_search": False, "request_max_retries": 0, "stream_max_retries": 0,
-            "stream_idle_timeout_ms": 5000}}}
+                                       "network": {"enabled": False}}}}
+
+
+def legacy_identity_configuration(controller):
+    """Recognise only the rejected v1 bytes for sealed repair; never prepare these."""
+    cfg = identity_configuration(controller)
+    cfg["model_providers"] = {"openai": {"name": "OpenAI", "base_url": "https://api.openai.com/v1",
+        "wire_api": "responses", "requires_openai_auth": True, "supports_websockets": False,
+        "supports_standalone_web_search": False, "request_max_retries": 0, "stream_max_retries": 0,
+        "stream_idle_timeout_ms": 5000}}
+    return cfg

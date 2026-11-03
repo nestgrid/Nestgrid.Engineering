@@ -13,7 +13,7 @@ def parser():
     result.add_argument("--version", action="version", version="EOS local CLI 0.1.0")
     commands = result.add_subparsers(dest="command", required=True)
     for name in ("context", "start", "status", "pause", "resume", "enrol", "decision", "export", "execute",
-                 "provider-prepare", "provider-status", "provider-observe", "provider-bind"):
+                 "provider-prepare", "provider-status", "provider-observe", "provider-bind", "provider-update"):
         command = commands.add_parser(name)
         command.add_argument("--root", required=True, type=Path)
         command.add_argument("--initiative", required=True)
@@ -25,10 +25,12 @@ def parser():
             command.add_argument("--request", required=True, help="EOS-relative request JSON; verification claims are not accepted.")
         if name == "provider-prepare":
             command.add_argument("--codex", required=True, type=Path, help="Exact assessed Codex executable; preparation performs no account operation.")
-        if name in {"provider-observe", "provider-bind"}:
+        if name in {"provider-observe", "provider-bind", "provider-update"}:
             command.add_argument("--profile-id", required=True)
             command.add_argument("--confirm", action="store_true", help="Explicit enrolled-operator action; never enables execution.")
             command.add_argument("--reconcile", action="store_true", help="Explicitly reconcile interrupted observation or expected binding; never deletes native credentials.")
+        if name == "provider-update":
+            command.add_argument("--snapshot", help="Explicit current snapshot; only unchanged-authority owner-handover refresh is eligible.")
         if name == "provider-bind":
             command.add_argument("--observation-id", required=True)
         if name == "start":
@@ -70,6 +72,9 @@ def main(argv=None):
             value = service.provider_prepare(args.initiative, args.codex)
         elif args.command == "provider-status":
             value = service.provider_status(args.initiative)
+        elif args.command == "provider-update":
+            value = service.provider_update(args.initiative, args.profile_id, confirm=args.confirm,
+                snapshot_id=args.snapshot, reconcile=args.reconcile)
         elif args.command == "provider-observe":
             value = service.provider_observe(args.initiative, args.profile_id, confirm=args.confirm, reconcile=args.reconcile)
         elif args.command == "provider-bind":

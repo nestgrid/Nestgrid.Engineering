@@ -282,6 +282,11 @@ class RuntimeService:
         from .provider_profiles import ProviderProfiles
         return ProviderProfiles(self).status(initiative)
 
+    def provider_update(self, initiative, profile_id, *, confirm=False, snapshot_id=None, reconcile=False):
+        from .provider_profiles import ProviderProfiles
+        return ProviderProfiles(self).update(initiative, profile_id, confirm=confirm,
+            snapshot_id=snapshot_id, reconcile=reconcile)
+
     def provider_observe(self, initiative, profile_id, *, confirm=False, reconcile=False):
         from .provider_profiles import ProviderProfiles
         return ProviderProfiles(self).observe(initiative, profile_id, confirm=confirm, reconcile=reconcile)

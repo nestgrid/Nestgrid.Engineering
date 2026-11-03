@@ -35,9 +35,16 @@ def _validate_configuration(responses, startup, expected):
             cfg.get("notify") != [] or cfg.get("model_catalog_json") is not None or
             populated(cfg.get("tools", {})) not in ({}, expected["tools"]) or
             analytics.get("enabled") is not False or
-            any(otel.get(k) != v for k,v in expected["otel"].items()) or
-            populated(cfg.get("model_providers", {}).get(expected["model_provider"], {})) != expected["model_providers"][expected["model_provider"]]):
+            any(otel.get(k) != v for k,v in expected["otel"].items())):
         raise ValueError("Effective policy/provider/alternate surface differs")
+    providers = expected.get("model_providers")
+    if providers is None:
+        # Native built-in selection is not a custom provider definition. No
+        # synthetic endpoint/auth/fallback guard can be accepted on this path.
+        if expected["model_provider"] != "openai" or cfg.get("model_providers") not in (None, {}):
+            raise ValueError("Native built-in provider has an unexpected custom definition")
+    elif populated(cfg.get("model_providers", {}).get(expected["model_provider"], {})) != providers[expected["model_provider"]]:
+        raise ValueError("Effective custom provider differs")
     shell = cfg.get("shell_environment_policy", {})
     if populated(shell) != expected["shell_environment_policy"]:
         raise ValueError("Effective worker environment differs")

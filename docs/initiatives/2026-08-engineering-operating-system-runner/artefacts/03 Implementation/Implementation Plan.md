@@ -3,20 +3,20 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.24
-status: Identity foundation reviewed and conditionally Security-ready; explicit operator bootstrap and native setup dependency
+version: 0.25
+status: Native built-in provider correction and exact repair implemented; focused review pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Explicit local operator bootstrap and profile preparation dependency
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Prepare the explicit unbound EOS instance and exact ADR-010 route without provider invocation or worker bootstrap; await authorised local operator enrolment and profile/status, then reconcile storage/native setup prerequisites under Security v0.22 before any real observation. Continue unaffected approved Engineering within its assurance boundaries.
-  approval_required: No new routine Sponsor decision. Existing local operator bootstrap/confirmation and account selection remain required; genuine dispatch still requires complete applicable verified controls and separate assurance.
-  blockers: Actual operator enrolment/profile and exact host keyring/backend/account setup remain unevidenced. Real identity, complete production controls/policy and genuine continuation remain unverified; both flags false, IR-PD-001 Open and genuine handovers zero.
+  next_stage: Focused native provider correction Independent Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Independently assess native built-in separation, exact prepared-profile repair and actual unmanaged CLI loader evidence, then return to Mason. No corrected login or real account operation is requested before the existing assurance and repair conditions.
+  approval_required: Explicit Sponsor correction assignment under ADR-010; no new routine Sponsor gate. Focused review and scoped Security conditions precede corrected login.
+  blockers: Focused assurance and existing-instance repair are pending; native authentication/keyring/full controls remain unverified and genuine dispatch disabled.
 ```
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
@@ -199,6 +199,20 @@ The bounded increment above is implemented and owner-validated: 199 tests pass, 
 Report v0.35 receives separate Review v0.18 (`971f772`), Proceed with conditions/no new material finding at `78e14e6`; 198 selected tests and eight supplemental boundary cases retain their reviewer scope alongside owner 199. The exact source receives only a module-docstring clarification; remaining AST is unchanged. No routine test/native rerun. **Next: Morgan scoped readiness** for exact private home/effective keyring backend and normal native operator setup before one eligible unbound observation. Fixed RPCs request no proactive refresh; supported native auth/service traffic/renewal may occur under the existing trusted-runtime boundary, with no credential export or widened worker access. No Sponsor approval is needed solely for ordinary native maintenance. Source/configuration-only evidence cannot establish host availability, authenticated identity, entitlement or complete controls. Both flags false, IR-PD-001 Open, genuine handovers zero; production control/policy and authorised executable continuation remain unfinished. Whole-artefact consistency checked with Report, guide, review and native-source appendix; no new gate/Role/architecture/scope decision.
 
 
-## Current Operator Dependency and Engineering Ownership — 2026-11-03
+## Operator Dependency and Engineering Ownership — 2026-11-03 (Received v0.24)
 
 Report v0.36 receives Security v0.22 (`47a59a9`), conditional scoped readiness/no new finding or demonstrated incompatibility. Review v0.18/source assurance and formal readiness are complete with their conditions; no host/account verification is implied. Mason identifies a fresh unbound private instance and pins current root configuration/Pack/ADR-010/Report through ordinary context/start after the receipt is saved. No provider invocation, enrolment or account setup is performed by Engineering. The authorised local operator must explicitly bootstrap the instance and then prepare its profile; actual profile/status and supported keyring/backend/normal native selection are still required before one eligible unbound metadata observation. No new Sponsor gate or native fixture rerun. Mason retains ownership for that input and remaining production control/policy/continuation; full controls/genuine dispatch false, IR-PD-001 Open, genuine handovers zero. Report/guide/evidence/review/Security routing and historical applicability reconciled; test scopes unchanged.
+
+
+## Native Provider Correction Plan — 2026-11-03 (Implemented v0.25)
+
+**Ready with conditions for this bounded correction**, under the explicit Sponsor assignment following configuration-load rejection of reserved `model_providers.openai`, before authentication. The exact bundled helper is rehashed and reports 0.166.0-alpha.5.1, SHA-256 58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea. Use supported built-in `openai`, preserve endpoints, native ChatGPT mode, keyring-only storage, exclusions and permissions. Remove the copied custom-provider table; separate native built-in validation from custom synthetic-provider/loopback-guard validation. Do not rename the provider or modify the successful historical conformance evidence.
+
+Implement a narrowly versioned v1-to-v2 profile update through Runtime/adapter and CLI. Require exact legacy bytes/seals, explicit profile/confirmation, current enrolled UID/principal, same home/executable, idle no-attempt/no-decision/no-identity state. Preserve snapshots/enrolment/history. If owner handover changed, require an explicit current snapshot, complete unchanged configuration/permissions/decision/other-authority and Role/Profile/adapter comparison; only the identified owner-handover may change. No general stale-state bypass or bootstrap replacement. Persist intent and private configuration backup before durable atomic replacement; finalise profile/work snapshot together. Pending repair blocks observation/binding; recovery accepts only exact recorded old/new states and unchanged generation/authority.
+
+Morgan consultation supports these limits; no new Architecture or Sponsor gate. Capture actual bundled configuration-loader evidence with legacy rejection and corrected config admitted only to a proven pre-authentication/no-prompt stop; do not use sign-in, account RPC or inference as validation. Add meaningful native configuration, repair/denial, stale/forbidden-authority and crash/concurrency regressions, retain private diagnostics, build/link/whitespace checks, then focused separate review and Security receipt. Reconcile the existing instance only through the reviewed supported path and preserve original failure/configuration/ledger evidence. The selected root Report remains unchanged during implementation so existing enrolment is not invalidated prematurely; final owner handover refresh is explicit in repair. Full controls/genuine dispatch false, IR-PD-001 Open, genuine handovers zero.
+
+
+## Current Correction Assurance Handover — 2026-11-03
+
+Report v0.37 submits the implemented v2 built-in-provider correction, strict native/synthetic checker separation and exact v1-to-v2 prepared-profile update. Historical private instance/legacy configuration/ledger are backed up; no actual instance repair or login has occurred during implementation. Tests and actual paired unmanaged-bootstrap loader checks have explicit scopes in correction evidence; no no-prompt exec authentication claim or full native-conformance replay. Next Sentinel focused review, Mason receipt and supported repair, then Morgan scoped evidence/readiness before one corrected login. Full controls/genuine dispatch false, IR-PD-001 Open, genuine handovers zero. Report/guide/evidence/current routing reconciled; earlier pending-bootstrap statements are historical.

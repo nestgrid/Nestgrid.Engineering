@@ -65,7 +65,13 @@ class ProviderProfiles:
         work,ctx,binding=self._actor(initiative)
         records=[e["payload"] for e in self._events(initiative) if e["kind"]=="provider-profile-prepared"]
         if len(records)!=1: raise EOSValidationError("A single prepared provider profile is required", "unavailable")
-        p=records[0]
+        updates = [e for e in self._events(initiative) if e["kind"] == "provider-profile-update-started"]
+        completions = {e["payload"]["repair_id"] for e in self._events(initiative)
+                       if e["kind"] == "provider-profile-update-completed"}
+        if any(e["payload"]["repair_id"] not in completions for e in updates):
+            raise EOSValidationError("Provider update is pending; explicit reconciliation required", "unavailable")
+        revised = [e["payload"] for e in self._events(initiative) if e["kind"] == "provider-profile-updated"]
+        p=revised[-1] if revised else records[0]
         if (p["schema_version"]!=1 or p["snapshot_id"]!=work["snapshot_id"] or
                 p["principal_binding_id"]!=binding["principal_binding_id"] or p["uid"]!=os.getuid()):
             raise EOSValidationError("Provider profile authority changed", "conflicting-authority")
@@ -199,3 +205,10 @@ class ProviderProfiles:
             "profile_id":profile_id,"observation_id":observation_id,"identity":latest["identity"],
             "authority":"enrolled-local-operator-expectation-only","verification":"unverified"})
         return self.status(initiative)
+
+
+    def update(self, initiative, profile_id, *, confirm=False, snapshot_id=None, reconcile=False):
+        from .provider_profile_update import ProviderProfileUpdate
+        with self._operation_lock():
+            return ProviderProfileUpdate(self).run(initiative, profile_id, confirm=confirm,
+                snapshot_id=snapshot_id, reconcile=reconcile)
