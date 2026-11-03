@@ -109,7 +109,7 @@ class ProviderProfileUpdateTests(unittest.TestCase):
         self.assertEqual(state['profile_id'],self.old['profile_id'])
 
     def test_configuration_decision_or_role_changes_cannot_be_reconciled(self):
-        for kind in ('permissions','decision','role','metadata'):
+        for kind in ('permissions','decision','role','metadata','approval'):
             with self.subTest(kind=kind):
                 case=ProviderProfileUpdateTests();case.setUp()
                 try:
@@ -118,6 +118,8 @@ class ProviderProfileUpdateTests(unittest.TestCase):
                     if kind=='decision':(case.f.root/'docs/approval.md').write_text('# Test Approval\n\n## Decision\n\nChanged authority.\n')
                     if kind=='role':
                         p=case.f.root/'docs/handover.md';p.write_text(p.read_text().replace('next_role: Software Engineer','next_role: Independent Reviewer').replace('next_profile: ExampleEngineer','next_profile: ExampleReviewer'))
+                    if kind=='approval':
+                        p=case.f.root/'docs/handover.md';p.write_text(p.read_text().replace('approval_required: Fixture only, no real authority.','approval_required: None.'))
                     if kind=='metadata':
                         p=case.f.root/'docs/handover.md';p.write_text(p.read_text().replace('title: Test EOS Handover','title: Different authority'))
                     target=case.service.context('eos.json','test')['snapshot_id']
@@ -167,6 +169,12 @@ class ProviderProfileUpdateTests(unittest.TestCase):
         self.assertEqual(self.service.ledger.work('test')['state'],'paused')
         self.assertEqual(self.service.ledger.work('test')['binding'],self.before['binding'])
         self.assertFalse(any(e['kind']=='provider-profile-updated' for e in self.profiles._events('test')))
+        state=self.repair(reconcile=True)
+        self.assertEqual(state['configuration_version'],2)
+        self.assertEqual(self.service.ledger.work('test')['state'],'paused')
+        self.assertTrue(self.profiles._events('test')[-1]['payload']['pause_preserved'])
+        with self.assertRaises(EOSValidationError):
+            self.profiles.observe('test',self.old['profile_id'],confirm=True)
 
     def test_identity_history_and_wrong_uid_are_not_eligible(self):
         with patch('eos.runtime.provider_profile_update.os.getuid',return_value=-1):
@@ -212,3 +220,16 @@ class ProviderProfileUpdateTests(unittest.TestCase):
         self.assertFalse(status['genuine_dispatch_enabled']);self.assertFalse(status['control_verification_complete'])
         self.assertEqual(self.service.ledger.work('test')['binding'],self.before['binding'])
         self.assertEqual(self.service.export('test')['attempts'],[])
+
+
+    def test_pause_then_resume_cannot_be_silently_adopted_as_a_fresh_generation(self):
+        advance=self.profiles._advance
+        def changed(*args,**kwargs):
+            result=advance(*args,**kwargs)
+            self.service.pause('test');self.service.resume('test')
+            return result
+        with patch.object(self.profiles,'_advance',side_effect=changed):
+            with self.assertRaises(EOSValidationError):self.repair()
+        with self.assertRaises(EOSValidationError):self.repair(reconcile=True)
+        self.assertFalse(any(e['kind']=='provider-profile-updated' for e in self.profiles._events('test')))
+        self.assertEqual(Path(self.old['configuration_file']).read_bytes(),self.profiles.adapter.configuration_bytes(legacy_identity_configuration(self.service.ledger.directory)))

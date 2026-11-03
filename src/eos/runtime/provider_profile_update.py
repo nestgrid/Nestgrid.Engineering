@@ -14,7 +14,7 @@ class ProviderProfileUpdate:
         self.ledger = profiles.ledger
         self.adapter = profiles.adapter
 
-    def _eligible(self, initiative):
+    def _eligible(self, initiative, *, allow_paused=False):
         work = self.ledger.work(initiative)
         old = self.ledger.snapshot(work["snapshot_id"])
         binding = loads(work["binding"]) if work["binding"] else None
@@ -22,7 +22,7 @@ class ProviderProfileUpdate:
         if (old["root"] != str(self.service.root) or ctx["mode"] != "repository" or
                 not binding or binding["uid"] != os.getuid() or binding["scope"] != initiative or
                 binding["config_sha256"] != ctx["config_sha256"] or
-                work["state"] not in {"blocked", "ready"} or work["question"] or
+                work["state"] not in ({"blocked", "ready", "paused"} if allow_paused else {"blocked", "ready"}) or work["question"] or
                 self.ledger.db.execute("SELECT 1 FROM attempts WHERE initiative=?", (initiative,)).fetchone() or
                 self.ledger.db.execute("SELECT 1 FROM decisions WHERE initiative=?", (initiative,)).fetchone()):
             raise EOSValidationError("Prepared idle instance and its existing operator are required", "denied")
@@ -40,7 +40,7 @@ class ProviderProfileUpdate:
                 new["initiative_id"] != before["initiative_id"] or new["mode"] != before["mode"]):
             raise EOSValidationError("Profile repair cannot change configuration or permissions", "conflicting-authority")
         route_path = before["configuration"]["routing_source"]
-        for key in ("next_role", "next_profile", "binding", "state"):
+        for key in ("next_role", "next_profile", "binding", "state", "approval_required"):
             if new["route"].get(key) != before["route"].get(key):
                 raise EOSValidationError("Profile repair cannot change workflow owner or gate state", "conflicting-authority")
         old_refs = {r["path"]: r for r in before["authority_refs"]}
@@ -69,7 +69,7 @@ class ProviderProfileUpdate:
         return new
 
     def run(self, initiative, profile_id, *, confirm, snapshot_id, reconcile):
-        work, old_context, binding, events = self._eligible(initiative)
+        work, old_context, binding, events = self._eligible(initiative, allow_paused=reconcile)
         if not confirm:
             raise EOSValidationError("Explicit existing-operator profile update confirmation required", "denied")
         prepared = [e["payload"] for e in events if e["kind"] == "provider-profile-prepared"]
@@ -90,10 +90,11 @@ class ProviderProfileUpdate:
             if len(pending) != 1 or not reconcile:
                 raise EOSValidationError("Recorded profile update requires explicit reconciliation", "denied")
             intent = pending[0]
-            if (intent["old_profile"] != old or intent["generation"] != work["generation"] or
+            if (intent["old_profile"] != old or
                     intent["binding_sha256"] != digest(binding) or
                     (snapshot_id is not None and snapshot_id != intent["new_snapshot_id"])):
                 raise EOSValidationError("Recorded update was invalidated", "conflicting-authority")
+            self._reconcile_generation(initiative, intent, work)
             target = intent["new_snapshot_id"]
             self._target(old_context, target, binding)
             new = self.adapter.upgrade(old, target)
@@ -109,18 +110,20 @@ class ProviderProfileUpdate:
             intent = {"repair_id": uuid.uuid4().hex, "old_snapshot_id": work["snapshot_id"],
                       "new_snapshot_id": target, "old_profile": old, "new_profile": new,
                       "binding_sha256": digest(binding), "generation": work["generation"] + 1,
+                      "original_work_state": work["state"],
                       "method": "exact-prepared-native-config-v1-to-v2"}
             self.profiles._advance(initiative, work["generation"], "provider-profile-update-started", intent)
         # Both historical profiles/snapshots remain. IO is recoverable only from
         # the exact intent/backup and old/new file bytes, never a third state.
-        fresh, again, actor, _ = self._eligible(initiative)
-        if fresh["generation"] != intent["generation"] or actor != binding:
+        admitted_generation = work["generation"] if pending else intent["generation"]
+        fresh, again, actor, _ = self._eligible(initiative, allow_paused=reconcile)
+        if fresh["generation"] != admitted_generation or actor != binding:
             raise EOSValidationError("Profile update changed before replacement", "conflicting-authority")
         self._target(again, target, actor)
         archive = self.adapter.replace_for_update(old, new, intent["repair_id"])
         with self.ledger.transaction():
-            fresh, again, actor, _ = self._eligible(initiative)
-            if (fresh["generation"] != intent["generation"] or actor != binding or
+            fresh, again, actor, _ = self._eligible(initiative, allow_paused=reconcile)
+            if (fresh["generation"] != admitted_generation or actor != binding or
                     fresh["snapshot_id"] != intent["old_snapshot_id"]):
                 raise EOSValidationError("Profile update changed concurrently", "conflicting-authority")
             self._target(again, target, actor)
@@ -129,7 +132,33 @@ class ProviderProfileUpdate:
             self.ledger.event(initiative, "provider-profile-update-completed", {
                 "repair_id": intent["repair_id"], "old_snapshot_id": intent["old_snapshot_id"],
                 "new_snapshot_id": target, "old_profile_sha256": digest(old),
-                "new_profile_sha256": digest(new), **archive, "verification": "unverified"})
+                "new_profile_sha256": digest(new), **archive, "verification": "unverified",
+                "pause_preserved": fresh["state"] == "paused", "admitted_generation": admitted_generation})
             self.ledger.db.execute("UPDATE work SET snapshot_id=?,generation=generation+1 WHERE initiative=?",
                                    (target, initiative))
         return self.profiles.status(initiative)
+
+
+    def _reconcile_generation(self, initiative, intent, work):
+        if work["generation"] == intent["generation"]:
+            if work["state"] != intent["original_work_state"]:
+                raise EOSValidationError("Recorded work state changed without a generation", "conflicting-authority")
+            return
+        # Explicit recovery may finish a purely local configuration transition
+        # while preserving pause. It never resumes work or adopts other changes.
+        started = self.ledger.db.execute(
+            "SELECT sequence FROM events WHERE initiative=? AND kind='provider-profile-update-started'",
+            (initiative,)).fetchone()
+        tail = list(self.ledger.db.execute(
+            "SELECT kind,payload FROM events WHERE initiative=? AND sequence>? ORDER BY sequence",
+            (initiative,started["sequence"])))
+        pauses = [row for row in tail if row["kind"] == "pause-requested"]
+        if (work["state"] != "paused" or not pauses or
+                any(row["kind"] not in {"pause-requested", "snapshot"} for row in tail) or
+                work["generation"] != intent["generation"] + len(pauses)):
+            raise EOSValidationError("Recorded update generation changed outside pause-only recovery", "conflicting-authority")
+        previous = intent["original_work_state"]
+        for pause in pauses:
+            if loads(pause["payload"]).get("previous_state") != previous:
+                raise EOSValidationError("Recorded pause history is inconsistent", "conflicting-authority")
+            previous = "paused"

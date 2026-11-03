@@ -84,12 +84,12 @@
   },
   "owner_test_scope": {
     "full_suite": {
-      "discovered": 212,
-      "passed": 211,
+      "discovered": 213,
+      "passed": 212,
       "skipped": 1,
       "skip": "Explicit opt-in actual bundled CLI loader test; separately executed and passed once"
     },
-    "new_repair_tests": 12,
+    "new_repair_tests": 13,
     "native_loader_tests": 1,
     "no_login_model_or_account_operation": true,
     "actual_native_loader_regression": "1 passed separately, exact legacy and corrected diagnostics"
@@ -111,7 +111,7 @@
     "src/eos/core/metadata.py": "9c185abbfb1ffd0a2466ed41aa8fee120ee4a2f9c8dd2d4f46c4677d86757da0",
     "src/eos/core/provider_identity.py": "57640a13840b944d9087695d33570856a7c16c5efe451bfef5bcaf9e573688ed",
     "src/eos/interfaces/__init__.py": "4f65176f7311594882851769985c828a46b30b3e553c68f247739b93b5bbffc9",
-    "src/eos/interfaces/cli.py": "5ae265e71c6b3174ec77738236014cde5318c3bfb09e2470ff2da5efbc158f71",
+    "src/eos/interfaces/cli.py": "83052dc22b79e9357b0298fcfeb23d3f9d914eaf823b1c833b9bd2efc42826f9",
     "src/eos/runtime/__init__.py": "28a3d84dcc4e2dca321220c30ba99c826e045b3b3026189922c73a37d5016a98",
     "src/eos/runtime/adapters/__init__.py": "5cda584bc2550633e2aff46cedc02a3af50138621bc3389ae319652b687f2556",
     "src/eos/runtime/adapters/codex.py": "590bfc80312994f7ec3877724c6ea01327e1e7344379c84c86212f1ea105dee4",
@@ -138,7 +138,7 @@
     "src/eos/runtime/context.py": "2b06b3c7b059082393b0df0b8b1f6b89b4c118a37783a0c28a1e5e4f9b599c1d",
     "src/eos/runtime/ledger.py": "acc4dd080577d15b1bbdf1d8fdcaecc2be38dfa2d9019e6222e6aa17b654b094",
     "src/eos/runtime/process_supervisor.py": "3eff08fc8f1c5f7d198b957d69481d29d671d07fca5ae109354185f4509b1ffd",
-    "src/eos/runtime/provider_profile_update.py": "0da86df9eeee565f5d0b9778bbe3333ea25f47c9568ca78a335eb886ad17d634",
+    "src/eos/runtime/provider_profile_update.py": "aa5f8c1d138fbcc65dad29eda3d95fd0d1dbe1fbbe99e278e3ab4fa2df227985",
     "src/eos/runtime/provider_profiles.py": "edf357e35c91cf5747edf128be29e7709d36bfb31b9a9a57363239957f91a427",
     "src/eos/runtime/repository.py": "71c9de3b03674172a68869ca50b360ad1cdd5498a9c6e3036ae722063e3fc23f",
     "src/eos/runtime/service.py": "765893faecfe715bc274bd8d6e513a40c3c35b226e5fe512ef31499b854b344a"
@@ -151,5 +151,9 @@
     "exec/src/lib.rs",
     "cloud-config/src/bundle_loader.rs"
   ],
-  "vendor_source_base": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/"
+  "vendor_source_base": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/",
+  "focused_conditions": [
+    "Preserve approval_required wording exactly alongside role, profile, adapter and gate state.",
+    "Explicit pending-repair reconciliation may adopt only exact recorded pause-only mutations and must preserve paused state. Pause/resume or other generation changes refuse; no native action or work resumption."
+  ]
 }

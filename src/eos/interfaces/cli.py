@@ -28,7 +28,7 @@ def parser():
         if name in {"provider-observe", "provider-bind", "provider-update"}:
             command.add_argument("--profile-id", required=True)
             command.add_argument("--confirm", action="store_true", help="Explicit enrolled-operator action; never enables execution.")
-            command.add_argument("--reconcile", action="store_true", help="Explicitly reconcile interrupted observation or expected binding; never deletes native credentials.")
+            command.add_argument("--reconcile", action="store_true", help="Explicitly reconcile a recorded provider operation or expected binding; never deletes native credentials.")
         if name == "provider-update":
             command.add_argument("--snapshot", help="Explicit current snapshot; only unchanged-authority owner-handover refresh is eligible.")
         if name == "provider-bind":
