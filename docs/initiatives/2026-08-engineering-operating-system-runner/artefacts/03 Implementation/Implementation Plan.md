@@ -3,18 +3,18 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.26
-status: Native built-in correction reviewed and existing profile reconciled; operator-native setup under Security conditions
+version: 0.27
+status: Startup-link correction implemented and validated; focused Independent Review pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Operator-native account setup under current scoped Security conditions
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Receive exact repair evidence and current Morgan scoped readiness for the v2 instance, then return one corrected operator-native login instruction where eligible; preserve the existing enrolled route/approval and all evidence. No account observation, binding or genuine dispatch is inferred.
+  next_stage: Focused startup-link Engineering Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Independently assess the bounded startup-link correction against approved criteria before owner conclusions, then return to Mason for exact status receipt and Morgan scoped post-login verification. Preserve the enrolled snapshot, profile and operator receipt; no repeat login, account query, binding or dispatch is authorised by this submission.
   approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
   blockers: Real account/keyring/authentication, complete production controls/policy and genuine continuation remain unverified; both flags false, IR-PD-001 Open and genuine handovers zero.
 ```
@@ -223,6 +223,22 @@ Report v0.37 submits the implemented v2 built-in-provider correction, strict nat
 Morgan consultation and Sentinel's preliminary independent assessment identify two conditions in the initial correction snapshot. Mason agrees: exact approval-required wording must remain unchanged during handover-only reconciliation; same Role alone is insufficient. The repair now checks that field and rejects a changed-approval regression. Crash recovery still requires the exact intent and unchanged authority; explicit recovery of a recorded pause-only generation change can complete configuration/snapshot finalisation while preserving paused state, with no resume or native use. Pause-plus-resume/other mutations are refused; admission retains its exact checked generation before replacement. Supplemental regressions cover both cases. No actual instance repair, login or control verification has occurred. The separate reviewer assesses the new frozen follow-up before canonical recommendation.
 
 
-## Current Correction Receipt and Operator Boundary — 2026-11-03
+## Correction Receipt and Operator Boundary — 2026-11-03 (Historical v0.26)
 
 Report v0.38 receives Review v0.19 (`6b2330f`), Proceed with conditions/no remaining material finding at `9bcddcb`, and reconciles the exact existing profile through the supported path. Original enrolment, profile/home, approval wording, decisions, old snapshots and evidence are preserved; only the explicitly selected eligible owner-handover snapshot and known v1 configuration supersede. Actual private update and before/after unmanaged-loader receipts carry per-instance outcomes. No login/account/keyring/model or genuine dispatch occurred. The owner/reviewer/opt-in test scopes remain separate and unchanged. Mason retains Engineering ownership for Morgan's exact-profile scoped verdict and the one eligible corrected operator login; current Security conditions govern that action. No new Sponsor gate, permissions, endpoint/auth/store change, consumer work or accepted risk. Full controls/genuine dispatch false, IR-PD-001 Open, genuine handovers zero. Current metadata/Report/guide/evidence and historical applicability reconciled; source/tests remain `9bcddcb`.
+
+
+## Native Login Outcome and Startup-link Correction — 2026-11-03 (v0.27)
+
+**Ready with conditions for a bounded adapter correction.** The Sponsor reports native browser login success and exit 0 for the supplied exact-home instruction. This is operator-reported evidence, not independently verified identity or entitlement. Private instance receipt retains that outcome. Subsequent no-provider status refuses the blanket home-symlink check; metadata inspection finds only the native `apply_patch` / `applypatch` pair under `tmp/arg0-macos/codex-arg0…`, both direct absolute links to the already sealed executable, plus an empty regular `.lock`. No auth.json is present and no credentials or link targets were opened/executed.
+
+The [pinned arg0 source](https://github.com/openai/codex/blob/rust-v0.166.0-alpha.5.1/codex-rs/arg0/src/lib.rs) defines that layout, private arg0 root, current-executable targets and lock. This supports classifying the refusal as a validator compatibility defect, not failed authentication or a reason to reset/delete/relogin. Morgan consultation concurs with a narrow exception after source/metadata corroboration. Implement metadata-only recognition of complete native alias groups with owned real non-writable-by-others ancestors, private home/arg0 root, exact targets and lock shape. Refuse every other link and all auth.json entries, retaining executable/configuration and principal/snapshot seals. Distinguish link and file-credential refusal. No permission or authentication change, config migration, new Architecture decision or Sponsor gate.
+
+Test the legitimate pair and mutated target, leaf, ancestor, ownership, lock and credential cases using disposable offline files; check existing profile/status and pre-launch refusal boundaries. Complete focused separate assurance before accepting actual status and routing to Morgan. Do not launch native account/keyring/helper/model operations or request another login. Selected Report v0.38 is an as-of repaired-instance handover and remains byte-identical so routine receipts do not invalidate enrolment. This non-selected Plan, canonical Review, Security assessment and private receipt carry the follow-up. Earlier login-only next actions are completed historical instructions, not a repeat request. Full controls/genuine dispatch remain false, IR-PD-001 Open, genuine handovers zero.
+
+
+### Startup-link Engineering assurance and handover
+
+**Assured with conditions for the bounded correction.** Provider-specific recognition is isolated in the adapter; Runtime/Interfaces, configuration/seals, enrolment and profile history are unchanged. Complete groups are metadata-only inspected and no native action is performed. Offline tests cover normal groups, alternate targets/chains/dangling links, missing/extra/regular aliases, namespace/ancestor substitution and unsafe modes/ownership, malformed locks, auth.json refusal without contents access, and existing executable/configuration seals. Runtime integration checks unchanged unbound status/generation and refusal before probe/intent on mutation. Build, Markdown links and whitespace validation accompany the public [scoped evidence](Evidence/Native%20Startup-link%20Compatibility.json). Selected Report v0.38 remains unchanged deliberately; its old login next action is fulfilled by the private operator receipt and superseded operationally by this non-selected follow-up, not an instruction to repeat login.
+
+**Handover: Independent Reviewer / Sentinel**, focused source/behaviour assurance, then Mason receipt and Morgan scoped post-login verdict under existing Engineering workflow. No new gate or scope expansion. No account/credential/keyring/model/native helper/listener operation, profile update or state mutation was used for this correction. Full controls/genuine dispatch false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide consistency and directly affected authority applicability checked; historical native and loader evidence retain their exact scope.

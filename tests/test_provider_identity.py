@@ -128,6 +128,28 @@ for raw in sys.stdin:
         missing=self.sessions();missing['sessions'][1]['userId']=None
         with self.assertRaises(EOSValidationError): observed_identity(first,missing,first,'profile')
 
+    def test_native_startup_aliases_preserve_unbound_status_and_pre_probe_refusal(self):
+        state = self.prepare()
+        home = Path(state['provider_home'])
+        session = home / 'tmp/arg0-macos/codex-arg0abc123'
+        session.mkdir(parents=True, mode=0o755)
+        session.parent.chmod(0o700)
+        (session / '.lock').touch(mode=0o644)
+        for name in ('apply_patch', 'applypatch'):
+            (session / name).symlink_to(self.helper)
+        generation = self.service.ledger.work('test')['generation']
+        with patch('subprocess.Popen') as launch:
+            self.assertEqual(self.profiles.status('test'), state)
+        launch.assert_not_called()
+        self.assertEqual(self.service.ledger.work('test')['generation'], generation)
+        (session / 'applypatch').unlink()
+        (session / 'applypatch').symlink_to(home / 'missing')
+        with patch('subprocess.Popen') as launch:
+            with self.assertRaisesRegex(EOSValidationError, 'startup links'):
+                self.observe(state)
+        launch.assert_not_called()
+        self.assertEqual(self.service.ledger.work('test')['generation'], generation)
+
     def test_missing_ambiguous_mismatched_or_unexpected_account_is_never_inferred(self):
         for kind in ('none','api-key','auth-free','workspace','multiple-active','duplicate','backend','routing','changed'):
             with self.subTest(kind=kind):

@@ -11,6 +11,7 @@ from .codex_policy import PINNED_HELPER_SHA256, PINNED_PROVIDER_VERSION
 from .codex_identity_configuration import identity_configuration, legacy_identity_configuration
 from .codex_configuration import toml_value
 from .codex_account_probe import CodexAccountProbe
+from .codex_provider_home import CodexProviderHome
 
 
 class CodexProviderProfile:
@@ -53,8 +54,7 @@ class CodexProviderProfile:
         if (self._sha(Path(p["configuration_file"]))!=p["configuration_file_sha256"] or
                 Path(p["configuration_file"]).read_text()!=expected or digest(cfg)!=p["configuration_sha256"]):
             raise EOSValidationError("Provider configuration changed", "conflicting-authority")
-        if any(path.is_symlink() for path in Path(p["home"]).rglob('*')) or list(Path(p["home"]).rglob('auth.json')):
-            raise EOSValidationError("Provider home contains unsupported links or file credentials", "denied")
+        CodexProviderHome.validate(Path(p["home"]), executable)
         return p,cfg
 
     def prepare(self, executable, snapshot_id, principal_binding_id):

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "scope": "Pinned native macOS startup-link compatibility; metadata and offline tests only",
+  "date": "2026-11-03",
+  "operator_login": {
+    "source": "Sponsor-reported sanitised success and exit 0",
+    "independently_observed": false,
+    "private_receipt": "native-login-outcome-receipt.json"
+  },
+  "failure": {
+    "operation": "provider-status, no provider launch",
+    "cause": "Blanket symlink refusal rejects the pinned native arg0 alias pair",
+    "auth_json_present": false,
+    "credential_contents_read": false
+  },
+  "native_source": "https://github.com/openai/codex/blob/rust-v0.166.0-alpha.5.1/codex-rs/arg0/src/lib.rs",
+  "observed_shape": {
+    "relative_session": "tmp/arg0-macos/codex-arg0xcjCjb",
+    "leaves": [
+      ".lock",
+      "apply_patch",
+      "applypatch"
+    ],
+    "home_mode": "0700",
+    "tmp_mode": "0755",
+    "arg0_root_mode": "0700",
+    "session_mode": "0755",
+    "lock": {
+      "mode": "0644",
+      "size": 0,
+      "nlink": 1
+    },
+    "aliases": "Both direct absolute links to the sealed executable; metadata inspected, not executed",
+    "uid": 501
+  },
+  "implementation": {
+    "configuration_changed": false,
+    "profile_updated": false,
+    "snapshot_authority_changed": false,
+    "preserves_login_and_enrolment": true,
+    "file_credential_refusal": "Every auth.json entry refused without opening contents",
+    "other_links": "Refused outside the complete source-defined alias class"
+  },
+  "source_fingerprints": {
+    "src/eos/runtime/adapters/codex_provider_profile.py": "389aab5e1793c40660b6f1b3159e9a917a23ad7bd88ee9a61fd538f6ec40578f",
+    "src/eos/runtime/adapters/codex_provider_home.py": "e9eca4113bb9ca45a818992136ab59afd314d4da201b89514e2bdcb77614fe05",
+    "tests/test_provider_home.py": "55337bf05e2909aee1ab38a596c3091738573111d8c9ec486d73a54c7c02bd3a",
+    "tests/test_provider_identity.py": "f618153fae5650a6ed8c40038685a06bb371cc9c289e4a68dce5f484fa49508d"
+  },
+  "selected_owner_report_sha256": "953eb1a0143cbd61569b8f55d0b74532adf03d721c35249754f9962133cf366d",
+  "validation": {
+    "discovered": 223,
+    "selected": 222,
+    "passed": 221,
+    "native_opt_in_skipped": 1,
+    "connecting_negative_oracle_excluded": 1,
+    "zipapp_build": "passed",
+    "markdown_links": "passed",
+    "native_account_keyring_or_model_invoked": false
+  },
+  "routing": {
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "then": "Mason receipt and Morgan scoped post-login verification"
+  },
+  "limitations": [
+    "Source/shape correspondence does not attest creator provenance against a malicious same-UID operator",
+    "No keyring backend, identity, entitlement or complete control verification",
+    "Existing controller protection assumptions and revalidation boundaries unchanged"
+  ],
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "genuine_handovers": 0,
+  "IR-PD-001": "Open"
+}
