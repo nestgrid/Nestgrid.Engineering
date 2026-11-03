@@ -3,8 +3,8 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.35
-status: Identity foundation independently reviewed; owner receipt complete; scoped Security readiness pending
+version: 0.36
+status: Identity foundation reviewed and conditionally Security-ready; exact instance awaits operator bootstrap and native setup
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-03
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-LE-004, IR-PD-001
 handover_routing:
-  next_stage: Scoped Security readiness for provider identity observation
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Assess the reviewed identity candidate and narrow native startup/keyring evidence for the exact trusted-operator metadata boundary. Define minimal supported operator setup/selection and scoped observation prerequisites; return precise Security feedback or readiness without enabling dispatch. No routine fixture replay or new Sponsor gate.
-  approval_required: Existing approved Product/Pack and ADR-010; no new routine Sponsor gate. Complete applicable verified controls and independent assurance precede genuine dispatch; reserved material decisions retain existing authority.
-  blockers: Source Review v0.18 is received; scoped Security readiness and exact native operator setup remain pending for the new identity increment. Real provider identity, keyring availability and isolation, complete controls/policy and genuine continuation remain unverified; both capability flags false, IR-PD-001 Open and genuine handovers zero.
+  next_stage: Explicit local operator bootstrap and profile preparation dependency
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Retain Engineering ownership while the authorised operator explicitly enrols the selected unbound instance against ADR-010 and prepares its protected provider profile. Receive the sanitised profile/status, establish exact supported storage and operator-native setup, then use Security v0.22 for one eligible unbound observation. No worker bootstrap or genuine dispatch.
+  approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
+  blockers: The selected instance has no enrolled operator or prepared profile at this receipt; native account selection, effective keyring/backend availability and real identity remain unevidenced. Full controls, production policy and genuine continuation remain incomplete; both flags false, IR-PD-001 Open and genuine handovers zero.
 ```
 
 ## Delivered Behaviour
@@ -380,7 +380,7 @@ Only profile-scoped hashes of native user, workspace and backend routing plus sa
 **Next Role/Profile: Independent Reviewer / Sentinel**, separately performed and criteria-first; then Mason disposition/receipt and Morgan's scoped Security readiness before any real operator account observation. No manual run is requested at this submission. Remaining current production control/policy and authorised next-owner execution/continuation stay within the approved plan after applicable assurance. Both flags false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked across Report/Plan, CLI guide, current Product/Pack, canonical review and Security handover; earlier sections remain historical receipts.
 
 
-## Current Identity Review Receipt and Security Handover — 2026-11-03
+## Identity Review Receipt and Security Handover — 2026-11-03 (Received v0.35)
 
 Fresh Mason activation/authority reconciliation receives canonical **Review v0.18 (`971f772`)**: Proceed with conditions at `78e14e6`, no new material finding and no finding status change. The separate reviewer passes **198 selected tests**, including all 17 identity tests, plus **eight additional fixed-helper transport-boundary cases**; exactly the existing connecting negative oracle was excluded. Owner 199 tests and reviewer results retain distinct scopes. Public schema/source fingerprints and the configuration-only observation were checked, with incomplete raw invocation/configuration receipts explicitly limiting reconstruction of that no-auth transport check. It is not real keyring/OpenAI or native account evidence. No unchanged tests or successful native fixture are replayed.
 
@@ -389,3 +389,14 @@ Mason accepts the scoped recommendation and preserves all conditions. Morgan's p
 **Handover to Morgan / Security Engineer** for the existing scoped readiness verdict before real account observation. Determine the supported effective keyring backend/no-fallback behaviour, exact current private instance bindings and ordinary native operator setup/selection using existing approved resources. No credential dump/import, destructive keyring probe, automatic login/selection or extra proof of zero native renewal is required or authorised. No actual account/keyring/model operation is requested by this owner receipt. Any genuinely evidenced supported-facility incompatibility routes precise feedback through Mason to Gideon; ordinary native renewal alone establishes none.
 
 Full controls/genuine dispatch remain false; real identity/entitlement, complete production control/policy and genuine continuation remain unverified; IR-PD-001 Open and genuine handovers zero. This manual source-review handback earns no delivery target credit. Whole-artefact consistency checked across Report v0.35, Plan v0.23, guide, canonical Review v0.18, Security v0.21 and capability appendix; earlier pending-review wording is historical. No Product/Architecture/Role change, new Sponsor gate, consumer work or expenditure.
+
+
+## Current Security Receipt and Operator Dependency — 2026-11-03
+
+Fresh Mason / Software Engineer activation receives **Security v0.22 (`47a59a9`)**, conditional scoped readiness for trusted-operator metadata under the existing Pack/ADR-010 boundary. Source review and the formal scoped readiness step are complete; their conditions are accepted, not represented as completed host/account verification. Morgan independently confirms the post-review docstring-only delta has identical remaining AST. No new material finding or evidenced Architecture incompatibility; no new Sponsor decision is required.
+
+The explicit intended local instance is **`/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz`**, outside EOS inputs. Use the current EOS root `eos.json`, initiative `2026-08-engineering-operating-system-runner`, approved Pack v0.2 and selected Sponsor decision `docs/decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md`; the current Report is the routing authority. Resolve/start only after this receipt is saved so the private ledger pins current source hashes/revision. Record actual snapshot/status and the next commands in that private instance. This is unbound no-provider preparation: no operator principal, decision right, account/profile or execution authority is inferred. No existing instance is selected by timestamp, no old uncertain work is replaced and no worker-created bootstrap is permitted.
+
+**The next required action is the authorised local operator's explicit enrolment**, followed by no-provider `provider-prepare` and sanitised status. The operator must confirm the exact approval/principal/scope locally; neither this conversation nor a Git name substitutes for that act. Mason retains Engineering ownership and can receive the resulting profile/status. The exact supported keyring backend/availability and normal native account setup/selection remain prerequisites to the one eligible unbound metadata observation under Security v0.22. No real account observation, login, credential operation or new Terminal native-fixture run is requested now. No automatic account selection or repeat follows an aborted observation.
+
+No-provider instance preparation and private instructions are operational application output, not a new lifecycle artefact/gate or acceptance result. The [CLI guide](../../../../guides/Local%20EOS%20CLI.md#protected-provider-identity-foundation) records the explicit enrol/prepare sequence. Remaining production controls/policy and genuine authorised continuation stay unfinished under the approved plan; unaffected Engineering is not prohibited, but cannot substitute for the actual operator identity input. Both flags false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked with Plan v0.24, guide, capability record, Review v0.18, Security v0.22 and approved Product/Pack. Historical pending-review/readiness statements are completed receipts. Tests retain their recorded scopes and are not repeated for this administrative handback.

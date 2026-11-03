@@ -115,7 +115,7 @@
     "src/eos/runtime/repository.py": "71c9de3b03674172a68869ca50b360ad1cdd5498a9c6e3036ae722063e3fc23f",
     "src/eos/runtime/service.py": "0e138db3e623d818eb0b1a97cc485d227073bf7b9df454d25faaeb8a1c03809b"
   },
-  "remaining": "Separate source review and Security readiness before real account metadata; production controls/policy and genuine continuation incomplete; IR-PD-001 Open and genuine handovers zero.",
+  "remaining": "Source Review v0.18 (971f772) and owner receipt complete; Security v0.22 (47a59a9) supplies conditional scoped readiness. Explicit operator enrolment/profile, effective host storage and native account selection remain required before real observation. No authenticated identity/entitlement, full controls or genuine continuation; IR-PD-001 Open, genuine handovers zero.",
   "native_boundary_source_inspection": {
     "date": "2026-11-03",
     "scope": "Public version-tagged source inspection only; no installed account/keyring/remote authentication or inference observation; source tag correspondence is not binary reproducibility proof.",
@@ -152,5 +152,15 @@
     "review": "v0.18 at 971f772; behaviour assessed at 78e14e6",
     "change": "Only module docstring clarifies supported native authentication maintenance; remaining module AST is identical. No logic/test change or new native operation.",
     "test_evidence": "199 owner and 198 selected reviewer plus eight reviewer boundary cases retain exact frozen-source scope; not rerun for this docstring-only clarification."
+  },
+  "public_login_help": {
+    "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+    "argv_suffix": [
+      "login",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "scope": "Public command help only in empty private temporary home, removed after inspection. Advertises native device auth; no login/status/account/keyring or model operation. Help output is not a retained native authentication receipt."
   }
 }

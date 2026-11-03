@@ -3,20 +3,20 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.23
-status: Identity foundation independently reviewed and received; scoped Security readiness pending
+version: 0.24
+status: Identity foundation reviewed and conditionally Security-ready; explicit operator bootstrap and native setup dependency
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Scoped Security readiness for provider identity observation
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Assess reviewed source and native startup/storage scope, define minimum supported exact-home operator setup and observation prerequisites, and return scoped readiness or precise feedback. No account operation or successful native fixture replay is requested by this handover.
-  approval_required: Existing ADR-010 and workflow; no new routine Sponsor gate. Complete applicable verified controls and separate assurance precede genuine dispatch.
-  blockers: Review v0.18 and owner receipt are complete; scoped Security readiness and exact native operator setup remain pending. Real identity, keyring availability/isolation, complete controls/policy and genuine continuation remain unverified; IR-PD-001 Open, genuine handovers zero and both capability flags false.
+  next_stage: Explicit local operator bootstrap and profile preparation dependency
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Prepare the explicit unbound EOS instance and exact ADR-010 route without provider invocation or worker bootstrap; await authorised local operator enrolment and profile/status, then reconcile storage/native setup prerequisites under Security v0.22 before any real observation. Continue unaffected approved Engineering within its assurance boundaries.
+  approval_required: No new routine Sponsor decision. Existing local operator bootstrap/confirmation and account selection remain required; genuine dispatch still requires complete applicable verified controls and separate assurance.
+  blockers: Actual operator enrolment/profile and exact host keyring/backend/account setup remain unevidenced. Real identity, complete production controls/policy and genuine continuation remain unverified; both flags false, IR-PD-001 Open and genuine handovers zero.
 ```
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
@@ -194,6 +194,11 @@ The bounded increment above is implemented and owner-validated: 199 tests pass, 
 **Next: separate Sentinel focused source review, Mason receipt, then Morgan scoped readiness.** No actual account query, keyring operation, model, native worker or listener ran here. Full controls/genuine dispatch remain false, IR-PD-001 Open and genuine handovers zero. The earlier native pass is preserved historically; production control/policy and executable authorised continuation remain unfinished. No new Sponsor gate, Role/Architecture change, installation, expenditure or consumer work. Whole-artefact consistency and directly affected Report/guide reconciliation are complete for this submission.
 
 
-## Current Identity Security Readiness Handover — 2026-11-03
+## Identity Security Readiness Handover — 2026-11-03 (Received v0.23)
 
 Report v0.35 receives separate Review v0.18 (`971f772`), Proceed with conditions/no new material finding at `78e14e6`; 198 selected tests and eight supplemental boundary cases retain their reviewer scope alongside owner 199. The exact source receives only a module-docstring clarification; remaining AST is unchanged. No routine test/native rerun. **Next: Morgan scoped readiness** for exact private home/effective keyring backend and normal native operator setup before one eligible unbound observation. Fixed RPCs request no proactive refresh; supported native auth/service traffic/renewal may occur under the existing trusted-runtime boundary, with no credential export or widened worker access. No Sponsor approval is needed solely for ordinary native maintenance. Source/configuration-only evidence cannot establish host availability, authenticated identity, entitlement or complete controls. Both flags false, IR-PD-001 Open, genuine handovers zero; production control/policy and authorised executable continuation remain unfinished. Whole-artefact consistency checked with Report, guide, review and native-source appendix; no new gate/Role/architecture/scope decision.
+
+
+## Current Operator Dependency and Engineering Ownership — 2026-11-03
+
+Report v0.36 receives Security v0.22 (`47a59a9`), conditional scoped readiness/no new finding or demonstrated incompatibility. Review v0.18/source assurance and formal readiness are complete with their conditions; no host/account verification is implied. Mason identifies a fresh unbound private instance and pins current root configuration/Pack/ADR-010/Report through ordinary context/start after the receipt is saved. No provider invocation, enrolment or account setup is performed by Engineering. The authorised local operator must explicitly bootstrap the instance and then prepare its profile; actual profile/status and supported keyring/backend/normal native selection are still required before one eligible unbound metadata observation. No new Sponsor gate or native fixture rerun. Mason retains ownership for that input and remaining production control/policy/continuation; full controls/genuine dispatch false, IR-PD-001 Open, genuine handovers zero. Report/guide/evidence/review/Security routing and historical applicability reconciled; test scopes unchanged.
