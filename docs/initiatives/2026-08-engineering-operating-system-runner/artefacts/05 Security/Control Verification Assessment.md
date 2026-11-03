@@ -3,8 +3,8 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
-version: 0.17
-status: Scoped synthetic execution-control checkpoint verified; real identity and production composition incomplete
+version: 0.18
+status: Scoped synthetic checkpoint independently confirmed; remaining production-composition Engineering required
 owner: Security Engineer
 produced_by: Security Engineer
 consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
@@ -12,10 +12,10 @@ date: 2026-11-03
 related_decisions: ADR-010, TDR-003
 related_work_items: SC-01, SC-02, IR-PD-001
 handover_routing:
-  next_stage: Engineering actual-evidence receipt and focused Independent Review
+  next_stage: Remaining bounded Engineering implementation
   next_role: Software Engineer
   next_profile: Mason
-  next_action: Receive the scoped verdict below, reconcile owner Report/Plan/guide and route actual evidence through the canonical Engineering Review as its existing trigger requires. Then continue remaining authorised production-composition/execution work within reviewed conditions; no routine fixture rerun or genuine dispatch before complete controls.
+  next_action: Follow Report v0.25 and Plan v0.13 after Review v0.13 confirmation and owner receipt. Mason continues approved production-composition/control/identity and continuation implementation; preserve this exact scoped evidence without routine fixture rerun. Morgan assesses materially changed controls; genuine dispatch remains disabled until complete applicable verification.
   approval_required: Existing ADR-010 covers fixture preparation/testing; no new routine gate. Broader permissions, privilege, new expenditure or material redesign require existing authority.
   blockers: Exact synthetic configuration/inventory/command-poll/eleven-case/operator checkpoint now observed; broader production launcher/control composition and real provider identity remain unverified. IR-PD-001 Open; genuine handovers zero and both capability flags false.
 ```
@@ -263,7 +263,9 @@ The next run must establish **both actual execution and intended behaviour**: cl
 
 Current next owner remains **Morgan**, awaiting that single supported-context observation and responsible for the bounded verdict back to Mason. No new Sponsor approval is required or inferred. Real provider authentication/identity, production composition, complete controls, actual EOS execution/continuation acceptance and IR-PD-001 remain incomplete; genuine handovers remain zero. Both `control_verification_complete` and `genuine_dispatch_enabled` stay false even if this synthetic fixture passes. Whole-artefact consistency checked against Report v0.23, Plan v0.11, guide, Review v0.12, frozen source/evidence and approved Product/Pack. The completed v0.15 correction handover is historical with its original evidence anchor preserved; prior run invitations stay historical.
 
-## Current Scoped Execution Verdict and Engineering Handover — 2026-11-03
+<a id="current-scoped-execution-verdict-and-engineering-handover--2026-11-03"></a>
+
+## Scoped Execution Verdict and Engineering Handover — 2026-11-03 (Completed v0.17; independent confirmation below)
 
 **PASS for the exact retained EOS-owned synthetic execution-control checkpoint.** Morgan privately verified `eos-execution-fixture-lh3x7y9n` against reviewed source **`d97ddb5d90ac1ac008549b8d03bac2a6d3ee1e61`**, approved Product/scope v0.3, Pack v0.2, ADR-010 and Review v0.12. The [exact plan](Evidence/Terminal%20Synthetic%20Execution%20Pass%20Plan.json), [original observation](Evidence/Terminal%20Synthetic%20Execution%20Pass%20Observation.json) and [sanitised verification with 48 retained-record fingerprints](Evidence/Terminal%20Synthetic%20Execution%20Pass%20Verification.json) are archived. Verification was read-only; no fixture re-execution, helper, listener, worker or model/account query ran. Protocol replay was confined to pure in-memory comparison of retained requests and SSE bytes.
 
@@ -280,3 +282,11 @@ Immutability timing matters: the frozen runner checks all **119** prepared-file 
 **Scope and remaining obligations:** SC-01's earlier filesystem checkpoint remains unchanged. SC-02 now has successful evidence for this precise synthetic configuration/strict-check/inventory/command-poll/native-resource/decision composition. The network observation is one worker connection denied to the same listener reached by the trusted harness, not a comprehensive egress audit. Specified environment-key absence is not a general credential audit. This run uses a local scripted peer and disposable controller; it does not authenticate a real model/provider, verify every context/tool mode, wire or verify the production launcher/control ports, upgrade the dormant adapter pin, or establish complete controller/production composition. The raw conservative `unverified` list is preserved. `control_verification_complete` and `genuine_dispatch_enabled` remain **false**, IR-PD-001 **Open**, genuine routed handovers **zero**; no full Security/release recommendation, risk acceptance or acceptance credit follows.
 
 **Handover to Mason / Software Engineer** under ADR-010. Reconcile owner artefacts and route this actual evidence to a separate focused canonical Engineering Review, as v0.12's existing next-review trigger requires; preserve reviewer finding ownership and prior failures. After its recommendation, continue the remaining bounded Engineering readiness/implementation toward EOS execution and authorised continuation. Do not routinely rerun this successful fixture, relabel synthetic evidence as production capability, add a new gate or expand the milestone. A demonstrated remaining supported-facility incompatibility still routes exact evidence and the smallest viable recommendation to Gideon. No new Sponsor decision is required by this scoped pass. Whole-artefact consistency checked; the previous pending-observation instruction is historical. Directly affected Report/Plan/guide reconciliation belongs to Mason at receipt.
+
+## Current Independent Confirmation and Engineering Handback — 2026-11-03
+
+Morgan receives canonical Engineering Review **v0.13** (**`8373c84`**) and Mason's separate acknowledgement/readiness record **`3dce04c`**, Report **v0.25** and Plan **v0.13**. The separate reviewer independently confirms the exact retained synthetic checkpoint with conditions and no new material finding. The scoped Security verdict above is unchanged. No source/test or raw evidence has changed; no further fixture/helper/model run is performed or requested by this receipt.
+
+The 48-record evidence, actual eleven cases and same-valid-question containment/positive control retain their recorded limits, including the absence of an independently retained pre-operator database byte snapshot. Independent confirmation does not broaden synthetic evidence into verified production capability, real provider identity or complete controls. SC-01 and historical finding confirmations retain their scopes; both capability flags stay false, IR-PD-001 Open and genuine handovers zero.
+
+The completed evidence-review route is superseded by the **current handback to Mason / Software Engineer** for remaining approved integration under ADR-010 and Plan v0.13. Morgan retains scoped control/evidence ownership; a changed production composition needs its applicable source and empirical assessment. No routine rerun, new Sponsor approval gate, permission widening, deployment, consuming-product work or risk acceptance is introduced. Whole-artefact consistency checked against the completed review, owner Report/Plan/guide, exact frozen source and approved Product/Pack; current routing and historical invitations are clearly distinguished.
