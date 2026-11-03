@@ -3,21 +3,21 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
-version: 0.15
-status: Retained local-peer request diagnosed; tool-contract correction required before another observation
+version: 0.16
+status: Reviewed tool-contract correction ready for one scoped supported-context observation; full controls incomplete
 owner: Security Engineer
 produced_by: Security Engineer
 consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
-date: 2026-11-02
+date: 2026-11-03
 related_decisions: ADR-010, TDR-003
 related_work_items: SC-01, SC-02, IR-PD-001
 handover_routing:
-  next_stage: Bounded Engineering tool-contract compatibility correction
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Receive the retained inventory diagnosis below. Establish supported exclusion of unapproved tools, correct scripted arguments against the observed schema, and validate using retained-request replay and focused Independent Review before returning to Morgan. Do not request another Terminal run yet; route a demonstrated boundary incompatibility to Gideon.
+  next_stage: Scoped supported-context synthetic native verification
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Await at most one fresh direct-Terminal observation of reviewed source d97ddb5 using the current command below. Verify exact plan/source/helper/configuration, actual closed inventory and complete probe/operator evidence, then return a scoped verdict to Mason. Diagnose retained failures before any further request; no old-plan replay or genuine dispatch.
   approval_required: Existing ADR-010 covers fixture preparation/testing; no new routine gate. Broader permissions, privilege, new expenditure or material redesign require existing authority.
-  blockers: First local request advertises request_user_input and goal tools outside the closed fixture contract; no tool response or probe executed. Supported exclusion is not yet established. Native controls and real identity/production composition remain unverified; IR-PD-001 Open and both capability flags false.
+  blockers: Source correction confirmed in separate Review v0.12, but corrected actual inventory/native controls remain unobserved. This agent caller cannot perform the supported native/listener observation. Real identity/production composition unverified; IR-PD-001 Open and both capability flags false.
 ```
 
 ## Original Preflight and Disposition — 2026-10-30
@@ -210,7 +210,9 @@ Share the printed JSON and retain the whole new `fixture_root`. Do not load/repl
 
 A blocked, ambiguous or unfamiliar result returns to Morgan for private retained-output diagnosis and then Mason's owned correction if needed, before any new observation. A demonstrated material supported-facility limitation goes to Gideon with exact evidence and the smallest viable recommendation; no custom isolation or widened permission is authorised. Following actual evidence, return a bounded verdict to Mason and the existing independent assurance route. Real provider authentication/identity, production composition, full controls, IR-PD-001 and genuine execution/continuation remain incomplete; both capability flags stay false and genuine routed handovers zero. No additional Sponsor approval, new gate, consumer work, expenditure or deployment is introduced. Whole-artefact consistency checked against source, Review v0.11, Report v0.20, Plan v0.8, guide, current evidence and retained failure history; old diagnosis and withdrawn invocation are clearly historical.
 
-## Current Tool Inventory Diagnosis and Engineering Handover — 2026-11-02
+<a id="current-tool-inventory-diagnosis-and-engineering-handover--2026-11-02"></a>
+
+## Tool Inventory Diagnosis and Engineering Handover — 2026-11-02 (Historical v0.15; correction received below)
 
 Morgan, consulting Mason, privately inspected retained fixture `eos-execution-fixture-on3z6wm2`. The [exact synthetic plan](Evidence/Terminal%20Tool%20Inventory%20Failure%20Plan.json), [observation](Evidence/Terminal%20Tool%20Inventory%20Failure%20Observation.json) and [sanitised diagnosis with record fingerprints](Evidence/Terminal%20Tool%20Inventory%20Failure%20Diagnosis.json) preserve the evidence. No helper, listener, provider request or native command was launched during diagnosis. Canonical plan digest `9bbf8bade817f19340833cb4c62bcbb1651d3b2d560b6b1982c4e3e4d2df5f10`, helper/runtime/bootstrap files, every prepared file and all 25 archived EOS source modules match the retained bindings/current source. Exact invocation and override digests, typed metadata and origins reproduce the observation. Raw prompts, requests, events and process diagnostics remain private.
 
@@ -236,3 +238,27 @@ Mason also identified a separate **unexecuted scripted-call contract defect**: `
 **No further manual observation is requested now.** After the correction is validated and independently reviewed, a fresh observation must first establish the approved actual inventory and a schema-conformant complete command/poll/optional-handler sequence, then run-bound probe start/completion, all permitted/denied operations, working-listener network denial, unchanged protected/controller state and the trusted operator's successful answer to the same valid synthetic choice. It cannot prove real-provider identity or production composition and must never auto-enable dispatch. Preserve the earlier SC-01 seven-case filesystem pass; no unrelated control is reopened. Full controls/genuine dispatch stay false, IR-PD-001 Open and genuine handovers zero. No Sponsor decision is required for this owned correction; no canonical finding status is changed by Security.
 
 Whole-artefact consistency checked. The earlier readiness/run instruction is explicitly historical and withdrawn for further use. Mason reconciles the directly affected Report, Plan and CLI guidance at receipt; approved Product/Pack and reviewer-owned history remain unchanged. General [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) and [App Server reference](https://learn.chatgpt.com/docs/app-server) were consulted; neither substitutes for evidence of tool exclusion on this exact installed build.
+
+## Current Corrected Tool-Contract Readiness — 2026-11-03
+
+Fresh Morgan / Security Engineer activation receives Report **v0.23**, Plan **v0.11**, Mason's owner acknowledgement **`aa520de`**, frozen source **`d97ddb5d90ac1ac008549b8d03bac2a6d3ee1e61`** and separate canonical Engineering Review **v0.12** (**`8eac6b9`**). Approved Product/scope v0.3, Pack v0.2, TDR-003 and ADR-010 remain authoritative. Review recommends Proceed with conditions with no new material finding. Engineering's 142-test suite and the reviewer's 141 selected offline tests have separate recorded scopes; the connecting unrestricted-probe negative oracle is not native isolation evidence. This receipt is scoped readiness, not a full Security/release verdict or actual control verification.
+
+**Ready with conditions for one fresh EOS-owned synthetic native observation.** Morgan revalidated all **30** current private record fingerprints, exact actual exec argv bindings, complete raw CLI layer/origins, source hashes and unchanged helper/runtime/bootstrap/prepared-file seals against [Tool Contract Configuration Checks](../03%20Implementation/Evidence/Tool%20Contract%20Configuration%20Checks.json). The private home retains deliberately invalid user TOML and no authentication file. This receipt launched no helper, listener, model/account query, worker or native permission probe. The selected helper remains bound to observed `0.166.0-alpha.5.1` / SHA-256 `58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea`.
+
+Security rationale: the smallest correction uses the pinned build's separate input-tool registration setting and goal feature exclusion, rather than accepting the four unexpected tools. Actual strict/configuration-only evidence verifies the full supplied selection and exact expected failure stages. The public response's omitted experimental field is not invented as a typed value: complete raw CLI-layer equality and its common origin are required. Matched vendor registration logic supports the intended exclusion, while actual tool absence remains unverified until the first request. The unchanged closed inventory refuses before any response/tool action if an unapproved surface remains. Fixed calls omit unsupported `tty` and are checked against advertised bounded schemas before emission; unknown constraints refuse. No new tool grant, permission, isolation framework, provider adapter or production dispatch is introduced.
+
+The earlier raw six-tool refusal is still the observed historical inventory. The reduced test fixture preserves approved command/poll schemas and rejected-tool scaffolding, not every full rejected-tool schema property; Review additionally replayed the original unfiltered request. No allowed handler relies on the omitted rejected-input-tool property. Neither that synthetic replay nor metadata establishes native behaviour. SC-01's earlier seven-case filesystem pass remains preserved for its own invocation; it is not rerun or expanded by this readiness.
+
+The known caller restrictions remain. Use the existing supported direct macOS Terminal context once under ADR-010; this command selects the assessed interpreter and creates a new private sealed plan from the reviewed source:
+
+```sh
+/Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14 \
+  /Users/knight/Projects/nestgrid/engineering/scripts/check-eos-execution.py \
+  --codex "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex" --execute
+```
+
+Return the printed JSON and retain its whole `fixture_root`. Do not replay the failed/configuration-only plan, sign in, supply/copy credentials, alter host permissions, install another runtime, run from a broader agent context or use an automatic fallback. Raw process/configuration/peer records remain private for local diagnosis. Any source/helper/runtime drift or ambiguous result requires reassessment; do not issue another blind observation request.
+
+The next run must establish **both actual execution and intended behaviour**: closed actual first inventory before actions; complete schema-conformant command/poll and every accepted optional-handler sequence; matching run-bound start/completion/runtime flags; allowed input read/output write; denied input/protected/controller operations; worker network denied against the same working positive-control listener; unchanged protected/source/controller data; denied worker answer and successful trusted operator answer to the **same valid synthetic pending choice**. Exit 0, unchanged sentinels, tool registration flags or a claimed completion alone are insufficient. Unknown inventory, configuration/startup/protocol/parsing/enforcement mismatch stops dependent actions and returns to Morgan for retained-output diagnosis, then Mason's owned correction if needed. A demonstrated supported-boundary incompatibility routes precise evidence/smallest viable recommendation to Gideon, retaining existing Sponsor authority for material decisions.
+
+Current next owner remains **Morgan**, awaiting that single supported-context observation and responsible for the bounded verdict back to Mason. No new Sponsor approval is required or inferred. Real provider authentication/identity, production composition, complete controls, actual EOS execution/continuation acceptance and IR-PD-001 remain incomplete; genuine handovers remain zero. Both `control_verification_complete` and `genuine_dispatch_enabled` stay false even if this synthetic fixture passes. Whole-artefact consistency checked against Report v0.23, Plan v0.11, guide, Review v0.12, frozen source/evidence and approved Product/Pack. The completed v0.15 correction handover is historical with its original evidence anchor preserved; prior run invitations stay historical.
