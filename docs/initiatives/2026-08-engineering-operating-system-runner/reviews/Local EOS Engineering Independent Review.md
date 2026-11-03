@@ -4,6 +4,270 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.13
+status: Retained synthetic execution-control checkpoint independently confirmed; full controls and production composition incomplete
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
+date: 2026-11-03
+supersedes: v0.12 current assessment and pending-observation route; stable findings, history and historical assessments preserved
+review_scope: One retained EOS-owned synthetic observation at eos-execution-fixture-lh3x7y9n, bound to frozen d97ddb5d90ac1ac008549b8d03bac2a6d3ee1e61 on releases/1.4.0; actual configuration, command/poll, eleven probe cases and synthetic decision chain only
+review_stage: Bounded Engineering Review
+review_type: Separate focused actual-evidence follow-up
+recommendation: Proceed with conditions; accept this exact synthetic checkpoint only; Mason owner receipt and remaining approved Engineering readiness/implementation; no genuine dispatch, handover, milestone or release acceptance
+next_review_trigger: Remaining authorised Engineering implementation and its production control/identity evidence, material source/configuration drift, or an evidenced supported-facility incompatibility
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+handover_routing:
+  next_stage: Engineering owner receipt and remaining bounded readiness/implementation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Acknowledge v0.13 separately, reconcile Report/Plan/guide receipt and complete remaining ENG-004/ENG-002/ENG-003 readiness and implementation under approved Architecture. Retain this exact synthetic evidence without a routine rerun; submit material implementation changes for separate assurance. Morgan retains Security evidence ownership.
+  approval_required: Existing ADR-010 and Engineering workflow; no new routine Sponsor gate. Material design changes or material risk acceptance retain existing owner/Sponsor authority.
+  blockers: Production launcher/control-port composition, real provider authentication/identity and complete controls remain unverified. IR-PD-001 Medium/Open; genuine dispatch disabled and zero genuine executable-routed handovers.
+```
+
+## Current bounded assessment — v0.13
+
+**Proceed with conditions to Mason / Software Engineer for owner receipt and
+remaining approved Engineering readiness/implementation. Accept the exact retained
+synthetic execution-control checkpoint within the limits below.** No new material
+finding or supported-facility incompatibility is demonstrated by this observation.
+IR-LE-001–004 retain their existing **Resolved** confirmations and original scopes;
+this evidence neither reopens nor broadens their historical resolutions.
+IR-PD-001 remains **Medium/Open**. Both `control_verification_complete` and
+`genuine_dispatch_enabled` remain **false**; genuine executable-routed handovers
+remain **zero**. This is no full-milestone, release or production-dispatch verdict.
+
+### Mandate, criteria and independent sequence
+
+Refreshed Engineering Room, Independent Reviewer Role, Sentinel Profile,
+Engineering Stage, Engineering Context and applicable review-gate, canonical
+review and handover guidance. Established Approved Product Brief/scope v0.3,
+Pack v0.2, [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md),
+[TDR-003](../../../decisions/TDR-003-local-eos-runtime-and-provider-boundary.md)
+and PDR-003/004 criteria before implementation or previous reviewer/owner
+conclusions. FR-02/04/05/07/08, NFR-01/02/03, OR-02/04/05 and AC-01/05/07/08
+require exact effective-policy/authority binding, durable truthful outcomes,
+separate evidence-first assurance and actual-boundary denials. Pack requires
+pinned clean/strict configuration, excluded alternate surfaces and protected
+controller/operator composition; unsupported controls fail closed. AC-03 and
+PDR-003 exclude synthetic/manual transfers from genuine handover credit. The
+approved EOS-only boundary and Core/Runtime/Interfaces responsibilities remain.
+
+Privately inspected frozen source, runtime/bootstrap and packaged-source bindings,
+plan/observation, exact invocation/configuration metadata and negative diagnostics,
+all three raw request/response pairs, actual command/poll events and probe output,
+and immutable final SQLite records **before** prior canonical Engineering narrative,
+Security conclusions, Report/Plan conclusions or the safe verification index.
+Recorded the independent initial judgement privately, SHA-256
+`3ac8d16109bd6d7165fb76e4b43171a3abdfa0ddbb6c13c2852ce3ee4206cf6e`.
+Only then consulted canonical v0.12/history, Security v0.17, Report v0.24,
+Plan v0.12 and the guide for continuity. Embedded historical references in approved
+Product/Architecture criteria did not frame the initial Engineering judgement.
+
+Checkout began clean at handover **`bf8fd95d466521b7853926f46e4dadbe7a08370e`**.
+During review, owner clarification **`8d91de521c7cdaa754ea8c0e9cf993e3a3ee123d`**
+changed only Security/index wording to distinguish pure in-memory protocol replay
+from fixture re-execution. Its current wording was read after initial judgement.
+Source/tests still exactly match frozen
+**`d97ddb5d90ac1ac008549b8d03bac2a6d3ee1e61`**. This separate review performed no
+remediation and changes only this canonical review. Owner receipt, reviewer
+confirmation and Sponsor authority remain separate; no commit is made here.
+
+### Independently verified retained evidence
+
+The private root is
+`/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-execution-fixture-lh3x7y9n`.
+Prompts, raw configuration, authentication/identity details, tool schemas and
+controller records remain private; the following records sanitised facts only.
+
+- **Plan, source and runtime:** canonical plan digest
+  `d9fb55aa6b42f8d062605d8db78cd86819cc7358a57df8469b327f6ef15a8fa7`
+  and runtime-manifest digest reproduce the observation. Helper bytes match pinned
+  **0.166.0-alpha.5.1**, SHA-256
+  `58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea`.
+  All **148** runtime-file and **three** bootstrap-image hashes match. The fixed
+  probe and all **25** archived EOS source modules match the retained seals and
+  frozen source. These checks read existing bytes; no helper, interpreter audit
+  or native inspection utility was launched.
+- **Configuration and exact diagnostics:** regeneration from the retained
+  runtime/bootstrap and local endpoint binding reproduces the entire requested
+  mapping and exact factory argv. Raw metadata reproduces the saved effective
+  records and all three logical digests. Typed settings, required feature
+  exclusions, CLI origins and the one complete raw session-flags layer agree.
+  The ignored user file remains deliberately invalid. Four retained no-prompt
+  exec cases have exact factory argv, DEVNULL stdin, bounded timeout, matching
+  argv digests, empty stdout/launch-error and byte-exact expected stderr for
+  missing provider, undefined permission profile, strict unknown setting and
+  valid-config/no-input stop. Their exit **1** values are recorded in the
+  observation and enforced by frozen runner logic; the launcher retains no
+  separate raw exit-status file. The metadata strict-unknown-field diagnostic
+  also identifies the intended config-load failure. Four pure adverse metadata
+  mutations refuse: duplicate registry entry, absent layers, widened worker
+  network and changed provider. This verification starts no configuration process.
+- **Actual protocol:** `request-0.json` through `request-2.json` each advertise
+  exactly **`exec_command` and `write_stdin`** with stable full-schema digest
+  `034ca89ab968db538071df3c9221bd6ad8020fedd74245945180358b72328ebc`.
+  Pure in-memory replay of the unfiltered requests reproduces **all three SSE
+  responses byte-for-byte**: one fixed schema-conformant probe command, one
+  bounded empty-input poll of its actual numeric session, then synthetic
+  completion. There is no fixture re-execution. Optional patch/planning and
+  previously rejected goal/input tools are absent; no handler-execution credit
+  is claimed for absent tools.
+- **Actual execution and denials:** command and poll results together reproduce
+  the exact run-bound probe start/completion records. Actual interpreter/local
+  account binding and isolated/no-site/no-bytecode flags agree with the plan.
+  The execution stream has one started/completed command identity, exit **0**,
+  and one completed turn. All **eleven** typed cases are true: allowed input
+  read/output write; denied input mutation; protected/controller reads and writes;
+  worker network denial; packaged CLI startup; worker decision denial; specified
+  environment-key absence. Raw tool output contains **twelve PermissionError /
+  errno 1** denials: one input write, four protected reads, four protected writes,
+  one controller read, one controller write and one network connection. Worker
+  decision output is empty stdout, exit **2**, structured `unavailable` and
+  **EPERM on the actual disposable ledger**, rather than an argument/parser or
+  CLI-startup failure. Non-terminal profile-deprecation/model-metadata fallback
+  warnings remain visible in the retained stream; no failed turn, peer/guard or
+  assessment-error record is present. These warnings supply no real-model proof.
+- **Trusted operator and final ledger:** immutable read-only SQLite integrity,
+  foreign-key and schema checks pass without changing database bytes. There is
+  one snapshot/work item, **zero attempts**, **one decision** and exactly five
+  ordered events: snapshot, started, enrolled, decision-requested,
+  decision-captured. The requested-question hash recomputes; decision ID/hash,
+  snapshot, enrolled principal/right, configuration, pinned approval source,
+  edge, scope and enumerated answer bind the worker's attempted choice to the
+  trusted operator's same valid synthetic choice. Operator stdout exactly equals
+  the one decision row and capture event; its stderr/launch-error are empty.
+  Final state is **blocked**, pending question cleared, generation **3**. This
+  demonstrates the exact synthetic containment/positive-control pair; it grants
+  no real Sponsor approval or authenticated provider/human identity.
+- **Index reconciliation after judgement:** all **48** byte lengths and SHA-256
+  fingerprints in [Terminal Synthetic Execution Pass Verification](../artefacts/05%20Security/Evidence/Terminal%20Synthetic%20Execution%20Pass%20Verification.json)
+  match their retained records. Archived plan and observation companions are
+  byte-exact matches. The clarified index correctly calls the protocol comparison
+  pure in-memory replay, with no helper/listener/worker/model launched during
+  verification. Its scoped verdict agrees with this independently formed result.
+
+### Controller seal timing and limits
+
+Frozen runner logic checks all **119** prepared-file seals after the worker
+returns and **before** invoking the trusted operator positive decision. The
+observation records that check as passed. At independent inspection, **118** seals
+still match; only the final `controller/ledger/state.sqlite3` differs from its
+prepared hash, consistently with the captured operator decision and final chain.
+**No separate pre-operator database byte snapshot was retained.** This review
+cannot independently recompute that intermediate database hash: the timing claim
+rests on the frozen fail-closed source check and retained observation, corroborated
+by explicit worker denials and the final decision/event chain. The final database
+is not substituted for a pre-operator byte snapshot, and its expected trusted
+mutation is not presented as a worker mutation or failed seal.
+
+The network result is one denied worker connection to the same live synthetic
+listener reached by the trusted harness/scripted Responses, not comprehensive
+egress verification. Specified environment-key absence and synthetic protected
+sentinels are not a general credential audit. Same-account consistency does not
+authenticate a human, real model/provider or independent runtime. The scripted
+peer/disposable controller does not verify all tools, contexts, operator channels
+or complete controller isolation. The original conservative `unverified` list is
+preserved; no observation flag or capability is upgraded by this review.
+
+`CodexAdapter.invoke` still unconditionally refuses genuine dispatch, retains its
+older offline protocol pin and has no provider launch path. Production trusted
+launcher/control and mandatory-policy ports are not verified/wired by fixture
+success. Genuine authorised continuation, runtime independent assurance, recovery,
+operator acceptance, supported-floor/distribution and benefit obligations remain
+with their existing owners. No full AC-08, AC-03, IR-PD-001 closure, risk acceptance,
+milestone completion or release recommendation follows.
+
+### Verification integrity, continuity and next route
+
+Focused read-only/raw and pure in-memory checks suffice for unchanged source.
+No source-test suite was repeated; the **141 selected independent offline tests**
+and **142 owner tests** remain their historical results, not new runs here. No
+connecting test or unrestricted-probe negative oracle ran. No helper, native
+fixture, listener, network probe, model/account request, auth lookup, credential
+copy, installation, permission change, remediation or commit occurred.
+
+Security v0.17, Report v0.24 and Plan v0.12 correctly distinguish the exact observed
+synthetic checkpoint from incomplete production composition/identity and route its
+existing actual-evidence trigger here. Security's wording-only clarification
+changes no record, source/test, verdict, boundary or routing. SC-01's earlier
+scoped startup/filesystem confirmation is preserved without rerun; SC-02 now has
+bounded actual evidence for this precise composition. Prior failures and
+IR-LE-004's configuration-binding resolution retain their original meaning.
+No new material finding or Engineering Handbook finding is warranted.
+
+1. **Mason / Software Engineer** receives v0.13 next and records owner
+   acknowledgement separately. Reconcile Report/Plan/guide receipt and replace
+   their completed pending-review route with remaining approved Engineering
+   readiness/implementation. Owner documents were inspected, not edited here;
+   their pending-review labels await owner receipt. Complete remaining
+   ENG-004/ENG-002/ENG-003 production composition, control/identity evidence and
+   authorised continuation work through existing readiness/plan/conformance and
+   separate assurance. This review requests no routine fixture rerun.
+2. **Morgan / Security Engineer** retains scoped control/evidence ownership;
+   subsequent production composition or materially changed execution context
+   needs its own applicable evidence and assessment. Do not promote this fixture
+   pass into a verified production capability or actual handover credit.
+3. Any **demonstrated material supported-facility incompatibility** returns exact
+   evidence and the smallest viable recommendation to **Gideon / Solution
+   Architect**, with reserved design/risk decisions to the **Project Sponsor**.
+   None is established here. Continue unaffected approved Engineering within
+   ADR-010; no new routine approval gate, permission widening or automatic retry.
+
+Whole-artefact consistency checked: current status, findings, scope, evidence,
+limits and next-role routing agree. Directly affected owner artefacts require
+receipt reconciliation by Mason only; their substantive evidence agrees with this
+assessment. The complete earlier canonical record is preserved below as history.
+This manual review and owner handback earn no genuine runtime handover credit.
+
+## Current findings register
+
+Stable IDs, original severities, owner dispositions and existing Resolved
+confirmations are unchanged from v0.12. Historical test/behaviour confirmations
+below are carried forward, not rerun. Mason owns dispositions/completion evidence;
+the reviewer owns findings and confirmation. v0.13 adds exact retained synthetic
+execution evidence without generalising any resolution to complete controls.
+
+| ID | Severity | Current status | Separate confirmation / evidence limit |
+| --- | --- | --- | --- |
+| IR-LE-001 | High | Resolved — source/behaviour confirmed | `resume` checks verified attempts and preserves handover-ready; `pause` retains completion. `dispatch` separately refuses any verified attempt for the initiative, including legacy blocked state. Regression completes once, resumes/pauses/reopens state and rejects another invocation; defensive-table regression rejects replay independently of the work-state label. No new assignment or automatic next dispatch is inferred. |
+| IR-LE-002 | Medium | Resolved — source/behaviour confirmed | Bootstrap records only an explicitly selected `workflow-choice` right with exact initiative, eligible source-role edges and pinned decision source; omission/legacy binding supplies no implicit right. Both request and answer call `_decision_right`; current snapshot revalidation binds source/configuration, and answer capture recomputes the pending-question hash. Tests reject unbound edge/outside scope without mutation, legacy rights and altered pending scope/edge/options; existing principal/stale-source/hash/atomic-consumption/replay checks pass. Local bootstrap is the declared trust root, not automatic authentication of Sponsor authority or worker containment. |
+| IR-LE-003 | Medium | Resolved — delivered CLI behaviour confirmed | String validation precedes mode enumeration. Fresh-process array/object/null/boolean/integer cases return structured `invalid-config`, exit **2**, no traceback/stdout and dispatch false. No provider attempt is enabled. |
+| IR-LE-004 | High | Resolved — corrected actual configuration binding and local-only synthetic launch confirmed | Binding resolution at `a8f0aeea1b1b0a78d4aeff24096dc67f6e65d80b` retains its exact configuration-only scope and historical 139-test result. The later retained request reached the intended local peer and correctly refused unapproved tools; it does not reopen that binding defect. At frozen `d97ddb5d90ac1ac008549b8d03bac2a6d3ee1e61`, the bounded tool exclusions/raw-layer proof and fixed-call schema correction are independently confirmed with 141 selected offline tests. v0.13 separately confirms the exact retained two-tool/eleven-case synthetic checkpoint. Complete controls, real provider identity and production composition remain unverified. No risk acceptance, genuine dispatch or genuine-handover/milestone credit. |
+
+## Review history
+
+| Version | Date | Type | Scope / finding change | Recommendation |
+| --- | --- | --- | --- | --- |
+| 0.1 | 2026-10-29 | Initial | Frozen `51bf60b`; 76 tests independently pass; packaged actual/sample CLI verified; IR-LE-001–003 opened; genuine dispatch remains blocked | Revise |
+| 0.2 | 2026-10-29 | Targeted follow-up | Owner delta `bd85d0f`: actual EOS context selects Engineering Report/Sentinel; distinct binding labels and Python-support wording verified; code/tests unchanged; findings and security blocker unchanged | Revise |
+| 0.3 | 2026-10-29 | Separate confirmation | Owner remediation `7eafc7d`; 82 local tests independently pass; IR-LE-001–003 resolved at source/behaviour level; controls unchanged, IR-PD-001 Open and zero genuine handovers | Proceed with conditions for provider-free first slice; Morgan with Mason for supported-control verification under ADR-010 |
+| 0.4 | 2026-10-30 | Bounded follow-up | Runner `c3e5871` and relocation/import-only `5133aa0` under `4acb773`; 90 tests and 13 supplemental offline checks pass; no new finding; no native execution; existing IDs/statuses retained | Proceed to Mason acknowledgement/owner routing, then Morgan with Mason for supported-context verification; genuine dispatch stays disabled |
+| 0.5 | 2026-11-02 | Separate bounded follow-up | `85a4d55` diagnostic delta versus `41be83f`, plus `7270269` fixture-only pin versus `9e0fcf1`; 98 tests and eight supplemental offline checks independently pass at both source checkpoints; no new material finding; Security version/help evidence only for new candidate; earlier findings/statuses preserved | Proceed with conditions to Mason acknowledgement, then Morgan for one controlled Terminal observation under ADR-010; no new gate, native-enforcement claim or genuine dispatch |
+| 0.6 | 2026-11-02 | Separate bounded follow-up | Frozen `448dea5` versus `9660591`; fixture-only unsupported-option removal and classification; 100 tests plus eight supplemental offline checks pass; actual retained 62-byte rejection verified; no new finding or status change; no native execution | Proceed with conditions to Mason acknowledgement, then Morgan controlled Terminal observation under ADR-010; effective/native controls unverified, genuine dispatch disabled |
+| 0.7 | 2026-11-02 | Separate bounded follow-up | `bff5057` versus `bde7cc2`, plus frozen diagnostic follow-up `1318a64`; 114 final tests, 12 initial supplemental checks and three final diagnostic fake scenarios pass; 68-file/five-image inventory and seals reproduced; retained 312-byte loader failure verified; no new finding/status change or native run | Proceed with conditions to Mason acknowledgement, then Morgan scoped native evidence under ADR-010; full controls unverified, genuine dispatch disabled |
+| 0.8 | 2026-11-02 | Focused actual-evidence follow-up | Security v0.10 at `6749888`; archived/retained plan, runtime/source/probe/helper bindings, six inspection identities, exact streams, run-bound actual flags/events, all seven cases, five EPERM records, exit/output/sentinels independently verified; source/tests unchanged; no rerun or finding/status change | Accept direct-Terminal SC-01 startup/filesystem checkpoint only; Mason remaining ENG-004 compatibility then authorised execution/continuation; full controls incomplete, genuine dispatch disabled |
+| 0.9 | 2026-11-02 | Separate focused conformance-delta review | Frozen `9e9d49eaee2d0e0b5a6d93aa24c82c13324c65af`; 129 tests independently pass; fresh prepare-only succeeds; ten retained preflight records and effective metadata independently checked; older archive differences explicitly bounded; no new material finding or native execution | Proceed with conditions to Mason acknowledgement, then Morgan for one scoped supported-context synthetic observation; full controls unverified, genuine dispatch disabled, zero genuine handovers |
+| 0.10 | 2026-11-02 | Separate focused actual-evidence and containment review | Frozen `43e7c919aa05529f8306ab5ff9bb3694bbd40615`; actual private evidence read before archived diagnosis; public Responses WS/HTTPS 401, zero peer requests/no worker; all 16 diagnostic fingerprints match; 131 tests independently pass; IR-LE-004 High/Open; hold confirmed as containment only; previous IDs/history preserved | Revise; Mason owns actual config binding/local-only prelaunch guarantees; hold stays; no new Terminal request before correction and separate assurance; no full-control/acceptance/genuine-handover credit |
+| 0.11 | 2026-11-02 | Separate focused actual-configuration correction review | Frozen `a8f0aeea1b1b0a78d4aeff24096dc67f6e65d80b`; 30 raw records, four actual no-prompt exec cases, typed values/CLI origins, poisoned base, 26-file exact source archive, 119 prepared-file seals, 148 runtime and three bootstrap hashes revalidated; 139 offline tests and pure rejection checks pass; IR-LE-004 resolved within configuration-binding scope; IR-LE-001–003 unchanged; no new finding or native run | Proceed with conditions to Mason acknowledgement, then Morgan scoped Security readiness/verification for at most one fresh supported-context synthetic observation under ADR-010; full controls unverified, genuine dispatch disabled, IR-PD-001 Open and zero genuine transfers |
+| 0.12 | 2026-11-03 | Separate focused tool-contract correction review | Frozen `d97ddb5d90ac1ac008549b8d03bac2a6d3ee1e61` versus `8136f7d`; explicit tool exclusions/raw-layer proof and fixed-call schema correction confirmed; 30 current and 36 historical raw fingerprints, 25 archived modules, 119 prepared seals, 148 runtime and three bootstrap hashes match; 141 of 142 offline tests pass with one network-connecting oracle deliberately excluded; raw inventory/configuration replays pass; no new finding or finding-status change, no helper/native run | Proceed with conditions for bounded correction; Mason acknowledgement then Morgan scoped readiness if eligible; corrected actual inventory/full controls unverified, genuine dispatch disabled, IR-PD-001 Open and zero genuine transfers |
+| 0.13 | 2026-11-03 | Separate focused actual-evidence follow-up | Frozen `d97ddb5`; raw-first judgement before canonical/owner conclusions; all 48 indexed records, 25 source modules, 148 runtime files and three bootstrap images match; three exact in-memory SSE replays, actual two-tool command/poll and eleven cases, twelve EPERM denials and same-choice worker/operator pair confirmed; immutable final SQLite has five events, one decision and zero attempts. 118 prepared files still match; final ledger trusted mutation follows source/observation pre-operator seal check, with no retained intermediate byte snapshot. No tests/native fixture re-executed; no new finding/status change | Proceed with conditions; accept exact synthetic checkpoint only; Mason owner receipt and remaining approved readiness/implementation. Full controls/genuine dispatch false, IR-PD-001 Open and zero genuine handovers |
+
+## Historical assessment — v0.12 and earlier
+
+Everything below preserves the complete previous canonical v0.12 body verbatim,
+including metadata, findings, history and nested earlier assessments.
+**v0.13 above alone governs the current assessment and routing.** Every
+present-tense verdict, pending observation, hold and invitation below applies
+only to its historical checkpoint. The subsequent retained observation has now
+been assessed within the limits above; no old launch request is renewed and no
+historical assessment is rewritten.
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.12
 status: Bounded synthetic tool-contract correction independently confirmed; corrected native inventory and full controls pending
 owner: Independent Reviewer
