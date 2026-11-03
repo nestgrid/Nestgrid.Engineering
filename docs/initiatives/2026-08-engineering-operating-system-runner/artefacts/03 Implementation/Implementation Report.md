@@ -3,8 +3,8 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.24
-status: Scoped synthetic native checkpoint verified by Security; focused actual-evidence review pending
+version: 0.25
+status: Scoped synthetic checkpoint independently confirmed; remaining production-composition Engineering ready with conditions
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-03
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-LE-004, IR-PD-001
 handover_routing:
-  next_stage: Focused actual-evidence Engineering Independent Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently assess the retained synthetic run and Security v0.17 against approved criteria, before prior conclusions. Update the canonical Engineering Review and return to Mason for remaining bounded Engineering readiness/implementation. Source d97ddb5 is unchanged; do not replay the fixture or enable genuine dispatch.
+  next_stage: Remaining bounded Engineering implementation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Execute Plan v0.13 within ADR-010 to compose the production adapter/launcher, current grant-bound control and policy verification, identity handling and durable continuation. Use safe EOS-owned composed-path tests first; genuine dispatch remains disabled until complete applicable controls are verified. Submit material implementation changes through separate assurance; preserve the successful fixture without routine replay.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
-  blockers: Exact synthetic configuration/inventory/native eleven-case/operator sequence now observed. Independent actual-evidence confirmation and remaining production launcher/control/real-identity work are incomplete; IR-PD-001 Open and genuine dispatch false.
+  blockers: Exact synthetic checkpoint confirmed in Review v0.13. Production launcher/control/policy ports, real provider identity and actual authorised continuation remain incomplete; genuine dispatch false, IR-PD-001 Open and genuine handovers zero.
 ```
 
 ## Delivered Behaviour
@@ -246,7 +246,7 @@ Handover to **Morgan / Security Engineer** for scoped readiness and, only if eli
 
 Whole-artefact consistency checked against Plan v0.11, guide, canonical Review v0.12, Security v0.15 feedback, source/evidence and approved Product/Pack/ADR-010. The completed submission's pending-review wording is historical; current routing is Morgan, who owns the next scoped decision and verdict. Engineering remains Assured with conditions for the delivered correction, not the full milestone.
 
-## Current Actual-Evidence Receipt and Review Handover — 2026-11-03
+## Actual-Evidence Receipt and Review Submission — 2026-11-03 (Completed v0.24)
 
 Mason receives [Security v0.17](../05%20Security/Control%20Verification%20Assessment.md#current-scoped-execution-verdict-and-engineering-handover--2026-11-03), committed as **`6587143`**, and its [48-record verification index](../05%20Security/Evidence/Terminal%20Synthetic%20Execution%20Pass%20Verification.json). **Accept the scoped pass for the exact synthetic checkpoint**, preserving its limits. Source/tests remain at reviewed **`d97ddb5`**; this receipt changes no implementation, control grant or genuine-dispatch eligibility.
 
@@ -255,3 +255,15 @@ Actual evidence now includes the two-tool stable inventory, completed command/po
 The existing canonical Review v0.12 trigger requires a separate actual-evidence follow-up. Handover to **Sentinel / Independent Reviewer** to assess raw evidence and approved criteria first, then reconcile findings/history and return a recommendation to Mason. Do not rerun the successful fixture routinely. Following review, Mason resumes remaining ENG-004/ENG-002/ENG-003 production composition and authorised continuation work through the existing readiness/plan/conformance process, within ADR-010. The dormant production adapter still refuses invocation; its pin/capabilities are not upgraded by this fixture result. No Sponsor decision, new gate, acceptance credit or permission broadening follows.
 
 Engineering Assurance remains Assured with conditions for the delivered slice and tooling; the full milestone is incomplete. Source tests are unchanged: 142 owner tests and 141 selected independent offline tests are historical source evidence, not newly run here. Actual-evidence replays, link and whitespace checks validate this receipt. Whole-artefact consistency checked against Plan v0.12, guide, Security v0.17, Review v0.12 and approved Product/Pack. Full controls/genuine dispatch remain false, IR-PD-001 Open and genuine handovers zero.
+
+## Current Independent Evidence Receipt and Remaining Engineering — 2026-11-03
+
+Mason receives canonical Engineering Review **v0.13**, separately committed as **`8373c84`**. **Accept Proceed with conditions for this exact synthetic checkpoint.** Sentinel independently verifies the 48 indexed records, complete actual two-tool/SSE/native-case sequence, source/runtime bindings, twelve EPERM denials and same-question worker/operator containment pair. No new material finding or supported-facility incompatibility is demonstrated. Existing finding confirmations and SC-01 scope remain unchanged; no real handover, milestone or release credit is earned. Review did not rerun the fixture or source test suite; historical test counts remain accurately scoped.
+
+Retain the controller timing limit: no pre-operator database byte snapshot exists. The frozen pre-operator seal check/observation, explicit denials and exact final decision chain support the scoped conclusion; the changed post-operator ledger is not presented as an unchanged pre-operator copy. Production composition, real provider identity, complete controls and genuine dispatch remain unverified/disabled. This owner receipt is not reviewer confirmation, risk acceptance or Sponsor approval.
+
+**Remaining Engineering readiness: Ready with conditions for bounded integration; not ready for genuine dispatch.** Inspection of the actual product path confirms concrete unfinished work. `RuntimeService` has no shipped control/policy checker; `CodexAdapter.invoke` still refuses and retains its older offline pin. The runtime calls `invoke(request)` while the dormant adapter currently requires keyword `control_evidence`; reconcile that call boundary rather than merely removing the refusal. The CLI exposes context/state/operator operations but no execution coordinator command, and verified routing still stops at handover-ready without automatic next dispatch. These are implementation gaps in the approved remaining increment, not a reason to reopen Product/Architecture or relax controls.
+
+Plan v0.13 bounds the next work: compose the approved request/grant/launcher path and trusted current control/policy verification; prove that same production path with safe EOS-owned scripted fixtures; reconcile supported real-provider identity without copying protected credentials; then connect validated results, authorised routing, pause/decision/resume and recovery through the first CLI interface. A past fixture JSON or adapter self-report cannot supply current verified capability. Use existing Core/Runtime/Interfaces and provider-neutral contracts. Retain the no-launch/default-false boundary until applicable effective controls and identity are verified and independently assessed. No new service, adapter, paid resource, isolation mechanism or consumer work is selected.
+
+This completes the evidence handback and reaches the next existing Engineering planning/implementation boundary. **Next Role/Profile: Software Engineer / Mason**, with existing ADR-010 authority to execute the bounded plan; no routine Sponsor approval or new Terminal run is requested now. Material supported-boundary incompatibility or reserved design/risk decisions still return through Gideon/Sponsor authority. Source/tests remain `d97ddb5`; no production implementation is claimed by this receipt. Whole-artefact consistency checked against Plan v0.13, guide, Security's scoped verdict, Review v0.13 and approved Product/Pack. Both capability flags remain false, IR-PD-001 Open and genuine transfers zero.
