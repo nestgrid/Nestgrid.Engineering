@@ -12,3 +12,8 @@ EXCLUDED_FEATURES = (
     "responses_websockets_v2", "remote_models", "remote_compaction_v2", "skill_mcp_dependency_install",
     "goals", "default_mode_request_user_input",
 )
+
+WORKER_ENVIRONMENT = {"PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "LANG": "C", "LC_ALL": "C"}
+
+PINNED_HELPER_SHA256 = "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea"
+PINNED_PROVIDER_VERSION = "0.166.0-alpha.5.1"

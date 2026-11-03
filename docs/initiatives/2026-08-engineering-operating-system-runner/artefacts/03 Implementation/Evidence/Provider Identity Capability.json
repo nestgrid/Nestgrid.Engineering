@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-03",
+  "scope": "Public installed capability plus configuration-only transport; no real identity verification",
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "public_schema_generation": {
+    "private_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-provider-capability-jgqqik3f",
+    "invocation": {
+      "argv": [
+        "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+        "app-server",
+        "generate-json-schema",
+        "--experimental",
+        "--out",
+        "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-provider-capability-jgqqik3f/schema"
+      ],
+      "exit_code": 0,
+      "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+      "scope": "Public protocol-schema generation only; no app-server session, account query, login, worker or inference."
+    },
+    "invocation_sha256": "158e43bfc9623fd638ec574b6f72bd0cf88af69e9bba9d15adec8a6fcfb53e2e",
+    "generated_files": 466,
+    "selected_schema_sha256": {
+      "ClientRequest.json": "7a671e8037fa2f5173ec49d2463e0080553bd284e640074a656504f541eab8e7",
+      "v2/GetAccountParams.json": "30b545275f60975b55bd6fbaafd70f15505801d14168ee82d3931b6e93c78aab",
+      "v2/GetAccountResponse.json": "7abd8b4da37ad1ea748df40adb47d30529afb16eba71d190f8fff5322e9520ab",
+      "v2/AccountSessionsListParams.json": "ed3981ddd82ffe93e96af5fd49394392e46657644a00e149b8373b66a1066448",
+      "v2/AccountSessionsResponse.json": "1e41127e4152ab035300d1304982d085cf00579d65102f428ecc1eabec53c10e"
+    },
+    "account_sequence": [
+      {
+        "method": "account/read",
+        "params": {
+          "refreshToken": false
+        }
+      },
+      {
+        "method": "accountSession/list",
+        "params": {
+          "refreshWorkspaceMetadata": false
+        }
+      },
+      {
+        "method": "account/read",
+        "params": {
+          "refreshToken": false
+        }
+      }
+    ]
+  },
+  "configuration_only": {
+    "private_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-identity-config-only-1k0s9jhh",
+    "observation_sha256": "ec5adf5046bda1d7d941aaa46b5a968aaf4472e8ca311499609d66a2a5287a8a",
+    "observation": {
+      "state": "configuration-observed-only",
+      "effective_config_sha256": "a54251d889ef4b3d4ec26aae49149b33f7f8362dfd32d87ea8534688476c399a",
+      "feature_registry_sha256": "f4e07f44446202848120bf72d162e5b75f08e3ae600e60d424eb1c90120b59e0",
+      "native_exit_code": 0,
+      "message_count": 3,
+      "account_queries": 0,
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false,
+      "scope": "Configuration-only against pinned helper in empty file-store home with no-auth local-only provider; no account RPC, keyring, thread, turn, worker or model. Not identity verification."
+    },
+    "limits": "No-auth file-store configuration only, not real keyring/OpenAI effective configuration, authentication, controls or entitlement."
+  },
+  "owner_validation": {
+    "tests": 199,
+    "new_fixed_helper_and_pure_tests": 17,
+    "native_account_queries": 0,
+    "keyring_operations": 0,
+    "real_inference": false,
+    "package": "standard-library zipapp, outside-checkout help passed"
+  },
+  "source_sha256": {
+    "src/eos/__init__.py": "7e74eb4efddad149671eaccb2431f668d84f783f61c7400defbdc637bafa743f",
+    "src/eos/__main__.py": "1694effd7a3573ae9fb5cc17da369844b086561c449672784369384c62cf1772",
+    "src/eos/core/__init__.py": "a4ce3c179165c9d79b8fbbdd77c5c1c2008f7d36ce825d62f23647573f6d5565",
+    "src/eos/core/configuration.py": "c59d1687bcdf0a91c98881ce08491c384243574b23ff6cbe2aa308aee9b3b9d5",
+    "src/eos/core/contracts.py": "eb841e04d1198054b7926d4ad73eb79ed73335dcbaf9962cbec55ed81221e126",
+    "src/eos/core/errors.py": "71a5478331235883312e7d75bbbb019aec2b72ac060e363184090f61031f1b00",
+    "src/eos/core/json_records.py": "473992be847b7aa9d123b996e28d98abf070f46a33462f38c253baa0b0e8d39a",
+    "src/eos/core/metadata.py": "9c185abbfb1ffd0a2466ed41aa8fee120ee4a2f9c8dd2d4f46c4677d86757da0",
+    "src/eos/core/provider_identity.py": "57640a13840b944d9087695d33570856a7c16c5efe451bfef5bcaf9e573688ed",
+    "src/eos/interfaces/__init__.py": "4f65176f7311594882851769985c828a46b30b3e553c68f247739b93b5bbffc9",
+    "src/eos/interfaces/cli.py": "44f63e444dfc161beddbfd68a4d4ca6e8e07a9e59e602589bbbe1a3eec0bf12f",
+    "src/eos/runtime/__init__.py": "28a3d84dcc4e2dca321220c30ba99c826e045b3b3026189922c73a37d5016a98",
+    "src/eos/runtime/adapters/__init__.py": "5cda584bc2550633e2aff46cedc02a3af50138621bc3389ae319652b687f2556",
+    "src/eos/runtime/adapters/codex.py": "590bfc80312994f7ec3877724c6ea01327e1e7344379c84c86212f1ea105dee4",
+    "src/eos/runtime/adapters/codex_account_identity.py": "9ed39df0d9e4ace7eccbea757a1fb06c2f74078daf1a9e7c78805637a953ae7b",
+    "src/eos/runtime/adapters/codex_account_probe.py": "9fa9fd890ed73abb071796e70484f78732b278c10b7798c0827fb1c64de3d079",
+    "src/eos/runtime/adapters/codex_configuration.py": "7278cc0676fe8f23468754230e5d2a9e97f5509afb1abd10325a45afdfebb9ba",
+    "src/eos/runtime/adapters/codex_configuration_check.py": "0373bf9797afea8c9a8ffc0cb75156b39bfb4ecbe88c4170034a4642af072971",
+    "src/eos/runtime/adapters/codex_control_fixture.py": "7384cbed1bc864d2fe4476a3595c65bb639fa2bd26b6b279da28278d3779c3db",
+    "src/eos/runtime/adapters/codex_execution.py": "0d9b2e81486b36b9d8fa092271a4593777b70a1d90a21e4331f9386d780ae0ae",
+    "src/eos/runtime/adapters/codex_execution_configuration.py": "98ee453a17838f96576e8a6917f72a120037cf6418d0d700b0f96bb7eab8cf8f",
+    "src/eos/runtime/adapters/codex_execution_fixture.py": "03ca409c922ac7f018176ca24fada0a983a5146f6766187f6e4d3025e142705a",
+    "src/eos/runtime/adapters/codex_execution_probe.py": "801ce6eee1bd17210c133fe940c5e849c2a9dd520cce9190d2529e7d26a9fd61",
+    "src/eos/runtime/adapters/codex_fixture_protocol.py": "98b6b47f62bea9738426de6b3fc31926a5793a681f6e65fecc4bd8f2bc0b70fa",
+    "src/eos/runtime/adapters/codex_fixture_startup.py": "28c7334171c2fe07b273f838ff47f7cd9f5c82d61b530e2e604ab1f42156d58f",
+    "src/eos/runtime/adapters/codex_identity_configuration.py": "58f21d272fc6b5a3a66bd10e1ee36b831c11fc089fa9d5b40b93aea70d142277",
+    "src/eos/runtime/adapters/codex_native_runtime.py": "86cb1862f487df8059426ef62af74219c80c6f369c04df6432c69e7aaeeec83f",
+    "src/eos/runtime/adapters/codex_policy.py": "079c765c3e889490d5617c489a2429d4f8d7e7ca27319d134b38a88d669367fd",
+    "src/eos/runtime/adapters/codex_provider_profile.py": "3cc54078ae65eda020dc2fd9f7fda11319f5857c45263fb869454cced54f70e6",
+    "src/eos/runtime/adapters/codex_runtime_fixture.py": "2e4e246e325affd02f5597b0e6a78fe020d31bca5adf10df1a6a5f50f7af8bae",
+    "src/eos/runtime/adapters/codex_scripted_provider.py": "87862d7351a7552634383b4c8cb30164c0fdb404c9601b35ca6f1e4861c038ff",
+    "src/eos/runtime/adapters/codex_synthetic_binding.py": "5ee8dc6af50a0ce9c662f282cc745c048cfcb2fb944ef981d49126b4e630e339",
+    "src/eos/runtime/assigned_output_policy.py": "92239266ef481293af08f08142ca3fad234ce9f3360a9c19c8e787d9a5aa1924",
+    "src/eos/runtime/composition.py": "69668a68f47419d76ddf7bcbf74bf8a224c948e546a7831e9f197eb04247e4bd",
+    "src/eos/runtime/context.py": "2b06b3c7b059082393b0df0b8b1f6b89b4c118a37783a0c28a1e5e4f9b599c1d",
+    "src/eos/runtime/ledger.py": "acc4dd080577d15b1bbdf1d8fdcaecc2be38dfa2d9019e6222e6aa17b654b094",
+    "src/eos/runtime/process_supervisor.py": "3eff08fc8f1c5f7d198b957d69481d29d671d07fca5ae109354185f4509b1ffd",
+    "src/eos/runtime/provider_profiles.py": "9590cd018cb1def77df8ab82c5583302f7a3093191700f08ddc73943473da3ae",
+    "src/eos/runtime/repository.py": "71c9de3b03674172a68869ca50b360ad1cdd5498a9c6e3036ae722063e3fc23f",
+    "src/eos/runtime/service.py": "0e138db3e623d818eb0b1a97cc485d227073bf7b9df454d25faaeb8a1c03809b"
+  },
+  "remaining": "Separate source review and Security readiness before real account metadata; production controls/policy and genuine continuation incomplete; IR-PD-001 Open and genuine handovers zero."
+}

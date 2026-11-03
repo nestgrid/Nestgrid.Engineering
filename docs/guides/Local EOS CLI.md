@@ -1,6 +1,6 @@
 # Local EOS CLI
 
-The optional local application now resolves context/configuration, stores durable snapshots and reports status without invoking a provider. It also supplies local pause/resume/decision records, Codex contract translation and a shared supervised execution path exercised with fixed local synthetic helpers. **Genuine dispatch is disabled.** Separate scoped native synthetic checkpoints are recorded; Security has verified one scoped actual native pass through the shared application path. Separate actual-evidence Review v0.17 corroborates that checkpoint; complete controls and real provider identity remain unverified. Neither a config flag nor enrolment enables dispatch.
+The optional local application now resolves context/configuration, stores durable snapshots and reports status without invoking a provider. It also supplies local pause/resume/decision records, Codex contract translation and a shared supervised execution path exercised with fixed local synthetic helpers. **Genuine dispatch is disabled.** Separate scoped native synthetic checkpoints are recorded; Security has verified one scoped actual native pass through the shared application path. Separate actual-evidence Review v0.17 corroborates that checkpoint; complete controls and real provider identity remain unverified. A protected profile and metadata-only identity foundation is now implemented, with focused review pending. Neither a config flag nor enrolment enables dispatch.
 
 ## Start with the neutral sample
 
@@ -115,3 +115,21 @@ This instruction produced the retained successful observation and is not a new r
 ```
 
 The returned JSON and whole new fixture are retained. Security v0.20 completed the scoped assessment; separate Review v0.17 corroborated it, and Mason received the recommendation for remaining approved integration. Preserve the raw records privately; future failure diagnosis still precedes another observation. Pre-operator immutability and listener-health timing retain the stated source/observation limits. The current caller’s native/listener restrictions are not retried or bypassed. Full controls and genuine dispatch remain false.
+
+
+## Protected provider identity foundation
+
+The following commands use an enrolled, current, idle repository initiative and its private controller. They do not enable dispatch. `provider-prepare` requires the assessed executable; preparation/status launch no provider:
+
+```sh
+PYTHONPATH=src python3 -m eos provider-prepare --root . --initiative INITIATIVE --state-dir "$state_dir" --codex PATH_TO_ASSESSED_CODEX --json
+PYTHONPATH=src python3 -m eos provider-status --root . --initiative INITIATIVE --state-dir "$state_dir" --json
+```
+
+The adapter creates a private home/configuration under the protected controller and selects native keyring-only storage. It imports no credentials and does not log in, switch account, force a workspace or log anyone out. Changed executable/configuration, unexpected links/file credentials, stale authority and existing attempts refuse. A dedicated home alone does not prove keyring namespace isolation or availability. Native operator account setup/selection and Security readiness are prerequisites to an actual observation; source tests and public schema support do not establish them. **No real account run is requested at this source-review submission.**
+
+After the existing focused review and Security readiness boundary, explicit `provider-observe` takes `--profile-id PROFILE_ID --confirm`. It launches only the fixed metadata protocol, requests no proactive refresh and returns hashed active-user/workspace/backend references. Native startup/automatic refresh side effects remain unverified; these commands never claim authenticated identity or entitlement. Raw account content/diagnostics, email, session IDs and tokens are not persisted by EOS.
+
+The first observation is `identity-observed-unbound`. `provider-bind` takes `--profile-id PROFILE_ID --observation-id OBSERVATION_ID --confirm` and records only the enrolled operator's expectation for the exact latest observation at the unchanged work generation. A later mismatch is sticky `identity-drifted`; after trusted inspection, replacement requires another successful observation and explicit `provider-bind --reconcile`. Interrupted observation uses `provider-observe --reconcile` only after inspecting possible native effects. Reconciliation cannot bypass a live operation or prove stopped effects. Do not delete/reset state or copy credentials to obtain a pass. Failures preserve the expected binding and give a sanitised failure stage.
+
+Fixed local helpers test these behaviours without a real account/keyring/model. No complete-control or genuine-dispatch flag can be supplied through these commands. Production control/policy and genuine authorised continuation remain unfinished; consult the current Implementation Report and Security verdict for the next eligible action.

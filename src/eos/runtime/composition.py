@@ -34,3 +34,10 @@ def compose_synthetic_codex(service, binding):
     service.policy_check = AssignedOutputPolicy(service.root)
     return CodexAdapter(executable=str(binding.executable),
         schema_files={binding.request["output_schema_id"]: binding.schema_file}, execution=execution)
+
+
+def identity_provider(adapter_id, controller):
+    if adapter_id != "codex":
+        raise EOSValidationError("Identity adapter is unsupported", "unsupported-capability")
+    from .adapters.codex_provider_profile import CodexProviderProfile
+    return CodexProviderProfile(controller)

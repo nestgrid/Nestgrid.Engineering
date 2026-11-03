@@ -274,6 +274,22 @@ class RuntimeService:
         validate_record("Request", request)
         return self.dispatch(initiative, request, operator_adapter(request["adapter_id"]))
 
+    def provider_prepare(self, initiative, executable):
+        from .provider_profiles import ProviderProfiles
+        return ProviderProfiles(self).prepare(initiative, executable)
+
+    def provider_status(self, initiative):
+        from .provider_profiles import ProviderProfiles
+        return ProviderProfiles(self).status(initiative)
+
+    def provider_observe(self, initiative, profile_id, *, confirm=False, reconcile=False):
+        from .provider_profiles import ProviderProfiles
+        return ProviderProfiles(self).observe(initiative, profile_id, confirm=confirm, reconcile=reconcile)
+
+    def provider_bind(self, initiative, profile_id, observation_id, *, confirm=False, reconcile=False):
+        from .provider_profiles import ProviderProfiles
+        return ProviderProfiles(self).bind(initiative, profile_id, observation_id, confirm=confirm, reconcile=reconcile)
+
     def _record_execution_events(self, initiative, request, events, scope):
         """Atomically retain a bounded batch; Runtime supplies ordering and receipt time.
 

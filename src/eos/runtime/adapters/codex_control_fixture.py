@@ -13,7 +13,7 @@ from eos.core.errors import EOSValidationError
 from .codex_fixture_startup import inspect_runtime, validate_runtime, ENVIRONMENT, PYTHON_FLAGS
 from .codex_fixture_protocol import CASES, PROBE as _PROBE, parse_probe, failure_detail
 
-PINNED_HELPER_SHA256 = "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea"
+from .codex_policy import PINNED_HELPER_SHA256
 UNVERIFIED = ["effective-configuration-and-strict-validation", "worker-network", "alternate-tools-and-hooks",
               "provider-authentication-and-identity", "operator-channel", "complete-controller-isolation", "genuine-dispatch"]
 

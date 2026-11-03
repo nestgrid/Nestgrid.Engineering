@@ -12,7 +12,8 @@ def parser():
     result = argparse.ArgumentParser(prog="eos", description="Local EOS context and controlled continuation. Genuine dispatch remains disabled until effective controls are verified.")
     result.add_argument("--version", action="version", version="EOS local CLI 0.1.0")
     commands = result.add_subparsers(dest="command", required=True)
-    for name in ("context", "start", "status", "pause", "resume", "enrol", "decision", "export", "execute"):
+    for name in ("context", "start", "status", "pause", "resume", "enrol", "decision", "export", "execute",
+                 "provider-prepare", "provider-status", "provider-observe", "provider-bind"):
         command = commands.add_parser(name)
         command.add_argument("--root", required=True, type=Path)
         command.add_argument("--initiative", required=True)
@@ -22,6 +23,14 @@ def parser():
             command.add_argument("--config", default="eos.json")
         if name == "execute":
             command.add_argument("--request", required=True, help="EOS-relative request JSON; verification claims are not accepted.")
+        if name == "provider-prepare":
+            command.add_argument("--codex", required=True, type=Path, help="Exact assessed Codex executable; preparation performs no account operation.")
+        if name in {"provider-observe", "provider-bind"}:
+            command.add_argument("--profile-id", required=True)
+            command.add_argument("--confirm", action="store_true", help="Explicit enrolled-operator action; never enables execution.")
+            command.add_argument("--reconcile", action="store_true", help="Explicitly reconcile interrupted observation or expected binding; never deletes native credentials.")
+        if name == "provider-bind":
+            command.add_argument("--observation-id", required=True)
         if name == "start":
             command.add_argument("--snapshot", required=True)
         if name == "enrol":
@@ -57,6 +66,14 @@ def main(argv=None):
             from eos.core.json_records import loads
             from eos.runtime.repository import read_bytes
             value = service.execute(args.initiative, loads(read_bytes(args.root, args.request).decode("utf-8")))
+        elif args.command == "provider-prepare":
+            value = service.provider_prepare(args.initiative, args.codex)
+        elif args.command == "provider-status":
+            value = service.provider_status(args.initiative)
+        elif args.command == "provider-observe":
+            value = service.provider_observe(args.initiative, args.profile_id, confirm=args.confirm, reconcile=args.reconcile)
+        elif args.command == "provider-bind":
+            value = service.provider_bind(args.initiative, args.profile_id, args.observation_id, confirm=args.confirm, reconcile=args.reconcile)
         else:
             value = getattr(service, args.command)(args.initiative)
         if args.json:

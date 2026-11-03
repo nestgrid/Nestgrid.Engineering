@@ -12,7 +12,7 @@ import sysconfig
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import loads
 
-ENVIRONMENT = {"PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "LANG": "C", "LC_ALL": "C"}
+from .codex_policy import WORKER_ENVIRONMENT as ENVIRONMENT
 PYTHON_FLAGS = ["-I", "-S", "-B"]
 _AUDIT = '''import sys, json, pathlib
 print(json.dumps({"executable": sys.executable, "prefix": sys.prefix,

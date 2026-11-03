@@ -3,20 +3,20 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.21
-status: Exact shared-native checkpoint independently corroborated; remaining bounded Engineering ready with conditions
+version: 0.22
+status: Protected provider identity foundation implemented and validated; focused Independent Review pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Remaining bounded Engineering implementation
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Execute the remaining approved current production control/policy and real-identity composition, then authorised next-owner execution and durable continuation. Preserve the actual checkpoint and its limits; no routine replay. Fail closed and submit material changes for separate assurance before genuine dispatch eligibility.
+  next_stage: Focused Engineering Independent Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Review the protected provider identity increment independently; return canonical findings/recommendation to Mason, then Morgan scoped readiness before real account observation. No native fixture replay or real account operation is requested now.
   approval_required: Existing ADR-010 and workflow; no new routine Sponsor gate. Complete applicable verified controls and separate assurance precede genuine dispatch.
-  blockers: No new finding blocks the scoped checkpoint. Real identity, complete controls/policy and genuine continuation remain unverified; IR-PD-001 Open, genuine handovers zero and both capability flags false.
+  blockers: Focused source assurance and Security readiness are pending for the new identity increment. Real identity, keyring availability/isolation, complete controls/policy and genuine continuation remain unverified; IR-PD-001 Open, genuine handovers zero and both capability flags false.
 ```
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
@@ -173,6 +173,22 @@ Security v0.19 (`35d6cec`) concludes Ready with conditions for one fresh direct 
 Security v0.20 (`2ebf6d5`) verifies the exact shared-native run at unchanged `52c5acd`; Report v0.32 receives its scoped pass and timing/mutation/privacy limits. The prior one-run request is completed; no rerun is planned. **Next: Sentinel actual-evidence review** under canonical v0.16's existing trigger, then Mason receipt and remaining approved integration. Source/tests are unchanged; owner 182 / reviewer 181 selected test evidence is not newly executed. Full controls, real identity, complete policy and genuine continuation remain unverified, both capability flags false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked with Report v0.32, guide, Security/Review and approved Product/Pack.
 
 
-## Current Remaining Engineering Execute Checkpoint — 2026-11-03
+## Remaining Engineering Execute Checkpoint — 2026-11-03 (Received v0.21)
 
 **Ready with conditions for continued bounded Engineering; not ready for genuine dispatch.** Review v0.17 (`659616f`) independently corroborates the exact shared-native checkpoint at `52c5acd`, with no new material finding. Report v0.33 accepts its scoped recommendation and timing/mutation/privacy limits. The actual-evidence review trigger is fulfilled; no fixture or unchanged tests are rerun. The next owner is **Mason / Software Engineer** for current production control/policy and supported real-provider identity composition, then authorised automatic next-owner execution and durable continuation, preserving existing contracts and approval boundaries. A scoped synthetic pass is not a generic verified-capability record. Unsupported enforcement still stops dependent work with precise Architecture routing rather than widened access/custom isolation. No new Sponsor gate or manual observation is required at this receipt. Full controls/genuine dispatch false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked with Report v0.33, guide, Review v0.17, Security evidence and approved Product/Pack.
+
+
+## Protected Provider Identity Implementation Plan — 2026-11-03 (Implemented v0.22)
+
+**Ready with conditions for bounded implementation**, following Report v0.33, Security v0.21 and Review v0.17 under unchanged Product/scope v0.3, Pack v0.2 and ADR-010/TDR-003. The accepted native case remains exact historical control evidence; do not replay it or treat its JSON as production capability. Investigate the installed public identity protocol before choosing account handling: pinned helper public schema generation succeeds without an account/app-server session, and its account/read schema has refreshToken=false plus account/workspace routing fields. Official authentication documentation and the installed schema are feasibility inputs, not proof of actual auth/keyring support.
+
+Implement a provider-neutral opaque identity value and protected profile/identity state in the existing Runtime ledger event stream (no schema migration). Add a Codex-native private-home/keyring configuration and a bounded metadata-only stdio client: fixed initialize/configuration/account-read methods only, explicit no refresh, no thread/turn/command/login/logout/token callback. Require enrolled operator UID, current authority/context, exact profile/executable/configuration seals and state eligibility; unknown/missing identity, changed profile or account drift fails closed. Store only non-secret opaque identity references and invocation bindings, never credentials, email/raw account content or tokens in repository/evidence. Native account claims remain observed/unverified, not entitlement or complete identity/control verification.
+
+Expose working provider preparation/status and explicit operator observation through the existing CLI. Preparation/status invoke no account or model; account setup remains the native trusted operator's action, with no copied credentials, automatic login, forced logout, fallback store, new subscription or permission widening. Consult Morgan on storage/account-boundary details before wiring observation. Use safe fixed local stdio oracles for actual protocol/process/ledger/CLI tests; no real account query, native fixture, listener or inference in this caller. Validate success, null/unsupported/malformed identity, stale bindings, unsolicited requests, bounded transport, redaction and restart/drift handling. Obtain focused separate source review and scoped Security readiness before any real operator account observation. Genuine dispatch and full-control flags stay false; production control/policy and genuine continuation remain unfinished. No new Sponsor gate or architecture/Role change.
+
+
+## Current Identity Assurance Handover — 2026-11-03
+
+The bounded increment above is implemented and owner-validated: 199 tests pass, package build/outside-checkout CLI works, and public installed schemas plus a zero-account no-auth configuration-only transport check have their exact scopes recorded in Report v0.34 and capability evidence. Native account selection uses the pinned `accountSession/list` method with `refreshWorkspaceMetadata=false` between two `account/read refreshToken=false` responses. This foundation supplies explicit expected binding/drift, never identity verification or execution capability. Morgan's consultation conditions are incorporated; dedicated home does not prove a distinct keyring namespace and false refresh parameters do not guarantee no native startup refresh.
+
+**Next: separate Sentinel focused source review, Mason receipt, then Morgan scoped readiness.** No actual account query, keyring operation, model, native worker or listener ran here. Full controls/genuine dispatch remain false, IR-PD-001 Open and genuine handovers zero. The earlier native pass is preserved historically; production control/policy and executable authorised continuation remain unfinished. No new Sponsor gate, Role/Architecture change, installation, expenditure or consumer work. Whole-artefact consistency and directly affected Report/guide reconciliation are complete for this submission.

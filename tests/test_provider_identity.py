@@ -1,0 +1,284 @@
+"""Safe native-metadata/identity oracles; no real account, keyring or model."""
+import copy
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+from unittest.mock import patch
+
+from eos.core.errors import EOSValidationError
+from eos.core.json_records import digest
+from eos.core.provider_identity import ProviderIdentity
+from eos.runtime.service import RuntimeService
+from eos.runtime.provider_profiles import ProviderProfiles
+from eos.runtime.adapters.codex_account_probe import CodexAccountProbe
+from eos.runtime.adapters.codex_account_identity import observed_identity
+from eos.runtime.adapters.codex_identity_configuration import identity_configuration
+from eos.runtime.adapters.codex_policy import EXCLUDED_FEATURES
+from tests.support import Fixture
+from tests.test_execution_fixture import origins
+
+
+class ProviderIdentityTests(unittest.TestCase):
+    def setUp(self):
+        self.f=Fixture();self.addCleanup(self.f.close)
+        self.service=RuntimeService(self.f.root,self.f.state);self.addCleanup(self.service.close)
+        self.snapshot=self.service.context('eos.json','test')['snapshot_id'];self.service.start(self.snapshot)
+        self.service.enrol('test','docs/approval.md',confirm=True)
+        self.helper=self.f.base.resolve()/'native-metadata-stand-in'
+        self.mode='complete';self.subject='native-user-a'
+        self.write_helper()
+        self.pin=patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(self.helper.read_bytes()).hexdigest())
+        self.pin.start();self.addCleanup(self.pin.stop)
+        self.profiles=ProviderProfiles(self.service)
+
+    def account(self):
+        return {'requiresOpenaiAuth':True,'account':{'type':'chatgpt','email':'never-export@example.invalid','planType':'pro'},
+            'workspaceRouting':{'chatgptAccountId':'workspace-a','backendOrigin':'https://chatgpt.com','accountRoutingOverride':'NO_CONSTRAINT'}}
+
+    def sessions(self):
+        return {'activeSessionId':'session-a','sessions':[{'sessionId':'inactive','isActive':False,'userId':'other-private-user',
+                'email':'other-never-export@example.invalid','selectedWorkspaceAccountId':'other','workspaces':[]},
+            {'sessionId':'session-a','isActive':True,'userId':self.subject,'selectedWorkspaceAccountId':'workspace-a',
+             'workspaces':[{'accountId':'workspace-a','name':'display-only'}]}]}
+
+    def write_helper(self):
+        cfg=identity_configuration(self.service.ledger.directory)
+        flags=[{'name':n,'enabled':False} for n in (*EXCLUDED_FEATURES,'code_mode','shell_tool')]
+        metadata={'config':cfg,'origins':origins(cfg),'layers':[{'name':{'type':'sessionFlags'},'version':'sha256:'+'a'*64,'config':cfg}]}
+        self.helper.write_text(f'''#!{sys.executable}
+# Fixed local stdio oracle only. Does not access a provider account or keyring.
+import json,os,sys,time
+assert 'OPENAI_API_KEY' not in os.environ
+mode={self.mode!r}
+values={{1:{{'userAgent':'fixed-oracle'}},2:{metadata!r},3:{{'data':{flags!r},'nextCursor':None}},
+4:{self.account()!r},5:{self.sessions()!r},6:{self.account()!r}}}
+for raw in sys.stdin:
+ request=json.loads(raw)
+ if request.get('method')=='initialized': continue
+ ident=request['id']
+ expected={{1:'initialize',2:'config/read',3:'experimentalFeature/list',4:'account/read',5:'accountSession/list',6:'account/read'}}
+ assert request['method']==expected[ident]
+ if mode=='configuration-only': assert ident <= 3
+ if ident in (4,6): assert request['params']=={{'refreshToken':False}}
+ if ident==5: assert request['params']=={{'refreshWorkspaceMetadata':False}}
+ if mode=='hang': time.sleep(20)
+ if mode=='request' and ident==2:
+  print(json.dumps(dict(id=77,method='account/chatgptAuthTokens/refresh',params={{'private':'never-export'}})),flush=True);continue
+ if mode=='error' and ident==4:
+  print(json.dumps(dict(id=ident,error={{'code':-1,'message':'RAW_SECRET_DO_NOT_EXPORT'}})),flush=True);continue
+ if mode=='malformed': print('not-json',flush=True);continue
+ if mode=='duplicate' and ident==2:
+  print(json.dumps(dict(id=1,result={{}})),flush=True);continue
+ if mode=='auth-change' and ident==4:
+  print(json.dumps(dict(method='account/updated',params={{'authMode':'chatgpt','private':'never-export'}})),flush=True)
+ if mode=='missing-user': values[5]['sessions'][1]['userId']=None
+ if mode=='wrong-configuration': values[2]['config']['permissions']['eos-worker']['network']['enabled']=True
+ if mode=='late' and ident==6:
+  print(json.dumps(dict(id=ident,result=values[ident])),flush=True)
+  print(json.dumps(dict(method='account/updated',params={{'authMode':'chatgpt'}})),flush=True);continue
+ print(json.dumps(dict(id=ident,result=values[ident])),flush=True)
+ print('RAW_STDERR_DO_NOT_EXPORT',file=sys.stderr,flush=True)
+''')
+        self.helper.chmod(0o700)
+
+    def prepare(self):
+        return self.profiles.prepare('test',self.helper)
+
+    def observe(self, state):
+        return self.profiles.observe('test',state['profile_id'],confirm=True)
+
+    def test_preparation_and_status_never_spawn_or_read_credentials(self):
+        with patch('subprocess.Popen') as launch:
+            state=self.prepare();again=self.prepare()
+        launch.assert_not_called();self.assertEqual(state,again)
+        self.assertEqual(state['state'],'identity-unobserved')
+        home=Path(state['provider_home'])
+        self.assertEqual(home.stat().st_mode&0o777,0o700)
+        self.assertFalse((home/'auth.json').exists())
+        self.assertIn('"cli_auth_credentials_store"="keyring"',(home/'config.toml').read_text())
+        self.assertNotIn('forced_login_method',(home/'config.toml').read_text())
+
+    def test_real_fixed_stdio_observation_explicit_binding_and_restart_are_not_capability(self):
+        prepared=self.prepare()
+        with patch.dict('os.environ',{'OPENAI_API_KEY':'not-inherited'}): state=self.observe(prepared)
+        self.assertEqual(state['state'],'identity-observed-unbound');self.assertIsNone(state['expected_identity'])
+        observation=state['latest_observation']
+        state=self.profiles.bind('test',state['profile_id'],observation['observation_id'],confirm=True)
+        self.assertEqual(state['state'],'expected-bound-metadata-only')
+        self.assertFalse(state['genuine_dispatch_enabled']);self.assertFalse(state['control_verification_complete'])
+        exported=json.dumps(self.service.export('test'))
+        for private in ('never-export','native-user-a','workspace-a','RAW_STDERR','RAW_SECRET'):
+            self.assertNotIn(private,exported)
+        self.service.close();self.service=RuntimeService(self.f.root,self.f.state);self.addCleanup(self.service.close)
+        self.profiles=ProviderProfiles(self.service)
+        self.assertEqual(self.profiles.status('test')['expected_identity'],state['expected_identity'])
+        with self.assertRaises(EOSValidationError):
+            self.profiles.bind('test',state['profile_id'],observation['observation_id'],confirm=True)
+        self.assertEqual(self.service.export('test')['attempts'],[])
+
+    def test_identity_uses_stable_subject_not_email_or_plan(self):
+        first=self.account(); second=copy.deepcopy(first)
+        second['account'].update(email='changed-display@example.invalid',planType='enterprise')
+        a=observed_identity(first,self.sessions(),first,'profile')
+        b=observed_identity(second,self.sessions(),second,'profile')
+        self.assertEqual(a,b)
+        missing=self.sessions();missing['sessions'][1]['userId']=None
+        with self.assertRaises(EOSValidationError): observed_identity(first,missing,first,'profile')
+
+    def test_missing_ambiguous_mismatched_or_unexpected_account_is_never_inferred(self):
+        for kind in ('none','api-key','auth-free','workspace','multiple-active','duplicate','backend','routing','changed'):
+            with self.subTest(kind=kind):
+                account=self.account();after=copy.deepcopy(account);sessions=self.sessions()
+                if kind=='none': account['account']=None
+                if kind=='api-key': account['account']['type']='apiKey'
+                if kind=='auth-free': account['requiresOpenaiAuth']=False
+                if kind=='workspace': sessions['sessions'][1]['selectedWorkspaceAccountId']='other'
+                if kind=='multiple-active': sessions['sessions'][0]['isActive']=True
+                if kind=='duplicate': sessions['sessions'].append(copy.deepcopy(sessions['sessions'][1]))
+                if kind=='backend': account['workspaceRouting']['backendOrigin']='https://unapproved.invalid'
+                if kind=='routing': account['workspaceRouting']['accountRoutingOverride']='unknown'
+                if kind!='changed': after=copy.deepcopy(account)
+                else: after['account']['email']='changed-during-observation'
+                with self.assertRaises(EOSValidationError): observed_identity(account,sessions,after,'profile')
+
+    def test_observation_requires_explicit_operator_and_exact_profile(self):
+        state=self.prepare()
+        for profile,confirmed in ((state['profile_id'],False),('different',True)):
+            with patch('subprocess.Popen') as launch:
+                with self.assertRaises(EOSValidationError): self.profiles.observe('test',profile,confirm=confirmed)
+            launch.assert_not_called()
+        with patch('eos.runtime.provider_profiles.os.getuid',return_value=-1):
+            with self.assertRaises(EOSValidationError): self.profiles.status('test')
+
+    def test_profile_configuration_executable_or_authority_change_blocks_before_probe(self):
+        state=self.prepare();home=Path(state['provider_home']);original=(home/'config.toml').read_text()
+        for kind in ('config','helper','credential','authority','symlink'):
+            with self.subTest(kind=kind):
+                helper_bytes=self.helper.read_bytes()
+                if kind=='config': (home/'config.toml').write_text('changed')
+                if kind=='helper': self.helper.write_text('changed')
+                if kind=='credential': (home/'auth.json').write_text('synthetic forbidden credential')
+                if kind=='authority': (self.f.root/'docs/approval.md').write_text('changed')
+                if kind=='symlink': (home/'link').symlink_to(self.helper)
+                with patch('subprocess.Popen') as launch:
+                    with self.assertRaises(EOSValidationError): self.observe(state)
+                launch.assert_not_called()
+                self.helper.write_bytes(helper_bytes);self.helper.chmod(0o700);(home/'config.toml').write_text(original)
+                for name in ('auth.json','link'):
+                    p=home/name
+                    if p.exists() or p.is_symlink():p.unlink()
+                (self.f.root/'docs/approval.md').write_text('# Test Approval\n\n## Decision\n\nSynthetic fixture only.\n')
+
+    def test_protocol_refusals_and_provider_errors_are_redacted_and_durable(self):
+        for mode in ('malformed','duplicate','request','auth-change','late','error','missing-user','wrong-configuration'):
+            with self.subTest(mode=mode):
+                # Each mode gets an independent private profile; no existing profile is replaced.
+                other=ProviderIdentityTests();other.setUp()
+                try:
+                    other.mode=mode;other.write_helper()
+                    with patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(other.helper.read_bytes()).hexdigest()):
+                        state=other.prepare()
+                        with self.assertRaises(EOSValidationError):other.observe(state)
+                        status=other.profiles.status('test')
+                        self.assertEqual(status['state'],'identity-unavailable')
+                        self.assertIsNone(status['expected_identity'])
+                        output=json.dumps(other.service.export('test'))
+                        self.assertNotIn('RAW_SECRET',output);self.assertNotIn('RAW_STDERR',output);self.assertNotIn('never-export',output)
+                        self.assertEqual(other.service.export('test')['attempts'],[])
+                finally:other.doCleanups()
+
+    def test_deadline_does_not_leave_a_success_or_expected_binding(self):
+        self.mode='hang';self.write_helper()
+        with patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(self.helper.read_bytes()).hexdigest()):
+            state=self.prepare()
+            class FastProbe:
+                def observe(self,p,c,**kwargs):return CodexAccountProbe().observe(p,c,timeout=.2,**kwargs)
+            profiles=ProviderProfiles(self.service,probe=FastProbe())
+            with self.assertRaises(EOSValidationError):profiles.observe('test',state['profile_id'],confirm=True)
+            self.assertEqual(profiles.status('test')['state'],'identity-unavailable')
+
+    def test_drift_is_sticky_until_explicit_current_observation_reconciliation(self):
+        state=self.observe(self.prepare());first=state['latest_observation']['identity']
+        state=self.profiles.bind('test',state['profile_id'],state['latest_observation']['observation_id'],confirm=True)
+        class FixedProbe:
+            def __init__(self,value):self.value=value
+            def observe(self,p,c,**kwargs):kwargs['revalidate']();return {'identity':self.value}
+        changed={**first,'subject_sha256':'b'*64}
+        profiles=ProviderProfiles(self.service,probe=FixedProbe(changed))
+        state=profiles.observe('test',state['profile_id'],confirm=True)
+        self.assertEqual(state['state'],'identity-drifted');self.assertEqual(state['expected_identity'],first)
+        profiles.probe=FixedProbe(first);state=profiles.observe('test',state['profile_id'],confirm=True)
+        self.assertEqual(state['state'],'identity-drifted')
+        with self.assertRaises(EOSValidationError):profiles.bind('test',state['profile_id'],state['latest_observation']['observation_id'],confirm=True)
+        state=profiles.bind('test',state['profile_id'],state['latest_observation']['observation_id'],confirm=True,reconcile=True)
+        self.assertEqual(state['state'],'expected-bound-metadata-only')
+
+    def test_confirmation_rejects_metadata_after_work_generation_changes(self):
+        state=self.observe(self.prepare());observation=state['latest_observation']['observation_id']
+        self.service.pause('test');self.service.resume('test')
+        with self.assertRaises(EOSValidationError):
+            self.profiles.bind('test',state['profile_id'],observation,confirm=True)
+        self.assertIsNone(self.profiles.status('test')['expected_identity'])
+
+    def test_live_operator_lease_cannot_be_bypassed_by_reconcile_flag(self):
+        state=self.prepare()
+        with self.profiles._operation_lock(), patch('subprocess.Popen') as launch:
+            with self.assertRaisesRegex(EOSValidationError,'active'):
+                ProviderProfiles(self.service).observe('test',state['profile_id'],confirm=True,reconcile=True)
+        launch.assert_not_called()
+
+    def test_concurrent_pause_preserves_work_and_refuses_identity_receipt(self):
+        state=self.prepare()
+        identity=observed_identity(self.account(),self.sessions(),self.account(),state['profile_id']).as_dict()
+        service=self.service
+        class PausingProbe:
+            def observe(self,p,c,**kwargs):
+                kwargs['revalidate']();service.pause('test');return {'identity':identity}
+        profiles=ProviderProfiles(self.service,probe=PausingProbe())
+        with self.assertRaises(EOSValidationError):profiles.observe('test',state['profile_id'],confirm=True)
+        self.assertEqual(self.service.status('test')['state'],'paused')
+        self.assertIsNone(profiles.status('test')['expected_identity'])
+
+    def test_interrupted_observation_requires_explicit_reconciliation_and_never_reuses_pid(self):
+        state=self.prepare()
+        with self.service.ledger.transaction():self.service.ledger.event('test','provider-observation-started',{'observation_id':'interrupted','profile_id':state['profile_id']})
+        self.assertEqual(self.profiles.status('test')['state'],'observation-uncertain')
+        with self.assertRaises(EOSValidationError):self.observe(state)
+        state=self.profiles.observe('test',state['profile_id'],confirm=True,reconcile=True)
+        self.assertEqual(state['state'],'identity-observed-unbound')
+        events=self.service.export('test')['events']
+        ack=[e['payload'] for e in events if e['kind']=='provider-observation-reconciled'][-1]
+        self.assertTrue(ack['effects_not_attested'])
+
+    def test_paused_or_unenrolled_work_cannot_observe_or_prepare(self):
+        state=self.prepare();self.service.pause('test')
+        with patch('subprocess.Popen') as launch:
+            with self.assertRaises(EOSValidationError):self.observe(state)
+        launch.assert_not_called()
+        with self.service.ledger.transaction():self.service.ledger.db.execute('UPDATE work SET binding=NULL')
+        with self.assertRaises(EOSValidationError):self.profiles.prepare('test',self.helper)
+
+    def test_core_identity_is_opaque_and_strict(self):
+        with self.assertRaises(EOSValidationError):ProviderIdentity('codex','raw-user','a'*64,'b'*64)
+        with self.assertRaises(EOSValidationError):ProviderIdentity('bad\nprovider','a'*64,'a'*64,'a'*64)
+
+    def test_configuration_only_transport_cannot_reach_account_methods(self):
+        self.mode='configuration-only';self.write_helper()
+        with patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(self.helper.read_bytes()).hexdigest()):
+            state=self.prepare();profile,cfg=self.profiles._profile('test')
+            result=CodexAccountProbe().observe(profile,cfg,revalidate=lambda:None,configuration_only=True)
+        self.assertEqual(result['account_queries'],0);self.assertEqual(result['message_count'],3)
+        self.assertNotIn('identity',result)
+
+    def test_fresh_cli_provider_status_has_no_native_query_or_verification_bypass(self):
+        state=self.prepare()
+        # Test-only code-owned pin injection; the CLI has no pin override flag.
+        shim="import sys;import eos.runtime.adapters.codex_provider_profile as p;p.PINNED_HELPER_SHA256="+repr(hashlib.sha256(self.helper.read_bytes()).hexdigest())+";from eos.interfaces.cli import main;raise SystemExit(main())"
+        command=[sys.executable,'-c',shim,'provider-status','--root',str(self.f.root),'--initiative','test','--state-dir',str(self.f.state),'--json']
+        result=subprocess.run(command,capture_output=True,timeout=5)
+        self.assertEqual(result.returncode,0);self.assertEqual(json.loads(result.stdout)['profile_id'],state['profile_id'])
+        denied=subprocess.run(command+['--verified'],capture_output=True,timeout=5)
+        self.assertEqual(denied.returncode,2)

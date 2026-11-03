@@ -22,6 +22,7 @@ from eos.core.contracts import validate_record
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import canonical, loads
 from .codex_configuration import inline_arguments
+from .codex_policy import PINNED_PROVIDER_VERSION
 
 
 _MAX_LINE_BYTES = 1_048_576
@@ -111,7 +112,7 @@ class CodexAdapter:
     """
 
     adapter_id = "codex"
-    pinned_provider_version = "0.166.0-alpha.5.1"
+    pinned_provider_version = PINNED_PROVIDER_VERSION
 
     def __init__(
         self, *, executable: str = "codex", schema_files: Mapping[str, str | Path] | None = None,
