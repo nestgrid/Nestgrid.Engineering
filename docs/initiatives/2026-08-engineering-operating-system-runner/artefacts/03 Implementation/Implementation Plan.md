@@ -3,20 +3,20 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.19
-status: Source independently assessed; Security ready with conditions; awaiting one supported-context native observation
+version: 0.20
+status: Shared-native scoped pass received; separate actual-evidence Independent Review pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Scoped Security verification awaiting supported-context native observation
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Follow Report v0.31 and Control Verification Assessment v0.19. Await one fresh direct Terminal observation; preserve printed JSON and whole fixture for Morgan raw verification/diagnosis before another run, then her scoped verdict and handback to Mason.
-  approval_required: Existing ADR-010, completed source review and scoped Security readiness; no new Sponsor gate. Genuine dispatch still requires complete applicable verified controls and separate assurance.
-  blockers: No concrete correction blocks the scoped observation; changed-path native enforcement remains unobserved and unavailable in this caller. Real identity, full controls/policy and genuine continuation incomplete; IR-PD-001 Open and both capability flags false.
+  next_stage: Separate actual-evidence Engineering Independent Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Follow Report v0.32 and Security v0.20; independently assess retained actual shared-native evidence under Review v0.16 trigger, then return a scoped recommendation to Mason. No successful-fixture replay or genuine dispatch.
+  approval_required: Existing ADR-010 and canonical review trigger; no new Sponsor gate. Full applicable controls and separate assurance precede genuine dispatch.
+  blockers: Scoped native pass received; separate actual-evidence review pending. Real identity, complete controls/policy and genuine continuation unverified; IR-PD-001 Open and both capability flags false.
 ```
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
@@ -163,6 +163,11 @@ Implementation and owner validation of this checkpoint are complete: Report v0.2
 Review v0.16 (`05beeb0`) independently assesses source `52c5acd` with Proceed with conditions and no new finding; Report v0.30 accepts its limits and completes **Morgan / Security Engineer** handover for scoped readiness and supported-context verification. Source/test/preparation bytes remain unchanged. The owner 182 / reviewer 181 selected test results and read-only preparation are distinct from the still-required native observation. No full milestone or downstream release gate is passed. Morgan reconciles her existing scoped assessment and determines eligible observation readiness; only actual retained evidence can support a changed-path native verdict. Full controls/genuine dispatch false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked with Report v0.30, guide, Review v0.16 and approved Product/Pack. No new Sponsor gate or permission/architecture change.
 
 
-## Current Supported-context Verification Boundary — 2026-11-03
+## Supported-context Verification Boundary — 2026-11-03 (Completed v0.19)
 
 Security v0.19 (`35d6cec`) concludes Ready with conditions for one fresh direct Terminal observation of source `52c5acd`; Report v0.31 receives that verdict. **Morgan / Security Engineer** remains the next owner, awaiting and independently inspecting the new retained evidence. No native pass or full-control acceptance follows from source review, simulated tests or preparation. The known current-caller limitation is not retried or bypassed. Source/tests and historical evidence remain unchanged; no routine rerun of the passed standalone checkpoint, installation, new Sponsor approval or scope/permission change. Both capability flags false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked against Report v0.31, guide, Security v0.19 and Review v0.16.
+
+
+## Current Actual-evidence Review Checkpoint — 2026-11-03
+
+Security v0.20 (`2ebf6d5`) verifies the exact shared-native run at unchanged `52c5acd`; Report v0.32 receives its scoped pass and timing/mutation/privacy limits. The prior one-run request is completed; no rerun is planned. **Next: Sentinel actual-evidence review** under canonical v0.16's existing trigger, then Mason receipt and remaining approved integration. Source/tests are unchanged; owner 182 / reviewer 181 selected test evidence is not newly executed. Full controls, real identity, complete policy and genuine continuation remain unverified, both capability flags false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked with Report v0.32, guide, Security/Review and approved Product/Pack.
