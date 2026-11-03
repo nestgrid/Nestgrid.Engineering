@@ -3,20 +3,20 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.15
-status: Shared integration corrected for IR-LE-005/006 and validated; separate confirmation pending
+version: 0.16
+status: Corrected shared synthetic integration independently confirmed; remaining bounded Engineering ready with conditions
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused Engineering Independent Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently assess corrected grant-bound output admission and durable policy receipts, with fresh retained evidence, before owner conclusions/history. Confirm or retain IR-LE-005/006 and return the scoped recommendation to Mason. No native rerun or genuine dispatch.
-  approval_required: Existing Engineering Review; ADR-010 already authorises bounded implementation. Complete effective controls and separate assurance remain prerequisites for genuine dispatch.
-  blockers: IR-LE-005/006 remain Open pending separate confirmation. Shared native-path control proof, real provider identity and genuine continuation remain incomplete. IR-PD-001 Open; full controls and genuine dispatch false.
+  next_stage: Remaining bounded Engineering implementation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Execute the current remaining integration checkpoint below under ADR-010; prepare exact same-path native control proof, supported real identity and mandatory policy before genuine continuation. Obtain focused review for material changes and Morgan scoped verification when ready. Preserve old evidence without routine replay.
+  approval_required: Existing bounded implementation authority; no new routine Sponsor gate. Complete applicable controls and separate assurance precede genuine dispatch.
+  blockers: Shared native-path controls, real provider identity, complete mandatory policy and genuine continuation incomplete. IR-PD-001 Open; full controls/genuine dispatch false; genuine handovers zero.
 ```
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
@@ -134,8 +134,15 @@ The first bounded vertical slice of the preceding plan is implemented and locall
 **Next: focused separate Independent Review by Sentinel**, then owner disposition/receipt by Mason. Preserve the successful historical native checkpoint; do not routinely replay it. Remaining approved work is native controls through this shared path, supported provider authentication/identity and complete mandatory policy, then durable authorised next-owner execution and continuation. The existing standalone native conformance runner is not yet this composed path. There is no new native-run instruction at this checkpoint. Genuine dispatch stays disabled and genuine handovers remain zero until the accepted empirical obligations are met. These are implementation/evidence obligations within current ADR-010 authority, not new Product/Architecture or Sponsor gates. Whole-artefact consistency checked with Report v0.26, guide, approved Pack and exact code/evidence; earlier sections retain historical provenance.
 
 
-## Current Correction and Confirmation Checkpoint — 2026-11-03
+## Correction and Confirmation Checkpoint — 2026-11-03 (Completed v0.15 submission)
 
 Canonical Review v0.14 requests correction of two Medium findings in the bounded shared path. Mason independently accepts both in Report v0.27. Ready to correct within unchanged Pack/ADR-010: bind output admission to the narrower attempt grant at Runtime and concrete-policy boundaries; retain check identity/method, exact input/output binding and pass/fail/unavailable receipts before refusing or routing. No Role, architecture, mandatory policy threshold, isolation or technology decision changes.
 
 Corrections and owner validation are complete: **170 tests pass**, with three retained actual fixed-helper observations/51 raw records. Earlier `eec0141` evidence is preserved. **Next: separate Sentinel confirmation**, then Mason disposition/receipt and remaining approved integration. Neither owner evidence nor the successful helper closes findings or verifies native controls. The outstanding native shared path, supported real identity, complete policy and authorised automatic continuation obligations are unchanged. Full controls/genuine dispatch false; no new native-run instruction or Sponsor gate. Whole-artefact consistency checked with Report v0.27, guide, Review v0.14 and exact code/evidence.
+
+
+## Current Remaining Integration Execute Checkpoint — 2026-11-03
+
+**Ready with conditions for continued bounded implementation; not ready for genuine dispatch.** Review v0.15 (`cceef1b`) confirms IR-LE-005/006 Resolved at `1db4296`; Report v0.28 accepts the scoped recommendation. This closes the shared synthetic slice's correction/confirmation boundary, not the milestone. Current source is unchanged from confirmation. Owner 170 / reviewer 169 selected tests retain distinct scopes; the reviewer also passes six focused checks. Ledger close/reopen recovery does not claim fresh-interpreter evidence.
+
+Next Mason Execute: move the smallest required native-control conformance onto the actual shared application admission/adapter/supervisor/event/result/policy path, preserving grant/protected-resource/exclusion bindings and supported native facilities. Prepare reviewable code/tests/diagnostics before any justified new observation; no run instruction is issued now. Morgan owns scoped readiness and evidence verdict when ready. Then complete supported real identity/authentication, mandatory policy and durable authorised next-owner continuation under the existing plan. Unsupported enforcement stops dependent work with exact evidence/minimal Architecture routing, without permission widening or custom isolation. The completed native fixture is retained historically, not routinely rerun or inherited as current proof. No new Sponsor gate, scope expansion or acceptance credit. Whole-artefact consistency checked against Report v0.28, guide, Review v0.15 and approved Product/Pack.

@@ -3,8 +3,8 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.27
-status: Shared integration corrected for IR-LE-005/006 and validated; separate confirmation pending
+version: 0.28
+status: Corrected shared synthetic integration independently confirmed; remaining bounded Engineering ready with conditions
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-03
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-LE-004, IR-PD-001
 handover_routing:
-  next_stage: Focused Engineering Independent Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently assess the IR-LE-005/006 correction and fresh retained success/refusal evidence against approved criteria before owner conclusions/history; confirm or retain findings and return the scoped recommendation to Mason. No native rerun or genuine dispatch.
-  approval_required: Existing Engineering Review; bounded implementation remains authorised by ADR-010 without a new Sponsor gate. Genuine dispatch still requires complete applicable controls and independent assurance.
-  blockers: IR-LE-005/006 remain canonically Open pending separate confirmation. Native execution through this shared path, real provider identity and complete control composition remain unverified. Automatic genuine continuation is incomplete; IR-PD-001 Open and genuine handovers zero.
+  next_stage: Remaining bounded Engineering implementation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Continue Plan v0.16 under ADR-010. Prepare the smallest same-path native control composition using the existing supported facilities, retain exact source/configuration/grant bindings and obtain focused review before any new supported-context observation. Complete supported real identity, mandatory policy and authorised continuation without enabling genuine dispatch prematurely. Morgan owns scoped verification when ready.
+  approval_required: Bounded implementation already authorised; no new routine Sponsor gate. Applicable complete controls and separate assurance precede genuine dispatch; reserved material decisions retain existing authority.
+  blockers: Shared-path native controls, real provider identity, complete mandatory policy and genuine continuation remain incomplete. Full controls/genuine dispatch false, IR-PD-001 Open and genuine handovers zero.
 ```
 
 ## Delivered Behaviour
@@ -283,7 +283,7 @@ Validation: 166 tests pass; the zipapp builds and exposes `execute --request` ou
 **Handover: Sentinel / Independent Reviewer**, using this commit's source/tests and retained raw demonstration, then return a scoped recommendation to Mason. Do not promote the helper result into current native/production verification. Remaining work is same-path native control composition, supported real identity and complete mandatory policy, followed by authorised next-owner dispatch/continuation. The separate conformance runner has not yet been moved onto this shared launcher. No further Terminal observation is ready or requested by this submission. Genuine dispatch and full control verification remain false, IR-PD-001 Open and genuine transfers zero. Whole-artefact consistency checked across this Report, Plan v0.14, guide, current source/evidence and approved Product/Pack; earlier dated sections are historical checkpoints, not current instructions.
 
 
-## Current Review Dispositions and Correction Handover — 2026-11-03
+## Review Dispositions and Correction Handover — 2026-11-03 (Completed v0.27 submission)
 
 Receive canonical Review **v0.14**, separately committed as `bb3c546`, at source `eec0141`. **Accept Revise for the two evidenced defects**, without treating unfinished genuine dispatch as a finding or changing any approved boundary. The reviewer reproductions establish incorrect output admission and missing check receipts in the delivered synthetic path; ordinary Engineering correction is authorised by ADR-010. No Sponsor decision or Role change is required.
 
@@ -292,6 +292,17 @@ Receive canonical Review **v0.14**, separately committed as `bb3c546`, at source
 | IR-LE-005 Medium/Open | Agree. Effective configuration is an upper bound, while this attempt's grant may be narrower. Pre-existing output outside the grant must not acquire assigned-output credit | Runtime and concrete local policy now both use the admitted request's absolute write roots. The neutral policy port receives that request explicitly. A real fixed helper reports an existing valid output with no assigned write roots; completion remains candidate and verification refuses before handover. No input-evidence exception is introduced |
 | IR-LE-006 Medium/Open | Agree. A known structural failure is distinct from absent or broken tooling, and its outcome must survive restart | Durable `policy-checked` events record check identity/method, passed/failed/unavailable outcome, sanitized reason/time and exact request/config/input/output bindings. False means failed/denied; absent checker, exception or malformed return means unavailable. Successful checks re-read the same output hashes before routing, and authority is revalidated. Refusal leaves work result-received; safe later rechecking never relaunches the attempt |
 
-**Engineering Assurance: Assured with conditions for corrected bounded scope; independent confirmation pending.** All **170** tests pass, including four new regressions plus enhanced happy/failure checks. Cases include narrowed zero-write grants with pre-existing evidence, persisted broken-link failure, missing/error/invalid-result policy receipts, fresh-process unavailable-to-passed recovery without another dispatch, and output mutation during the check. The zipapp and Markdown/whitespace checks pass. The [fresh correction evidence](Evidence/Runtime%20Integration%20Correction%20Checks.json) retains **three actual fixed-helper runs / 51 raw file records**: successful handover preparation with a passed receipt, narrowed-grant refusal, and broken-link failure with a failed receipt. Exact source hashes identify this correction. Earlier 17-record evidence remains untouched at `eec0141`; it is not relabelled as current execution.
+**Engineering Assurance: Assured with conditions for corrected bounded scope; independent confirmation pending.** All **170** tests pass, including four new regressions plus enhanced happy/failure checks. Cases include narrowed zero-write grants with pre-existing evidence, persisted broken-link failure, missing/error/invalid-result policy receipts, ledger close/reopen unavailable-to-passed recovery without another dispatch, and output mutation during the check. The zipapp and Markdown/whitespace checks pass. The [fresh correction evidence](Evidence/Runtime%20Integration%20Correction%20Checks.json) retains **three actual fixed-helper runs / 51 raw file records**: successful handover preparation with a passed receipt, narrowed-grant refusal, and broken-link failure with a failed receipt. Exact source hashes identify this correction. Earlier 17-record evidence remains untouched at `eec0141`; it is not relabelled as current execution.
 
 **Handover: Sentinel / Independent Reviewer** for separate confirmation of IR-LE-005/006 and scoped recommendation, then Mason owner receipt and remaining approved integration. Canonical findings remain Open until reviewer confirmation; this is owner completion evidence only. The helpers remain unsandboxed trusted stand-ins, not confined workers. No native Codex, provider identity, network, model or protected credential is exercised. The earlier native checkpoint retains its original scope and is not replayed. Native shared-path controls, real identity, complete mandatory policy and automatic genuine continuation remain incomplete. Genuine dispatch/full controls false, IR-PD-001 Open and genuine transfers zero. No new Terminal request or Sponsor gate. Whole-artefact consistency checked against Plan v0.15, guide, Review v0.14, approved Pack and code/evidence; Security's earlier scoped verdict is received and remains historical evidence, with changed-control verification still owned by Morgan.
+
+
+## Current Confirmation Receipt and Next Execute Boundary — 2026-11-03
+
+Fresh Mason receipt of canonical Review **v0.15**, separately committed as **`cceef1b`**. **Accept Proceed with conditions for the corrected bounded synthetic integration at `1db4296`.** Sentinel independently confirms **IR-LE-005/006 Resolved**, with no new material finding. Owner agreement/correction remains distinct from that confirmation. Review passes **169 selected tests**, excluding the historical connecting oracle, plus **six additional fixed-helper checks**; all **31 source / 51 raw bindings** match. The owner's **170-test** run remains its separate recorded scope; no unchanged source suite is rerun for this administrative receipt.
+
+Engineering Assurance remains **Assured with conditions for this slice; full milestone incomplete**. The policy-recovery evidence is SQLite close/reopen and safe recheck, **not a separate fresh-interpreter observation**; the earlier owner wording is corrected above. Prior raw helper exit is corroborated by source/result/ledger and fresh execution tests, with no independent persisted raw exit-status receipt claimed. These limits do not weaken the confirmed narrowed-grant refusal, candidate-result handling or durable pass/fail/unavailable receipts.
+
+**Next Role/Profile: Software Engineer / Mason, at the next bounded Execute checkpoint**, under existing ADR-010. Prepare the actual native control proof on this shared application path, preserving the existing supported facilities and current bindings; submit material changes for focused review before a justified supported-context observation. Morgan retains scoped readiness/verdict ownership when the changed path is ready. Complete real provider identity/authentication and mandatory policy through supported trusted facilities, then authorised next-owner execution and continuation. A demonstrated inability to enforce the approved boundary stops dependent work and routes the precise incompatibility/minimal recommendation through Gideon; do not widen permissions or invent isolation.
+
+The standalone native conformance runner is not yet this application composition. This receipt issues **no new Terminal run** and asks for **no routine Sponsor approval**. Earlier native/SC-01 evidence retains its original source/scope; it cannot verify changed controls by inheritance. Full controls/genuine dispatch remain false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked across Report, Plan v0.16, guide, Review v0.15, unchanged source and approved Product/Pack. Security's prior handback is received; its raw verdict remains unchanged and future changed-control assessment stays with Morgan.
