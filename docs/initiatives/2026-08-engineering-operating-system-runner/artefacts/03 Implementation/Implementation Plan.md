@@ -3,20 +3,20 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.17
-status: Native shared-path conformance implemented and locally validated; focused review pending
+version: 0.18
+status: Native shared-path source independently assessed; scoped Security verification handover complete
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused Engineering Independent Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently assess the native shared-path integration, default preparation and bounded tests, then return the recommendation to Mason. Route eligible evidence to Morgan for scoped readiness and supported-context verification after review receipt. No native execution in this calling context.
-  approval_required: Existing ADR-010 and focused Engineering Review; no new Sponsor gate. Complete applicable controls and separate assurance precede genuine dispatch.
-  blockers: Changed-path native observation pending; real identity, complete controls/policy and genuine continuation incomplete. IR-PD-001 Open; full controls/genuine dispatch false; genuine handovers zero.
+  next_stage: Scoped Security readiness and supported-context native verification
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Follow Report v0.30 after Review v0.16. Assess exact changed-path readiness and, if eligible, obtain one fresh supported-context observation; inspect retained raw evidence and return a scoped verdict to Mason. No replay of old successful evidence or native retry in this calling context.
+  approval_required: Existing ADR-010 safe-fixture authority and completed focused review; no new Sponsor gate. Complete applicable verified controls remain prerequisite to genuine dispatch.
+  blockers: Current shared-path native execution unobserved; listener/native controls unavailable in this caller. Real identity, full controls/policy and genuine continuation incomplete. IR-PD-001 Open; genuine dispatch false; genuine handovers zero.
 ```
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
@@ -148,7 +148,7 @@ Corrections and owner validation are complete: **170 tests pass**, with three re
 Next Mason Execute: move the smallest required native-control conformance onto the actual shared application admission/adapter/supervisor/event/result/policy path, preserving grant/protected-resource/exclusion bindings and supported native facilities. Prepare reviewable code/tests/diagnostics before any justified new observation; no run instruction is issued now. Morgan owns scoped readiness and evidence verdict when ready. Then complete supported real identity/authentication, mandatory policy and durable authorised next-owner continuation under the existing plan. Unsupported enforcement stops dependent work with exact evidence/minimal Architecture routing, without permission widening or custom isolation. The completed native fixture is retained historically, not routinely rerun or inherited as current proof. No new Sponsor gate, scope expansion or acceptance credit. Whole-artefact consistency checked against Report v0.28, guide, Review v0.15 and approved Product/Pack.
 
 
-## Current Native Shared-path Implementation Plan — 2026-11-03
+## Native Shared-path Implementation Plan — 2026-11-03 (Completed v0.17)
 
 **Ready with conditions**, following Report v0.28 and Review v0.15 under unchanged Product/scope v0.3, Pack v0.2 and ADR-010. Implement one default-prepare-only native conformance entry point which composes the actual RuntimeService, CodexAdapter, shared supervisor, normalized events/results and assigned-output policy. Reuse the pinned helper, assessed CPython/shell dependencies, closed tool peer, strict resolved configuration/negative checks and harmless native denied-operation probe. A code-owned native-startup binding adds only the previously assessed runtime reads to the task grant, seals their identities and refuses arbitrary extras; it confers no production capability. Preserve a separate valid synthetic pending-choice ledger for worker-denial/operator-positive evidence while the active execution ledger records the actual dispatch.
 
@@ -156,3 +156,8 @@ Use EOS-owned clean inputs, assigned outputs inside the runtime root, protected 
 
 
 Implementation and owner validation of this checkpoint are complete: Report v0.29 records **182 passing tests**, twelve new bounded oracles, package checks and actual preparation-only evidence. Native facilities/metadata/transport are simulated in the automated execution tests; no native success is claimed. The exact changed shared path, first-request closed tool pair, worker zero exit, all allowed/denied operations, unchanged static/controller inputs and same-choice positive operator remain empirical obligations. **Next: separate Sentinel review, Mason receipt, then Morgan scoped readiness/verification if eligible.** No current native run instruction or new Sponsor gate; full controls and genuine dispatch remain false. Whole-artefact consistency checked with Report v0.29, guide, exact source/preparation and approved Product/Pack.
+
+
+## Current Security Verification Handover — 2026-11-03
+
+Review v0.16 (`05beeb0`) independently assesses source `52c5acd` with Proceed with conditions and no new finding; Report v0.30 accepts its limits and completes **Morgan / Security Engineer** handover for scoped readiness and supported-context verification. Source/test/preparation bytes remain unchanged. The owner 182 / reviewer 181 selected test results and read-only preparation are distinct from the still-required native observation. No full milestone or downstream release gate is passed. Morgan reconciles her existing scoped assessment and determines eligible observation readiness; only actual retained evidence can support a changed-path native verdict. Full controls/genuine dispatch false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked with Report v0.30, guide, Review v0.16 and approved Product/Pack. No new Sponsor gate or permission/architecture change.
