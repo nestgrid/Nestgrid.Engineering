@@ -187,6 +187,8 @@ class RuntimeService:
 
     def dispatch(self, initiative, request, adapter):
         validate_record("Request", request)
+        request = loads(canonical(request))  # External adapters cannot mutate the admitted grant.
+        request_sha256 = digest(request)
         work = self.ledger.work(initiative)
         context = self._snapshot(work["snapshot_id"])
         envelope = request["envelope"]
@@ -219,10 +221,17 @@ class RuntimeService:
         required = {"resource-isolation", "tool-isolation", "controller-protection", "operator-channel", "network-denial", "identity"}
         if not required <= set(envelope["required_capabilities"]):
             raise EOSValidationError("Required control capability omitted", "denied")
+        control_scope = getattr(getattr(self.control_check, "__self__", None), "execution_scope", "unverified")
+        execution_scope = getattr(adapter, "execution_scope", "unverified")
+        if control_scope != execution_scope or execution_scope not in {"unverified", "synthetic-conformance"}:
+            raise EOSValidationError("Execution and control composition scopes differ", "denied")
         if self.control_check is None or self.control_check(request, context) is not True:
             with self.ledger.transaction():
                 self.ledger.event(initiative, "dispatch-blocked", {"reason": "effective controls not verified"})
             raise EOSValidationError("Effective controls are unverified; genuine dispatch disabled", "unsupported-capability")
+        if digest(request) != request_sha256:
+            raise EOSValidationError("Control checker changed the admitted request", "denied")
+        self._snapshot(work["snapshot_id"])
         ident = request["attempt_id"]
         with self.ledger.transaction():
             current = self.ledger.work(initiative)
@@ -230,12 +239,18 @@ class RuntimeService:
                 raise EOSValidationError("Dispatch invalidated by concurrent change")
             self.ledger.db.execute("INSERT INTO attempts VALUES(?,?,?,?)", (ident, initiative, "intent-recorded", canonical(request)))
             self.ledger.db.execute("UPDATE work SET state='intent-recorded',generation=generation+1 WHERE initiative=?", (initiative,))
-            self.ledger.event(initiative, "intent-recorded", {"attempt_id": ident})
+            self.ledger.event(initiative, "intent-recorded", {"attempt_id": ident, "execution_scope": execution_scope})
         try:
             with self.ledger.transaction():
+                current = self.ledger.work(initiative)
+                if current["state"] != "intent-recorded" or current["generation"] != work["generation"] + 1:
+                    raise EOSValidationError("Launch invalidated by concurrent change", "denied")
                 self.ledger.db.execute("UPDATE attempts SET state='dispatched' WHERE id=?", (ident,))
                 self.ledger.db.execute("UPDATE work SET state='dispatched',generation=generation+1 WHERE initiative=?", (initiative,))
-            result = adapter.invoke(request)
+            result = adapter.invoke(loads(canonical(request)))
+            if hasattr(adapter, "events"):
+                self._record_execution_events(initiative, request, adapter.events(
+                    {"adapter_id": request["adapter_id"], "attempt_id": ident}), execution_scope)
             validate_record("Result", result)
             if result["attempt_id"] != ident:
                 raise EOSValidationError("Mismatched result attempt", "protocol-error")
@@ -243,14 +258,61 @@ class RuntimeService:
         except BaseException:
             with self.ledger.transaction():
                 self.ledger.db.execute("UPDATE attempts SET state='outcome-uncertain' WHERE id=?", (ident,))
-                self.ledger.db.execute("UPDATE work SET state='outcome-uncertain',generation=generation+1 WHERE initiative=?", (initiative,))
+                self.ledger.db.execute("UPDATE work SET state=CASE WHEN state IN ('paused','awaiting-decision') THEN state ELSE 'outcome-uncertain' END,generation=generation+1 WHERE initiative=?", (initiative,))
                 self.ledger.event(initiative, "outcome-uncertain", {"attempt_id": ident})
             raise
         with self.ledger.transaction():
-            self.ledger.db.execute("UPDATE attempts SET state='result-received',payload=? WHERE id=?", (canonical({"request": request, "result": result}), ident))
-            self.ledger.db.execute("UPDATE work SET state=CASE WHEN state='paused' THEN 'paused' ELSE 'result-received' END,generation=generation+1 WHERE initiative=?", (initiative,))
+            state = "outcome-uncertain" if result["outcome"] == "unknown" else "result-received"
+            self.ledger.db.execute("UPDATE attempts SET state=?,payload=? WHERE id=?", (state, canonical({"request": request, "result": result}), ident))
+            self.ledger.db.execute("UPDATE work SET state=CASE WHEN state IN ('paused','awaiting-decision') THEN state ELSE ? END,generation=generation+1 WHERE initiative=?", (state, initiative))
             self.ledger.event(initiative, "result-received", {"attempt_id": ident, "outcome": result["outcome"]})
         return result
+
+    def execute(self, initiative, request):
+        """Operator entry point: shipped composition supplies no verification bypass."""
+        from .composition import operator_adapter
+        validate_record("Request", request)
+        return self.dispatch(initiative, request, operator_adapter(request["adapter_id"]))
+
+    def _record_execution_events(self, initiative, request, events, scope):
+        """Atomically retain a bounded batch; Runtime supplies ordering and receipt time.
+
+        The supervisor retains private streaming bytes. Until the batch commits,
+        interruption is represented by the already durable dispatch intent.
+        """
+        records = []
+        for index, event in enumerate(events):
+            if (index >= 10000 or not isinstance(event, dict) or
+                    set(event) != {"schema_version", "work_id", "attempt_id", "adapter_id", "session_ref", "kind", "payload"} or
+                    type(event["schema_version"]) is not int or event["schema_version"] != 1 or
+                    event["attempt_id"] != request["attempt_id"] or event["adapter_id"] != request["adapter_id"] or
+                    event["work_id"] != request["envelope"]["work_id"] or not isinstance(event["payload"], dict) or
+                    event["kind"] not in {"started", "progress", "action-attempted", "permission-denied", "evidence-produced", "usage", "completed", "failed", "cancelled"}):
+                raise EOSValidationError("Invalid execution event batch", "protocol-error")
+            session = event["session_ref"]
+            if session is not None and (not isinstance(session, dict) or set(session) != {"adapter_id", "session_id"} or
+                    session["adapter_id"] != request["adapter_id"] or not isinstance(session["session_id"], str) or not session["session_id"]):
+                raise EOSValidationError("Invalid execution session reference", "protocol-error")
+            records.append({"attempt_id": request["attempt_id"], "source_sequence": index,
+                "received_at": datetime.now(timezone.utc).isoformat(), "execution_scope": scope,
+                "event_sha256": digest(event), "event": event})
+        with self.ledger.transaction():
+            attempt = self.ledger.db.execute("SELECT payload FROM attempts WHERE id=? AND initiative=?",
+                (request["attempt_id"], initiative)).fetchone()
+            if attempt is None:
+                raise EOSValidationError("Execution events have no admitted attempt", "denied")
+            stored = loads(attempt[0])
+            if digest(stored.get("request", stored)) != digest(request):
+                raise EOSValidationError("Execution event request differs", "conflicting-authority")
+            existing = [loads(row[0]) for row in self.ledger.db.execute(
+                "SELECT payload FROM events WHERE initiative=? AND kind='execution-event' ORDER BY sequence", (initiative,))]
+            previous = [row for row in existing if row["attempt_id"] == request["attempt_id"]]
+            if previous:
+                if [row["event_sha256"] for row in previous] != [row["event_sha256"] for row in records]:
+                    raise EOSValidationError("Conflicting execution event replay", "conflicting-authority")
+                return
+            for record in records:
+                self.ledger.event(initiative, "execution-event", record)
 
     def verify_and_route(self, initiative, attempt_id, edge_id):
         work = self.ledger.work(initiative)

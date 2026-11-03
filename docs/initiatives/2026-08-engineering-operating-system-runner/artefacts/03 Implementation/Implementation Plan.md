@@ -3,20 +3,20 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.13
-status: Scoped checkpoint independently confirmed; remaining production-composition Engineering ready with conditions
+version: 0.14
+status: Shared runtime integration implemented and locally validated; focused Independent Review pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Remaining bounded Engineering implementation
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Execute the current bounded integration plan below under ADR-010; preserve source/evidence scope, prove the actual composed product path with safe EOS-owned fixtures and obtain separate assurance before any genuine dispatch eligibility. Retain the passed checkpoint without routine replay.
-  approval_required: ADR-010 grants bounded implementation; readiness/plan/conformance precede code; genuine dispatch requires independently verifiable effective control evidence.
-  blockers: Actual synthetic checkpoint independently confirmed; production launcher/control/policy composition, real identity and genuine continuation remain incomplete. IR-PD-001 Open and genuine dispatch disabled.
+  next_stage: Focused Engineering Independent Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Assess the shared runtime implementation and retained synthetic evidence independently against approved criteria, then return the scoped recommendation to Mason. Review source and raw behaviour before owner conclusions/history. No native rerun or genuine dispatch.
+  approval_required: Existing Engineering Review; ADR-010 already authorises bounded implementation. Complete effective controls and separate assurance remain prerequisites for genuine dispatch.
+  blockers: Shared native-path control proof, real provider identity and genuine continuation remain incomplete. IR-PD-001 Open; full controls and genuine dispatch false.
 ```
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
@@ -115,7 +115,7 @@ The next boundary is Morgan's scoped readiness and supported-context observation
 
 Security v0.17 verifies the exact retained synthetic command/poll/native-resource/decision checkpoint at unchanged source `d97ddb5`; Report v0.24 accepts its bounded evidence and routes to the canonical review's existing actual-evidence trigger. The earlier pending-observation instructions are completed and historical. No routine rerun is planned. Following separate review, Mason must reconcile remaining production-launch/control-port, real-identity and continuation readiness within the existing approved Architecture. A fixture pass cannot itself wire those ports, upgrade the dormant adapter pin or enable dispatch. All accepted requirements and current permissions remain; IR-PD-001 Open and genuine transfers zero. Whole-artefact consistency checked against Report, guide, Security and Review.
 
-## Current Remaining Integration Plan — 2026-11-03
+## Remaining Integration Plan — 2026-11-03 (Implemented in part by v0.14)
 
 **Ready with conditions for remaining bounded Engineering; not ready for genuine dispatch.** Review v0.13 (`8373c84`) independently confirms the exact synthetic checkpoint, with no new finding. Mason accepts its conditions in Report v0.25. The approved Pack/ADR-010 still covers ENG-002/003/004; no new architectural direction, budget or approval gate is proposed. Preserve Core/Runtime/Interfaces, the provider-neutral contract, separate review, protected resources and all accepted targets.
 
@@ -125,3 +125,10 @@ Security v0.17 verifies the exact retained synthetic command/poll/native-resourc
 4. **Executable continuation:** connect verified results and owner-produced handovers to durable next-owner assignment and the first CLI coordinator interface, preserving reserved gates, performer isolation, pending-decision binding, pause/resume and conservative recovery. Demonstrate accepted genuine handover targets using eligible real EOS development work only; synthetic/manually constructed transitions remain zero-credit. Submit material implementation changes through the existing Engineering/Quality/Security/Platform obligations and return to Sponsor only for existing reserved decisions or an evidenced material blocker.
 
 The inspected gaps are unfinished approved implementation, not demonstrated architectural incompatibility. Existing authority is sufficient to begin this bounded work; no routine Sponsor decision or further Terminal run is required at this planning boundary. The actual-evidence review and source tests retain their recorded scopes; no new source or production verification is claimed here. Whole-artefact consistency checked against Report v0.25, guide, Security verdict, canonical Review v0.13 and approved Product/Pack.
+
+
+## Current Shared Integration Checkpoint — 2026-11-03
+
+The first bounded vertical slice of the preceding plan is implemented and locally validated; Report v0.26 supplies the Engineering Assurance and evidence. Shared process supervision, request/current-input binding, durable admission, adapter invocation/events/results and assigned-output checks now run together with a fixed EOS-owned synthetic helper. The CLI has a closed execution command whose shipped unverified composition refuses dispatch. Twenty-four new checks bring the owner suite to 166 passing tests. The synthetic binding is available only to trusted application/test code, never repository JSON or CLI flags. No control verifier or real identity is inferred from it.
+
+**Next: focused separate Independent Review by Sentinel**, then owner disposition/receipt by Mason. Preserve the successful historical native checkpoint; do not routinely replay it. Remaining approved work is native controls through this shared path, supported provider authentication/identity and complete mandatory policy, then durable authorised next-owner execution and continuation. The existing standalone native conformance runner is not yet this composed path. There is no new native-run instruction at this checkpoint. Genuine dispatch stays disabled and genuine handovers remain zero until the accepted empirical obligations are met. These are implementation/evidence obligations within current ADR-010 authority, not new Product/Architecture or Sponsor gates. Whole-artefact consistency checked with Report v0.26, guide, approved Pack and exact code/evidence; earlier sections retain historical provenance.

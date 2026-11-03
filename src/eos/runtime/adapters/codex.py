@@ -1,8 +1,8 @@
-"""Offline Codex translation for EOS contract v1.
+"""Codex translation and a trusted, scoped execution port for EOS contract v1.
 
-No method launches a provider. Argument construction is a proposal, never control
-evidence. Runtime owns authority checks, receipt sequence/time, deduplication,
-output verification and the eventual trusted process supervisor.
+Default composition launches nothing. Synthetic composition can use the shared
+supervisor; it establishes no production capability. Runtime owns authority,
+receipts, output verification and routing.
 """
 
 from __future__ import annotations
@@ -111,16 +111,22 @@ class CodexAdapter:
     """
 
     adapter_id = "codex"
-    pinned_provider_version = "0.165.0-alpha.1.2"
+    pinned_provider_version = "0.166.0-alpha.5.1"
 
     def __init__(
-        self, *, executable: str = "codex", schema_files: Mapping[str, str | Path] | None = None
+        self, *, executable: str = "codex", schema_files: Mapping[str, str | Path] | None = None,
+        execution=None
     ) -> None:
         if not isinstance(executable, str) or not executable or "\x00" in executable:
             raise EOSValidationError("Invalid trusted Codex executable")
         self._executable = executable
         self._schema_files = dict(schema_files or {})
-        # Reserved for a future trusted supervisor. There is no launch path here.
+        if execution is not None:
+            from .codex_execution import CodexExecution
+            if type(execution) is not CodexExecution:
+                raise EOSValidationError("Invalid trusted execution composition", "denied")
+        self._execution = execution
+        # Legacy offline cancellation registry. A scoped executor owns supervision.
         self._processes: dict[str, tuple[object, int, float]] = {}
         self._cancelled_attempts: set[str] = set()
 
@@ -209,21 +215,35 @@ class CodexAdapter:
             argv += ["--", request["objective"]]
         return argv
 
-    def invoke(self, request: dict, *, control_evidence: object) -> dict:
+    @property
+    def execution_scope(self):
+        return self._execution.execution_scope if self._execution else "unverified"
+
+    def invoke(self, request: dict, *, control_evidence: object = None) -> dict:
         """Refuse dispatch, including self-asserted/stale/version-mismatched proof.
 
         A dictionary saying 'verified' cannot establish independent verification.
-        No trusted verifier/launcher has been composed in this increment, so even
-        seemingly complete evidence cannot enable a subprocess.
+        A code-owned synthetic binding is the only currently supported executor.
+        Caller-supplied proof never enables it or genuine provider execution.
         """
         self._request(request)
         if request["attempt_id"] in self._cancelled_attempts:
             raise EOSValidationError("Attempt has a cancellation intent", code="cancelled")
+        if control_evidence is not None:
+            raise EOSValidationError("Caller control evidence cannot enable dispatch", "unsupported-capability")
+        if self._execution is not None:
+            return self._execution.invoke(request, self)
         raise EOSValidationError(
             "Genuine Codex dispatch is disabled: independently verified complete "
             "version/configuration-bound controls and a trusted launcher are unavailable",
             code="unsupported-capability",
         )
+
+    def events(self, handle):
+        if (not isinstance(handle, dict) or handle.get("adapter_id") != self.adapter_id or
+                not isinstance(handle.get("attempt_id"), str)):
+            raise EOSValidationError("Invalid event handle")
+        return self._execution.events(handle["attempt_id"]) if self._execution else ()
 
     def normalise_events(
         self, lines: Iterable[str | bytes], request: dict, *, returncode: int | None = 0
@@ -432,6 +452,8 @@ class CodexAdapter:
             raise EOSValidationError("Invalid cancellation handle")
         attempt = handle["attempt_id"]
         self._cancelled_attempts.add(attempt)
+        if self._execution is not None:
+            return self._execution.cancel(attempt)
         result = {
             "status": "unknown", "outcome": "unknown", "process_exited": False,
             "failure": _failure("outcome-uncertain"),

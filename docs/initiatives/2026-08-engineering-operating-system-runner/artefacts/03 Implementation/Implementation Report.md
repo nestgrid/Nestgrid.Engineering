@@ -3,8 +3,8 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.25
-status: Scoped synthetic checkpoint independently confirmed; remaining production-composition Engineering ready with conditions
+version: 0.26
+status: Shared runtime integration implemented and locally validated; focused Independent Review pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-03
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-LE-004, IR-PD-001
 handover_routing:
-  next_stage: Remaining bounded Engineering implementation
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Execute Plan v0.13 within ADR-010 to compose the production adapter/launcher, current grant-bound control and policy verification, identity handling and durable continuation. Use safe EOS-owned composed-path tests first; genuine dispatch remains disabled until complete applicable controls are verified. Submit material implementation changes through separate assurance; preserve the successful fixture without routine replay.
-  approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
-  blockers: Exact synthetic checkpoint confirmed in Review v0.13. Production launcher/control/policy ports, real provider identity and actual authorised continuation remain incomplete; genuine dispatch false, IR-PD-001 Open and genuine handovers zero.
+  next_stage: Focused Engineering Independent Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Independently assess the shared runtime integration and exact retained synthetic demonstration against approved Product and Architecture criteria; inspect source and raw behaviour before owner conclusions or earlier reviews. Return the scoped recommendation to Mason, with Security routing where applicable. Do not rerun the passed native fixture or enable genuine dispatch.
+  approval_required: Existing Engineering Review; bounded implementation remains authorised by ADR-010 without a new Sponsor gate. Genuine dispatch still requires complete applicable controls and independent assurance.
+  blockers: Native execution through this shared path, real provider identity and complete control composition remain unverified. Automatic genuine continuation is incomplete; IR-PD-001 Open and genuine handovers zero.
 ```
 
 ## Delivered Behaviour
@@ -26,13 +26,14 @@ The provider-free CLI resolves explicit EOS root/initiative configuration, organ
 
 Core contains I/O-free rules/contracts; Runtime owns repository access, protected state and application coordination; Interfaces calls Runtime. Source execution and a standard-library zipapp are usable without installing packages or a service. The build preserves CLI exit codes. The quickstart is [Local EOS CLI](../../../../guides/Local%20EOS%20CLI.md).
 
-The neutral records, local enrolment/decision ledger and attempt/recovery/eligible-handover preparation have automated fixture coverage. The Codex adapter provides offline request/argv and event/result/failure translation, exact session handling and conservative cancellation logic. **It has no provider launch path.** The shipped Runtime has no verified control or policy-check port wired in; enrolment, JSON flags or model claims cannot enable dispatch. Injected trusted test ports are synthetic tests, not production verification. Automatic next-owner assignment/dispatch and genuine continuation are not represented as delivered.
+The neutral records, local enrolment/decision ledger and attempt/recovery/eligible-handover preparation have automated fixture coverage. The Codex adapter now has an aligned invocation contract and a **code-owned synthetic execution composition** through shared process supervision. Runtime validates current authority/grant, persists intent before launch, retains normalized execution events, translates candidate results and applies assigned-output checks before handover preparation. The current pin is the previously observed 0.166.0-alpha.5.1; capabilities remain documented/unsupported rather than verified.
 
+The operator CLI now accepts an execution request through the same admission service. Its shipped composition has no verified production control checker/executor, so it refuses execution. There is no CLI/config/JSON switch to construct the synthetic binding or supply verified capability. The synthetic composition launches only a trusted fixed helper in this evidence; it supplies no native isolation. Automatic next-owner assignment/dispatch, real provider identity and genuine continuation are not delivered.
 ## Validation and Engineering Assurance
 
 **Assured with conditions for the delivered first slice; full milestone is not complete or release-ready.**
 
-- 142 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes, plus retained tool-contract rejection/schema checks.
+- 166 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4. Existing coverage is retained; 24 new tests cover the composed synthetic path, current admission/input binding, retained events, output policy, launch/deadline/pause failures, cancellation intent and fail-closed CLI. No native Codex or model is launched by the new tests.
 - A sample context and actual EOS context resolved successfully without provider invocation; snapshot/state output explicitly reports genuine dispatch disabled.
 - The zipapp built and executed outside the checkout without PYTHONPATH. Documentation links and whitespace checks passed.
 - Python 3.12/3.14 CI checks are configured but no remote CI result or local 3.12 compatibility result is claimed. No coverage percentage, mutation score or performance claim is made.
@@ -56,7 +57,7 @@ SC-01/SC-02 disposition: keep genuine dispatch disabled; preserve working provid
 
 ## Product Acceptance and Remaining Work
 
-ENG-001 is implemented with local tests; ENG-002 is offline translation only; ENG-003 has fixture-tested records/recovery/preparation, without automatic genuine continuation; ENG-004 remains blocked; ENG-005 has quickstart/report and focused Independent Review v0.7 of the bounded startup checkpoint; actual native evidence is now scoped and separately confirmed in Engineering Review v0.8. Full milestone assurance remains incomplete. No task is presented as a fully accepted runtime capability merely because its tests pass.
+ENG-001 is implemented with local tests. ENG-002/003 now include shared supervised synthetic execution, durable normalized events and assigned-output policy checks; automatic genuine continuation remains incomplete. ENG-004 has separately confirmed native synthetic checkpoint evidence at source `d97ddb5`, but this new application composition has no native control proof or real provider identity. ENG-005 has the guide/report and earlier reviews; the present material integration is submitted for focused review. No task is fully accepted merely because its tests pass.
 
 AC-01 has partial context/configuration evidence; AC-02 consultation occurred but is not runtime routing; AC-03 has **zero genuine executable-routed handovers**, with reduction unverified. AC-04/05 have synthetic state/decision observations only. AC-06 live mandatory policy enforcement and AC-07 runtime independent assurance remain unverified. AC-08 now has verified scoped startup/filesystem denial evidence; all agreed agent-wide controls, identity and full grant enforcement remain incomplete. AC-09 has a packaged CLI/quickstart but no independent operator acceptance observation. AC-10 has EOS-only generic content/local evidence but no completed milestone benefit/independence acceptance. All accepted targets remain; IR-PD-001 remains Open.
 
@@ -256,7 +257,7 @@ The existing canonical Review v0.12 trigger requires a separate actual-evidence 
 
 Engineering Assurance remains Assured with conditions for the delivered slice and tooling; the full milestone is incomplete. Source tests are unchanged: 142 owner tests and 141 selected independent offline tests are historical source evidence, not newly run here. Actual-evidence replays, link and whitespace checks validate this receipt. Whole-artefact consistency checked against Plan v0.12, guide, Security v0.17, Review v0.12 and approved Product/Pack. Full controls/genuine dispatch remain false, IR-PD-001 Open and genuine handovers zero.
 
-## Current Independent Evidence Receipt and Remaining Engineering — 2026-11-03
+## Independent Evidence Receipt and Remaining Engineering — 2026-11-03 (Completed v0.25)
 
 Mason receives canonical Engineering Review **v0.13**, separately committed as **`8373c84`**. **Accept Proceed with conditions for this exact synthetic checkpoint.** Sentinel independently verifies the 48 indexed records, complete actual two-tool/SSE/native-case sequence, source/runtime bindings, twelve EPERM denials and same-question worker/operator containment pair. No new material finding or supported-facility incompatibility is demonstrated. Existing finding confirmations and SC-01 scope remain unchanged; no real handover, milestone or release credit is earned. Review did not rerun the fixture or source test suite; historical test counts remain accurately scoped.
 
@@ -267,3 +268,16 @@ Retain the controller timing limit: no pre-operator database byte snapshot exist
 Plan v0.13 bounds the next work: compose the approved request/grant/launcher path and trusted current control/policy verification; prove that same production path with safe EOS-owned scripted fixtures; reconcile supported real-provider identity without copying protected credentials; then connect validated results, authorised routing, pause/decision/resume and recovery through the first CLI interface. A past fixture JSON or adapter self-report cannot supply current verified capability. Use existing Core/Runtime/Interfaces and provider-neutral contracts. Retain the no-launch/default-false boundary until applicable effective controls and identity are verified and independently assessed. No new service, adapter, paid resource, isolation mechanism or consumer work is selected.
 
 This completes the evidence handback and reaches the next existing Engineering planning/implementation boundary. **Next Role/Profile: Software Engineer / Mason**, with existing ADR-010 authority to execute the bounded plan; no routine Sponsor approval or new Terminal run is requested now. Material supported-boundary incompatibility or reserved design/risk decisions still return through Gideon/Sponsor authority. Source/tests remain `d97ddb5`; no production implementation is claimed by this receipt. Whole-artefact consistency checked against Plan v0.13, guide, Security's scoped verdict, Review v0.13 and approved Product/Pack. Both capability flags remain false, IR-PD-001 Open and genuine transfers zero.
+
+
+## Current Shared Runtime Integration and Review Handover — 2026-11-03
+
+**Engineering Assurance: Assured with conditions for this bounded implementation; focused review pending.** Execute Plan v0.13 under Pack v0.2/ADR-010 without changing Product, Role authority, architecture, dependencies or isolation facilities. Core remains provider-neutral; Runtime owns admission/state/supervision and Interfaces exposes the closed execution entry point.
+
+The trusted synthetic binding seals request/context, executable, policy/schema, authority/read inputs and the non-output workspace inventory. It permits only the fixed synthetic objective and credential-free loopback configuration, validates protected paths/exclusions and consumes admission once. The shared supervisor records private invocation/diagnostics, launches without a shell or inherited environment, bounds output/deadline and signals only its own process group. Unknown effects remain uncertain; no rollback or complete background-effect containment is claimed. Runtime retains an atomic ordered/hash-bound event batch; raw bytes exist during execution, while interruption before batch receipt leaves durable intent and requires conservative recovery. Concurrent pause/pending decision survives result or failure receipt.
+
+The same application path is demonstrated by the [17-record retained evidence index](Evidence/Runtime%20Integration%20Checks.json): durable dispatch precedes the fixed helper, five normalized events are stored, provider claims become candidate evidence, and byte/input/assigned-path plus JSON/Markdown/link/owner checks precede synthetic handover-ready. Identical event replay is idempotent; conflicting replay is rejected. This local policy is a bounded structural check, not semantic Role approval or complete quality/security enforcement. The helper is an **unsandboxed trusted provider stand-in** which reads the disposable controller only to assert admission ordering; it is not a confined worker. No installed Codex, network, account or model is exercised. All evidence has synthetic scope and zero genuine delivery credit.
+
+Validation: 166 tests pass; the zipapp builds and exposes `execute --request` outside the source path. Negative cases cover changed helper/policy/read input, ambient input additions, broadened configuration, stale/mismatched authority, direct invocation without admission, malformed streams/events, conflicting exit, output limits, launch failure, timeout, pause, pre-cancellation, restart without replay, changed evidence and broken local links. Private successful demonstration bytes are retained with exact source digests. Earlier SC-01 and `d97ddb5` native evidence remain historical, separately scoped and unchanged; no native rerun occurred.
+
+**Handover: Sentinel / Independent Reviewer**, using this commit's source/tests and retained raw demonstration, then return a scoped recommendation to Mason. Do not promote the helper result into current native/production verification. Remaining work is same-path native control composition, supported real identity and complete mandatory policy, followed by authorised next-owner dispatch/continuation. The separate conformance runner has not yet been moved onto this shared launcher. No further Terminal observation is ready or requested by this submission. Genuine dispatch and full control verification remain false, IR-PD-001 Open and genuine transfers zero. Whole-artefact consistency checked across this Report, Plan v0.14, guide, current source/evidence and approved Product/Pack; earlier dated sections are historical checkpoints, not current instructions.
