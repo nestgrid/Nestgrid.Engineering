@@ -3,8 +3,8 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.30
-status: Native shared-path conformance source independently assessed; handed to Security for scoped readiness and observation
+version: 0.31
+status: Source independently assessed; Security ready with conditions for one fresh native observation; awaiting external evidence
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-03
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-LE-004, IR-PD-001
 handover_routing:
-  next_stage: Scoped Security readiness and supported-context native verification
+  next_stage: Scoped Security verification awaiting supported-context native observation
   next_role: Security Engineer
   next_profile: Morgan
-  next_action: Receive Review v0.16 and Engineering source 52c5acd, inspect the changed shared path and retained prepared-only evidence, and assess readiness for one fresh supported-context observation if eligible. Verify actual configuration, closed tools, zero probe exit, allowed/denied cases, both ledgers and same-choice operator positive before a scoped verdict. Diagnose retained output before any subsequent run.
-  approval_required: Existing ADR-010 safe-fixture authority and completed focused source review; no new Sponsor gate. Morgan owns scoped verification. Genuine dispatch remains disabled until complete applicable controls are verified and independently assessed.
-  blockers: Native execution on the changed shared path is unobserved; current calling context cannot establish listener/native controls. Real identity, full controls/mandatory policy and genuine continuation remain incomplete; IR-PD-001 Open and genuine handovers zero.
+  next_action: Follow Control Verification Assessment v0.19 for one fresh direct macOS Terminal run of the reviewed shared-path fixture. Preserve printed JSON and the entire new fixture; Morgan inspects raw evidence and diagnoses any failure before another observation, then returns her scoped verdict and handover to Mason.
+  approval_required: Existing approved Pack/ADR-010 and completed focused source review plus scoped Security readiness; no new Sponsor approval. Complete applicable verified controls and separate assurance precede genuine dispatch.
+  blockers: No concrete correction blocks the scoped observation. Actual native controls on this changed path remain unobserved and cannot be established in this caller; real identity, complete controls/policy and genuine continuation remain incomplete. Both capability flags false, IR-PD-001 Open and genuine handovers zero.
 ```
 
 ## Delivered Behaviour
@@ -321,7 +321,7 @@ Raw diagnostics now include the supervisor's exit/reason/byte-digest receipt. Th
 **Handover: Sentinel / Independent Reviewer**, criteria/source/raw-preparation first, then prior canonical Review v0.15 and owner conclusions. Return to Mason for disposition/receipt; if eligible, Morgan owns scoped Security readiness and supported-context observation. This calling context's known native/listener restrictions are not retried or escalated. No Terminal run is requested before focused review and Morgan's assessment. Full controls and genuine dispatch remain false, IR-PD-001 Open and genuine transfers zero. Real provider authentication/identity, complete mandatory policy and automatic genuine continuation are still unfinished. Whole-artefact consistency checked across this Report, Plan v0.17, guide, unchanged approved Product/Pack and current source/evidence; prior current sections are historical receipts.
 
 
-## Current Source Review Receipt and Security Handover — 2026-11-03
+## Source Review Receipt and Security Handover — 2026-11-03 (Completed v0.30)
 
 Mason receives separate canonical Review **v0.16** at **`05beeb0`** and **accepts Proceed with conditions** for source **`52c5acd`**. No new material finding; IR-LE-001–006 retain their existing confirmed scopes. The reviewer passes **181 selected tests** (one historical connecting oracle excluded), verifies **33 source / 125 preparation bindings**, the source archive and actual read-only preparation. This is source/preparation readiness evidence only: native execution through the changed shared path remains unobserved. Engineering's 182-test run is its distinct scope; no unchanged tests/native fixture are rerun for this receipt.
 
@@ -330,3 +330,12 @@ Mason receives separate canonical Review **v0.16** at **`05beeb0`** and **accept
 Require specific strict/effective-configuration rejections and origins; exactly command/poll tools and one zero worker exit; run-bound start/completion and every native case, including both active and pending-choice ledger denials; unchanged static/protected/pending-choice bytes before the trusted same-question answer; and actual shared intent/events/candidate result/pass-fail-unavailable receipt/handover records. Preserve all private raw evidence; diagnose failures before another run. Genuine dispatch/full controls stay false even for a scoped fixture pass. Unsupported boundary enforcement routes precise evidence/minimal recommendation through Gideon, without permission widening, custom isolation or new installation.
 
 No real provider identity/authentication, complete policy, automatic genuine continuation or milestone acceptance is inferred. IR-PD-001 remains Open and genuine transfers zero. No Sponsor decision is required by this handover. Whole-artefact consistency checked with Plan v0.18, guide, Review v0.16, unchanged source/preparation and approved Product/Pack; Morgan owns reconciliation of the directly affected Security record and the scoped verdict.
+
+
+## Current Security Readiness Receipt and Evidence Boundary — 2026-11-03
+
+Mason receives **Control Verification Assessment v0.19**, separately committed as **`35d6cec`**. Morgan concludes **Ready with conditions for one fresh supported-context native observation**, with no concrete correction blocking that action. She independently checks the 33 source / 125 retained preparation records, 148 runtime files / three bootstrap images, source archive and pre-worker ledgers; pure binding/configuration/protocol perturbations refuse as expected. No native probe, listener, Codex process or real provider identity verification is claimed. Source, scripts, tests and preparation remain unchanged from reviewed **`52c5acd`**; no unchanged test suite is rerun for this administrative receipt.
+
+**Next Role/Profile remains Security Engineer / Morgan**, awaiting the single direct Terminal observation specified in her assessment. This is the current genuine validation boundary: the known calling context cannot establish native/listener controls, and is not retried, escalated or bypassed. The operator run creates a fresh plan and retained evidence; it does not replay the prepared-only directory or the old successful standalone fixture. Morgan owns raw diagnosis before any further run and the scoped verdict/handback to Mason. No new Sponsor approval, installation, permissions or architectural decision is required now.
+
+Engineering Assurance remains Assured with conditions for source/local behaviour; full milestone incomplete. Even a subsequent scoped pass cannot enable genuine dispatch automatically or establish real provider authentication/identity, complete controls/policy, automatic genuine continuation or the three genuine handovers. Both capability flags remain false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked with Plan v0.19, guide, current Security/Review records, exact source/preparation and approved Product/Pack. The earlier Engineering handover is fulfilled; Security now owns the live observation route.

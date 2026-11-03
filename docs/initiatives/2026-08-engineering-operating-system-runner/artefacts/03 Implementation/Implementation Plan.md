@@ -3,20 +3,20 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.18
-status: Native shared-path source independently assessed; scoped Security verification handover complete
+version: 0.19
+status: Source independently assessed; Security ready with conditions; awaiting one supported-context native observation
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Scoped Security readiness and supported-context native verification
+  next_stage: Scoped Security verification awaiting supported-context native observation
   next_role: Security Engineer
   next_profile: Morgan
-  next_action: Follow Report v0.30 after Review v0.16. Assess exact changed-path readiness and, if eligible, obtain one fresh supported-context observation; inspect retained raw evidence and return a scoped verdict to Mason. No replay of old successful evidence or native retry in this calling context.
-  approval_required: Existing ADR-010 safe-fixture authority and completed focused review; no new Sponsor gate. Complete applicable verified controls remain prerequisite to genuine dispatch.
-  blockers: Current shared-path native execution unobserved; listener/native controls unavailable in this caller. Real identity, full controls/policy and genuine continuation incomplete. IR-PD-001 Open; genuine dispatch false; genuine handovers zero.
+  next_action: Follow Report v0.31 and Control Verification Assessment v0.19. Await one fresh direct Terminal observation; preserve printed JSON and whole fixture for Morgan raw verification/diagnosis before another run, then her scoped verdict and handback to Mason.
+  approval_required: Existing ADR-010, completed source review and scoped Security readiness; no new Sponsor gate. Genuine dispatch still requires complete applicable verified controls and separate assurance.
+  blockers: No concrete correction blocks the scoped observation; changed-path native enforcement remains unobserved and unavailable in this caller. Real identity, full controls/policy and genuine continuation incomplete; IR-PD-001 Open and both capability flags false.
 ```
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
@@ -158,6 +158,11 @@ Use EOS-owned clean inputs, assigned outputs inside the runtime root, protected 
 Implementation and owner validation of this checkpoint are complete: Report v0.29 records **182 passing tests**, twelve new bounded oracles, package checks and actual preparation-only evidence. Native facilities/metadata/transport are simulated in the automated execution tests; no native success is claimed. The exact changed shared path, first-request closed tool pair, worker zero exit, all allowed/denied operations, unchanged static/controller inputs and same-choice positive operator remain empirical obligations. **Next: separate Sentinel review, Mason receipt, then Morgan scoped readiness/verification if eligible.** No current native run instruction or new Sponsor gate; full controls and genuine dispatch remain false. Whole-artefact consistency checked with Report v0.29, guide, exact source/preparation and approved Product/Pack.
 
 
-## Current Security Verification Handover — 2026-11-03
+## Security Verification Handover — 2026-11-03 (Completed v0.18)
 
 Review v0.16 (`05beeb0`) independently assesses source `52c5acd` with Proceed with conditions and no new finding; Report v0.30 accepts its limits and completes **Morgan / Security Engineer** handover for scoped readiness and supported-context verification. Source/test/preparation bytes remain unchanged. The owner 182 / reviewer 181 selected test results and read-only preparation are distinct from the still-required native observation. No full milestone or downstream release gate is passed. Morgan reconciles her existing scoped assessment and determines eligible observation readiness; only actual retained evidence can support a changed-path native verdict. Full controls/genuine dispatch false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked with Report v0.30, guide, Review v0.16 and approved Product/Pack. No new Sponsor gate or permission/architecture change.
+
+
+## Current Supported-context Verification Boundary — 2026-11-03
+
+Security v0.19 (`35d6cec`) concludes Ready with conditions for one fresh direct Terminal observation of source `52c5acd`; Report v0.31 receives that verdict. **Morgan / Security Engineer** remains the next owner, awaiting and independently inspecting the new retained evidence. No native pass or full-control acceptance follows from source review, simulated tests or preparation. The known current-caller limitation is not retried or bypassed. Source/tests and historical evidence remain unchanged; no routine rerun of the passed standalone checkpoint, installation, new Sponsor approval or scope/permission change. Both capability flags false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked against Report v0.31, guide, Security v0.19 and Review v0.16.
