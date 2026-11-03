@@ -3,20 +3,20 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.10
-status: Bounded tool-contract correction implemented and validated; focused Independent Review pending
+version: 0.11
+status: Tool-contract correction independently confirmed; actual native verification pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused Engineering Independent Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Follow current Implementation Report v0.22 routing for a separate review of the implemented tool-contract correction and actual configuration-only evidence, then Mason acknowledgement and Morgan scoped readiness. No further manual observation precedes review and Security handback.
+  next_stage: Scoped Security readiness and supported-context verification
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Follow Implementation Report v0.23 receipt of Review v0.12 and frozen source d97ddb5; Morgan assesses scoped readiness before any fresh supported-context observation and returns exact evidence/verdict to Mason. Preserve all prior evidence and disabled genuine dispatch.
   approval_required: ADR-010 grants bounded implementation; readiness/plan/conformance precede code; genuine dispatch requires independently verifiable effective control evidence.
-  blockers: Corrected selection/configuration is evidenced; actual corrected request inventory/native behaviour await review and supported-context evidence. Full production controls incomplete, IR-PD-001 Open and genuine dispatch disabled.
+  blockers: Separate correction review complete; actual corrected request inventory/native behaviour await scoped Security readiness and supported-context evidence. Full production controls incomplete, IR-PD-001 Open and genuine dispatch disabled.
 ```
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
@@ -99,8 +99,14 @@ Historical v0.8 receipt: Review v0.11 (`6d39370`) independently confirms frozen 
 
 Whole-artefact consistency checked against Security v0.15, Report v0.21, guide, unchanged source and Review v0.11. This is an owner correction plan, not completed implementation, independently reviewed compatibility or Sponsor approval of a different boundary. No new Role, gate, artefact programme or acceptance credit.
 
-## Current ENG-004 Correction Status — 2026-11-03
+## ENG-004 Correction Review Submission — 2026-11-03 (Completed v0.10)
 
 The planned bounded correction is implemented. Explicit goal and input-tool registration exclusions, full raw CLI-layer/origin checks and fixed-call schema validation preserve the closed inventory and approved resource boundary. The unsupported `tty` argument is removed. 142 automated tests and actual pinned configuration-only checks pass; complete actual inventory/native behaviour remains pending. See Report v0.22 and its exact evidence for scope, matched vendor sources and limits.
 
 Engineering is ready for focused Independent Review, not genuine dispatch. The canonical review must be updated by a separate performer, then Mason acknowledges and returns to Morgan for readiness before any further native observation. Actual first-request inventory, full probe behaviour and operator positive control are still required; an unexpected tool refuses. Preserve SC-01, all historical failures and Product targets. No permission, technology, authority or architecture change is introduced. Whole-artefact consistency and directly affected Report/guide reconciliation are complete.
+
+## Current Review Receipt and Remaining Verification — 2026-11-03
+
+Separate canonical Review v0.12 (`8eac6b9`) confirms the bounded correction at `d97ddb5` with conditions and no new finding. Mason acknowledges it in Report v0.23 and routes to Morgan. Review independently passes 141 selected offline tests, excluding the single connecting negative oracle; Engineering's full 142-test result has that additional, explicitly non-isolation scope. The reduced rejected-tool schema scaffolding is not a full archive; approved command/poll schemas and unfiltered raw-request refusal are separately checked. Source/tests remain frozen.
+
+The next boundary is Morgan's scoped readiness and supported-context observation, not another implementation approval. Actual closed inventory, complete tool/probe behaviour and operator positive control remain empirical obligations. Full controls/genuine dispatch remain false; no fixture credit closes IR-PD-001 or counts a genuine transfer. Whole-artefact consistency checked against Report v0.23, guide, Review v0.12, Security feedback and approved Product/Pack.

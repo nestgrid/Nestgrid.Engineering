@@ -3,8 +3,8 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.22
-status: Bounded tool-contract correction implemented and validated; focused Independent Review pending
+version: 0.23
+status: Tool-contract correction independently confirmed; actual native verification pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-03
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-LE-004, IR-PD-001
 handover_routing:
-  next_stage: Focused Engineering Independent Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Separately review this frozen tool-contract correction against approved Product/Pack criteria, actual configuration-only evidence and retained schema tests before consulting previous review conclusions. Update the canonical Engineering Review, then return to Mason for owner acknowledgement and Morgan for scoped readiness. No new manual observation precedes those steps.
+  next_stage: Scoped Security readiness and supported-context verification
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Receive frozen source d97ddb5 and canonical Review v0.12 at 8eac6b9. Assess scoped readiness under ADR-010; only if ready request one fresh supported-context synthetic observation, verify exact inventory/probe/operator evidence and return a bounded verdict to Mason. Preserve all prior evidence; no plan replay or genuine dispatch.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
-  blockers: Current exclusions have actual configuration-only evidence and matched vendor registration logic; corrected actual request inventory/native behaviour await supported-context observation after review and Security readiness. Full identity/production controls incomplete, IR-PD-001 Open and genuine dispatch false.
+  blockers: Review v0.12 confirms the bounded correction, not actual native inventory/behaviour. Security readiness precedes a fresh supported-context observation. Full identity/production controls incomplete, IR-PD-001 Open and genuine dispatch false.
 ```
 
 ## Delivered Behaviour
@@ -218,7 +218,7 @@ The secondary static defect is owned by Engineering: scripted `exec_command` arg
 
 Validation for this historical receipt: offline replay reproduced the exact inventory refusal; direct comparison identified the unexecuted `tty` schema mismatch; retained hashes, factory arguments, typed configuration origins and four exact stderr markers matched. The 139-test result at that source checkpoint was unchanged, not a newly executed suite. Documentation link and whitespace checks covered those artefact changes. Whole-artefact consistency was checked against Security v0.15, Plan v0.9, guide, unchanged source and canonical Review v0.11; previous native readiness was superseded. No reviewer-owned finding status changed. Full controls/genuine dispatch remained false, IR-PD-001 Open and genuine handovers zero.
 
-## Current Tool-Contract Correction and Review Handover — 2026-11-03
+## Tool-Contract Correction and Review Submission — 2026-11-03 (Completed v0.22)
 
 **Engineering Assurance: Assured with conditions for the bounded fixture correction; actual inventory/native controls and the milestone remain incomplete.** Fresh Mason activation receives Report v0.21/Plan v0.9 and Security v0.15 under unchanged Product/scope v0.3, Pack v0.2, TDR-003 and ADR-010. The correction changes only synthetic conformance tooling and tests. Production invocation remains unavailable, full controls/genuine dispatch false and genuine routed handovers zero. SC-01's earlier seven-case pass and all failed observations remain preserved.
 
@@ -235,3 +235,13 @@ Scripted calls remove unsupported `tty`. Before emitting each fixed function cal
 Handover to **Sentinel / Independent Reviewer**, as a different performer with fresh criteria-first assessment and a separate review commit. Review the smallest source delta and actual configuration-only evidence, preserve canonical findings/history, then route to Mason for acknowledgement and Morgan's scoped readiness/verdict. No new Terminal run is requested before that review and Security handback. If the later actual inventory still exposes any unapproved tool, refuse and diagnose retained evidence; an evidenced inability of supported facilities to meet the boundary routes to Gideon without widening it. IR-PD-001 remains Open; no acceptance/release credit or new Sponsor gate.
 
 Whole-artefact consistency checked against Plan v0.10, guide, Security v0.15 feedback, unchanged approved Product/Pack and current canonical Review v0.11. Prior owner receipts/readiness are historical. Vendor links and exact evidence scope are recorded in the configuration-check JSON; reviewer confirmation is not authored by Engineering.
+
+## Current Review Receipt and Security Handover — 2026-11-03
+
+Mason receives canonical Engineering Review **v0.12**, separately committed as **`8eac6b9`**, against frozen source **`d97ddb5d90ac1ac008549b8d03bac2a6d3ee1e61`**. **Accept the recommendation: Proceed with conditions for the bounded correction.** No new material finding is raised; canonical IR-LE-001–004 confirmations remain scoped and IR-PD-001 remains Open. This owner acknowledgement is separate from reviewer confirmation and supplies no Sponsor approval, native pass or acceptance credit.
+
+The reviewer independently passes **141 selected offline tests**, deliberately excluding the one unrestricted-probe test that attempts loopback connection. Engineering's full **142-test** result includes that disposable negative oracle; it is not a native isolation pass. Review verifies 30 current and 36 historical raw fingerprints, source/runtime seals and adverse configuration/inventory/schema replays. The reduced historical schema fixture omits descriptions/strict metadata and also a property named `description` in the rejected input-tool scaffolding. It preserves the approved command/poll contract; it must not be represented as a byte-exact or complete schema archive for every rejected tool. No accepted operation relies on that omitted property, and independent rejection was additionally replayed against the full unfiltered raw request. Retain this bounded test-fixture limitation rather than expand implementation or infer permission for rejected handlers. Original raw evidence remains private and intact.
+
+Handover to **Morgan / Security Engineer** for scoped readiness and, only if eligible within ADR-010, one fresh supported-context observation. Source/tests, pin, boundary and configuration-only records are unchanged from review. Require actual first-request closed inventory, complete schema-conformant tool sequence, run-bound start/completion, every permitted/denied case, working-listener network denial, unchanged protected/controller data and operator positive control against the same valid synthetic question. Diagnose retained failures before any further request. A demonstrated supported-boundary incompatibility routes to Gideon; no custom isolation or permission widening. Full controls/genuine dispatch stay false and genuine handovers zero.
+
+Whole-artefact consistency checked against Plan v0.11, guide, canonical Review v0.12, Security v0.15 feedback, source/evidence and approved Product/Pack/ADR-010. The completed submission's pending-review wording is historical; current routing is Morgan, who owns the next scoped decision and verdict. Engineering remains Assured with conditions for the delivered correction, not the full milestone.
