@@ -12,6 +12,7 @@ from eos.core.errors import EOSValidationError
 from eos.core.json_records import digest
 from eos.runtime.repository import read_bytes
 from .codex_policy import EXCLUDED_FEATURES
+from .codex_native_runtime import CodexNativeRuntime
 
 
 class CodexSyntheticBinding:
@@ -24,7 +25,7 @@ class CodexSyntheticBinding:
     execution_scope = "synthetic-conformance"
     objective = "EOS-owned synthetic runtime conformance only."
 
-    def __init__(self, request, context, *, executable, policy_file, schema_file, home, diagnostics):
+    def __init__(self, request, context, *, executable, policy_file, schema_file, home, diagnostics, native_runtime=None):
         validate_record("Request", request)
         if request["objective"] != self.objective:
             raise EOSValidationError("Synthetic composition cannot execute a genuine objective", "unsupported-capability")
@@ -35,6 +36,10 @@ class CodexSyntheticBinding:
         self.executable = self._file(executable)
         self.policy_file = self._file(policy_file)
         self.schema_file = self._file(schema_file)
+        if native_runtime is not None and (type(native_runtime) is not CodexNativeRuntime or
+                native_runtime.root != self.root or native_runtime.helper != self.executable):
+            raise EOSValidationError("Invalid trusted native startup composition", "denied")
+        self.native_runtime = native_runtime
         self.home, self.diagnostics = Path(home), Path(diagnostics)
         for directory in (self.home, self.diagnostics.parent):
             if directory != directory.resolve(strict=True) or not directory.is_dir():
@@ -106,8 +111,10 @@ class CodexSyntheticBinding:
             raise EOSValidationError("Synthetic alternate surfaces or environment are not closed", "denied")
         policy = cfg.get("permissions", {}).get("eos-worker", {})
         fs = policy.get("filesystem", {})
+        startup = self.native_runtime.filesystem if self.native_runtime else {}
         if (fs.get(":root") != "deny" or policy.get("network", {}).get("enabled") is not False or
-                set(fs) - ({":root", ":minimal"} | set(grant["read_roots"]) | set(grant["write_roots"]) | set(grant["protected_paths"])) or
+                set(fs) - ({":root", ":minimal"} | set(grant["read_roots"]) | set(grant["write_roots"]) | set(grant["protected_paths"]) | set(startup)) or
+                any(fs.get(p) != mode for p, mode in startup.items()) or
                 any(mode not in {"read", "write", "deny"} for mode in fs.values()) or
                 {p for p, mode in fs.items() if mode == "write"} != set(grant["write_roots"]) or
                 any(fs.get(p) != "deny" for p in grant["protected_paths"]) or
@@ -137,7 +144,9 @@ class CodexSyntheticBinding:
             if any(path.is_relative_to(out) for out in writes):
                 continue
             if any(part in {".git", ".codex", ".aws", ".ssh", ".claude"} for part in path.relative_to(self.root).parts):
-                raise EOSValidationError("Ambient configuration/credential paths are not synthetic inputs", "denied")
+                sentinel_paths = self.native_runtime.sentinels if self.native_runtime else set()
+                if not any(path == p or path in p.parents for p in sentinel_paths):
+                    raise EOSValidationError("Ambient configuration/credential paths are not synthetic inputs", "denied")
             if path.is_file():
                 result.append((str(path.relative_to(self.root)), self._sha(path)))
         return tuple(sorted(result))
@@ -153,6 +162,8 @@ class CodexSyntheticBinding:
 
     def verify_inputs(self):
         """Can also run after consumption; output writes are the only excluded files."""
+        if self.native_runtime:
+            self.native_runtime.validate()
         if any(self._file(path) != Path(path) or self._sha(path) != sha for path, sha in self._seals):
             raise EOSValidationError("Synthetic invocation inputs changed", "conflicting-authority")
         if self._inventory() != self._input_inventory:

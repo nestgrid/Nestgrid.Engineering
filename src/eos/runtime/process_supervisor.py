@@ -1,5 +1,6 @@
 """Bounded local process supervision, independent of providers and lifecycle authority."""
 import os
+import hashlib
 from pathlib import Path
 import selectors
 import signal
@@ -56,6 +57,7 @@ class ProcessSupervisor:
         process = None
         reason = None
         started = False
+        outcome = {"started": False, "returncode": None, "reason": "pre-launch-aborted"}
         counts = {"stdout": 0, "stderr": 0}
         selector = selectors.DefaultSelector()
         try:
@@ -111,14 +113,16 @@ class ProcessSupervisor:
             if process.poll() is None:
                 self._signal(process, signal.SIGKILL)
             process.wait(timeout=2)
-            return {"started": True, "returncode": process.returncode, "reason": reason,
+            outcome = {"started": True, "returncode": process.returncode, "reason": reason,
                     "stdout_path": diagnostics / "stdout.bin", "stderr_path": diagnostics / "stderr.bin",
                     "retained_bytes": counts}
+            return outcome
         except (OSError, subprocess.SubprocessError):
             # OS exception text may expose invocation/configuration data.
-            return {"started": started, "returncode": None, "reason": "supervisor-unavailable",
+            outcome = {"started": started, "returncode": None, "reason": "supervisor-unavailable",
                     "stdout_path": diagnostics / "stdout.bin", "stderr_path": diagnostics / "stderr.bin",
                     "retained_bytes": counts}
+            return outcome
         finally:
             selector.close()
             try:
@@ -137,6 +141,13 @@ class ProcessSupervisor:
                     self._active.pop(attempt_id, None)
                 for stream in streams.values():
                     stream.close()
+                # Raw termination and byte receipts precede any adapter judgement.
+                # This is not proof that background/external effects have stopped.
+                self._record(diagnostics / "outcome.json", {
+                    "started": started, "returncode": outcome["returncode"],
+                    "reason": "supervision-aborted" if started and outcome["reason"] == "pre-launch-aborted" else outcome["reason"], "retained_bytes": counts,
+                    "streams": {name: hashlib.sha256((diagnostics / (name + ".bin")).read_bytes()).hexdigest()
+                                for name in streams}})
 
     @staticmethod
     def _record(path, value):

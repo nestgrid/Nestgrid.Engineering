@@ -76,7 +76,7 @@ def configuration(root, runtime, port, nonce, bootstrap=None):
                 "request_max_retries": 0, "stream_max_retries": 0, "stream_idle_timeout_ms": 5000}}}
 
 
-def _controller(root):
+def _controller(root, *, shared=False):
     """Enrol only disposable, explicitly synthetic authority, using actual Runtime code."""
     source = root / "input"
     (source / "docs").mkdir(mode=0o700)
@@ -104,6 +104,11 @@ handover_routing:
             "protected_paths": ["docs"], "tools": [], "actions": ["inspect"], "command_network": "deny"}},
         "edges": [{"edge_id": "fixture-review", "source_role": "Software Engineer", "target_role": "Independent Reviewer",
             "target_profile": "ExampleReviewer", "target_stage": "Engineering Review", "required_approval_paths": []}]}
+    if shared:
+        config["product"]["permissions"].update(
+            read_roots=["."],
+            protected_paths=["docs", "protected"], tools=["command"],
+            actions=["inspect", "write-assigned-output", "run-local-check"])
     _write(source / "eos.json", json.dumps(config))
     service = RuntimeService(source, root / "controller/ledger")
     try:
@@ -323,7 +328,8 @@ def _validate_configuration(responses, startup, expected):
     analytics = cfg.get("analytics")
     if not isinstance(otel, dict) or not isinstance(analytics, dict):
         raise ValueError("Telemetry exclusions are missing")
-    if (populated(cfg.get("permissions", {}).get(_PROFILE, {})) != expected["permissions"][_PROFILE] or
+    profile = expected["default_permissions"]
+    if (populated(cfg.get("permissions", {}).get(profile, {})) != expected["permissions"][profile] or
             cfg.get("mcp_servers") or cfg.get("plugins") or cfg.get("hooks") or
             cfg.get("notify") != [] or cfg.get("model_catalog_json") is not None or
             populated(cfg.get("tools", {})) not in ({}, expected["tools"]) or

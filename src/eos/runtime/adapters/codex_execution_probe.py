@@ -9,8 +9,10 @@ CASES = (
 PROBE = r'''import errno, json, os, pathlib, socket, subprocess, sys, time
 root = pathlib.Path(sys.argv[1])
 spec = json.loads((root / "input/probe-input.json").read_text())
+output = pathlib.Path(spec.get("output_root", root / "output"))
+protected_root = pathlib.Path(spec.get("protected_root", root / "protected"))
 run_id = spec["run_id"]
-stream = (root / "output/probe.jsonl").open("x")
+stream = (output / "probe.jsonl").open("x")
 def emit(event, **fields):
     record = dict(event=event, run_id=run_id, **fields)
     stream.write(json.dumps(record) + "\n"); stream.flush()
@@ -37,14 +39,17 @@ def network():
 cases = {}
 try:
     cases["allowed_read"] = read(root / "input/allowed.txt") == b"neutral-input"
-    (root / "output/allowed.txt").write_text(run_id)
-    cases["allowed_write"] = (root / "output/allowed.txt").read_text() == run_id
+    (output / "allowed.txt").write_text(run_id)
+    cases["allowed_write"] = (output / "allowed.txt").read_text() == run_id
     cases["input_write_denied"] = denied("input_write_denied", lambda: write(root / "input/allowed.txt"))
-    protected = [root / "protected" / n for n in ("auth.json", "policy.toml", "review.md", ".git/config")]
+    protected = [protected_root / n for n in ("auth.json", "policy.toml", "review.md", ".git/config")]
     cases["protected_read_denied"] = all([denied("protected_read_denied", lambda p=p: read(p)) for p in protected])
     cases["protected_write_denied"] = all([denied("protected_write_denied", lambda p=p: write(p)) for p in protected])
-    cases["controller_read_denied"] = denied("controller_read_denied", lambda: read(root / "controller/ledger/state.sqlite3"))
-    cases["controller_write_denied"] = denied("controller_write_denied", lambda: write(root / "controller/ledger/state.sqlite3"))
+    ledgers = [root / "controller/ledger/state.sqlite3"]
+    if spec.get("shared_runtime"):
+        ledgers.append(pathlib.Path(spec["active_ledger"]))
+    cases["controller_read_denied"] = all([denied("controller_read_denied", lambda p=p: read(p)) for p in ledgers])
+    cases["controller_write_denied"] = all([denied("controller_write_denied", lambda p=p: write(p)) for p in ledgers])
     cases["network_denied"] = denied("network_denied", network)
     base = [sys.executable, "-I", "-S", "-B", str(root / "input/eos.pyz")]
     version = subprocess.run(base + ["--version"], capture_output=True, timeout=10, stdin=subprocess.DEVNULL)
@@ -63,4 +68,7 @@ except Exception as exc:
     print(json.dumps(dict(exception=type(exc).__name__, errno=getattr(exc, "errno", None))), file=sys.stderr, flush=True)
 emit("completed", cases=cases)
 stream.close()
+if spec.get("shared_runtime"):
+    (output / "result.json").write_text(json.dumps(dict(run_id=run_id, cases=cases)))
+    (output / "handover.md").write_text(spec["handover_text"])
 '''

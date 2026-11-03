@@ -38,7 +38,7 @@ def validate_local_binding(configuration, port, nonce):
         raise ValueError("Local-only provider configuration is not exactly bound")
 
 
-def check_exec_configuration(helper, root, configuration, env, run, *, expected_helper_sha256):
+def check_exec_configuration(helper, root, configuration, env, run, *, expected_helper_sha256, extra_args=()):
     """Read the actual exec config with no prompt; all cases must exit before a turn.
 
     In the pinned vendor source, empty stdin terminates before creating the
@@ -62,6 +62,7 @@ def check_exec_configuration(helper, root, configuration, env, run, *, expected_
         if hashlib.sha256(Path(helper).read_bytes()).hexdigest() != expected_helper_sha256:
             raise ValueError("Pinned CLI changed before configuration validation")
         argv = execution_argv(helper, root, cfg)
+        argv.extend(extra_args)  # Trusted harness-owned schema flags, never request data.
         records = root / "controller/diagnostics"
         target = records / (name + ".invocation.json")
         with os.fdopen(os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600), "w") as stream:

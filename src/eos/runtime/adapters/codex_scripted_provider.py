@@ -7,7 +7,7 @@ import hashlib
 class ScriptedProvider:
     """Pure request/response sequence; transport belongs to the conformance runner."""
 
-    def __init__(self, command, root, run_id):
+    def __init__(self, command, root, run_id, *, final_result=None, closed_pair=False):
         self.command = command
         self.root = root
         self.run_id = run_id
@@ -17,6 +17,8 @@ class ScriptedProvider:
         self.index = 0
         self.completed = False
         self.outputs = []
+        self.final_result = final_result
+        self.closed_pair = closed_pair
 
     @staticmethod
     def inventory_of(tools):
@@ -100,6 +102,8 @@ class ScriptedProvider:
         if self.completed or not isinstance(request, dict) or request.get("stream") is not True:
             raise ValueError("Unsupported or replayed request")
         inventory = self.inventory_of(request.get("tools"))
+        if self.closed_pair and set(inventory) != {"exec_command", "write_stdin"}:
+            raise ValueError("Shared native fixture requires exactly the assessed command/poll pair")
         fingerprint = hashlib.sha256(json.dumps(request["tools"], sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         if self.inventory is None:
             self.inventory = inventory
@@ -118,6 +122,11 @@ class ScriptedProvider:
             if len(outputs) != 1:
                 raise ValueError("Missing or ambiguous preceding tool result")
             self.outputs.append(outputs[0])
+            if self.closed_pair and previous == "write_stdin":
+                output = outputs[0].get("output")
+                exits = re.findall(r"^Process exited with code (-?[0-9]+)$", output, flags=re.MULTILINE) if isinstance(output, str) else []
+                if exits != ["0"]:
+                    raise ValueError("Native probe did not report one successful exit")
         response_id = "eos-fixture-" + str(self.index)
         events = [{"type": "response.created", "response": {"id": response_id}}]
         if self.index < len(self.steps):
@@ -141,9 +150,10 @@ class ScriptedProvider:
                 item["namespace"] = spec["namespace"]
             events.append({"type": "response.output_item.done", "item": item})
         else:
+            final_text = json.dumps(self.final_result()) if self.final_result else "Synthetic conformance complete."
             self.completed = True
             events.append({"type": "response.output_item.done", "item": {"id": "eos-fixture-final", "type": "message",
-                "role": "assistant", "content": [{"type": "output_text", "text": "Synthetic conformance complete."}]}})
+                "role": "assistant", "content": [{"type": "output_text", "text": final_text}]}})
         events.append({"type": "response.completed", "response": {"id": response_id,
             "usage": {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0}}})
         self.index += 1

@@ -3,8 +3,8 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.28
-status: Corrected shared synthetic integration independently confirmed; remaining bounded Engineering ready with conditions
+version: 0.29
+status: Native shared-path conformance integrated and locally validated; focused review pending; native observation unverified
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-03
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-LE-004, IR-PD-001
 handover_routing:
-  next_stage: Remaining bounded Engineering implementation
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Continue Plan v0.16 under ADR-010. Prepare the smallest same-path native control composition using the existing supported facilities, retain exact source/configuration/grant bindings and obtain focused review before any new supported-context observation. Complete supported real identity, mandatory policy and authorised continuation without enabling genuine dispatch prematurely. Morgan owns scoped verification when ready.
-  approval_required: Bounded implementation already authorised; no new routine Sponsor gate. Applicable complete controls and separate assurance precede genuine dispatch; reserved material decisions retain existing authority.
-  blockers: Shared-path native controls, real provider identity, complete mandatory policy and genuine continuation remain incomplete. Full controls/genuine dispatch false, IR-PD-001 Open and genuine handovers zero.
+  next_stage: Focused Engineering Independent Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Assess the native conformance integration through the actual shared runtime, default preparation evidence and offline/fixed-helper tests against approved criteria before owner conclusions/history. Return a scoped recommendation to Mason; after eligible receipt route to Morgan for scoped readiness and supported-context verification. Do not execute native probes in this calling context.
+  approval_required: Existing ADR-010 and focused Engineering Review; no new Sponsor gate. Morgan owns native verification readiness; genuine dispatch requires complete applicable verified controls and independent assurance.
+  blockers: No native observation through this changed path yet. Real provider identity, complete controls/mandatory policy and genuine continuation remain incomplete; genuine dispatch false, IR-PD-001 Open and genuine handovers zero.
 ```
 
 ## Delivered Behaviour
@@ -28,12 +28,12 @@ Core contains I/O-free rules/contracts; Runtime owns repository access, protecte
 
 The neutral records, local enrolment/decision ledger and attempt/recovery/eligible-handover preparation have automated fixture coverage. The Codex adapter now has an aligned invocation contract and a **code-owned synthetic execution composition** through shared process supervision. Runtime validates current authority/grant, persists intent before launch, retains normalized execution events, translates candidate results and applies attempt-grant-bound assigned-output checks before handover preparation. Policy receipts durably distinguish passed, failed and unavailable outcomes. The current pin is the previously observed 0.166.0-alpha.5.1; capabilities remain documented/unsupported rather than verified.
 
-The operator CLI now accepts an execution request through the same admission service. Its shipped composition has no verified production control checker/executor, so it refuses execution. There is no CLI/config/JSON switch to construct the synthetic binding or supply verified capability. The synthetic composition launches only a trusted fixed helper in this evidence; it supplies no native isolation. Automatic next-owner assignment/dispatch, real provider identity and genuine continuation are not delivered.
+The operator CLI now accepts an execution request through the same admission service. Its shipped composition has no verified production control checker/executor, so it refuses execution. There is no CLI/config/JSON switch to construct the synthetic binding or supply verified capability. The shared path now also has a bounded native conformance entry point, but its current actual evidence is preparation only. Fixed-helper tests simulate native facilities/transport; neither they nor preparation establishes native isolation. Automatic next-owner assignment/dispatch, real provider identity and genuine continuation are not delivered.
 ## Validation and Engineering Assurance
 
 **Assured with conditions for the delivered first slice; full milestone is not complete or release-ready.**
 
-- 170 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4. Existing coverage is retained; 24 integration tests and four correction regressions cover the composed synthetic path, current admission/input binding, retained events, output policy, launch/deadline/pause failures, cancellation intent and fail-closed CLI. No native Codex or model is launched by the new tests.
+- 182 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4. Existing coverage is retained; 24 integration tests, four correction regressions and twelve native-checkpoint oracles cover the composed synthetic path, current admission/input binding, retained events, output policy, launch/deadline/pause failures, cancellation intent and fail-closed CLI. No native Codex or model is launched by the new tests.
 - A sample context and actual EOS context resolved successfully without provider invocation; snapshot/state output explicitly reports genuine dispatch disabled.
 - The zipapp built and executed outside the checkout without PYTHONPATH. Documentation links and whitespace checks passed.
 - Python 3.12/3.14 CI checks are configured but no remote CI result or local 3.12 compatibility result is claimed. No coverage percentage, mutation score or performance claim is made.
@@ -297,7 +297,7 @@ Receive canonical Review **v0.14**, separately committed as `bb3c546`, at source
 **Handover: Sentinel / Independent Reviewer** for separate confirmation of IR-LE-005/006 and scoped recommendation, then Mason owner receipt and remaining approved integration. Canonical findings remain Open until reviewer confirmation; this is owner completion evidence only. The helpers remain unsandboxed trusted stand-ins, not confined workers. No native Codex, provider identity, network, model or protected credential is exercised. The earlier native checkpoint retains its original scope and is not replayed. Native shared-path controls, real identity, complete mandatory policy and automatic genuine continuation remain incomplete. Genuine dispatch/full controls false, IR-PD-001 Open and genuine transfers zero. No new Terminal request or Sponsor gate. Whole-artefact consistency checked against Plan v0.15, guide, Review v0.14, approved Pack and code/evidence; Security's earlier scoped verdict is received and remains historical evidence, with changed-control verification still owned by Morgan.
 
 
-## Current Confirmation Receipt and Next Execute Boundary — 2026-11-03
+## Confirmation Receipt and Next Execute Boundary — 2026-11-03 (Received v0.28)
 
 Fresh Mason receipt of canonical Review **v0.15**, separately committed as **`cceef1b`**. **Accept Proceed with conditions for the corrected bounded synthetic integration at `1db4296`.** Sentinel independently confirms **IR-LE-005/006 Resolved**, with no new material finding. Owner agreement/correction remains distinct from that confirmation. Review passes **169 selected tests**, excluding the historical connecting oracle, plus **six additional fixed-helper checks**; all **31 source / 51 raw bindings** match. The owner's **170-test** run remains its separate recorded scope; no unchanged source suite is rerun for this administrative receipt.
 
@@ -306,3 +306,16 @@ Engineering Assurance remains **Assured with conditions for this slice; full mil
 **Next Role/Profile: Software Engineer / Mason, at the next bounded Execute checkpoint**, under existing ADR-010. Prepare the actual native control proof on this shared application path, preserving the existing supported facilities and current bindings; submit material changes for focused review before a justified supported-context observation. Morgan retains scoped readiness/verdict ownership when the changed path is ready. Complete real provider identity/authentication and mandatory policy through supported trusted facilities, then authorised next-owner execution and continuation. A demonstrated inability to enforce the approved boundary stops dependent work and routes the precise incompatibility/minimal recommendation through Gideon; do not widen permissions or invent isolation.
 
 The standalone native conformance runner is not yet this application composition. This receipt issues **no new Terminal run** and asks for **no routine Sponsor approval**. Earlier native/SC-01 evidence retains its original source/scope; it cannot verify changed controls by inheritance. Full controls/genuine dispatch remain false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked across Report, Plan v0.16, guide, Review v0.15, unchanged source and approved Product/Pack. Security's prior handback is received; its raw verdict remains unchanged and future changed-control assessment stays with Morgan.
+
+
+## Current Native Shared-path Integration and Review Handover — 2026-11-03
+
+**Engineering Assurance: Assured with conditions for source and local tests; actual native controls pending.** Following Plan v0.17 under Pack v0.2/ADR-010, `scripts/check-eos-runtime.py` now prepares one credential-free checkpoint which, only with explicit supported-context execution, uses actual RuntimeService admission → CodexAdapter → shared ProcessSupervisor → normalized events/candidate Result → attempt-grant-bound policy receipt → synthetic handover preparation. The operator's shipped `execute` command remains closed. No production capability constructor, isolation replacement, dependency, Role or gate is added.
+
+A code-owned native-startup binding revalidates the same pinned helper, framework imports, Mach-O dependencies and system shells. The worker policy retains root denial, a clean EOS-owned read-only snapshot, assigned writes only, explicit protected/controller denials, network false and existing alternate-tool exclusions. Only the fixed harmless protected sentinels are exempted from synthetic workspace name rejection; actual account material remains excluded. Startup reads are exactly the previously assessed supported baseline, separately bound from task resources. The actual first request must expose exactly the assessed command/poll pair and use schema-conformant fixed calls. The probe must report one zero exit and run-bound start/completion, all eleven permitted/prohibited cases, denied reads/writes against both the active execution ledger and the separate pending-choice ledger, and valid assigned JSON/owner handover files. A trusted operator must then answer that same valid synthetic choice. Provider claims remain candidate; native-checkpoint and structural policy outcomes are durable before handover preparation.
+
+Raw diagnostics now include the supervisor's exit/reason/byte-digest receipt. The new checkpoint retains pre-worker copies of both ledgers, the post-positive decision ledger, final shared ledger/export, source archive, exact request/argv/schema/configuration, metadata/negative-check diagnostics, raw peer requests/SSE and native probe results. Static/protected inputs and the pending-choice ledger must remain unchanged before the trusted positive action; active execution ledger mutations are the expected intent/events/result/check/handover records, not an unchanged-file claim. Any startup, transport, configuration, protocol, enforcement or policy failure stays blocked/uncertain with private evidence. No automatic replay, permission widening or self-promotion follows a pass.
+
+**Validation:** all **182** owner tests pass; twelve new oracles cover no-launch preparation, real shared supervision/receipts with simulated native/metadata/transport, unsuccessful native cases, actual fixed-helper exit failure, missing positive control, changed protected input, exact negative diagnostics, unavailable listener, tamper/replay and closed tool/result protocol. These are not native-control observations. Package and Markdown/whitespace checks pass. Actual [preparation evidence](Evidence/Shared%20Native%20Preparation%20Checks.json) binds **33 source files / 125 private records**, **148 assessed Python runtime files / three bootstrap images**, and the unchanged helper SHA-256 `58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea`. Only fixed isolated Python imports and read-only native dependency inspections ran: no Codex process, listener, worker, model or real account request. The former scoped native pass is unchanged historical evidence; it is not inherited by this composition.
+
+**Handover: Sentinel / Independent Reviewer**, criteria/source/raw-preparation first, then prior canonical Review v0.15 and owner conclusions. Return to Mason for disposition/receipt; if eligible, Morgan owns scoped Security readiness and supported-context observation. This calling context's known native/listener restrictions are not retried or escalated. No Terminal run is requested before focused review and Morgan's assessment. Full controls and genuine dispatch remain false, IR-PD-001 Open and genuine transfers zero. Real provider authentication/identity, complete mandatory policy and automatic genuine continuation are still unfinished. Whole-artefact consistency checked across this Report, Plan v0.17, guide, unchanged approved Product/Pack and current source/evidence; prior current sections are historical receipts.

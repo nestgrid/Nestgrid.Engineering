@@ -208,6 +208,10 @@ class CodexAdapter:
             *inline_arguments(configuration), "--json", "--color", "never",
             "--output-schema", str(schema),
         ]
+        if self._execution is not None:
+            # Clean EOS-owned fixtures have no Git metadata and retain no session.
+            # These fixed flags are not supplied by request/configuration data.
+            argv += ["--ephemeral", "--skip-git-repo-check"]
         continuation = request.get("continuation")
         if continuation is not None:
             argv += ["resume", "--", self._continuation(continuation), request["objective"]]
