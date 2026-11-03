@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date": "2026-11-03",
-  "scope": "Read-only verification of one retained supported-context EOS-owned synthetic run; no replay/helper/listener/model/worker launched during verification.",
+  "scope": "Read-only verification of one retained supported-context EOS-owned synthetic run; pure in-memory protocol replay only, with no fixture re-execution/helper/listener/model/worker launched during verification.",
   "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-execution-fixture-lh3x7y9n",
   "source_checkpoint": "d97ddb5d90ac1ac008549b8d03bac2a6d3ee1e61",
   "run_id": "e8f54c8d47da450095d2447aed56b376",
