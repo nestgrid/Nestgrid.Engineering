@@ -59,9 +59,9 @@
     "native_account_keyring_or_model_invoked": false
   },
   "routing": {
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "then": "Mason receipt and Morgan scoped post-login verification"
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "then": "Mason receipt of scoped verdict; only eligible operator-owned action"
   },
   "limitations": [
     "Source/shape correspondence does not attest creator provenance against a malicious same-UID operator",
@@ -71,5 +71,25 @@
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
   "genuine_handovers": 0,
-  "IR-PD-001": "Open"
+  "IR-PD-001": "Open",
+  "separate_review": {
+    "version": "0.20",
+    "commit": "ae51393",
+    "verdict": "Proceed with conditions; no unresolved material finding",
+    "focused_passes": 40,
+    "permitted_suite_passes": 221,
+    "supplemental_checks": 7
+  },
+  "actual_provider_free_status": {
+    "exit_code": 0,
+    "state": "identity-unobserved",
+    "configuration_version": 2,
+    "same_profile_principal_snapshot": true,
+    "generation": 4,
+    "event_count": 8,
+    "attempts": 0,
+    "native_launched": false,
+    "private_receipt": "post-login-provider-status-receipt.json",
+    "private_receipt_sha256": "c99ce7647bab266628f5d11feefdd815f0a8472f00db6f3ff9fe75891017e839"
+  }
 }

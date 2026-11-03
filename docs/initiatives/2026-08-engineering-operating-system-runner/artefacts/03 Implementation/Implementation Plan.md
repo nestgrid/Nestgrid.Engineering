@@ -3,18 +3,18 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.27
-status: Startup-link correction implemented and validated; focused Independent Review pending
+version: 0.28
+status: Startup correction independently reviewed and exact status accepted; scoped post-login Security handover
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused startup-link Engineering Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently assess the bounded startup-link correction against approved criteria before owner conclusions, then return to Mason for exact status receipt and Morgan scoped post-login verification. Preserve the enrolled snapshot, profile and operator receipt; no repeat login, account query, binding or dispatch is authorised by this submission.
+  next_stage: Scoped post-login Security verification
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Morgan assesses Review v0.20, exact post-login provider-free status/private receipt and preserved instance prerequisites, then records the bounded verification verdict and eligible operator-owned next step. No repeat login, account query by this caller, automatic binding or dispatch.
   approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
   blockers: Real account/keyring/authentication, complete production controls/policy and genuine continuation remain unverified; both flags false, IR-PD-001 Open and genuine handovers zero.
 ```
@@ -228,7 +228,7 @@ Morgan consultation and Sentinel's preliminary independent assessment identify t
 Report v0.38 receives Review v0.19 (`6b2330f`), Proceed with conditions/no remaining material finding at `9bcddcb`, and reconciles the exact existing profile through the supported path. Original enrolment, profile/home, approval wording, decisions, old snapshots and evidence are preserved; only the explicitly selected eligible owner-handover snapshot and known v1 configuration supersede. Actual private update and before/after unmanaged-loader receipts carry per-instance outcomes. No login/account/keyring/model or genuine dispatch occurred. The owner/reviewer/opt-in test scopes remain separate and unchanged. Mason retains Engineering ownership for Morgan's exact-profile scoped verdict and the one eligible corrected operator login; current Security conditions govern that action. No new Sponsor gate, permissions, endpoint/auth/store change, consumer work or accepted risk. Full controls/genuine dispatch false, IR-PD-001 Open, genuine handovers zero. Current metadata/Report/guide/evidence and historical applicability reconciled; source/tests remain `9bcddcb`.
 
 
-## Native Login Outcome and Startup-link Correction — 2026-11-03 (v0.27)
+## Native Login Outcome and Startup-link Correction — 2026-11-03 (Implemented v0.27)
 
 **Ready with conditions for a bounded adapter correction.** The Sponsor reports native browser login success and exit 0 for the supplied exact-home instruction. This is operator-reported evidence, not independently verified identity or entitlement. Private instance receipt retains that outcome. Subsequent no-provider status refuses the blanket home-symlink check; metadata inspection finds only the native `apply_patch` / `applypatch` pair under `tmp/arg0-macos/codex-arg0…`, both direct absolute links to the already sealed executable, plus an empty regular `.lock`. No auth.json is present and no credentials or link targets were opened/executed.
 
@@ -237,8 +237,17 @@ The [pinned arg0 source](https://github.com/openai/codex/blob/rust-v0.166.0-alph
 Test the legitimate pair and mutated target, leaf, ancestor, ownership, lock and credential cases using disposable offline files; check existing profile/status and pre-launch refusal boundaries. Complete focused separate assurance before accepting actual status and routing to Morgan. Do not launch native account/keyring/helper/model operations or request another login. Selected Report v0.38 is an as-of repaired-instance handover and remains byte-identical so routine receipts do not invalidate enrolment. This non-selected Plan, canonical Review, Security assessment and private receipt carry the follow-up. Earlier login-only next actions are completed historical instructions, not a repeat request. Full controls/genuine dispatch remain false, IR-PD-001 Open, genuine handovers zero.
 
 
-### Startup-link Engineering assurance and handover
+### Startup-link Engineering assurance and handover (v0.27 submission; received below)
 
 **Assured with conditions for the bounded correction.** Provider-specific recognition is isolated in the adapter; Runtime/Interfaces, configuration/seals, enrolment and profile history are unchanged. Complete groups are metadata-only inspected and no native action is performed. Offline tests cover normal groups, alternate targets/chains/dangling links, missing/extra/regular aliases, namespace/ancestor substitution and unsafe modes/ownership, malformed locks, auth.json refusal without contents access, and existing executable/configuration seals. Runtime integration checks unchanged unbound status/generation and refusal before probe/intent on mutation. Build, Markdown links and whitespace validation accompany the public [scoped evidence](Evidence/Native%20Startup-link%20Compatibility.json). Selected Report v0.38 remains unchanged deliberately; its old login next action is fulfilled by the private operator receipt and superseded operationally by this non-selected follow-up, not an instruction to repeat login.
 
 **Handover: Independent Reviewer / Sentinel**, focused source/behaviour assurance, then Mason receipt and Morgan scoped post-login verdict under existing Engineering workflow. No new gate or scope expansion. No account/credential/keyring/model/native helper/listener operation, profile update or state mutation was used for this correction. Full controls/genuine dispatch false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide consistency and directly affected authority applicability checked; historical native and loader evidence retain their exact scope.
+
+
+## Startup Review Receipt and Exact-instance Status — 2026-11-03 (Current v0.28)
+
+Received separate canonical **Review v0.20**, `ae51393`, Proceed with conditions/no unresolved material finding for frozen `03e5635`. Reviewer independently passed 40 focused tests, 221 permitted suite tests and seven supplemental cases; both native opt-in and connecting oracle were excluded. Owner count remains 221 passes plus one native opt-in skip. No source change follows that review.
+
+One fresh `provider-status` now succeeds with exit 0 for the retained instance, launching no provider. Private `post-login-provider-status-receipt.json` preserves the exact sanitised status and unchanged bindings: same UID 501/principal/profile, current snapshot `af0b4ba33ee705230c7c9b0dc98032ce6f274b2460b2309153aaa9e900c2623c`, v2 configuration and byte seal, blocked generation 4, eight events, zero attempts, no question, expected identity/observation/failure/pending operation all null. State remains **identity-unobserved**, keyring namespace/availability and identity unverified, both flags false. This accepts supported startup links without resetting, deleting or resealing anything; no credential contents or native account data were read. Operator-reported login success remains its distinct evidence source.
+
+**Handover: Security Engineer / Morgan** for the scoped post-login verdict before any further native instruction. Existing trusted native maintenance authority and operator-only action boundaries apply; no new routine Sponsor decision. Pinned Report v0.38/configuration/enrolment remain untouched, with operational progress in these non-selected receipts. The old login and review requests are completed historical handovers. IR-PD-001 remains Open, genuine handovers zero, full controls/genuine dispatch false. Whole Plan/guide/evidence applicability and review/authority relationships checked; no source/test rerun is needed after receipt-only edits.
