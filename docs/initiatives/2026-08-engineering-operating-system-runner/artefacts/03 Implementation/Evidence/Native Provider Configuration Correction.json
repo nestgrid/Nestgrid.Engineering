@@ -72,12 +72,17 @@
     "scope": "Public version or no-auth unmanaged configuration-builder negative selection only; no login/model/helper command/enforcement."
   },
   "retained_correction_sha256": {
+    "actual-after-configload.json": "df3a63f1b0fa073632bf611444236bb58fdbd613fdb2e32699ed10f41f335a2a",
+    "actual-after-configload.stderr": "9c40070144ae55addae2404d603df52767399024caa1ab7921874cb9aee8966e",
+    "actual-after-configload.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "actual-before-configload.json": "cef0fa57193e14d00dccaf0dec31d23bd6cb031d56527c7a93fc136909b6d978",
     "actual-before-configload.stderr": "4f4a2ac480f716dfaf48b69df033aaba783aa8103987ebd8cbc5af3f36ed0247",
     "actual-before-configload.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "applied-repair.json": "b8f4bbff5b09f20aac4041288ee7307e86bec50c9e929510a2874678d1c3c873",
     "before-config.toml": "f50b52100e270902b5b61eea68aba53850522239299b20a66e3dfe7a3d3ea7ad",
     "before-state.sqlite3": "2cb4b53a9899ccab53a8d94f0de8cac02f7d142eedf01d0e1b8519501a980928",
     "receipt.json": "f064ab7a9306286001aec38b27d2ff7d1b530b5cd8c35554fd48e14b76f6f01e",
+    "repair-target-report.md": "953eb1a0143cbd61569b8f55d0b74532adf03d721c35249754f9962133cf366d",
     "version.json": "862c35ed3303ac645da1199fb860274ee9465f1f866425eb5afaec3c877912ad",
     "version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "version.stdout": "be0e6ff319c54a10bf765d5095e195f8600fc242efac27050d7aec00a00ddfa5"
@@ -94,7 +99,7 @@
     "no_login_model_or_account_operation": true,
     "actual_native_loader_regression": "1 passed separately, exact legacy and corrected diagnostics"
   },
-  "repair_state": "Existing instance unchanged; source assurance precedes authorised supported update",
+  "repair_state": "Existing instance repaired through reviewed supported provider-update; enrolment/profile/home/approval/history preserved, identity unobserved and both flags false.",
   "limits": "Unmanaged bootstrap and config builder only. Managed loading excluded by validation invocation; nonexistent selected profile stops before native helper. Native authentication, keyring, enforcement, remaining startup semantics and full controls unproven. Empty-input exec is not pre-auth evidence for real keyring profiles.",
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -155,5 +160,96 @@
   "focused_conditions": [
     "Preserve approval_required wording exactly alongside role, profile, adapter and gate state.",
     "Explicit pending-repair reconciliation may adopt only exact recorded pause-only mutations and must preserve paused state. Pause/resume or other generation changes refuse; no native action or work resumption."
-  ]
+  ],
+  "actual_instance_update": {
+    "schema_version": 1,
+    "method": "reviewed-provider-update-v1-to-v2",
+    "source": "9bcddcb",
+    "review": "v0.19 at 6b2330f",
+    "instance": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz",
+    "old_snapshot_id": "73aaaa46a16856ab40670e0c4aedcb243efafd70b0c38396bee58607a0bbde38",
+    "new_snapshot_id": "af0b4ba33ee705230c7c9b0dc98032ce6f274b2460b2309153aaa9e900c2623c",
+    "generation_before": 2,
+    "generation_after": 4,
+    "binding_unchanged": true,
+    "principal_binding_id": "a95b1ead-31e6-4acc-9872-fc28b09e58d9",
+    "historical_rows_preserved": true,
+    "work_state_preserved": true,
+    "profile_status": {
+      "schema_version": 1,
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false,
+      "identity_verification": "unverified",
+      "state": "identity-unobserved",
+      "profile_id": "9799a211ab2a4886ac3e56e0813f9ce5",
+      "provider_home": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz/providers/codex/home",
+      "configuration_version": 2,
+      "credential_store": "keyring",
+      "keyring_namespace_and_availability": "unverified",
+      "expected_identity": null,
+      "latest_observation": null,
+      "last_operation": null,
+      "latest_failure": null,
+      "pending_observation_id": null
+    },
+    "completion": {
+      "admitted_generation": 3,
+      "backup": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz/providers/codex/updates/e1cf79ce412246718cbcc72f022e6bbb/before-config.toml",
+      "backup_sha256": "f50b52100e270902b5b61eea68aba53850522239299b20a66e3dfe7a3d3ea7ad",
+      "new_profile_sha256": "8ab73420c98e89ffac3b8a61a3815f98ce8894198c5ff4d586a16f790da0ca3f",
+      "new_snapshot_id": "af0b4ba33ee705230c7c9b0dc98032ce6f274b2460b2309153aaa9e900c2623c",
+      "old_profile_sha256": "bfb4a25af44aacfdffef45d200161ee5369c899551165c06c1f3b591f6f5dd2b",
+      "old_snapshot_id": "73aaaa46a16856ab40670e0c4aedcb243efafd70b0c38396bee58607a0bbde38",
+      "pause_preserved": false,
+      "repair_id": "e1cf79ce412246718cbcc72f022e6bbb",
+      "verification": "unverified"
+    },
+    "event_kinds": [
+      "snapshot",
+      "started",
+      "enrolled",
+      "provider-profile-prepared",
+      "snapshot",
+      "provider-profile-update-started",
+      "provider-profile-updated",
+      "provider-profile-update-completed"
+    ],
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false,
+    "native_authentication_attempted": false
+  },
+  "actual_existing_after": {
+    "argv": [
+      "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+      "sandbox",
+      "--permission-profile",
+      "eos_native_validation_missing",
+      "--",
+      "/usr/bin/false"
+    ],
+    "env": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "CODEX_HOME": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz/providers/codex/home"
+    },
+    "stdin": "DEVNULL",
+    "timeout_seconds": 15,
+    "exit_code": 1,
+    "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+    "configuration_sha256": "6de7b12bab791e557548731e366501cfc4120d89e5b719d442b6f37d9f14c6ad",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "9c40070144ae55addae2404d603df52767399024caa1ab7921874cb9aee8966e",
+    "scope": "Repaired existing profile consumed through reviewed unmanaged bootstrap/configuration builder only; stopped before authentication, native helper or command. Managed loading/keyring/sign-in/enforcement remain unverified."
+  },
+  "separate_review": {
+    "version": "0.19",
+    "commit": "6b2330f",
+    "source": "9bcddcb",
+    "recommendation": "Proceed with conditions",
+    "tests_passed": 211,
+    "native_opt_in_skipped": 1,
+    "connecting_oracle_excluded": 1,
+    "supplemental_recovery_checks": 7
+  }
 }

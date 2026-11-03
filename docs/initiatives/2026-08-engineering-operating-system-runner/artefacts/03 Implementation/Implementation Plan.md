@@ -3,20 +3,20 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.25
-status: Native built-in provider correction and exact repair implemented; focused review pending
+version: 0.26
+status: Native built-in correction reviewed and existing profile reconciled; operator-native setup under Security conditions
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused native provider correction Independent Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently assess native built-in separation, exact prepared-profile repair and actual unmanaged CLI loader evidence, then return to Mason. No corrected login or real account operation is requested before the existing assurance and repair conditions.
-  approval_required: Explicit Sponsor correction assignment under ADR-010; no new routine Sponsor gate. Focused review and scoped Security conditions precede corrected login.
-  blockers: Focused assurance and existing-instance repair are pending; native authentication/keyring/full controls remain unverified and genuine dispatch disabled.
+  next_stage: Operator-native account setup under current scoped Security conditions
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive exact repair evidence and current Morgan scoped readiness for the v2 instance, then return one corrected operator-native login instruction where eligible; preserve the existing enrolled route/approval and all evidence. No account observation, binding or genuine dispatch is inferred.
+  approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
+  blockers: Real account/keyring/authentication, complete production controls/policy and genuine continuation remain unverified; both flags false, IR-PD-001 Open and genuine handovers zero.
 ```
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
@@ -213,7 +213,7 @@ Implement a narrowly versioned v1-to-v2 profile update through Runtime/adapter a
 Morgan consultation supports these limits; no new Architecture or Sponsor gate. Capture actual bundled configuration-loader evidence with legacy rejection and corrected config admitted only to a proven pre-authentication/no-prompt stop; do not use sign-in, account RPC or inference as validation. Add meaningful native configuration, repair/denial, stale/forbidden-authority and crash/concurrency regressions, retain private diagnostics, build/link/whitespace checks, then focused separate review and Security receipt. Reconcile the existing instance only through the reviewed supported path and preserve original failure/configuration/ledger evidence. The selected root Report remains unchanged during implementation so existing enrolment is not invalidated prematurely; final owner handover refresh is explicit in repair. Full controls/genuine dispatch false, IR-PD-001 Open, genuine handovers zero.
 
 
-## Current Correction Assurance Handover — 2026-11-03
+## Correction Assurance Handover — 2026-11-03 (Received v0.25)
 
 Report v0.37 submits the implemented v2 built-in-provider correction, strict native/synthetic checker separation and exact v1-to-v2 prepared-profile update. Historical private instance/legacy configuration/ledger are backed up; no actual instance repair or login has occurred during implementation. Tests and actual paired unmanaged-bootstrap loader checks have explicit scopes in correction evidence; no no-prompt exec authentication claim or full native-conformance replay. Next Sentinel focused review, Mason receipt and supported repair, then Morgan scoped evidence/readiness before one corrected login. Full controls/genuine dispatch false, IR-PD-001 Open, genuine handovers zero. Report/guide/evidence/current routing reconciled; earlier pending-bootstrap statements are historical.
 
@@ -221,3 +221,8 @@ Report v0.37 submits the implemented v2 built-in-provider correction, strict nat
 ### Focused assurance conditions before frozen follow-up
 
 Morgan consultation and Sentinel's preliminary independent assessment identify two conditions in the initial correction snapshot. Mason agrees: exact approval-required wording must remain unchanged during handover-only reconciliation; same Role alone is insufficient. The repair now checks that field and rejects a changed-approval regression. Crash recovery still requires the exact intent and unchanged authority; explicit recovery of a recorded pause-only generation change can complete configuration/snapshot finalisation while preserving paused state, with no resume or native use. Pause-plus-resume/other mutations are refused; admission retains its exact checked generation before replacement. Supplemental regressions cover both cases. No actual instance repair, login or control verification has occurred. The separate reviewer assesses the new frozen follow-up before canonical recommendation.
+
+
+## Current Correction Receipt and Operator Boundary — 2026-11-03
+
+Report v0.38 receives Review v0.19 (`6b2330f`), Proceed with conditions/no remaining material finding at `9bcddcb`, and reconciles the exact existing profile through the supported path. Original enrolment, profile/home, approval wording, decisions, old snapshots and evidence are preserved; only the explicitly selected eligible owner-handover snapshot and known v1 configuration supersede. Actual private update and before/after unmanaged-loader receipts carry per-instance outcomes. No login/account/keyring/model or genuine dispatch occurred. The owner/reviewer/opt-in test scopes remain separate and unchanged. Mason retains Engineering ownership for Morgan's exact-profile scoped verdict and the one eligible corrected operator login; current Security conditions govern that action. No new Sponsor gate, permissions, endpoint/auth/store change, consumer work or accepted risk. Full controls/genuine dispatch false, IR-PD-001 Open, genuine handovers zero. Current metadata/Report/guide/evidence and historical applicability reconciled; source/tests remain `9bcddcb`.

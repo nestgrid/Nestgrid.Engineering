@@ -3,8 +3,8 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.37
-status: Native built-in provider correction and supported exact repair implemented; focused review before repair and corrected login
+version: 0.38
+status: Native built-in correction independently reviewed and existing profile reconciled; real account remains unobserved
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
@@ -12,12 +12,12 @@ date: 2026-11-03
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-LE-004, IR-PD-001
 handover_routing:
-  next_stage: Focused native provider correction Independent Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Assess built-in provider separation, bounded versioned prepared-instance repair and actual configuration-loader evidence independently; return findings/recommendation to Mason. Existing enrolment/evidence must survive supported reconciliation. No sign-in or native account observation before applicable assurance.
-  approval_required: Explicit Sponsor correction assignment under ADR-010 and current workflow; no new routine Sponsor gate. Focused assurance and scoped Security conditions precede one corrected operator login.
-  blockers: Corrected login is held pending focused correction assurance and supported repair. Native identity/keyring availability, full controls and genuine continuation remain unverified; both capability flags false, IR-PD-001 Open and genuine handovers zero.
+  next_stage: Operator-native account setup under current scoped Security conditions
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Retain Engineering ownership of the repaired v2 instance, reconcile the current scoped Security verdict against exact repair and loader evidence, then provide one corrected operator-native ChatGPT login where eligible. Receive its sanitised outcome before any account observation or binding. No bootstrap replacement or genuine dispatch.
+  approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
+  blockers: Native account setup, keyring/backend availability, authentication/identity and full production controls remain unverified. The configuration correction and bounded repair earn no genuine-handover credit; both capability flags false, IR-PD-001 Open and genuine handovers zero.
 ```
 
 ## Delivered Behaviour
@@ -402,7 +402,7 @@ The explicit intended local instance is **`/private/var/folders/s9/wssr33gj1r10r
 No-provider instance preparation and private instructions are operational application output, not a new lifecycle artefact/gate or acceptance result. The [CLI guide](../../../../guides/Local%20EOS%20CLI.md#protected-provider-identity-foundation) records the explicit enrol/prepare sequence. Remaining production controls/policy and genuine authorised continuation stay unfinished under the approved plan; unaffected Engineering is not prohibited, but cannot substitute for the actual operator identity input. Both flags false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked with Plan v0.24, guide, capability record, Review v0.18, Security v0.22 and approved Product/Pack. Historical pending-review/readiness statements are completed receipts. Tests retain their recorded scopes and are not repeated for this administrative handback.
 
 
-## Current Native Provider Correction Submission — 2026-11-03
+## Native Provider Correction Submission — 2026-11-03 (Reviewed v0.37)
 
 **Engineering Assurance: Assured with conditions for the bounded correction; real login remains held.** The Sponsor's exact native login failed at configuration loading before authentication: reserved `model_providers.openai`, exit 1. Operator enrolment and preparation were already completed for profile `9799a211ab2a4886ac3e56e0813f9ce5`, principal `a95b1ead-31e6-4acc-9872-fc28b09e58d9`, UID 501. Private retained ledger/status corroborate snapshot `73aaaa46a16856ab40670e0c4aedcb243efafd70b0c38396bee58607a0bbde38`, generation 2, zero attempts and unobserved/unbound identity. That failure establishes no authentication or keyring result. The earlier no-auth/custom-provider transport check and source Review v0.18 did not validate the real login configuration; their precise limitations remain historical.
 
@@ -417,3 +417,16 @@ A durable update intent precedes the exclusive private old-configuration archive
 **Validation limit:** this is actual shared unmanaged CLI configuration ingestion and builder progress only. The validation invocation deliberately excludes managed requirements and replaces only its selected permission-profile argument with a nonexistent sentinel so it cannot launch. It proves neither managed loading, actual selected eos-worker semantics beyond that stop, sign-in, keyring availability, native enforcement nor complete startup. Production configuration/store/permissions are not weakened. The older empty-input exec path is not used as pre-authentication proof: pinned source loads managed authentication before the no-prompt stop. Public docs also forbid redefining built-ins: [official advanced configuration](https://learn.chatgpt.com/docs/config-file/config-advanced). Exact bundled behaviour and primary version-tagged source determine the bounded test claim.
 
 Automated regressions cover native/synthetic separation, exact successful repair and immutable enrolment/history, stale/forbidden authority, interruption before/after replacement, third states, concurrent pause, live lease, prior work and actual fresh CLI repair with fixed helpers. The real CLI test is explicit opt-in and never signs in or calls a model. Owner full-suite and separate actual-loader counts are recorded in correction evidence; package/link/whitespace checks accompany submission. Existing native conformance is not rerun. **Next: separate Sentinel focused review, Mason disposition/receipt, then the reviewed supported repair and Morgan scoped verification/readiness before one corrected login instruction.** Both flags false, IR-PD-001 Open, genuine handovers zero. Whole-artefact consistency checked against Plan v0.25, guide, exact source/evidence, approved Product/Pack and historical review/Security limits.
+
+
+## Current Correction Review Receipt and Instance Reconciliation — 2026-11-03
+
+Fresh Mason / Software Engineer activation receives canonical **Review v0.19 (`6b2330f`)**: Proceed with conditions at **`9bcddcb`**, no remaining material finding or status change. The reviewer independently passes **211 selected tests**, with one opt-in native test skipped and the connecting negative oracle excluded, plus **seven supplemental recovery checks**. Owner **212 passing tests / one opt-in skip** and the separately passed actual CLI loader regression retain their exact scopes. The two preliminary approval-preservation and paused-recovery conditions were independently accepted, corrected and confirmed; no risk acceptance or Role/Architecture change is introduced.
+
+The owner handback restores the enrolled **Software Engineer / Mason / codex** route and the original v0.36 **approval_required** scalar exactly. Through the reviewed `provider-update` path, the current owner-handover snapshot supersedes the prior snapshot only for this exact prepared configuration repair. The original enrolment/principal, decision rights, profile ID `9799a211ab2a4886ac3e56e0813f9ce5`, provider home/executable, historical snapshots/events and failure evidence remain intact. A durable intent and private original-configuration archive precede replacement; the superseding v2 profile and work snapshot finalise together. No reset, re-enrolment, credential operation, sign-in, identity observation or dispatch is performed.
+
+The selected instance's repaired configuration uses built-in `openai` with no custom-provider table, unchanged endpoints, native ChatGPT mode and keyring-only storage. Existing profile seals and protected controller state revalidate; identity remains unobserved/unbound and attempts zero. Its exact actual before/after unmanaged CLI loader receipts and update/state comparisons are retained privately and indexed in [correction evidence](Evidence/Native%20Provider%20Configuration%20Correction.json). The expected missing-profile stop proves only the scoped shared loader progress; managed loading, actual eos-worker selection beyond that stop, native authentication/keyring and later login remain unverified. Empty exec is not native pre-authentication proof. No repeated historical native fixture or relaxed permission is used.
+
+**Next owner remains Mason**, to reconcile Morgan's current scoped verification/readiness for this exact repaired profile before returning one corrected operator login instruction. Morgan owns the Security verdict; separate source review is not native-login readiness. The trusted operator owns browser account selection and supplies only sanitised success/failure/exit outcome. Current scoped Security conditions, normal supported native maintenance and no credential export/forced account/fallback remain applicable. This is the existing operator boundary, with no new routine Sponsor gate. The public Report records the stable owner route and approval constraints; the protected runtime ledger/repair receipt records actual per-instance snapshot and operation outcome without repeatedly changing pinned authority for routine operator events.
+
+Engineering Assurance remains Assured with conditions for this correction. Full controls/genuine dispatch false; real authentication/identity/entitlement, complete production control/policy and genuine continuation remain unverified; IR-PD-001 Open, genuine handovers zero. Whole-artefact consistency checked across Report v0.38, Plan v0.26, guide, correction evidence, Review v0.19 and Security conditions; earlier pending-review/repair invitations are historical. Source/tests remain frozen at `9bcddcb`; no unchanged test suite or native-control fixture is repeated for the owner receipt.
