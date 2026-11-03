@@ -3,20 +3,20 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.20
-status: Shared-native scoped pass received; separate actual-evidence Independent Review pending
+version: 0.21
+status: Exact shared-native checkpoint independently corroborated; remaining bounded Engineering ready with conditions
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Separate actual-evidence Engineering Independent Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Follow Report v0.32 and Security v0.20; independently assess retained actual shared-native evidence under Review v0.16 trigger, then return a scoped recommendation to Mason. No successful-fixture replay or genuine dispatch.
-  approval_required: Existing ADR-010 and canonical review trigger; no new Sponsor gate. Full applicable controls and separate assurance precede genuine dispatch.
-  blockers: Scoped native pass received; separate actual-evidence review pending. Real identity, complete controls/policy and genuine continuation unverified; IR-PD-001 Open and both capability flags false.
+  next_stage: Remaining bounded Engineering implementation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Execute the remaining approved current production control/policy and real-identity composition, then authorised next-owner execution and durable continuation. Preserve the actual checkpoint and its limits; no routine replay. Fail closed and submit material changes for separate assurance before genuine dispatch eligibility.
+  approval_required: Existing ADR-010 and workflow; no new routine Sponsor gate. Complete applicable verified controls and separate assurance precede genuine dispatch.
+  blockers: No new finding blocks the scoped checkpoint. Real identity, complete controls/policy and genuine continuation remain unverified; IR-PD-001 Open, genuine handovers zero and both capability flags false.
 ```
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
@@ -168,6 +168,11 @@ Review v0.16 (`05beeb0`) independently assesses source `52c5acd` with Proceed wi
 Security v0.19 (`35d6cec`) concludes Ready with conditions for one fresh direct Terminal observation of source `52c5acd`; Report v0.31 receives that verdict. **Morgan / Security Engineer** remains the next owner, awaiting and independently inspecting the new retained evidence. No native pass or full-control acceptance follows from source review, simulated tests or preparation. The known current-caller limitation is not retried or bypassed. Source/tests and historical evidence remain unchanged; no routine rerun of the passed standalone checkpoint, installation, new Sponsor approval or scope/permission change. Both capability flags false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked against Report v0.31, guide, Security v0.19 and Review v0.16.
 
 
-## Current Actual-evidence Review Checkpoint — 2026-11-03
+## Actual-evidence Review Checkpoint — 2026-11-03 (Completed v0.20)
 
 Security v0.20 (`2ebf6d5`) verifies the exact shared-native run at unchanged `52c5acd`; Report v0.32 receives its scoped pass and timing/mutation/privacy limits. The prior one-run request is completed; no rerun is planned. **Next: Sentinel actual-evidence review** under canonical v0.16's existing trigger, then Mason receipt and remaining approved integration. Source/tests are unchanged; owner 182 / reviewer 181 selected test evidence is not newly executed. Full controls, real identity, complete policy and genuine continuation remain unverified, both capability flags false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked with Report v0.32, guide, Security/Review and approved Product/Pack.
+
+
+## Current Remaining Engineering Execute Checkpoint — 2026-11-03
+
+**Ready with conditions for continued bounded Engineering; not ready for genuine dispatch.** Review v0.17 (`659616f`) independently corroborates the exact shared-native checkpoint at `52c5acd`, with no new material finding. Report v0.33 accepts its scoped recommendation and timing/mutation/privacy limits. The actual-evidence review trigger is fulfilled; no fixture or unchanged tests are rerun. The next owner is **Mason / Software Engineer** for current production control/policy and supported real-provider identity composition, then authorised automatic next-owner execution and durable continuation, preserving existing contracts and approval boundaries. A scoped synthetic pass is not a generic verified-capability record. Unsupported enforcement still stops dependent work with precise Architecture routing rather than widened access/custom isolation. No new Sponsor gate or manual observation is required at this receipt. Full controls/genuine dispatch false, IR-PD-001 Open and genuine handovers zero. Whole-artefact consistency checked with Report v0.33, guide, Review v0.17, Security evidence and approved Product/Pack.
