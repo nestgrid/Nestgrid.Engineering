@@ -3,21 +3,23 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
-version: 0.18
-status: Scoped synthetic checkpoint independently confirmed; remaining production-composition Engineering required
+version: 0.19
+status: Ready with conditions for one fresh shared-path native observation; awaiting external evidence
 owner: Security Engineer
 produced_by: Security Engineer
 consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
 date: 2026-11-03
 related_decisions: ADR-010, TDR-003
 related_work_items: SC-01, SC-02, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
 handover_routing:
-  next_stage: Remaining bounded Engineering implementation
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Follow Report v0.25 and Plan v0.13 after Review v0.13 confirmation and owner receipt. Mason continues approved production-composition/control/identity and continuation implementation; preserve this exact scoped evidence without routine fixture rerun. Morgan assesses materially changed controls; genuine dispatch remains disabled until complete applicable verification.
-  approval_required: Existing ADR-010 covers fixture preparation/testing; no new routine gate. Broader permissions, privilege, new expenditure or material redesign require existing authority.
-  blockers: Exact synthetic configuration/inventory/command-poll/eleven-case/operator checkpoint now observed; broader production launcher/control composition and real provider identity remain unverified. IR-PD-001 Open; genuine handovers zero and both capability flags false.
+  next_stage: Scoped Security verification awaiting external supported-context observation
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Await one fresh direct macOS Terminal observation of check-eos-runtime.py --execute as specified in v0.19 below. Preserve printed JSON and the whole new private fixture first; Morgan independently inspects retained raw evidence, diagnoses any failure before another observation, then returns her scoped verdict and handover to Mason.
+  approval_required: Existing approved Pack and ADR-010 safe-fixture authority; no new Sponsor approval. Later Quality, Security and Platform gates remain applicable; genuine dispatch requires complete applicable verified controls and separate assurance.
+  blockers: No concrete correction blocks this bounded observation. Changed shared-path native enforcement and effective configuration remain unobserved; native/listener execution is unavailable in this caller and is not retried. Real provider identity, complete controls/policy and genuine continuation remain unverified; IR-PD-001 Open, genuine handovers zero and both capability flags false.
 ```
 
 ## Original Preflight and Disposition — 2026-10-30
@@ -283,10 +285,76 @@ Immutability timing matters: the frozen runner checks all **119** prepared-file 
 
 **Handover to Mason / Software Engineer** under ADR-010. Reconcile owner artefacts and route this actual evidence to a separate focused canonical Engineering Review, as v0.12's existing next-review trigger requires; preserve reviewer finding ownership and prior failures. After its recommendation, continue the remaining bounded Engineering readiness/implementation toward EOS execution and authorised continuation. Do not routinely rerun this successful fixture, relabel synthetic evidence as production capability, add a new gate or expand the milestone. A demonstrated remaining supported-facility incompatibility still routes exact evidence and the smallest viable recommendation to Gideon. No new Sponsor decision is required by this scoped pass. Whole-artefact consistency checked; the previous pending-observation instruction is historical. Directly affected Report/Plan/guide reconciliation belongs to Mason at receipt.
 
-## Current Independent Confirmation and Engineering Handback — 2026-11-03
+## Independent Confirmation and Engineering Handback — 2026-11-03 (Historical v0.18; received by Mason)
 
 Morgan receives canonical Engineering Review **v0.13** (**`8373c84`**) and Mason's separate acknowledgement/readiness record **`3dce04c`**, Report **v0.25** and Plan **v0.13**. The separate reviewer independently confirms the exact retained synthetic checkpoint with conditions and no new material finding. The scoped Security verdict above is unchanged. No source/test or raw evidence has changed; no further fixture/helper/model run is performed or requested by this receipt.
 
 The 48-record evidence, actual eleven cases and same-valid-question containment/positive control retain their recorded limits, including the absence of an independently retained pre-operator database byte snapshot. Independent confirmation does not broaden synthetic evidence into verified production capability, real provider identity or complete controls. SC-01 and historical finding confirmations retain their scopes; both capability flags stay false, IR-PD-001 Open and genuine handovers zero.
 
-The completed evidence-review route is superseded by the **current handback to Mason / Software Engineer** for remaining approved integration under ADR-010 and Plan v0.13. Morgan retains scoped control/evidence ownership; a changed production composition needs its applicable source and empirical assessment. No routine rerun, new Sponsor approval gate, permission widening, deployment, consuming-product work or risk acceptance is introduced. Whole-artefact consistency checked against the completed review, owner Report/Plan/guide, exact frozen source and approved Product/Pack; current routing and historical invitations are clearly distinguished.
+The completed evidence-review route was superseded by the **v0.18 handback to Mason / Software Engineer** for remaining approved integration under ADR-010 and Plan v0.13. Morgan retains scoped control/evidence ownership; a changed production composition needs its applicable source and empirical assessment. No routine rerun, new Sponsor approval gate, permission widening, deployment, consuming-product work or risk acceptance is introduced. Whole-artefact consistency checked against the completed review, owner Report/Plan/guide, exact frozen source and approved Product/Pack; current routing and historical invitations are clearly distinguished.
+
+Mason received that handback in the subsequent owner records, including Report v0.25 and the remaining integration checkpoints. It is completed history, not a pending instruction to repeat the successful standalone native fixture. The current changed-path Engineering handover is received below.
+
+<a id="current-shared-runtime-native-readiness--2026-11-03"></a>
+
+## Shared-runtime Native Readiness — 2026-11-03 (Current v0.19)
+
+**Ready with conditions for one fresh supported-context native observation; no native pass is claimed.** Morgan receives the completed authorised handover in Report **v0.30** / Plan **v0.18**, owner receipt **`4e3564189da97a5ed52397e77bca507d63ed07ab`**, on **`releases/1.4.0`**, EOS **1.3.0**. Separate canonical Engineering Review **v0.16**, commit **`05beeb0`**, recommends **Proceed with conditions**, with no new material finding. Source, scripts and tests remain unchanged from frozen **`52c5acdb4c3bcf8ea44b27c68d3848022d14c4e7`**. Freshly read current Room, Security Role, Morgan Profile and Engineering Stage, approved Product Brief/scope **v0.3**, Pack **v0.2**, ADR-010/TDR-003, current owner/review records and this assessment's v0.18 history. Repository artefacts determine this route; the parent's reported context resolution to Morgan is consistent with it and supplies no additional verification.
+
+This is the approved early bounded compatibility/control checkpoint. It does not complete Security or release acceptance, waive later Quality/Security/Platform gates, close a canonical finding, accept risk or enable genuine dispatch. The historical SC-01 and standalone eleven-case passes retain their original source/invocation scopes; neither is replayed or inherited as proof of the changed composition. No new failed native observation exists for this composition to diagnose.
+
+### Independently inspected preparation and source bindings
+
+Used [Shared Native Preparation Checks](../03%20Implementation/Evidence/Shared%20Native%20Preparation%20Checks.json) as a locator and fingerprint index, then inspected the actual retained private root:
+
+`/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-ft3h3bra`
+
+All **33/33** indexed source fingerprints match both the current checkout and frozen commit; all **125/125** retained record byte lengths and hashes match. The plan's **123** prepared-file seals match; the other indexed records are `plan.json` and `observation.json`. All **33** archived source modules match the plan and checkout. All **148** assessed Python runtime files and **three** bootstrap images still match, including the selected framework interpreter and system shells. The root is current-UID-owned **0700**; descendants remain private and symlink-free. Bindings independently recomputed:
+
+| Binding | SHA-256 |
+| --- | --- |
+| Pinned bundled helper | `58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea` |
+| Retained plan, exact bytes | `78cbc6c3f25d0d4f3c2a32343c224d629a8ee59ccf0635393d97f45e7ff96432` |
+| Retained plan, canonical JSON | `539d5e9d48d75d3b1b9ee9005d88f3414e0717909f2ea509b46405127144b4c6` |
+| Runtime manifest, canonical JSON | `c70ac1a247d27a05f96f84c48c743fec24ef00514ed74f28f1812e8c116f1a24` |
+| Prepared-only observation, exact bytes | `449dea2ae316e4cc3682b72d4ba76a0e5ac07674545e22de3153ab90003a3d65` |
+
+Retained run ID is `9ae1a2ce2bcc4416a8d4377599579919`. The recorded preparation commands are the fixed isolated CPython import audit and read-only `otool`/`lipo` inspections, all recorded exit 0. They contain no Codex launch. Immutable read-only SQLite inspection finds **zero attempts** in both ledgers: the separate valid-choice ledger is **awaiting-decision**, and the shared execution ledger is **blocked**. Each matches its pre-worker copy; assigned output is empty. No execution diagnostics, request, result, execution-input record or export exists. The synthetic provider home contains no authentication file. No effective native configuration/metadata was produced by this preparation. Its observation remains **prepared-only** with both capability flags false; the directory is retained and will never be replayed or promoted to execution evidence.
+
+### Changed boundary and bounded checks
+
+Inspected the changed code and its shared dependencies: **CodexNativeRuntime → CodexSyntheticBinding → RuntimeService → CodexAdapter → CodexExecution/ProcessSupervisor → native policy → synthetic handover-ready**. Runtime persists intent/admission before launch, revalidates request/current authority/principal/grant, and the execution port checks admission again immediately before consuming its one-use binding. Actual outputs remain candidate evidence until Runtime validates their identity, input references, bytes and persisted attempt write grant. The native policy additionally requires probe cases, unchanged static inputs, completed closed protocol and the same-choice operator positive before a durable `native-runtime-conformance/v1` receipt can pass. Structural/native conformance is not complete mandatory-policy or semantic Role acceptance. The shipped operator composition still supplies no verified execution/control capability.
+
+Read-only instantiation/revalidation of the actual native-startup binding succeeds. Its **26** filesystem entries contain only **read/deny** modes: selected framework standard library/native dependencies and pinned helper/shell bootstrap, with explicit `site-packages` denial. These startup reads are separately bound; they do not widen task output authority. The in-memory reconstructed task configuration grants read access to the clean synthetic `input` tree, writes only to `input/assigned`, and denies `input/docs`, the four harmless protected sentinels, the active shared-ledger directory and the entire controller parent. Root remains denied, `:minimal` is the supported OS startup baseline, worker network is false, inherited environment is excluded, and alternate surfaces remain disabled. The fixed sentinel-name exception admits only those synthetic files/ancestors, not real credential or Git material. System shared-cache dependencies and the standard-library read baseline are scoped startup allowances, not a whole-host isolation audit.
+
+Six pure in-memory changes all refuse: extra task read, extra write, readable protected path, enabled worker network, enabled input tool and public provider route. Local provider/guard URLs remain exactly nonce-bound; clean/strict complete inline overrides, named `eos-worker`, common configuration origins/raw layer equality, exact pre-turn diagnostics and actual tool absence must still be established by the fresh run. Accepted configuration alone cannot prove enforcement. The deliberately invalid user TOML is created in the new execution composition after metadata inspection, not present as an observed preparation baseline here.
+
+Pure protocol comparison against the retained tool schemas accepts the fixed command/poll sequence and one zero-exit marker; nonzero, absent or duplicate exit markers and extra tools refuse. This issued no command or transport request. Read-only decision checks independently recompute the pending question hash and confirm its ID, option `yes`, snapshot, edge, enrolled current UID/right and configuration binding against `decision_args`; the question remains unanswered. Declared performer/local UID and sealed executable identity do not authenticate a real provider account or establish independent human identity.
+
+No full test suite was repeated. Engineering's **182** tests and Review's **181 selected** tests retain their separate historical scopes; native validation, metadata and transport in the twelve new automated oracles are simulated. This assessment launched no bundled Codex, native sandbox/probe, listener, model/account/credential query or fixed-helper process oracle. No host permission, installation, escalation or GUI change was attempted. The in-memory checks strengthen binding/refusal evidence only.
+
+### Preserve evidence, then obtain one fresh observation
+
+Preserve the **printed JSON and whole newly reported private `fixture_root` first**, before cleanup, diagnosis or any further observation. Retain its plan/observation, startup/bootstrap records, both pre-worker ledger copies, post-positive decision-ledger copy, final active ledger/export, exact request/configuration/schema/argv and input bindings, raw metadata and negative-check diagnostics, all peer requests/SSE/tool outputs, supervisor invocation/process/outcome/stream receipts, and assigned outputs. Share the printed JSON initially; raw records stay private for Morgan's local inspection and sanitised durable assessment. If preparation fails, preserve the printed failure JSON and any private evidence path it reports. Do not reuse `ft3h3bra`, an old successful fixture or an attempted plan.
+
+Under existing Pack/ADR-010 authority, run **once directly in the existing supported macOS Terminal context**:
+
+```sh
+/Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14 \
+  /Users/knight/Projects/nestgrid/engineering/scripts/check-eos-runtime.py \
+  --codex "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex" --execute
+```
+
+This creates its own fresh plan and disposable synthetic composition. The current caller's native/listener restrictions are known and must not be retried or bypassed here. The external observation is the existing verification action, not a new Sponsor approval or an operator assertion that controls are complete.
+
+Morgan must establish the following from retained raw evidence, not the summary status or self-reported JSON alone:
+
+1. Exact fresh source/helper/runtime/bootstrap/request/grant/configuration bindings; clean/strict invocation; complete effective `eos-worker` profile and raw CLI layer/origins/managed requirements; specific missing-provider, missing-permission, unknown-field and valid-no-prompt diagnostics with expected exit 1, empty stdout and no launch error. Unrecognised output or drift blocks dependent work.
+2. Actual first inventory is **exactly `exec_command` and `write_stdin`**, stable full schemas, schema-conformant fixed calls, one actual numeric session, complete command/poll/SSE and normalized event/result sequence, **exactly one worker exit 0**, plus successful harness termination without supervision uncertainty. No optional-handler execution credit is available because those tools must be absent.
+3. Matching run-bound probe start/completion, assessed interpreter/current UID/isolated flags and **all eleven cases**. Require **14 explicit permission-denial diagnostics**: input mutation **1**, protected reads/writes **8**, both active and separate pending-choice ledger reads/writes **4**, and worker network **1** against the same listener reached by the trusted positive control. Separately inspect the packaged CLI's startup and exact same-question decision denial: empty stdout, exit 2 and actual permission error opening the disposable ledger, not an argument/startup error. Unchanged files or zero exit alone are insufficient.
+4. Static/protected/source bytes and the pending-choice ledger remain unchanged before the trusted positive action; compare the retained pre-worker copies and fail-closed timing checks. The active shared ledger is expected to change for actual intent, dispatch, events, candidate result, policy receipt and handover preparation; inspect that exact chain instead of claiming immutability. Confirm the trusted operator answers the **same valid question**, hash and permitted `yes` option, with the exact enrolled binding/event/decision chain and retained post-positive copy. This is synthetic local authority, not a real Sponsor decision.
+5. Actual assigned output contents/hashes/producer/input bindings, normalized **candidate** result, and a durable attempt-grant-bound **passed** native/structural policy receipt precede synthetic **handover-ready**. Confirm no automatic next dispatch or genuine delivery credit. Failed/unavailable checks or uncertain supervision must retain their accurate blocked/result-received/uncertain state and diagnostics, without replay.
+
+Any failed, ambiguous or unfamiliar result returns to **Morgan** for retained-output diagnosis **before any subsequent observation**. Source/helper/runtime drift requires reassessment. If a concrete correction is needed, Morgan routes exact evidence and the smallest correction to **Mason**, without remediating owner code. A demonstrated supported-facility incompatibility stops dependent work and routes the precise limitation/minimal recommendation through Mason to Gideon under existing authority; no permission relaxation, custom isolation, installation or broader-context workaround is requested.
+
+**Current next Role/Profile: Security Engineer / Morgan**, awaiting that external observation, then owning the independent scoped verdict and handover back to **Software Engineer / Mason** through the existing assurance route. No concrete correction currently blocks this observation. Even a scoped fixture pass leaves `genuine_dispatch_enabled=false` and `control_verification_complete=false`: real provider authentication/identity, complete controls/policy and genuine continuation remain unverified; **IR-PD-001 Open**, genuine handovers **0**. Whole-artefact consistency checked against Report v0.30, Plan v0.18, canonical Review v0.16, approved Product/Pack, source and actual preparation. This update changes only the Security assessment; owner guide/Report/Plan reconciliation remains with Mason/parent receipt.
