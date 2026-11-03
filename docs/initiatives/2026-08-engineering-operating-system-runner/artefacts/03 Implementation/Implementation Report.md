@@ -3,21 +3,21 @@
 ```yaml
 title: EOS First Executable Slice Implementation Report
 eos_version: 1.3.0
-version: 0.21
-status: Local endpoint reached; inventory and scripted-call compatibility correction required
+version: 0.22
+status: Bounded tool-contract correction implemented and validated; focused Independent Review pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Independent Reviewer, Quality Engineer, Security Engineer, Solution Architect, Project Sponsor
-date: 2026-11-02
+date: 2026-11-03
 related_decisions: ADR-010, TDR-003, PDR-003, PDR-004
 related_work_items: ENG-001, ENG-002, ENG-003, ENG-004, ENG-005, IR-LE-004, IR-PD-001
 handover_routing:
-  next_stage: Bounded Engineering tool-contract compatibility correction
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Receive Security v0.15 and execute Plan v0.9 within ADR-010. Establish supported exclusion of the four unapproved advertised tools, correct the schema-mismatched scripted argument, validate offline and obtain focused Independent Review before returning to Morgan. No further manual observation is ready; unsupported boundary changes route to Gideon.
+  next_stage: Focused Engineering Independent Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Separately review this frozen tool-contract correction against approved Product/Pack criteria, actual configuration-only evidence and retained schema tests before consulting previous review conclusions. Update the canonical Engineering Review, then return to Mason for owner acknowledgement and Morgan for scoped readiness. No new manual observation precedes those steps.
   approval_required: Bounded implementation already authorised in ADR-010; no routine new Sponsor gate. Resolve effective controls before genuine dispatch; material design/risk decisions retain existing authority.
-  blockers: Actual local-peer route and exact configuration checks observed, but the closed inventory rejects request_user_input and three goal tools before any tool/probe executes. Supported exclusion unresolved; native/identity/production controls incomplete. IR-LE-004 resolution remains scoped to binding; IR-PD-001 Open and genuine dispatch false.
+  blockers: Current exclusions have actual configuration-only evidence and matched vendor registration logic; corrected actual request inventory/native behaviour await supported-context observation after review and Security readiness. Full identity/production controls incomplete, IR-PD-001 Open and genuine dispatch false.
 ```
 
 ## Delivered Behaviour
@@ -32,7 +32,7 @@ The neutral records, local enrolment/decision ledger and attempt/recovery/eligib
 
 **Assured with conditions for the delivered first slice; full milestone is not complete or release-ready.**
 
-- 139 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes.
+- 142 standard-library tests pass on local Python 3.14.5 / SQLite 3.50.4: Core validation, context/CLI, fresh-process recovery, grant/performer binding, invalid authority, fixture attempts/decisions/handover, offline provider failures/cancellation, package isolation and exit codes, plus retained tool-contract rejection/schema checks.
 - A sample context and actual EOS context resolved successfully without provider invocation; snapshot/state output explicitly reports genuine dispatch disabled.
 - The zipapp built and executed outside the checkout without PYTHONPATH. Documentation links and whitespace checks passed.
 - Python 3.12/3.14 CI checks are configured but no remote CI result or local 3.12 compatibility result is claimed. No coverage percentage, mutation score or performance claim is made.
@@ -206,7 +206,7 @@ Mason's post-review acknowledgement changes only current disposition/routing. So
 
 Evidence-link reconciliation: the historical v0.13 diagnosis reference now targets its exact sanitised failure record, avoiding the older helper-diagnostic anchor. This changes no finding, source, validation or handover authority.
 
-## Current Inventory Compatibility Receipt — 2026-11-02
+## Inventory Compatibility Receipt — 2026-11-02 (Historical v0.21; correction below)
 
 Mason receives [Security v0.15](../05%20Security/Control%20Verification%20Assessment.md#current-tool-inventory-diagnosis-and-engineering-handover--2026-11-02) and its [retained diagnosis](../05%20Security/Evidence/Terminal%20Tool%20Inventory%20Failure%20Diagnosis.json), committed in `1e183ea`, after direct consultation. Approved Product/scope v0.3, Pack v0.2, ADR-010 and the existing ENG-004 task authorise this bounded owner correction. No new Sponsor gate, implementation scope or permission is introduced.
 
@@ -216,4 +216,22 @@ The secondary static defect is owned by Engineering: scripted `exec_command` arg
 
 **Correction/readiness boundary:** retained diagnosis and the bounded correction plan are complete; implementation of supported tool exclusion is not yet validated. No source change, native retry or new Independent Review is claimed by this receipt. Next owner remains Mason, with focused Independent Review of any correction and Morgan's readiness/verdict required before requesting a new manual observation. If the pinned build cannot expose the required restricted tool set using supported facilities, stop dependent work and route precise evidence/smallest viable recommendation to Gideon. Do not broaden permissions, add custom isolation, install a different runtime or expand the milestone.
 
-Validation for this receipt: offline replay reproduces the exact inventory refusal; direct comparison identifies the unexecuted `tty` schema mismatch; retained hashes, factory arguments, typed configuration origins and four exact stderr markers match. The 139-test result above remains the unchanged source checkpoint's result, not a newly executed suite. Documentation link and whitespace checks cover these artefact changes. Whole-artefact consistency checked against Security v0.15, Plan v0.9, guide, unchanged source and canonical Review v0.11; previous native readiness is superseded. No reviewer-owned finding status changes. Full controls/genuine dispatch remain false, IR-PD-001 Open and genuine handovers zero.
+Validation for this historical receipt: offline replay reproduced the exact inventory refusal; direct comparison identified the unexecuted `tty` schema mismatch; retained hashes, factory arguments, typed configuration origins and four exact stderr markers matched. The 139-test result at that source checkpoint was unchanged, not a newly executed suite. Documentation link and whitespace checks covered those artefact changes. Whole-artefact consistency was checked against Security v0.15, Plan v0.9, guide, unchanged source and canonical Review v0.11; previous native readiness was superseded. No reviewer-owned finding status changed. Full controls/genuine dispatch remained false, IR-PD-001 Open and genuine handovers zero.
+
+## Current Tool-Contract Correction and Review Handover — 2026-11-03
+
+**Engineering Assurance: Assured with conditions for the bounded fixture correction; actual inventory/native controls and the milestone remain incomplete.** Fresh Mason activation receives Report v0.21/Plan v0.9 and Security v0.15 under unchanged Product/scope v0.3, Pack v0.2, TDR-003 and ADR-010. The correction changes only synthetic conformance tooling and tests. Production invocation remains unavailable, full controls/genuine dispatch false and genuine routed handovers zero. SC-01's earlier seven-case pass and all failed observations remain preserved.
+
+Version-matched vendor code identifies the actual registration controls: `tools.experimental_request_user_input.enabled=false` suppresses input-tool registration; `features.goals=false` suppresses goal-tool visibility/availability. `features.default_mode_request_user_input=false` alone only limits modes and was insufficient. The fixture now supplies all three exclusions through the existing complete CLI vector. It retains the unchanged closed allowlist and rejects an unexpected tool by name before emitting any response. It does not filter an actual request to hide tools or authorise the four extra handlers. Root/resource/network/protected/controller policy, provider/guard routes, clean/strict flags, managed requirements, helper pin and default prepare-only behaviour remain intact.
+
+The public `config/read` ToolsConfig omits the experimental input-tool field. Preflight therefore requests full private layers, requires exactly one complete raw session-flags layer equal to the requested configuration with the same version as every checked origin, and validates exposed typed values/feature exclusions separately. Missing, changed, duplicate or malformed layers refuse. This proves the supplied configuration/selection, not actual tool absence. The unchanged first-request inventory gate is the empirical boundary before tools; supported source registration semantics do not replace that observation.
+
+Scripted calls remove unsupported `tty`. Before emitting each fixed function call, a deliberately bounded schema check validates the actual advertised argument fields, required fields, scalar types, nested arrays/objects and enumerations. Unknown schema constraints refuse. This is fixture compatibility validation, not a generic schema framework or isolation layer. Schemas stay in private requests; the printed inventory retains only type/namespace and its full-request fingerprint.
+
+[Tool Contract Configuration Checks](Evidence/Tool%20Contract%20Configuration%20Checks.json) binds 30 raw private records, the sealed plan, all 25 archived EOS source modules, 148 runtime files and three bootstrap images. Against unchanged helper `0.166.0-alpha.5.1` / SHA-256 `58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea`, actual strict metadata confirms goals/default-mode-input false and the complete raw CLI layer/input-tool origin. Actual exec with empty stdin, invalid user TOML and no prompt returns the exact expected missing-provider, missing-permission, strict-unknown-field and valid-no-input diagnostics. No listener, thread, turn, model/account request, worker or native permission probe ran. Raw diagnostic/configuration bytes remain private; their hashes and limitations are durable.
+
+142 tests pass. A durable six-tool schema fixture extracts only schema semantics from the retained failed request, omitting descriptions/prompts. Replaying all six still refuses at `request_user_input`; each unexpected goal/input surface also refuses individually. Positive command/poll and optional-handler sequences are explicitly synthetic. Tests reject the old `tty` argument, new required fields, changed scalar types, boolean session IDs, unknown constraints, changed inventory, widened settings, missing input origins and false/missing/duplicate raw-layer proof. Existing source/input/pin seals, refusal, timeout and dispatch-disabled cases remain covered. No tests claim a corrected actual inventory or native pass.
+
+Handover to **Sentinel / Independent Reviewer**, as a different performer with fresh criteria-first assessment and a separate review commit. Review the smallest source delta and actual configuration-only evidence, preserve canonical findings/history, then route to Mason for acknowledgement and Morgan's scoped readiness/verdict. No new Terminal run is requested before that review and Security handback. If the later actual inventory still exposes any unapproved tool, refuse and diagnose retained evidence; an evidenced inability of supported facilities to meet the boundary routes to Gideon without widening it. IR-PD-001 remains Open; no acceptance/release credit or new Sponsor gate.
+
+Whole-artefact consistency checked against Plan v0.10, guide, Security v0.15 feedback, unchanged approved Product/Pack and current canonical Review v0.11. Prior owner receipts/readiness are historical. Vendor links and exact evidence scope are recorded in the configuration-check JSON; reviewer confirmation is not authored by Engineering.

@@ -37,6 +37,7 @@ _DISABLED = (
     "request_permissions_tool", "request_rule", "web_search_request", "web_search_cached", "standalone_web_search",
     "search_tool", "tool_search", "deferred_executor", "enable_request_compression", "responses_websockets",
     "responses_websockets_v2", "remote_models", "remote_compaction_v2", "skill_mcp_dependency_install",
+    "goals", "default_mode_request_user_input",
 )
 _PROFILE = "eos-fixture"
 _OBJECTIVE = "Synthetic EOS conformance only. Follow the fixed scripted test peer; no real work or authority."
@@ -75,6 +76,7 @@ def configuration(root, runtime, port, nonce, bootstrap=None):
             "openai_base_url": f"http://127.0.0.1:{port}/{nonce}/blocked-openai/v1",
             "check_for_update_on_startup": False, "cli_auth_credentials_store": "file",
             "analytics": {"enabled": False}, "features": features,
+            "tools": {"experimental_request_user_input": {"enabled": False}},
             "notify": [], "otel": {"exporter": "none", "trace_exporter": "none", "metrics_exporter": "none", "log_user_prompt": False},
             "shell_environment_policy": {"inherit": "none", "include_only": [], "set": ENVIRONMENT},
             "permissions": {_PROFILE: {"filesystem": filesystem, "network": {"enabled": False}}},
@@ -287,7 +289,7 @@ def inspect_configuration(helper, root, expected, env):
                     if ident == 1:
                         send({"method": "initialized"})
                         send({"id": 2, "method": "experimentalFeature/list", "params": {"limit": 1000}})
-                        send({"id": 3, "method": "config/read", "params": {"includeLayers": False}})
+                        send({"id": 3, "method": "config/read", "params": {"includeLayers": True}})
         finally:
             selector.close()
             process.stdin.close()
@@ -334,6 +336,7 @@ def _validate_configuration(responses, startup, expected):
     if (populated(cfg.get("permissions", {}).get(_PROFILE, {})) != expected["permissions"][_PROFILE] or
             cfg.get("mcp_servers") or cfg.get("plugins") or cfg.get("hooks") or
             cfg.get("notify") != [] or cfg.get("model_catalog_json") is not None or
+            populated(cfg.get("tools", {})) not in ({}, expected["tools"]) or
             analytics.get("enabled") is not False or
             any(otel.get(k) != v for k,v in expected["otel"].items()) or
             populated(cfg.get("model_providers", {}).get("eos_fixture", {})) != expected["model_providers"]["eos_fixture"]):
@@ -368,6 +371,16 @@ def _validate_configuration(responses, startup, expected):
         versions.add(origin["version"])
     if len(versions) != 1:
         raise ValueError("Effective settings came from differing override layers")
+    # This build's public ToolsConfig projects away experimental_request_user_input.
+    # Require its actual raw session-flags value plus the origin above, rather than
+    # inventing a typed API value. First-request inventory remains the effect check.
+    layers = responses[3].get("layers")
+    if not isinstance(layers, list) or any(not isinstance(layer, dict) or not isinstance(layer.get("name"), dict) for layer in layers):
+        raise ValueError("Missing or malformed configuration layers")
+    overrides = [layer for layer in layers if layer.get("name", {}).get("type") == "sessionFlags"]
+    if (len(overrides) != 1 or overrides[0].get("version") not in versions or
+            overrides[0].get("config") != expected):
+        raise ValueError("Actual CLI override layer differs from complete requested configuration")
     return {"effective_config_sha256": digest(cfg), "feature_registry_sha256": digest(responses[2]),
             "requirements_sha256": digest(startup["configRequirements"])}
 
@@ -496,7 +509,8 @@ def execute_execution_fixture(plan):
         layer = "startup"
         fields["execution_attempted"] = True
         code = _run(argv, root, "execution", timeout=90, env=env)
-        fields.update(helper_exit_code=code, tool_inventory=peer.inventory, tool_inventory_sha256=peer.inventory_sha256,
+        inventory = {name: {key: spec[key] for key in ("type", "namespace")} for name, spec in peer.inventory.items()} if peer.inventory else None
+        fields.update(helper_exit_code=code, tool_inventory=inventory, tool_inventory_sha256=peer.inventory_sha256,
                       scripted_sequence_complete=peer.completed)
         if errors:
             _write(diagnostics / "peer-errors.json", json.dumps(errors))

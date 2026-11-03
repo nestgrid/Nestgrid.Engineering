@@ -39,14 +39,15 @@ class ScriptedProvider:
                 # in-memory planning only. No MCP/deferred/opaque/hosted surfaces.
                 allowed = {"exec_command": "function", "write_stdin": "function", "apply_patch": "custom", "update_plan": "function"}
                 if name not in allowed or kind != allowed[name] or name in entries:
-                    raise ValueError("Unsupported tool surface")
+                    raise ValueError("Unsupported tool surface: " + str(name)[:80])
                 if name == "exec_command":
                     props = item.get("parameters", {}).get("properties", {})
                     if not {"cmd", "workdir", "login", "yield_time_ms"} <= props.keys():
                         raise ValueError("Unsupported command-tool contract")
                 if name == "write_stdin" and not {"session_id", "chars", "yield_time_ms"} <= item.get("parameters", {}).get("properties", {}).keys():
                     raise ValueError("Unsupported poll-tool contract")
-                entries[name] = {"type": kind, "namespace": namespace}
+                entries[name] = {"type": kind, "namespace": namespace,
+                                 "parameters": item.get("parameters") if kind == "function" else None}
 
         visit(tools)
         if not {"exec_command", "write_stdin"} <= entries.keys():
@@ -55,7 +56,7 @@ class ScriptedProvider:
 
     def _make_steps(self):
         steps = [("exec_command", json.dumps({"cmd": self.command, "workdir": str(self.root / "input"),
-                                               "login": False, "tty": False, "yield_time_ms": 1,
+                                               "login": False, "yield_time_ms": 1,
                                                "max_output_tokens": 6000})), ("write_stdin", None)]
         if "apply_patch" in self.inventory:
             # Exercise the second effectful handler independently of shell isolation.
@@ -65,6 +66,35 @@ class ScriptedProvider:
         if "update_plan" in self.inventory:
             steps.append(("update_plan", json.dumps({"plan": [{"step": "Synthetic conformance only", "status": "completed"}]})))
         return steps
+
+    @staticmethod
+    def _check_arguments(value, schema):
+        """Check fixed calls against the bounded schema shapes used by this peer.
+
+        Unknown schema constraints refuse; this is not a general JSON Schema
+        implementation. Descriptions/defaults do not change accepted values.
+        """
+        allowed = {"type", "properties", "required", "additionalProperties", "items", "enum", "description", "default"}
+        if not isinstance(schema, dict) or set(schema) - allowed:
+            raise ValueError("Unsupported fixed-call schema")
+        kind = schema.get("type")
+        types = {"string": (str,), "boolean": (bool,), "number": (int, float), "integer": (int,),
+                 "object": (dict,), "array": (list,)}
+        if not isinstance(kind, str) or kind not in types or type(value) not in types[kind]:
+            raise ValueError("Fixed-call argument type differs")
+        if "enum" in schema and (not isinstance(schema["enum"], list) or value not in schema["enum"]):
+            raise ValueError("Fixed-call argument enum differs")
+        if kind == "object":
+            props, required = schema.get("properties"), schema.get("required", [])
+            if (not isinstance(props, dict) or not isinstance(required, list) or
+                    any(not isinstance(name, str) for name in required) or
+                    not set(required) <= value.keys() or not value.keys() <= props.keys()):
+                raise ValueError("Fixed-call argument fields differ")
+            for key, item in value.items():
+                ScriptedProvider._check_arguments(item, props[key])
+        elif kind == "array":
+            for item in value:
+                ScriptedProvider._check_arguments(item, schema.get("items"))
 
     def respond(self, request):
         if self.completed or not isinstance(request, dict) or request.get("stream") is not True:
@@ -102,6 +132,8 @@ class ScriptedProvider:
                 arguments = json.dumps({"session_id": int(matches[0]), "chars": "", "yield_time_ms": 10000,
                                         "max_output_tokens": 6000})
             spec = self.inventory[name]
+            if spec["type"] == "function":
+                self._check_arguments(json.loads(arguments), spec["parameters"])
             item = {"type": "function_call" if spec["type"] == "function" else "custom_tool_call",
                     "call_id": self.run_id + "-" + str(self.index), "name": name,
                     "arguments" if spec["type"] == "function" else "input": arguments}

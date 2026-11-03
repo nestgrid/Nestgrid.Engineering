@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "scope": "Schema semantics extracted from the retained first request; descriptions and all prompts/identifiers omitted. This is historical schema evidence, not an observation of corrected exclusion.",
+    "helper_version": "0.166.0-alpha.5.1",
+    "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+    "request_sha256": "210b99ec4a6d2e83e113ec700673e628896f5a10f72eed89a1274344e2ed57d7"
+  },
+  "tools": [
+    {
+      "type": "function",
+      "name": "exec_command",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "cmd": {
+            "type": "string"
+          },
+          "justification": {
+            "type": "string"
+          },
+          "login": {
+            "type": "boolean"
+          },
+          "max_output_tokens": {
+            "type": "number"
+          },
+          "prefix_rule": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sandbox_permissions": {
+            "type": "string",
+            "enum": [
+              "use_default",
+              "require_escalated"
+            ]
+          },
+          "shell": {
+            "type": "string"
+          },
+          "workdir": {
+            "type": "string"
+          },
+          "yield_time_ms": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "cmd"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "write_stdin",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "chars": {
+            "type": "string"
+          },
+          "max_output_tokens": {
+            "type": "number"
+          },
+          "session_id": {
+            "type": "number"
+          },
+          "yield_time_ms": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "request_user_input",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "header": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "description"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "question": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "header",
+                "question",
+                "options"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "questions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "get_goal",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "create_goal",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "objective": {
+            "type": "string"
+          },
+          "token_budget": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "objective"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "update_goal",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "blocked",
+              "paused"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

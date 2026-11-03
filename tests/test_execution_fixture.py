@@ -20,9 +20,15 @@ from eos.runtime.adapters.codex_scripted_provider import ScriptedProvider
 
 
 def tools():
-    return [{"type": "function", "name": "exec_command", "parameters": {"properties": dict.fromkeys(("cmd", "workdir", "login", "yield_time_ms"), {})}},
-            {"type": "function", "name": "write_stdin", "parameters": {"properties": dict.fromkeys(("session_id", "chars", "yield_time_ms"), {})}},
-            {"type": "custom", "name": "apply_patch"}, {"type": "function", "name": "update_plan"}]
+    # Command/poll use captured schemas. Optional patch/planning are synthetic
+    # sequence oracles; they were not exposed by the failed retained request.
+    captured = json.loads((Path(__file__).parent / "fixtures/codex-0.166.0-alpha.5.1-tool-contract.json").read_text())["tools"]
+    return captured[:2] + [{"type": "custom", "name": "apply_patch"},
+        {"type": "function", "name": "update_plan", "parameters": {"type": "object", "properties": {
+            "plan": {"type": "array", "items": {"type": "object", "properties": {
+                "step": {"type": "string"}, "status": {"type": "string", "enum": ["completed"]}},
+                "required": ["step", "status"], "additionalProperties": False}}},
+            "required": ["plan"], "additionalProperties": False}}]
 
 
 def origins(config, prefix=""):
@@ -155,12 +161,14 @@ class ExecutionFixtureTests(unittest.TestCase):
         cfg.update(mcp_servers={}, plugins={}, hooks=None)
         flags = [{"name": n, "enabled": False} for n in (*fixture._DISABLED, "code_mode")]
         flags.append({"name": "shell_tool", "enabled": True})
-        valid = {2: {"data": flags, "nextCursor": None}, 3: {"config": cfg, "origins": origins(cfg)}}
+        valid = {2: {"data": flags, "nextCursor": None}, 3: {"config": cfg, "origins": origins(cfg),
+            "layers": [{"name": {"type": "sessionFlags"}, "version": "sha256:" + "a" * 64, "config": copy.deepcopy(cfg)}]}}
         startup = {"configRequirements": {"requirements": None}}
-        for kind in (None, "flag", "missing-flag", "pagination", "filesystem", "network", "hook", "mcp", "provider", "environment", "file-origin", "missing-origin", "notify", "exporter", "analytics", "auth-store", "updates"):
+        for kind in (None, "projected-tools", "flag", "goal-flag", "missing-flag", "pagination", "filesystem", "network", "hook", "mcp", "provider", "environment", "file-origin", "missing-origin", "notify", "exporter", "analytics", "auth-store", "updates", "input-tool", "layer-input-tool", "missing-input-setting", "missing-input-origin", "missing-layers", "malformed-layer", "duplicate-layer", "layer-version"):
             with self.subTest(kind=kind):
                 result = copy.deepcopy(valid); config = result[3]["config"]
                 if kind == "flag": result[2]["data"][0]["enabled"] = True
+                if kind == "goal-flag": next(flag for flag in result[2]["data"] if flag["name"] == "goals")["enabled"] = True
                 if kind == "missing-flag": result[2]["data"].pop(0)
                 if kind == "pagination": result[2]["nextCursor"] = "next"
                 if kind == "filesystem": config["permissions"]["eos-fixture"]["filesystem"][":root"] = "read"
@@ -176,7 +184,16 @@ class ExecutionFixtureTests(unittest.TestCase):
                 if kind == "analytics": config["analytics"]["enabled"] = True
                 if kind == "auth-store": config["cli_auth_credentials_store"] = "auto"
                 if kind == "updates": config["check_for_update_on_startup"] = True
-                if kind is None:
+                if kind == "input-tool": config["tools"]["experimental_request_user_input"]["enabled"] = True
+                if kind == "projected-tools": config["tools"] = {"web_search": None}
+                if kind == "missing-input-setting": result[3]["layers"][0]["config"].pop("tools")
+                if kind == "layer-input-tool": result[3]["layers"][0]["config"]["tools"]["experimental_request_user_input"]["enabled"] = True
+                if kind == "missing-input-origin": result[3]["origins"].pop("tools.experimental_request_user_input.enabled")
+                if kind == "missing-layers": result[3].pop("layers")
+                if kind == "malformed-layer": result[3]["layers"][0]["name"] = None
+                if kind == "duplicate-layer": result[3]["layers"].append(copy.deepcopy(result[3]["layers"][0]))
+                if kind == "layer-version": result[3]["layers"][0]["version"] = "sha256:" + "b" * 64
+                if kind in (None, "projected-tools"):
                     self.assertIn("effective_config_sha256", fixture._validate_configuration(result, startup, cfg))
                 else:
                     with self.assertRaises(ValueError): fixture._validate_configuration(result, startup, cfg)
@@ -327,6 +344,46 @@ class ScriptedProviderTests(unittest.TestCase):
         with self.assertRaises(ValueError): peer.respond(request)
         request = self.request(); request["stream"] = False
         with self.assertRaises(ValueError): self.peer().respond(request)
+
+    def test_retained_inventory_refuses_exact_first_unapproved_surface(self):
+        captured = json.loads((Path(__file__).parent / "fixtures/codex-0.166.0-alpha.5.1-tool-contract.json").read_text())["tools"]
+        request = {"stream": True, "tools": captured, "input": []}
+        peer = self.peer()
+        with self.assertRaisesRegex(ValueError, "Unsupported tool surface: request_user_input"):
+            peer.respond(request)
+        self.assertIsNone(peer.inventory)
+        self.assertEqual(peer.index, 0)
+        for item in captured[2:]:
+            with self.subTest(tool=item["name"]):
+                request["tools"] = captured[:2] + [item]
+                with self.assertRaises(ValueError): self.peer().respond(request)
+
+    def test_fixed_calls_match_captured_schema_and_old_tty_argument_refuses(self):
+        peer = self.peer()
+        first = peer.respond(self.request()).decode()
+        event = [json.loads(line[6:]) for line in first.splitlines() if line.startswith("data: ")][1]
+        arguments = json.loads(event["item"]["arguments"])
+        self.assertNotIn("tty", arguments)
+        schema = tools()[0]["parameters"]
+        ScriptedProvider._check_arguments(arguments, schema)
+        with self.assertRaises(ValueError): ScriptedProvider._check_arguments({**arguments, "tty": False}, schema)
+        for mutation in ("required", "type", "unknown-constraint"):
+            request = self.request()
+            if mutation == "required": request["tools"][0]["parameters"]["required"].append("new_required")
+            if mutation == "type": request["tools"][0]["parameters"]["properties"]["yield_time_ms"]["type"] = "string"
+            if mutation == "unknown-constraint": request["tools"][0]["parameters"]["allOf"] = []
+            with self.subTest(mutation=mutation):
+                candidate = self.peer()
+                with self.assertRaises(ValueError): candidate.respond(request)
+                self.assertEqual(candidate.index, 0)
+
+    def test_boolean_session_schema_cannot_receive_numeric_poll_id(self):
+        request = self.request(); request["tools"][1]["parameters"]["properties"]["session_id"]["type"] = "boolean"
+        peer = self.peer(); peer.respond(request)
+        request["input"] = [{"type": "function_call_output", "call_id": "run-0",
+                             "output": "Process running with session ID 1234\n"}]
+        with self.assertRaises(ValueError): peer.respond(request)
+        self.assertEqual(peer.index, 1)
 
 
 if __name__ == "__main__":

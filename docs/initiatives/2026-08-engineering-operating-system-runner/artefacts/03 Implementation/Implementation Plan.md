@@ -3,20 +3,20 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.9
-status: Retained inventory mismatch diagnosed; bounded tool-contract correction planned
+version: 0.10
+status: Bounded tool-contract correction implemented and validated; focused Independent Review pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
-date: 2026-11-02
+date: 2026-11-03
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Bounded Engineering implementation
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Mason performs the current ENG-004 inventory/scripted-call correction below, validates offline and obtains focused Independent Review, then returns to Morgan before any new manual observation. Preserve completed functionality and scoped SC-01 evidence.
+  next_stage: Focused Engineering Independent Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Follow current Implementation Report v0.22 routing for a separate review of the implemented tool-contract correction and actual configuration-only evidence, then Mason acknowledgement and Morgan scoped readiness. No further manual observation precedes review and Security handback.
   approval_required: ADR-010 grants bounded implementation; readiness/plan/conformance precede code; genuine dispatch requires independently verifiable effective control evidence.
-  blockers: Four observed tools exceed the closed fixture contract; supported exclusion not established. Native/production controls remain incomplete, IR-PD-001 Open and genuine dispatch disabled.
+  blockers: Corrected selection/configuration is evidenced; actual corrected request inventory/native behaviour await review and supported-context evidence. Full production controls incomplete, IR-PD-001 Open and genuine dispatch disabled.
 ```
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
@@ -88,7 +88,7 @@ Morgan consultation permits only this bounded no-prompt configuration validation
 
 Historical v0.8 receipt: Review v0.11 (`6d39370`) independently confirms frozen source `a8f0aee`, resolves IR-LE-004 within configuration-binding scope and recommends proceeding with conditions. Mason acknowledged it for Morgan's scoped readiness/observation. Mandatory pre-launch prerequisites and loopback-only endpoint guards replace the unconditional hold in that source. The observation has since been received; the current inventory correction below supersedes further native-readiness instructions, without changing the completed binding scope or existing Pack/ADR-010 authority.
 
-## Current ENG-004 Tool-Contract Correction — 2026-11-02
+## ENG-004 Tool-Contract Correction Plan — 2026-11-02 (Historical v0.9; implementation completed below)
 
 **Ready with conditions for bounded diagnosis/remediation; not ready for another native observation.** Morgan's Security v0.15 and its retained request establish the intended local route, exact pre-turn checks and the first inventory rejection. No command or native probe ran. Mason accepts this owner handover; approved Product/Pack/ADR-010 and the existing ENG-004 scope are sufficient. Preserve provider-free delivery, SC-01's scoped pass, IR-LE-004's binding resolution and disabled genuine dispatch.
 
@@ -98,3 +98,9 @@ Historical v0.8 receipt: Review v0.11 (`6d39370`) independently confirms frozen 
 4. Submit the smallest resulting correction through focused Independent Review, then return to Morgan. No new Terminal observation is requested by this plan. A later reviewed fresh observation must establish the actual closed inventory and complete schema-conformant tool sequence, actual probe startup/completion and every allowed/denied case, plus operator positive control against the same synthetic decision. Neither a fixture pass nor model assertion enables genuine dispatch or closes IR-PD-001.
 
 Whole-artefact consistency checked against Security v0.15, Report v0.21, guide, unchanged source and Review v0.11. This is an owner correction plan, not completed implementation, independently reviewed compatibility or Sponsor approval of a different boundary. No new Role, gate, artefact programme or acceptance credit.
+
+## Current ENG-004 Correction Status — 2026-11-03
+
+The planned bounded correction is implemented. Explicit goal and input-tool registration exclusions, full raw CLI-layer/origin checks and fixed-call schema validation preserve the closed inventory and approved resource boundary. The unsupported `tty` argument is removed. 142 automated tests and actual pinned configuration-only checks pass; complete actual inventory/native behaviour remains pending. See Report v0.22 and its exact evidence for scope, matched vendor sources and limits.
+
+Engineering is ready for focused Independent Review, not genuine dispatch. The canonical review must be updated by a separate performer, then Mason acknowledges and returns to Morgan for readiness before any further native observation. Actual first-request inventory, full probe behaviour and operator positive control are still required; an unexpected tool refuses. Preserve SC-01, all historical failures and Product targets. No permission, technology, authority or architecture change is introduced. Whole-artefact consistency and directly affected Report/guide reconciliation are complete.
