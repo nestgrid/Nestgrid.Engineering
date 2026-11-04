@@ -90,12 +90,14 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "blocked",
+    "state": "ready-for-bounded-offline-implementation",
     "next_role": "Software Engineer",
     "next_profile": "Mason",
-    "next_stage": "Installed native qualification evidence boundary",
-    "next_action": "Preserve reviewed offline increment; native admission awaits assessed exact-target provenance/bootstrap/stopping policy and applicable assurance. Offline source assessment remains authorised; no native or actual-instance operation.",
-    "operator_action_eligible": false
+    "next_stage": "Native policy implementation, then focused Independent Review and Security readiness",
+    "next_action": "Implement the source-assessed exact-target native policy and 15-document matcher from Plan v0.51; preserve the completed offline engine and assurance. Review only the changed slice. Later native observation requires its explicit scoped supported-context handover/operator confirmation; no actual-instance action or dispatch.",
+    "authority": "ADR-010; Architecture Recommendation v0.5 and Security v0.31 conformance; existing reserved decisions retained",
+    "operator_action_eligible": false,
+    "native_operation_authorised": false
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -120,5 +122,5 @@
     "native_collection_or_real_instance_operation": false,
     "scope_limit": "No new code/tests or native qualification claimed by this receipt; retain separately reviewed source 4e13875 and all original results"
   },
-  "subsequent_increment_applicability": "Original source/test/index receipts above remain as-of 4e13875 and Review v0.26. Collector/verifier correction 36df950 is independently confirmed by Engineering Review v0.29, IR-LE-014 resolved offline. Security v0.30 receives offline scope and retains native evidence blocker. Current receipt/routing: Collector Verifier Checks.json / Plan v0.50; original receipts untouched."
+  "subsequent_increment_applicability": "Original source/test/index receipts remain as-of 4e13875 and Review v0.26. Collector/verifier correction 36df950 is independently confirmed by Review v0.29, IR-LE-014 resolved offline and Security v0.30 received. Plan v0.51 / Replacement Executable Compatibility.json now assess the supported native method with Architecture v0.5/Security v0.31. Mason owns bounded native-policy implementation, focused review and later readiness; no native or actual-instance authority. Original receipts untouched."
 }

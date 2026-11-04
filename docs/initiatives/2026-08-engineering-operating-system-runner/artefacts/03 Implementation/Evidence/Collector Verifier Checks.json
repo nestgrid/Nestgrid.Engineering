@@ -66,17 +66,17 @@
       "scope": "Eight paired limited tag windows; not full outer bootstrap/handlers or installed provenance"
     },
     "remaining_native_prerequisites": [
-      "Assessed supported expected-vendor verification rule",
-      "Exact target outer entrypoint and version/schema/configuration-generation method/stop guarantees",
-      "Complete relied-upon alpha.6 public-schema selection and references",
-      "Applicable separate review and explicit scoped native handover/operator confirmation"
+      "Assessed native policy/composition implementation and focused non-provider tests",
+      "Separate canonical Engineering Review and scoped Security readiness",
+      "Explicit supported-context handover/operator confirmation and actual exact-target version/schema/loader observations"
     ],
     "fixture_evidence_limits": [
       "Fixed helper origin check verifies fixture output and sealed non-provider code only",
       "Loader expected rejection proves only the fixed helper bootstrap criterion, not managed/effective configuration",
       "Schema shapes are fixture-owned structural oracles, not captured installed public schema",
       "No enforcement result or account/session observation follows from qualification plumbing"
-    ]
+    ],
+    "applicability": "Official-interface/cache and fixture-limit statements retain their v0.50 scope; unassessed native-policy flag describes that offline source, not the later design assessment. Current remaining prerequisites/routing reflect Plan v0.51. Exact-target source feasibility and Architecture/Security conformance are in Replacement Executable Compatibility.json; native implementation/admission remains absent."
   },
   "preservation": {
     "real_instance_opened_by_runtime": false,
@@ -89,12 +89,14 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "blocked",
+    "state": "ready-for-bounded-offline-implementation",
     "next_role": "Software Engineer",
     "next_profile": "Mason",
-    "next_stage": "Installed native qualification evidence boundary",
-    "next_action": "Preserve reviewed offline increment; native admission awaits assessed exact-target provenance/bootstrap/stopping policy and applicable assurance. Offline source assessment remains authorised; no native or actual-instance operation.",
-    "operator_action_eligible": false
+    "next_stage": "Native policy implementation, then focused Independent Review and Security readiness",
+    "next_action": "Implement the source-assessed exact-target native policy and 15-document matcher from Plan v0.51; preserve the completed offline engine and assurance. Review only the changed slice. Later native observation requires its explicit scoped supported-context handover/operator confirmation; no actual-instance action or dispatch.",
+    "authority": "ADR-010; Architecture Recommendation v0.5 and Security v0.31 conformance; existing reserved decisions retained",
+    "operator_action_eligible": false,
+    "native_operation_authorised": false
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -214,5 +216,14 @@
     "log_sha256": "648062e811a372065bde1ea7794c746348f338cb780bd39f9a433d0d4a968262",
     "native_or_actual_instance_runtime_operation": false,
     "blocker": "Unassessed installed native provenance/method/bootstrap/stopping policy; no operator action eligible"
+  },
+  "native_feasibility_received": {
+    "plan_version": "0.51",
+    "evidence_index": "Replacement Executable Compatibility.json",
+    "architecture_recommendation": "0.5",
+    "security_conformance": "0.31",
+    "native_policy_design_assessed": true,
+    "native_implementation_or_observation": false,
+    "offline_source_and_assurance_preserved": true
   }
 }

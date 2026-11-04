@@ -2,8 +2,8 @@
   "schema_version": 1,
   "date": "2026-11-04",
   "owner": "Software Engineer",
-  "scope": "Bounded read-only replacement executable assessment and transition proposal; not installed compatibility or activation assurance",
-  "status": "Offline collector/verifier independently confirmed with conditions; native policy absent, candidate unqualified, actual instance unchanged",
+  "scope": "Read-only exact-target native qualification feasibility and supported implementation route; preserves completed offline assurance, not installed compatibility or activation",
+  "status": "Native qualification method source-assessed with Architecture/Security conformance; native policy implementation/review and installed observations remain; candidate unqualified",
   "authority": {
     "security": "Control Verification Assessment v0.30 at 68f99c5; offline scope received, native qualification/application blocked",
     "engineering_review": "Canonical v0.29 at a17b25b; IR-LE-014 resolved within offline schema-validation scope, no new finding, native hold retained",
@@ -194,12 +194,12 @@
     "implementation_scope": "Qualification/revision orchestration, strict evidence validation, backup/preview/status/recovery and disposable tests; native collector unavailable"
   },
   "required_later_validation": [
-    "Source/behaviour/test review v0.26 complete and received; Morgan assesses concrete native-collector prerequisites before further scoped Engineering work",
-    "Exact installed target version/schema and account-free configuration loading under an explicitly scoped supported-context handover; published source/static strings are insufficient",
-    "Offline implementation independently confirmed. A concrete native collector and separately scoped implementation/test assurance remain prerequisites before native qualification",
-    "Explicit local-operator transition only after target qualification and applicable implementation review; preserve the existing enrolled instance",
-    "Fresh eligible metadata observation before any separate expected-identity binding; no inherited old receipt",
-    "Affected exact-target tool/network/operator/controller/control-composition verification before reliance or genuine dispatch; no blanket retake or automatic promotion"
+    "Implement the assessed native policy, complete fixed result criteria and release-specific contract matcher; preserve frozen offline engine; focused non-provider tests and canonical Independent Review of the changed slice",
+    "Security scoped readiness and explicit supported-context observation handover/operator confirmation before native version/schema/loader collection",
+    "Actual exact-target provenance revalidation and three account-free structural methods; passed target/context-bound qualification only, no inference from source/static package metadata",
+    "Stopped backup and explicit enrolled-operator exact preview confirmation before any supported transition; preserve original enrolment/home/configuration/evidence",
+    "Fresh separately authorised strict managed/effective native metadata observation before expectation binding; no inherited old receipt",
+    "Affected exact-target control/composition evidence and scoped assurance before reliance or genuine dispatch; no blanket retake or automatic promotion"
   ],
   "consultations": {
     "Solution Architect": "Ledger-only revision conforms within approved Architecture; one atomic transaction sufficient without external effects",
@@ -214,12 +214,14 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "state": "blocked",
+    "state": "ready-for-bounded-offline-implementation",
     "next_role": "Software Engineer",
     "next_profile": "Mason",
-    "next_stage": "Installed native qualification evidence boundary",
-    "next_action": "Preserve reviewed offline increment; native admission awaits assessed exact-target provenance/bootstrap/stopping policy and applicable assurance. Offline source assessment remains authorised; no native or actual-instance operation.",
-    "operator_action_eligible": false
+    "next_stage": "Native policy implementation, then focused Independent Review and Security readiness",
+    "next_action": "Implement the source-assessed exact-target native policy and 15-document matcher from Plan v0.51; preserve the completed offline engine and assurance. Review only the changed slice. Later native observation requires its explicit scoped supported-context handover/operator confirmation; no actual-instance action or dispatch.",
+    "authority": "ADR-010; Architecture Recommendation v0.5 and Security v0.31 conformance; existing reserved decisions retained",
+    "operator_action_eligible": false,
+    "native_operation_authorised": false
   },
   "source_freeze": "2d478dbd3aa04bf849da93ee10b547165b5e0788",
   "genuine_dispatch_enabled": false,
@@ -325,7 +327,572 @@
     "upgrade_scope": "Reusable revision algorithm, not a hard-coded profile/generation/pair. Bound-profile transitions unsupported in this increment; source descriptor/evidence additions do not equal new migration code. No automatic adoption of vendor updates, runtime installation, binary restoration or promised binary rollback.",
     "applicability": "v0.40 reviewed design retained as-of. Current source implementation/evidence is recorded in Offline Runtime Revision Checks.json and Plan v0.43; native qualification/application still absent."
   },
-  "consultations_applicability": "Earlier consultation summaries are historical design inputs. Engineering Review v0.29 independently confirms corrected offline source 36df950 and IR-LE-014; Security v0.30 separately receives offline scope while retaining the native evidence/application hold. No installed native policy is assessed.",
+  "consultations_applicability": "Earlier consultation summaries remain historical. Current feasibility consultation is Architecture Recommendation v0.5 / Security v0.31 and Plan v0.51. Review v0.29 independently confirms unchanged offline source 36df950 and IR-LE-014; no new native qualification or independent assurance is claimed.",
   "source_freeze_applicability": "2d478db is the initial investigation/startup source only; prior offline revision source is indexed in Offline Runtime Revision Checks.json and current collector/verifier source separately in Collector Verifier Checks.json.",
-  "not_performed_applicability": "The not_performed list is the historical v0.39 read-only assessment method. Current offline source/tests are now implemented and indexed separately; all native/real-instance exclusions remain effective."
+  "not_performed_applicability": "The not_performed list is the historical v0.39 read-only assessment method. Current offline source/tests are now implemented and indexed separately; all native/real-instance exclusions remain effective.",
+  "native_feasibility_assessment": {
+    "plan_version": "0.51",
+    "date": "2026-11-04",
+    "owner": "Software Engineer",
+    "consultations": {
+      "Architecture": "Recommendation v0.5; structural method conforms within approved Pack/ADR-010/TDR-003",
+      "Security": "CVA v0.31; limited vendor-identity rule and exact method effects/claims, not native readiness or Independent Review"
+    },
+    "outcome": "Supported source-backed route; no demonstrated facility incompatibility. Native policy/composition and actual observations remain outstanding.",
+    "candidate": {
+      "canonical_executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+      "sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+      "bytes": 269004816,
+      "metadata_version": "0.166.0-alpha.6",
+      "version_executed": false,
+      "package_metadata_sha256": "bd562240622195097ff91dfe6c4ff2f550715931246f9dcd21b40422d92ba489",
+      "bundle_metadata_sha256": "c40b0e6b87b94ef5a232ab8312678c5db2156428f57c3f3d6c32525373be7f59"
+    },
+    "source": {
+      "vendor_repository": "https://github.com/openai/codex",
+      "tag": "rust-v0.166.0-alpha.6",
+      "annotated_tag_object": "487df03056134e921ea2d4357e127b4d3bfbead4",
+      "commit": "4f093f2748667f3b0e6a07e3d4055121cbd3ce64",
+      "source_url_template": "https://raw.githubusercontent.com/openai/codex/{commit}/{path}",
+      "https_certificate_verification": true,
+      "all_retained_tag_bytes_equal_immutable_commit": true,
+      "private_manifest": {
+        "name": "immutable-source-manifest.json",
+        "bytes": 11406,
+        "sha256": "87e2ee6a757925864254be528fc18831ae8ac3f0e79ea4f0304dfe1402600d68",
+        "directory_name": "eos-native-feasibility-source-6dy2nl97"
+      },
+      "files": [
+        {
+          "path": "codex-rs/Cargo.toml",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/Cargo.toml",
+          "bytes": 21934,
+          "sha256": "b4f8ce2872409164762c265824f810e889737ac98604e18be8a38847559e949a"
+        },
+        {
+          "path": "codex-rs/app-server/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server/src/lib.rs",
+          "bytes": 65043,
+          "sha256": "a44b0266619d6adda0c1e7135d5be18e6581cff44307e78097efecc5195f8b6c"
+        },
+        {
+          "path": "codex-rs/app-server/src/startup_config.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server/src/startup_config.rs",
+          "bytes": 7696,
+          "sha256": "fda9fa408bc2870ea1519f025cf37220a6e15f62767866da107da5b04385790a"
+        },
+        {
+          "path": "codex-rs/app-server/src/transport.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server/src/transport.rs",
+          "bytes": 9115,
+          "sha256": "5b4cb5599deae1af2153976fee7586be3f87df53a2e2816f2011bddf638bda06"
+        },
+        {
+          "path": "codex-rs/app-server-protocol/schema/precomputed/app-server-exports-experimental.json.zst",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server-protocol/schema/precomputed/app-server-exports-experimental.json.zst",
+          "bytes": 171801,
+          "sha256": "96e13ac26011efede3df1c5e8e1104a904d2cbed853018e9fcb2c008409c925a"
+        },
+        {
+          "path": "codex-rs/app-server-protocol/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server-protocol/src/lib.rs",
+          "bytes": 2468,
+          "sha256": "27fcf057ac73adf30d4362dec0f97f6229d3d448f7f250959116540b42d2c967"
+        },
+        {
+          "path": "codex-rs/app-server-protocol/src/precomputed_exports.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server-protocol/src/precomputed_exports.rs",
+          "bytes": 6874,
+          "sha256": "661397f6329f7fac05e9d7ccfc7bceead266389d0975da7d1ef57544ee5aaa0c"
+        },
+        {
+          "path": "codex-rs/app-server-transport/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server-transport/src/lib.rs",
+          "bytes": 2277,
+          "sha256": "748b9972623b8aeaca5dfd95540591edd27213b38c98662f250672153e9877c1"
+        },
+        {
+          "path": "codex-rs/app-server-transport/src/transport/mod.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server-transport/src/transport/mod.rs",
+          "bytes": 21510,
+          "sha256": "4592c67d84ebd276133f47d29c63327de8d945b30a89b64a59868db30546caf1"
+        },
+        {
+          "path": "codex-rs/app-server-transport/src/transport/remote_control/mod.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server-transport/src/transport/remote_control/mod.rs",
+          "bytes": 37260,
+          "sha256": "07146b098b5bd854d43673f343a237c3ec185d78f1e92409a173600a61cdd359"
+        },
+        {
+          "path": "codex-rs/arg0/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/arg0/src/lib.rs",
+          "bytes": 30544,
+          "sha256": "53a895afa62b2febcd9a32b8562d15ad049bf7d1be18168e4409a11c3a43c422"
+        },
+        {
+          "path": "codex-rs/build-info/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/build-info/src/lib.rs",
+          "bytes": 5292,
+          "sha256": "0586f2b1308a68c6b972d3a0b8656c0cbbc3735805ca9ab86de6dac3222b9ab1"
+        },
+        {
+          "path": "codex-rs/cli/Cargo.toml",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/cli/Cargo.toml",
+          "bytes": 4909,
+          "sha256": "a12cf0c6b64f66ccc18eb1db74b50a8a12a79411e0d5024dfa948b5f6388260a"
+        },
+        {
+          "path": "codex-rs/cli/src/config_override_args.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/cli/src/config_override_args.rs",
+          "bytes": 1110,
+          "sha256": "f1da91e893ce17a4bdede5f028240b256fc959c6bf56133bd9553682a66f888e"
+        },
+        {
+          "path": "codex-rs/cli/src/debug_sandbox/cloud_config.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/cli/src/debug_sandbox/cloud_config.rs",
+          "bytes": 1975,
+          "sha256": "af7bac99d50c627920180a196be6f6f5ebdc3a966bcc1444ce4a846b7bc4f0a0"
+        },
+        {
+          "path": "codex-rs/cli/src/debug_sandbox.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/cli/src/debug_sandbox.rs",
+          "bytes": 45538,
+          "sha256": "9d0d45513cae0a63926e9880b485e4b364e41c65169ede93e85c40d71c37c3fd"
+        },
+        {
+          "path": "codex-rs/cli/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/cli/src/lib.rs",
+          "bytes": 6173,
+          "sha256": "bc73cee3f5714a1ab90ca8853bbaa74f16dc5abd6edc6bb888d8648b6c49f14a"
+        },
+        {
+          "path": "codex-rs/cli/src/main.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/cli/src/main.rs",
+          "bytes": 183678,
+          "sha256": "5ee91f58936c04cf1a7a666d583242273e9145484d7628b290ea9b033e210682"
+        },
+        {
+          "path": "codex-rs/config/src/cloud_config_bundle.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/cloud_config_bundle.rs",
+          "bytes": 17478,
+          "sha256": "9ae5f17a55c3ef61b54da5370cf1b80d709301696e89b8b19d4aa30c9e216b56"
+        },
+        {
+          "path": "codex-rs/config/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/lib.rs",
+          "bytes": 11203,
+          "sha256": "db21e75c2a5a394a54bdf8a8756d9210ceebd52088f58e183f9edd04dccd846d"
+        },
+        {
+          "path": "codex-rs/config/src/loader/layer_io.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/loader/layer_io.rs",
+          "bytes": 7307,
+          "sha256": "a090443bc10317e086cd552c29ec4558917bdade0b397abd5229f81f93042022"
+        },
+        {
+          "path": "codex-rs/config/src/loader/macos.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/loader/macos.rs",
+          "bytes": 10527,
+          "sha256": "36dd560f67b3b45bf3d63f4e2b962571456c12dc2f9ca55304f8729d49bee0c5"
+        },
+        {
+          "path": "codex-rs/config/src/loader/managed_requirements.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/loader/managed_requirements.rs",
+          "bytes": 4945,
+          "sha256": "00595b2320674364053537213638735da20739a8864c92947bd4acb869fcf448"
+        },
+        {
+          "path": "codex-rs/config/src/loader/mod.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/loader/mod.rs",
+          "bytes": 81170,
+          "sha256": "c3aa56395e7e5a2b75e17c670fbfda51a0040f78a95aeb288700dd555e46ed20"
+        },
+        {
+          "path": "codex-rs/config/src/loader/project_discovery.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/loader/project_discovery.rs",
+          "bytes": 1518,
+          "sha256": "5d3ecc932cfd900aad4f2155a0fc1b6de32d4fd6bec7d634c4537e3b0594ed64"
+        },
+        {
+          "path": "codex-rs/config/src/permissions_toml.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/permissions_toml.rs",
+          "bytes": 24527,
+          "sha256": "b382e3c8c74b124b81b36646f7ad53eebd226e980b90bed3146e11e31979c5c8"
+        },
+        {
+          "path": "codex-rs/config/src/project_trust.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/project_trust.rs",
+          "bytes": 3908,
+          "sha256": "ed577aa57d3281b5047ed51b42aa04da96800c6e1184dcde1b8b644bbae7a001"
+        },
+        {
+          "path": "codex-rs/config/src/thread_config.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/thread_config.rs",
+          "bytes": 10501,
+          "sha256": "950c677828c7dda75843a711f02020fd63e8f05483407800e2d1f418df0a068c"
+        },
+        {
+          "path": "codex-rs/core/src/config/mod.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/core/src/config/mod.rs",
+          "bytes": 216027,
+          "sha256": "e027e9fb2e4cd101abdb3984768eef07d1d0ac7c8aa631989011cd17bda0c6df"
+        },
+        {
+          "path": "codex-rs/core/src/config/permission_profile_catalog.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/core/src/config/permission_profile_catalog.rs",
+          "bytes": 5440,
+          "sha256": "ae2264cbf214bf6928ef3c45f505d37aba955a65705bb4e2400a67a9c0539425"
+        },
+        {
+          "path": "codex-rs/core/src/config/permissions.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/core/src/config/permissions.rs",
+          "bytes": 34342,
+          "sha256": "b65ea4be765ad3fba86084b4f2774934d1702db586ab694e4a9b2cca0f52d1f0"
+        },
+        {
+          "path": "codex-rs/git-utils/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/git-utils/src/lib.rs",
+          "bytes": 1989,
+          "sha256": "b4308ad2f9162b5b0948ce69a20fb42e68f8c8f13469bb263bfd13f605dc69cb"
+        },
+        {
+          "path": "codex-rs/git-utils/src/trust.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/git-utils/src/trust.rs",
+          "bytes": 9123,
+          "sha256": "62a1a258814e3f215e5632eaea1f8b83b8f0bc2529a921aea05760bb194d9d31"
+        },
+        {
+          "path": "codex-rs/install-context/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/install-context/src/lib.rs",
+          "bytes": 12578,
+          "sha256": "d6e5b59ea003a8f035cde7b8092f17033290963f5e13d94fa6b449483581b3a5"
+        },
+        {
+          "path": "codex-rs/utils/home-dir/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/utils/home-dir/src/lib.rs",
+          "bytes": 5096,
+          "sha256": "1338259489ade54b01caa1468b6d25fc5a183657fa94cca0add8b91865635ef5"
+        }
+      ],
+      "total_bytes": 1082876,
+      "source_binary_reproducibility_claimed": false,
+      "provider_executed": false
+    },
+    "static_provenance": {
+      "scope": "Actual read-only host OS content/signature checks, no target execution",
+      "rule": "Apple Developer ID Application chain constraints; expected Team 2DC432GLL2; identifier codex; canonical exact target seal. Containing app separately com.openai.codex.",
+      "private_evidence_directory": "eos-morgan-static-provenance-p3guez9v",
+      "retained_records": [
+        {
+          "name": "assessment.json",
+          "bytes": 3692,
+          "sha256": "b869095384aa3f786687437326edb61aedf3e170d26d9af8170433bd7e3b49c5",
+          "relative_path": "assessment.json"
+        },
+        {
+          "name": "results.json",
+          "bytes": 5014,
+          "sha256": "4a1ba35ae64db86e1b8dfce5249f42ae132e62c55012e19c9cffb77d3c25f7a0",
+          "relative_path": "unrestricted/results.json"
+        },
+        {
+          "name": "results.json",
+          "bytes": 3984,
+          "sha256": "7c745691a63ab8bd85ab0a02136cab9fc6c17a76180ebadaa0d1dd11d6beb786",
+          "relative_path": "restricted/results.json"
+        },
+        {
+          "name": "public-leaf-comparison.json",
+          "bytes": 1127,
+          "sha256": "37cb8a0555c746e90ba1efa8b8a190c8bdea2287c0a4831d2c3db5fd93666c4c",
+          "relative_path": "public-leaf-comparison.json"
+        },
+        {
+          "name": "public-leaf-metadata.stdout",
+          "bytes": 419,
+          "sha256": "2bac2aee3cb68dfef3543a2de29e0d7fdcce66900ac1a2ff15320094dfac5ea9",
+          "relative_path": "public-leaf-metadata.stdout"
+        },
+        {
+          "name": "certificate-display-confirmed.json",
+          "bytes": 2522,
+          "sha256": "a12a870da23bbcd56e08bd1c57c49a94eea45e6bc2f3f8ae8664e914d9651ead",
+          "relative_path": "certificate-display-confirmed.json"
+        }
+      ],
+      "supported_host_uid": 501,
+      "supported_host_calls": [
+        {
+          "id": "cli-bundle",
+          "argv": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--strict",
+            "--all-architectures",
+            "--verbose=4",
+            "--test-requirement",
+            "=identifier codex and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = \"2DC432GLL2\"",
+            "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "6cebb9f2422f9a08301f1e5e2d8c474682beabc011a540b9b2cb85bddf93ca86"
+        },
+        {
+          "id": "cli-executable",
+          "argv": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--strict",
+            "--all-architectures",
+            "--verbose=4",
+            "--test-requirement",
+            "=identifier codex and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = \"2DC432GLL2\"",
+            "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "66566af4a0c28a43ed943596b3bf09598a4fd7f3dd58f344ac2e579a3d3227fd"
+        },
+        {
+          "id": "outer-app",
+          "argv": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--strict",
+            "--all-architectures",
+            "--verbose=4",
+            "--test-requirement",
+            "=identifier \"com.openai.codex\" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = \"2DC432GLL2\"",
+            "/Applications/ChatGPT.app"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "cd16f3409a2c172f23f6275951ea95ad0d1947995c1b65a095ed3e1c389d231d"
+        },
+        {
+          "id": "apple-static-control",
+          "argv": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--strict",
+            "--all-architectures",
+            "--verbose=4",
+            "--test-requirement",
+            "=anchor apple",
+            "/usr/bin/true"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "3898de13de4d5d8184282458c6f80b0d948e61348a5607830cce651116b0fe04"
+        }
+      ],
+      "restricted_call_exit_codes": {
+        "cli-bundle": 1,
+        "cli-executable": 1,
+        "outer-app": 1,
+        "apple-static-control": 1
+      },
+      "context_inference": "Identical static verification arguments failed restricted and passed supported host, including Apple positive control; exact trust-service/access mechanism unknown, not candidate damage",
+      "actual_leaf_sha256": "b56f50f76177f32bcd23ef1bf0a2ecde5dcf1ced0e2296b5b20f812926cd8480",
+      "published_current_leaf_sha256": "04f747c40a6e9b8739fe59da61cc41d9519544659a1009c5f5629577ed57edd5",
+      "exact_leaf_match": false,
+      "public_leaf_serial": "62B01E60619F73896A117564F13270F6",
+      "public_leaf_validity": [
+        "2026-07-14T21:55:29Z",
+        "2031-07-15T21:55:28Z"
+      ],
+      "reported_signing_timestamp": "2026-10-29 00:13:54; timezone not retained",
+      "advisory_mapping": "Unresolved; no target-specific restriction demonstrated, neither identified as affected nor positively cleared. Certificate validity starts after cited incidents, not proof of key rotation. Retain limited vendor Team rule; no universal exact-leaf gate or adverse-evidence waiver.",
+      "primary_references": [
+        "https://help.openai.com/en/articles/20001159-how-to-add-openai-apps-to-your-macos-application-allowlist",
+        "https://openai.com/index/axios-developer-tool-compromise/",
+        "https://openai.com/index/our-response-to-the-tanstack-npm-supply-chain-attack/",
+        "https://developer.apple.com/library/archive/technotes/tn2206/_index.html"
+      ],
+      "fresh_non_revocation_verified": false,
+      "notarization_or_gatekeeper_verified": false,
+      "source_or_api_compatibility_claimed": false
+    },
+    "methods": [
+      {
+        "id": "version",
+        "argv_tail": [
+          "--version"
+        ],
+        "required_result": "Exact source-assessed complete version result; bounded retained streams; no account/runtime claim"
+      },
+      {
+        "id": "schema",
+        "argv_tail": [
+          "app-server",
+          "generate-json-schema",
+          "--experimental",
+          "--out",
+          "FIXTURE_OUTPUT"
+        ],
+        "required_result": "Actual required documents match independently assessed release manifest; retain full bounded output inventory",
+        "strict_config_supported_for_this_mode": false,
+        "handler": "Embedded JSON export data decode/write only; no app-server listener or TS/prettier subprocess"
+      },
+      {
+        "id": "loader",
+        "argv_tail": [
+          "sandbox",
+          "--permission-profile",
+          ":eos-native-qualification-deny",
+          "--",
+          "/usr/bin/false"
+        ],
+        "required_error_body": "default_permissions refers to unknown built-in profile `:eos-native-qualification-deny`",
+        "required_result": "Complete source-derived exit/stdout/stderr wrapper, not substring/nonzero exit alone; earlier failure or child reachability nonpass",
+        "unreachable_payload": "/usr/bin/false",
+        "managed_requirements": "Ignore",
+        "strict_config": false,
+        "include_managed_config": false,
+        "deterministic_stop": "Explicit harness default_permissions; unknown colon builtin rejected before spawn; user-defined colon names forbidden",
+        "claim": "Unmanaged bootstrap/profile-resolution rejection only; full strict managed/effective verification remains later mandatory"
+      }
+    ],
+    "outer_bootstrap": {
+      "paths": [
+        "cli/src/main.rs build_info/environment/arg0 before clap",
+        "arg0/src/lib.rs fixed canonical argv avoids helper dispatch, fresh .env absent",
+        "utils/home-dir canonical existing fresh home",
+        "core config loader and debug_sandbox/cloud_config Ignore/no-bundle path",
+        "core/config/permissions reserved builtin rejection before debug-sandbox child",
+        "git-utils/src/trust filesystem-only lookup",
+        "app-server-protocol precomputed experimental JSON data handler"
+      ],
+      "future_environment": {
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "CODEX_HOME": "FRESH_PRIVATE_FIXTURE/home",
+        "TMPDIR": "FRESH_PRIVATE_FIXTURE/scratch"
+      },
+      "intended_effects": [
+        "Public build/install metadata reads",
+        "Supported default/system/MDM and private fixture/project-ancestry configuration reads",
+        "Private home/arg0 directory, lock, executable-alias symlink creation and runtime threads",
+        "Private JSON schema output files",
+        "Version clap exit may leave private aliases; retain residuals, no automatic retry"
+      ],
+      "prohibited_effects": [
+        "Credential/keychain/account/authentication access",
+        "Model/thread/turn/provider runtime, listener or worker",
+        "External helper/child execution including /usr/bin/false tail",
+        "Retained prepared-home/configuration or real ledger operations",
+        "Automatic retry or admission from incomplete/uncertain result"
+      ],
+      "limitations": "Source-supported path, not installed observed effects. No custom isolation. Retain selected public configuration inputs and outputs; strict managed/effective configuration is not proved here."
+    },
+    "schema_contract": {
+      "criterion": "Exact release-specific required complete-document raw snapshot matcher, not general schema engine; expected values independently sourced, never candidate-derived",
+      "experimental_export": {
+        "path": "codex-rs/app-server-protocol/schema/precomputed/app-server-exports-experimental.json.zst",
+        "bytes": 171801,
+        "sha256": "96e13ac26011efede3df1c5e8e1104a904d2cbed853018e9fcb2c008409c925a"
+      },
+      "private_manifest": {
+        "name": "selected-contract-manifest.json",
+        "bytes": 5130,
+        "sha256": "bbab3d33b39de529317add3c75d91cff2b0e2946dc28410a00d3534c1cabac48",
+        "directory_name": "eos-native-feasibility-source-6dy2nl97"
+      },
+      "files": {
+        "ClientRequest.json": {
+          "bytes": 317353,
+          "sha256": "0fedfae5919181b6cdf532b0d155813522418c2c1a93214df6760bf6bd77123a"
+        },
+        "ServerNotification.json": {
+          "bytes": 217318,
+          "sha256": "aea3f632e93d846119aa80ac6e9b212b08505a5c56d3874db93ec0bb8ad26dc9"
+        },
+        "v1/InitializeParams.json": {
+          "bytes": 2401,
+          "sha256": "b55124e7c0f36a1789396daa5578217a92be67f053903696236686e59f6f212e"
+        },
+        "v1/InitializeResponse.json": {
+          "bytes": 1286,
+          "sha256": "62ad689c2cb6379913c1d72749cfd8de5089d35760214123518eb92eef11acc9"
+        },
+        "v2/AccountUpdatedNotification.json": {
+          "bytes": 2798,
+          "sha256": "963599d45751f44b79b668d521fc8e2f1a4a7201fc1f7411a36b391bc941f941"
+        },
+        "v2/ConfigReadParams.json": {
+          "bytes": 495,
+          "sha256": "257c54a423b47c1d209ff1076765a1564d82322fd5161670fd489a2874de1bac"
+        },
+        "v2/ConfigReadResponse.json": {
+          "bytes": 28667,
+          "sha256": "4ec77e1a3eed746037149799c3b6bb8fe7b4b593e5930fc9f410e6282de9df50"
+        },
+        "v2/ExperimentalFeatureListParams.json": {
+          "bytes": 827,
+          "sha256": "4db92977e59fea4125710babb4cd2128dc2cebef8292e3619d0844089e7fc1f5"
+        },
+        "v2/ExperimentalFeatureListResponse.json": {
+          "bytes": 3066,
+          "sha256": "4084a25f32333b3f58eb5e9803a5983739b57f945c4e7e4002e85851622ce597"
+        },
+        "v2/GetAccountParams.json": {
+          "bytes": 485,
+          "sha256": "30b545275f60975b55bd6fbaafd70f15505801d14168ee82d3931b6e93c78aab"
+        },
+        "v2/GetAccountResponse.json": {
+          "bytes": 3968,
+          "sha256": "7abd8b4da37ad1ea748df40adb47d30529afb16eba71d190f8fff5322e9520ab"
+        },
+        "v2/AccountSessionsListParams.json": {
+          "bytes": 205,
+          "sha256": "ed3981ddd82ffe93e96af5fd49394392e46657644a00e149b8373b66a1066448"
+        },
+        "v2/AccountSessionsResponse.json": {
+          "bytes": 2275,
+          "sha256": "1e41127e4152ab035300d1304982d085cf00579d65102f428ecc1eabec53c10e"
+        },
+        "ClientNotification.json": {
+          "bytes": 431,
+          "sha256": "706cf248d75027c84a3c63348d0ed507182e8eba40069dd17541793de029145a"
+        },
+        "JSONRPCMessage.json": {
+          "bytes": 2888,
+          "sha256": "6da4cc373a7ccd01f5608ad4496eeb4d44b6a9b0d3158e85ed66b59f3c0b5114"
+        }
+      },
+      "required_files": 15,
+      "required_bytes": 584463,
+      "resolved_local_reference_occurrences": 899,
+      "startup_plan_enum_count": 20,
+      "startup_plan_enum_matches": true,
+      "strict_json_data_validation": true,
+      "full_export_reference_files": 467,
+      "full_export_reference_bytes": 4617815,
+      "native_collection_ceiling_files": 1024,
+      "native_collection_ceiling_bytes": 8388608,
+      "diagnostics_separately_bounded": true,
+      "existing_fixture_engine_limits_unchanged": true,
+      "native_generated_output_observed": false
+    },
+    "claim_disposition": {
+      "exact_vendor_identity": "Static chain/team/content evidence obtained with stated certificate/advisory limits; revalidate exact inputs before later admission",
+      "startup_stop_source": "Assessed supported method; installed observation not yet obtained",
+      "strict_flag_plus_schema": "Demonstrated unsupported flag/mode combination, not whole-target incompatibility; excluded from method",
+      "native_policy": "Required implementation/composition and focused assurance, not unavailable vendor capability",
+      "effective_configuration_account_controls": "Later separately authorised observations; no pass or waiver inferred"
+    },
+    "native_operation_authorised": false,
+    "native_qualification_exists": false,
+    "actual_instance_operation": false,
+    "unchanged_code_review_or_tests_repeated": false,
+    "route": "Mason native-policy implementation/non-provider tests -> focused Independent Reviewer -> scoped Security readiness -> later explicitly confirmed supported-context qualification -> separate stopped backup/confirmed transition -> fresh strict managed metadata observation before binding -> affected worker/control-composition verification before dispatch",
+    "sponsor_decision_required": false,
+    "reserved_authority": "Material incompatibility, proposed boundary relaxation, applicable adverse signer restriction/risk acceptance, Architecture change or new resource commitments retain existing decision process",
+    "consultation_commits": {
+      "Architecture Recommendation v0.5": "791ca91",
+      "Security v0.31": "ceb5667"
+    }
+  }
 }
