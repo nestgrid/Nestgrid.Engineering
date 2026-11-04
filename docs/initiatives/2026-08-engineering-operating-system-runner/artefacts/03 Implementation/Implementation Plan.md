@@ -3,18 +3,18 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.31
-status: Refusal diagnostic review received; scoped Security failure verdict pending
+version: 0.32
+status: Scoped failure verdict received; one operator-owned diagnostic observation is the next dependency
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Scoped failure and diagnostic-observation Security verdict
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Morgan receives Review v0.21, preserved first-failure evidence and unchanged guarded diagnostic correction; record the scoped failure verdict and any eligible new operator-owned diagnostic step before an instruction. No inferred original cause, automatic replay, guard relaxation, login, reset or binding.
+  next_stage: One new operator-owned diagnostic observation and provider-free status
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive Security v0.25 and issue the single exact-profile diagnostic observation followed by one provider-free status; await its sanitised outcome and stop before another native operation. Preserve original failure and authority; no replay loop, reconcile, login, reset, guard relaxation or binding.
   approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
   blockers: Real account/keyring/authentication, complete production controls/policy and genuine continuation remain unverified; both flags false, IR-PD-001 Open and genuine handovers zero.
 ```
@@ -278,8 +278,17 @@ Validate both guard branches at first/second account reads with offline helpers,
 Owner validation: **42 focused tests pass**; **223 permitted suite tests pass**, one native opt-in skip, one connecting oracle excluded (225 discovered). Both guard branches at first/second account reads, unknown-method redaction, restart persistence, malformed diagnostic injection and preservation of an existing expected binding are exercised. Package build and link/whitespace checks pass. [Scoped evidence](Evidence/Provider%20Metadata%20Refusal%20Diagnostics.json) preserves source fingerprints and the original failure limits. No account/keyring/model/helper/listener run or real instance mutation. **Handover: Independent Reviewer / Sentinel**, then Mason receipt and Morgan scoped verdict before any further operator instruction. No new Sponsor gate; both flags false, IR-PD-001 Open and genuine handovers zero. Whole Plan/guide/Review/Security applicability checked; pinned Report/configuration remain unchanged.
 
 
-## Refusal Review Receipt and Security Handback — 2026-11-04 (Current v0.31)
+## Refusal Review Receipt and Security Handback — 2026-11-04 (Received v0.31)
 
 Received canonical **Review v0.21**, `1d4b0bc`: Proceed with conditions/no material finding for `4d84552..16654d0`. Sentinel independently passed **42 focused tests** at both initial/final freezes and **four supplemental offline checks**; no native operations or source remediation. Owner final scope remains 223 permitted passes, one native opt-in skip and one connecting oracle exclusion. Source and privacy/guard behaviour are unchanged after the assessed freeze.
 
 **Handover: Security Engineer / Morgan**, for the scoped failure verdict before any new operator instruction. The first observation remains denied/account with its branch/method not recorded; evidence cannot reconstruct it or prove changed authentication. Same private original failure receipt, snapshot/profile/configuration and ledger history are preserved. Existing one-observation authority is consumed; the closed diagnostic change itself requests no new native action, --reconcile, login, binding or dispatch. No new routine Sponsor gate; both flags false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide/evidence and historical applicability reconciled with Review/Security; pinned Report v0.38 remains untouched.
+
+
+## Scoped Diagnostic Verdict Receipt — 2026-11-04 (Current v0.32)
+
+Received **Security v0.25**, `f180414`, ready with conditions for **one new explicit operator-owned diagnostic observation followed by one provider-free status**, then stop. Morgan independently corroborates the reviewed source, original non-secret failure receipt and unchanged actual instance bindings/seals/terminal failure. Original branch/method remains unknowable; the new record can describe only its new attempt and does not promise success or verified authentication. No new material finding, scope change or routine Sponsor gate.
+
+Mason supplies private **Diagnostic Provider Observation Instructions.v1.txt**, mirrored in Operator Next Actions and fingerprinted in **diagnostic-observation-instruction-receipt.json**. The block preserves observation exit separately and obtains exactly one local status regardless of that exit. It uses the same initiative/state/profile and explicit --confirm under existing Runtime admission/seal/lease checks. No --reconcile is applicable to the terminal old failure; no repeat login, reset/repair, guard/permission change, binding or automatic loop. Supported native service traffic/maintenance may occur. Receive only sanitised EOS JSON/closed diagnostic fields and exit, then scoped diagnosis before further action.
+
+**Next responsible Role/Profile: Software Engineer / Mason**, awaiting the operator-only input under v0.25. Source/tests, pinned Report v0.38, configuration, enrolment and ledger are unchanged after review. No new account/keyring/model/helper/listener operation, actual status rerun or test rerun was performed for this receipt-only handback. Both flags false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide/evidence/Review/Security applicability reconciled; previous one-observation and intermediate review/verdict handovers are historical completed steps.

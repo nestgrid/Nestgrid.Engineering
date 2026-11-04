@@ -47,9 +47,9 @@
     "Existing observation consumed; no retry or reconcile instruction from Engineering submission"
   ],
   "routing": {
-    "next_role": "Security Engineer",
-    "next_profile": "Morgan",
-    "next_action": "Scoped failure verdict before any further operator instruction"
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Await one explicit operator-owned diagnostic observation and local status under v0.25; receive sanitised outcome before further action"
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -74,5 +74,12 @@
     "verdict": "Proceed with conditions; no material finding",
     "focused_passed_at_each_freeze": 42,
     "supplemental_offline_checks": 4
+  },
+  "scoped_security_verdict": {
+    "version": "0.25",
+    "commit": "f180414",
+    "verdict": "Ready with conditions for one new operator-owned diagnostic observation then provider-free status and stop",
+    "native_action_performed": false,
+    "binding_or_dispatch_authorised": false
   }
 }
