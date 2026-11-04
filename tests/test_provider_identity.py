@@ -221,6 +221,8 @@ for raw in sys.stdin:
         cases = (
             ('diagnostic-notification', 'account/updated', 4, 'account-update'),
             ('diagnostic-notification', 'account/rateLimits/updated', 6, 'rate-limits-update'),
+            ('diagnostic-notification', 'account/gatewayOAuth/changed', 4, 'gateway-auth-change'),
+            ('diagnostic-notification', 'mcpServer/oauthLogin/completed', 6, 'mcp-oauth-login'),
             ('diagnostic-notification', 'account/RAW_SECRET_METHOD', 4, 'unknown'),
             ('diagnostic-request', 'account/chatgptAuthTokens/refresh', 4, 'credential-refresh'),
             ('diagnostic-request', 'RAW_SECRET_METHOD', 6, 'unknown'),

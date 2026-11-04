@@ -21,6 +21,8 @@ class CodexAccountProbe:
             "account/rateLimits/updated": "rate-limits-update",
             "account/chatgptAuthTokens/refresh": "credential-refresh",
             "account/login/completed": "login-completed",
+            "account/gatewayOAuth/changed": "gateway-auth-change",
+            "mcpServer/oauthLogin/completed": "mcp-oauth-login",
         }
         phases = {1: "initialize", 2: "configuration", 3: "features",
                   4: "account-read-before", 5: "session-list", 6: "account-read-after"}

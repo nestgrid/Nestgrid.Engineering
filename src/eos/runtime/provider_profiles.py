@@ -18,7 +18,8 @@ class ProviderProfiles:
         value = getattr(exc, "metadata_diagnostic", None)
         allowed = {
             "reason": {"unsolicited-request", "auth-notification-refused"},
-            "method_category": {"account-update", "rate-limits-update", "credential-refresh", "login-completed", "unknown"},
+            "method_category": {"account-update", "rate-limits-update", "credential-refresh", "login-completed",
+                                "gateway-auth-change", "mcp-oauth-login", "unknown"},
             "phase": {"initialize", "configuration", "features", "account-read-before", "session-list", "account-read-after"},
         }
         if (type(value) is not dict or value.keys() != allowed.keys() or
