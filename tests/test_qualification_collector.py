@@ -315,3 +315,45 @@ elif mode=='configuration-loader':
                         with self.assertRaises(EOSValidationError):case.qualify()
                     self.assertEqual(case.case.profiles._events('test')[-1]['kind'],'provider-runtime-qualification-uncertain')
                 finally:case.doCleanups()
+
+    def test_contradictory_or_malformed_schema_fails_collection_not_uncertain(self):
+        mutations = {
+            'impossible': lambda s: s['$defs']['Initialize'].update({'not': {}}),
+            'narrowed-gated-flag': lambda s: s['$defs']['Initialize']['properties']['experimentalApi'].update({'enum': [False]}),
+            'contradictory-refresh': lambda s: s['$defs']['Account']['properties']['refreshToken'].update({'const': True}),
+            'unsupported-composition': lambda s: s['$defs']['Initialize'].update({'allOf': [{'not': {}}]}),
+            'malformed-properties': lambda s: s['$defs']['Initialize'].update({'properties': []}),
+            'malformed-required': lambda s: s['$defs']['Initialize'].update({'required': [[]]}),
+            'malformed-type': lambda s: s['$defs']['Initialize'].update({'type': None}),
+            'extra-required': lambda s: s['$defs']['Initialize']['required'].append('additionalMandatoryInput'),
+        }
+        for label,mutate in mutations.items():
+            with self.subTest(case=label):
+                schema,requirements=schema_fixture();mutate(schema)
+                with self.assertRaises(EOSValidationError):CodexSchemaContract().verify({'schema.json':schema},requirements)
+                case=QualificationCollectorTests();case.setUp()
+                try:
+                    with patch('tests.test_qualification_collector.schema_fixture',return_value=(schema,requirements)):
+                        case.policy=case.policy_for(label)
+                    case.collector.policy=case.policy
+                    with self.assertRaises(EOSValidationError):case.qualify()
+                    events=case.case.profiles._events('test')
+                    self.assertEqual(events[-1]['kind'],'provider-runtime-qualification-failed')
+                    start=next(e['payload'] for e in events if e['kind']=='provider-runtime-qualification-started')
+                    root=case.service.ledger.directory/'qualifications'/start['operation_id']
+                    proof=loads((root/'public-schema.json').read_text())
+                    self.assertEqual(proof['result']['layer'],'schema-contract')
+                finally:case.doCleanups()
+
+    def test_rehashed_contradictory_schema_refuses_evidence_readmission(self):
+        self.qualify();root,q=self.evidence()
+        schema_path=root/'methods/public-schema/home/schema/schema.json'
+        schema=loads(schema_path.read_text());schema['$defs']['Initialize']['not']={}
+        schema_path.write_text(canonical(schema))
+        proof_path=root/'public-schema.json';proof=loads(proof_path.read_text())
+        relative=schema_path.relative_to(root).as_posix()
+        proof['files'][relative]=hashlib.sha256(schema_path.read_bytes()).hexdigest()
+        proof_path.write_text(canonical(proof))
+        q['checks'][2]['sha256']=hashlib.sha256(proof_path.read_bytes()).hexdigest()
+        with self.assertRaisesRegex(EOSValidationError,'does not establish'):
+            self.case.profiles.revisions._check_evidence(q,self.case.target)
