@@ -13,6 +13,20 @@ from .codex_account_identity import observed_identity
 
 
 class CodexAccountProbe:
+    @staticmethod
+    def _refusal(reason, method, expected_id):
+        # Export a closed category, never the received method or notification body.
+        categories = {
+            "account/updated": "account-update",
+            "account/rateLimits/updated": "rate-limits-update",
+            "account/chatgptAuthTokens/refresh": "credential-refresh",
+            "account/login/completed": "login-completed",
+        }
+        phases = {1: "initialize", 2: "configuration", 3: "features",
+                  4: "account-read-before", 5: "session-list", 6: "account-read-after"}
+        return {"reason": reason, "method_category": categories.get(method, "unknown") if type(method) is str else "unknown",
+                "phase": phases[expected_id]}
+
     def observe(self, profile, configuration, *, revalidate, timeout=20, configuration_only=False):
         argv = [profile["executable"], "app-server", "--strict-config", *inline_arguments(configuration), "--listen", "stdio://"]
         process = None; selector = selectors.DefaultSelector()
@@ -24,7 +38,7 @@ class CodexAccountProbe:
                     (6,"account/read",{"refreshToken":False})]
         if configuration_only: requests=requests[:2]
         target=3 if configuration_only else 6
-        stage="startup"
+        stage="startup"; diagnostic=None
         try:
             revalidate()
             process = subprocess.Popen(argv, cwd=profile["home"],
@@ -61,11 +75,14 @@ class CodexAccountProbe:
                         item=loads(raw.decode("utf-8"))
                         if not isinstance(item,dict): raise EOSValidationError("Invalid native metadata message", "protocol-error")
                         if "method" in item:
-                            if "id" in item: raise EOSValidationError("Unsolicited native request refused", "denied")
+                            if "id" in item:
+                                diagnostic = self._refusal("unsolicited-request", item.get("method"), expected_id)
+                                raise EOSValidationError("Unsolicited native request refused", "denied")
                             method=item.get("method")
                             if not isinstance(method,str): raise EOSValidationError("Invalid native notification", "protocol-error")
                             if method.startswith(("account", "auth", "gatewayOAuth")) or "oauthLogin" in method:
-                                raise EOSValidationError("Authentication changed during observation", "denied")
+                                diagnostic = self._refusal("auth-notification-refused", method, expected_id)
+                                raise EOSValidationError("Authentication-related notification refused", "denied")
                             notifications+=1
                             if notifications > 100: raise EOSValidationError("Native notification limit exceeded", "protocol-error")
                             continue  # Discard unnecessary notification bodies, including PII.
@@ -109,6 +126,8 @@ class CodexAccountProbe:
                     "message_count":len(seen), "discarded_notifications":notifications, "discarded_stderr_bytes":stderr_bytes}
         except EOSValidationError as exc:
             exc.metadata_stage=stage
+            if diagnostic is not None:
+                exc.metadata_diagnostic=diagnostic
             raise
         except (OSError, ValueError, UnicodeError, subprocess.SubprocessError, KeyError, TypeError) as exc:
             error=EOSValidationError("Native identity metadata unavailable", "unavailable")

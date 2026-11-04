@@ -12,6 +12,20 @@ from eos.core.provider_identity import ProviderIdentity
 
 
 class ProviderProfiles:
+    @staticmethod
+    def _failure_diagnostic(exc):
+        """Constrain adapter evidence independently; never store arbitrary text."""
+        value = getattr(exc, "metadata_diagnostic", None)
+        allowed = {
+            "reason": {"unsolicited-request", "auth-notification-refused"},
+            "method_category": {"account-update", "rate-limits-update", "credential-refresh", "login-completed", "unknown"},
+            "phase": {"initialize", "configuration", "features", "account-read-before", "session-list", "account-read-after"},
+        }
+        if (type(value) is not dict or value.keys() != allowed.keys() or
+                any(type(value[key]) is not str or value[key] not in choices for key, choices in allowed.items())):
+            return {}
+        return {"diagnostic": {key: value[key] for key in allowed}}
+
     def __init__(self, service, *, probe=None):
         self.service = service
         self.ledger = service.ledger
@@ -181,7 +195,7 @@ class ProviderProfiles:
                 self.ledger.event(initiative,"provider-observation-failed",{"observation_id":ident,"profile_id":profile_id,
                     "failure":code if code in {"denied","unavailable","protocol-error","conflicting-authority","unsupported-capability"} else "unavailable",
                     "stage":stage if stage in {"startup","configuration","account","sessions","shutdown","revalidation","identity"} else "unknown",
-                    "verification":"unverified"})
+                    "verification":"unverified", **self._failure_diagnostic(exc)})
             if isinstance(exc,(KeyboardInterrupt,SystemExit)): raise
             raise EOSValidationError("Provider identity observation unavailable; expected binding retained", "unavailable") from exc
         return self.status(initiative)

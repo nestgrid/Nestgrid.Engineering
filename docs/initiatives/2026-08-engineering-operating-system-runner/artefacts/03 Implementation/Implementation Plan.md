@@ -3,18 +3,18 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.29
-status: Scoped post-login verdict received; one operator-owned unbound observation is the next dependency
+version: 0.30
+status: Refusal diagnostics implemented and offline validated; focused Independent Review pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
-date: 2026-11-03
+date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: One operator-owned unbound metadata observation
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Receive Security v0.24 and provide the single exact-profile operator-owned provider-observe instruction in the supported context; await its sanitised outcome before any further native action or binding. Preserve pinned authority/instance/history; no repeat login, automatic retry or dispatch.
+  next_stage: Focused metadata-refusal diagnostic review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Independently assess the closed-enum diagnostic delta, unchanged refusal guards and evidence privacy, then return to Mason for receipt and Morgan scoped failure verdict. No native retry, guard relaxation, login, reset or binding.
   approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
   blockers: Real account/keyring/authentication, complete production controls/policy and genuine continuation remain unverified; both flags false, IR-PD-001 Open and genuine handovers zero.
 ```
@@ -253,10 +253,26 @@ One fresh `provider-status` now succeeds with exit 0 for the retained instance, 
 **Handover: Security Engineer / Morgan** for the scoped post-login verdict before any further native instruction. Existing trusted native maintenance authority and operator-only action boundaries apply; no new routine Sponsor decision. Pinned Report v0.38/configuration/enrolment remain untouched, with operational progress in these non-selected receipts. The old login and review requests are completed historical handovers. IR-PD-001 remains Open, genuine handovers zero, full controls/genuine dispatch false. Whole Plan/guide/evidence applicability and review/authority relationships checked; no source/test rerun is needed after receipt-only edits.
 
 
-## Scoped Post-login Verdict Receipt — 2026-11-03 (Current v0.29)
+## Scoped Post-login Verdict Receipt — 2026-11-03 (Historical v0.29; observation consumed below)
 
 Received **Security v0.24**, `37efbb3`: ready with conditions for exactly one operator-owned unbound metadata observation. Morgan independently corroborates current/frozen source, the successful no-provider status and exact preserved instance prerequisites. No new material finding, Sponsor decision or Architecture change. Review v0.20 and owner/reviewer test scopes remain unchanged. Source/tests, pinned Report v0.38 and enrolled authority/profile/configuration remain untouched; no routine test/native rerun.
 
 Mason supplies the private **Unbound Provider Observation Instructions.v1.txt**, mirrors it in the existing Operator Next Actions file, and retains its exact fingerprint/provenance in **unbound-observation-instruction-receipt.json**. The operator alone may invoke the reviewed fixed-protocol `provider-observe`, exact initiative/state/profile and explicit --confirm, with existing operation/principal/authority/seal checks still required. No --reconcile is indicated on this clear initial state. Supported native maintenance/service traffic may occur; the observation is not promised offline or effect-free. Return only sanitised EOS JSON/exit outcome; stop on success, failure or uncertainty before binding or another native operation. No automatic retry, authentication repair, fallback or permission widening.
 
 **Next responsible Role/Profile remains Software Engineer / Mason**, awaiting this explicit operator-only input under Security v0.24, then scoped evidence handback. No account query or worker dispatch ran in this caller. Successful future observation would remain unbound/unverified; keyring backend, identity/entitlement, full controls/policy and genuine continuation remain incomplete. Both flags false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide/evidence/Review/Security routing reconciled; old login/review/verification requests are historical completed steps. No further Sponsor approval is required for this one eligible operator action.
+
+
+## First Observation Refusal and Diagnostic Correction Plan — 2026-11-04 (v0.30)
+
+**Ready with conditions for the smallest diagnostic correction.** The operator reports EOS unavailable/exit 2. Fresh no-provider status and retained events establish observation `4941e2bf…` failed with **denied / account**, no latest or expected identity and no pending operation. Same sealed profile/snapshot, blocked generation 5, ten events and zero worker attempts. The original login/repair and prior scoped native control evidence remain preserved. The one v0.24 observation is consumed; old instructions request no replay and no --reconcile is applicable.
+
+Under unchanged source, this specific stage/code can be an unsolicited server request or an account/auth-notification refusal. The adapter discarded the exact branch/method and raw streams; an immutable native diagnostic log view has zero rows, so no reliable branch evidence is recoverable. This is not evidence that login failed or authentication changed. Stop searching unrelated host/account data rather than infer a likely notification. Morgan consultation supports retaining only closed-enum reason, fixed local protocol phase and statically mapped method category at the existing rejection points, independently constrained by Runtime before persistence. Unknown or secret-bearing methods map to unknown. Preserve every denial, fixed protocol, limits, payload disposal and capability flag; no authentication, endpoint, permission or installed capability change.
+
+Validate both guard branches at first/second account reads with offline helpers, unknown/secret-bearing method strings, restart persistence, no payload/diagnostic leakage and unchanged seals/identity/attempt behaviour. Then focused separate review and scoped Security verdict before any further operator instruction. This repairs the evidenced observability defect; it cannot reconstruct the lost cause or claim native authentication verification. Keep selected Report v0.38 and the real instance unchanged; follow-up lives in this non-selected Plan, guide, review/Security records and private receipts. Both flags false, IR-PD-001 Open, genuine handovers zero; no new Sponsor gate.
+
+
+### Refusal diagnostic Engineering assurance and submission
+
+**Assured with conditions for the diagnostic delta only.** Both original refusal branches still fail with denied; no request is added and no notification is accepted newly. The adapter records fixed local phase/reason/category at rejection; Runtime independently rejects extra keys, non-string and non-enumerated values. Known method names become closed categories; unknown/secret-bearing names and all payloads remain discarded. The internal notification error wording now describes a refusal rather than claiming an authentication change. Existing historic failure remains unchanged and opaque.
+
+Owner validation: **42 focused tests pass**; **223 permitted suite tests pass**, one native opt-in skip, one connecting oracle excluded (225 discovered). Both guard branches at first/second account reads, unknown-method redaction, restart persistence, malformed diagnostic injection and preservation of an existing expected binding are exercised. Package build and link/whitespace checks pass. [Scoped evidence](Evidence/Provider%20Metadata%20Refusal%20Diagnostics.json) preserves source fingerprints and the original failure limits. No account/keyring/model/helper/listener run or real instance mutation. **Handover: Independent Reviewer / Sentinel**, then Mason receipt and Morgan scoped verdict before any further operator instruction. No new Sponsor gate; both flags false, IR-PD-001 Open and genuine handovers zero. Whole Plan/guide/Review/Security applicability checked; pinned Report/configuration remain unchanged.

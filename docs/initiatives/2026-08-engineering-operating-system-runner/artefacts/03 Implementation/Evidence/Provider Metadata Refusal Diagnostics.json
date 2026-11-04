@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-04",
+  "scope": "Closed-enum refusal diagnostics; unchanged metadata guards and native boundaries",
+  "original_failure": {
+    "observation_id": "4941e2bfdd8c445fbfbdcad93209ef6b",
+    "operator_exit_code": 2,
+    "retained_code": "denied",
+    "retained_stage": "account",
+    "specific_guard_or_method": "not-recorded",
+    "conclusion": "Existing native request/notification guard refused; exact cause cannot be reconstructed",
+    "private_receipt_sha256": "4d292cc978f1696d9bd622df2206116de36b2cb94c4fd8398ba90c2c9da450e1",
+    "immutable_native_log_rows": 0,
+    "raw_native_messages_or_credentials_retrieved": false
+  },
+  "correction": {
+    "records": [
+      "closed reason",
+      "fixed local protocol phase",
+      "closed method category"
+    ],
+    "unknown_method_handling": "unknown; original received string discarded",
+    "runtime_validation": "Exact keys, exact string types, closed enums; otherwise omit diagnostic",
+    "guards_relaxed": false,
+    "configuration_or_permission_changed": false,
+    "old_events_rewritten": false,
+    "real_instance_changed": false
+  },
+  "source_fingerprints": {
+    "src/eos/runtime/adapters/codex_account_probe.py": "cc0852aa331657d7c3338c4c00d14cecf8fb6819bba6ade882c5f6f4f7633f91",
+    "src/eos/runtime/provider_profiles.py": "cd45097a3f221ca835bfd1734d5459e5b6f36664f2266e53662c59d37005f893",
+    "tests/test_provider_identity.py": "bb8a110bf7e913dcb8da864310c4de90783ed2d0280df03adb9b11e42aa8933f"
+  },
+  "validation": {
+    "focused_passed": 42,
+    "discovered": 225,
+    "selected": 224,
+    "passed": 223,
+    "native_opt_in_skipped": 1,
+    "connecting_oracle_excluded": 1,
+    "zipapp_build": "passed",
+    "native_account_keyring_model_operations": 0
+  },
+  "limits": [
+    "Diagnostic correction cannot identify the discarded original method or branch",
+    "No inference that authentication changed or login failed",
+    "Existing observation consumed; no retry or reconcile instruction from Engineering submission"
+  ],
+  "routing": {
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "then": "Mason receipt and Morgan scoped failure verdict before further operator instruction"
+  },
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "IR-PD-001": "Open",
+  "genuine_handovers": 0
+}

@@ -29,6 +29,7 @@ class ProviderIdentityTests(unittest.TestCase):
         self.service.enrol('test','docs/approval.md',confirm=True)
         self.helper=self.f.base.resolve()/'native-metadata-stand-in'
         self.mode='complete';self.subject='native-user-a'
+        self.event_id=4;self.event_method='account/updated'
         self.write_helper()
         self.pin=patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(self.helper.read_bytes()).hexdigest())
         self.pin.start();self.addCleanup(self.pin.stop)
@@ -62,6 +63,10 @@ for raw in sys.stdin:
  expected={{1:'initialize',2:'config/read',3:'experimentalFeature/list',4:'account/read',5:'accountSession/list',6:'account/read'}}
  assert request['method']==expected[ident]
  if mode=='configuration-only': assert ident <= 3
+ if mode in ('diagnostic-notification','diagnostic-request') and ident=={self.event_id!r}:
+  event=dict(method={self.event_method!r},params={{'private':'RAW_SECRET_DO_NOT_EXPORT','email':'never-export@example.invalid'}})
+  if mode=='diagnostic-request': event['id']=77
+  print(json.dumps(event),flush=True);continue
  if ident in (4,6): assert request['params']=={{'refreshToken':False}}
  if ident==5: assert request['params']=={{'refreshWorkspaceMetadata':False}}
  if mode=='hang': time.sleep(20)
@@ -211,6 +216,61 @@ for raw in sys.stdin:
                         self.assertNotIn('RAW_SECRET',output);self.assertNotIn('RAW_STDERR',output);self.assertNotIn('never-export',output)
                         self.assertEqual(other.service.export('test')['attempts'],[])
                 finally:other.doCleanups()
+
+    def test_both_account_guards_retain_only_closed_diagnostics_across_restart(self):
+        cases = (
+            ('diagnostic-notification', 'account/updated', 4, 'account-update'),
+            ('diagnostic-notification', 'account/rateLimits/updated', 6, 'rate-limits-update'),
+            ('diagnostic-notification', 'account/RAW_SECRET_METHOD', 4, 'unknown'),
+            ('diagnostic-request', 'account/chatgptAuthTokens/refresh', 4, 'credential-refresh'),
+            ('diagnostic-request', 'RAW_SECRET_METHOD', 6, 'unknown'),
+        )
+        for mode, method, ident, category in cases:
+            with self.subTest(mode=mode, method=method):
+                other=ProviderIdentityTests();other.setUp()
+                try:
+                    other.mode=mode;other.event_method=method;other.event_id=ident;other.write_helper()
+                    with patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(other.helper.read_bytes()).hexdigest()):
+                        state=other.prepare()
+                        with self.assertRaises(EOSValidationError):other.observe(state)
+                        status=other.profiles.status('test')
+                        expected={'reason':'unsolicited-request' if mode=='diagnostic-request' else 'auth-notification-refused',
+                                  'method_category':category,'phase':'account-read-before' if ident==4 else 'account-read-after'}
+                        self.assertEqual(status['latest_failure']['diagnostic'],expected)
+                        self.assertEqual(status['latest_failure']['failure'],'denied')
+                        self.assertEqual(status['latest_failure']['stage'],'account')
+                        self.assertEqual(status['state'],'identity-unavailable')
+                        self.assertIsNone(status['expected_identity']);self.assertIsNone(status['pending_observation_id'])
+                        self.assertFalse(status['genuine_dispatch_enabled']);self.assertFalse(status['control_verification_complete'])
+                        exported=json.dumps(other.service.export('test'))
+                        for private in ('RAW_SECRET','never-export','native-user-a','workspace-a','RAW_STDERR'):
+                            self.assertNotIn(private,exported)
+                        self.assertEqual(other.service.export('test')['attempts'],[])
+                        other.service.close()
+                        other.service=RuntimeService(other.f.root,other.f.state);other.addCleanup(other.service.close)
+                        other.profiles=ProviderProfiles(other.service)
+                        self.assertEqual(other.profiles.status('test'),status)
+                finally:other.doCleanups()
+
+    def test_runtime_rejects_untrusted_diagnostic_fields_and_preserves_expected_binding(self):
+        state=self.observe(self.prepare())
+        bound=self.profiles.bind('test',state['profile_id'],state['latest_observation']['observation_id'],confirm=True)
+        valid={'reason':'auth-notification-refused','method_category':'unknown','phase':'account-read-before'}
+        for value in (None, {'raw':'RAW_SECRET'}, {**valid,'payload':'RAW_SECRET'},
+                      {**valid,'method_category':'RAW_SECRET_METHOD'}, {**valid,'phase':[]}, {**valid,'reason':True}):
+            class RefusingProbe:
+                def observe(self, *args, **kwargs):
+                    error=EOSValidationError('RAW_SECRET_DO_NOT_EXPORT','denied')
+                    error.metadata_stage='account';error.metadata_diagnostic=value
+                    raise error
+            profiles=ProviderProfiles(self.service,probe=RefusingProbe())
+            with self.subTest(value=value), self.assertRaises(EOSValidationError):
+                profiles.observe('test',state['profile_id'],confirm=True)
+            after=profiles.status('test')
+            self.assertNotIn('diagnostic',after['latest_failure'])
+            self.assertEqual(after['expected_identity'],bound['expected_identity'])
+            self.assertFalse(after['genuine_dispatch_enabled'])
+            self.assertNotIn('RAW_SECRET',json.dumps(self.service.export('test')))
 
     def test_deadline_does_not_leave_a_success_or_expected_binding(self):
         self.mode='hang';self.write_helper()
