@@ -16,11 +16,27 @@ class CodexQualificationCollector:
         self.policy = policy or CodexQualificationPolicy()
         self.supervisor = supervisor or ProcessSupervisor()
 
+    def verifier(self):
+        return CodexQualificationVerifier(self.policy)
+
+    def prepare(self, home):
+        (home / 'tmp').mkdir(mode=0o700)
+
+    def validate_plan(self, intent, plan):
+        if intent['executable'] in plan['argv']:
+            raise EOSValidationError('Offline collector cannot invoke the candidate', 'denied')
+
+    def retain_outputs(self, directory, check, target):
+        pass
+
+    def validate_home(self, directory, check):
+        pass
+
     def collect(self, target, directory, intent, *, revalidate):
         self.policy.methods(target)  # Refuse unassessed native methods before launch.
         if intent['scope'] != self.scope or self.policy.scope != self.scope:
             raise EOSValidationError('Collector composition scope differs', 'denied')
-        verifier = CodexQualificationVerifier(self.policy)
+        verifier = self.verifier()
         fixture = artifacts.read(directory, 'config.toml')
         methods = directory / 'methods'
         methods.mkdir(mode=0o700)
@@ -30,28 +46,32 @@ class CodexQualificationCollector:
             parent.mkdir(mode=0o700)
             home = parent / 'home'
             home.mkdir(mode=0o700)
-            (home / 'tmp').mkdir(mode=0o700)
+            self.prepare(home)
             fd = os.open(home / 'config.toml', os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
             with os.fdopen(fd, 'wb') as stream:
                 stream.write(fixture); stream.flush(); os.fsync(stream.fileno())
             plan = self.policy.invocation(target, directory, check)
-            if intent['executable'] in plan['argv']:
-                raise EOSValidationError('Offline collector cannot invoke the candidate', 'denied')
+            self.validate_plan(intent, plan)
             artifacts.record(directory, 'methods/' + check + '/plan.json', plan)
 
-            def validate():
+            def validate(*, before_launch=False):
                 revalidate()
                 self.policy.revalidate(target)
                 if artifacts.read(directory, 'config.toml') != fixture or (home / 'config.toml').read_bytes() != fixture:
                     raise EOSValidationError('Collector fixture changed before launch', 'conflicting-authority')
+                if before_launch:
+                    self.validate_home(directory, check)
 
-            validate()
+            validate(before_launch=True)
             self.supervisor.run(intent['operation_id'] + '-' + check, plan['argv'], cwd=home,
                 environment=plan['environment'], diagnostics=parent / 'diagnostics',
                 deadline_seconds=plan['deadline_seconds'], cancel_grace_seconds=plan['cancel_grace_seconds'],
-                stdout_limit=plan['stdout_limit'], stderr_limit=plan['stderr_limit'], revalidate=validate)
+                stdout_limit=plan['stdout_limit'], stderr_limit=plan['stderr_limit'],
+                revalidate=lambda: validate(before_launch=True),
+                **({'umask': plan['umask']} if 'umask' in plan else {}))
             validate()
             try:
+                self.retain_outputs(directory, check, target)
                 inventory = verifier.manifest(directory, check)
                 result = verifier.evaluate(directory, check, target)
             except (EOSValidationError, UnicodeError, OSError):

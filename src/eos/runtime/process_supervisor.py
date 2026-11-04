@@ -29,7 +29,7 @@ class ProcessSupervisor:
 
     def run(self, attempt_id, argv, *, cwd, environment, diagnostics, deadline_seconds,
             cancel_grace_seconds, revalidate, stop_requested=None,
-            stdout_limit=16_777_216, stderr_limit=1_048_576):
+            stdout_limit=16_777_216, stderr_limit=1_048_576, umask=None):
         if attempt_id in self._active or attempt_id in self._cancelled:
             raise EOSValidationError("Attempt is active or cancelled", "denied")
         if (not isinstance(argv, (tuple, list)) or not argv or
@@ -38,6 +38,7 @@ class ProcessSupervisor:
                 type(cancel_grace_seconds) is not int or not 0 < cancel_grace_seconds <= 30 or
                 type(stdout_limit) is not int or not 0 < stdout_limit <= 16_777_216 or
                 type(stderr_limit) is not int or not 0 < stderr_limit <= 1_048_576 or
+                (umask is not None and (type(umask) is not int or umask != 0o077)) or
                 not isinstance(environment, dict) or
                 any(not isinstance(k, str) or not isinstance(v, str) or "\x00" in k + v or "=" in k for k,v in environment.items())):
             raise EOSValidationError("Invalid trusted process specification", "denied")
@@ -52,7 +53,8 @@ class ProcessSupervisor:
         self._record(diagnostics / "invocation.json", {"argv": list(argv), "cwd": str(cwd),
             "environment_keys": sorted(environment), "stdin": "DEVNULL", "close_fds": True,
             "start_new_session": True, "deadline_seconds": deadline_seconds,
-            "cancel_grace_seconds": cancel_grace_seconds, "stdout_limit": stdout_limit, "stderr_limit": stderr_limit})
+            "cancel_grace_seconds": cancel_grace_seconds, "stdout_limit": stdout_limit, "stderr_limit": stderr_limit,
+            **({'umask': umask} if umask is not None else {})})
         streams = {}
         process = None
         reason = None
@@ -68,7 +70,8 @@ class ProcessSupervisor:
             if attempt_id in self._cancelled or (stop_requested and stop_requested()):
                 raise EOSValidationError("Invocation stopped before launch", "cancelled")
             process = subprocess.Popen(list(argv), cwd=cwd, env=dict(environment), stdin=subprocess.DEVNULL,
-                stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=False, close_fds=True, start_new_session=True)
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=False, close_fds=True, start_new_session=True,
+                **({'umask': umask} if umask is not None else {}))
             started = True
             self._active[attempt_id] = process
             self._record(diagnostics / "process.json", {"pid": process.pid, "process_group": process.pid,

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "source_commit": "4f093f2748667f3b0e6a07e3d4055121cbd3ce64",
+  "source_export": {
+    "path": "codex-rs/app-server-protocol/schema/precomputed/app-server-exports-experimental.json.zst",
+    "bytes": 171801,
+    "sha256": "96e13ac26011efede3df1c5e8e1104a904d2cbed853018e9fcb2c008409c925a"
+  },
+  "files": {
+    "ClientRequest.json": {
+      "bytes": 317353,
+      "sha256": "0fedfae5919181b6cdf532b0d155813522418c2c1a93214df6760bf6bd77123a"
+    },
+    "ServerNotification.json": {
+      "bytes": 217318,
+      "sha256": "aea3f632e93d846119aa80ac6e9b212b08505a5c56d3874db93ec0bb8ad26dc9"
+    },
+    "v1/InitializeParams.json": {
+      "bytes": 2401,
+      "sha256": "b55124e7c0f36a1789396daa5578217a92be67f053903696236686e59f6f212e"
+    },
+    "v1/InitializeResponse.json": {
+      "bytes": 1286,
+      "sha256": "62ad689c2cb6379913c1d72749cfd8de5089d35760214123518eb92eef11acc9"
+    },
+    "v2/AccountUpdatedNotification.json": {
+      "bytes": 2798,
+      "sha256": "963599d45751f44b79b668d521fc8e2f1a4a7201fc1f7411a36b391bc941f941"
+    },
+    "v2/ConfigReadParams.json": {
+      "bytes": 495,
+      "sha256": "257c54a423b47c1d209ff1076765a1564d82322fd5161670fd489a2874de1bac"
+    },
+    "v2/ConfigReadResponse.json": {
+      "bytes": 28667,
+      "sha256": "4ec77e1a3eed746037149799c3b6bb8fe7b4b593e5930fc9f410e6282de9df50"
+    },
+    "v2/ExperimentalFeatureListParams.json": {
+      "bytes": 827,
+      "sha256": "4db92977e59fea4125710babb4cd2128dc2cebef8292e3619d0844089e7fc1f5"
+    },
+    "v2/ExperimentalFeatureListResponse.json": {
+      "bytes": 3066,
+      "sha256": "4084a25f32333b3f58eb5e9803a5983739b57f945c4e7e4002e85851622ce597"
+    },
+    "v2/GetAccountParams.json": {
+      "bytes": 485,
+      "sha256": "30b545275f60975b55bd6fbaafd70f15505801d14168ee82d3931b6e93c78aab"
+    },
+    "v2/GetAccountResponse.json": {
+      "bytes": 3968,
+      "sha256": "7abd8b4da37ad1ea748df40adb47d30529afb16eba71d190f8fff5322e9520ab"
+    },
+    "v2/AccountSessionsListParams.json": {
+      "bytes": 205,
+      "sha256": "ed3981ddd82ffe93e96af5fd49394392e46657644a00e149b8373b66a1066448"
+    },
+    "v2/AccountSessionsResponse.json": {
+      "bytes": 2275,
+      "sha256": "1e41127e4152ab035300d1304982d085cf00579d65102f428ecc1eabec53c10e"
+    },
+    "ClientNotification.json": {
+      "bytes": 431,
+      "sha256": "706cf248d75027c84a3c63348d0ed507182e8eba40069dd17541793de029145a"
+    },
+    "JSONRPCMessage.json": {
+      "bytes": 2888,
+      "sha256": "6da4cc373a7ccd01f5608ad4496eeb4d44b6a9b0d3158e85ed66b59f3c0b5114"
+    }
+  },
+  "source_audit_manifest_sha256": "87e2ee6a757925864254be528fc18831ae8ac3f0e79ea4f0304dfe1402600d68"
+}

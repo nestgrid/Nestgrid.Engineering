@@ -227,10 +227,21 @@ class ProviderRevisions:
             if type(proof) is dict and proof.get('schema_version') == 2:
                 from .adapters.codex_qualification_verifier import CodexQualificationVerifier
                 from .adapters.codex_qualification_policy import CodexQualificationPolicy
+                from .adapters.codex_native_qualification_policy import CodexNativeQualificationPolicy
+                from .adapters.codex_native_qualification_verifier import CodexNativeQualificationVerifier
                 policy = getattr(self.qualifier, 'policy', None)
-                if type(policy) is not CodexQualificationPolicy:
+                # Read-only native evidence replay uses the shipped fixed policy
+                # even while the default composition still forbids collection.
+                # A protected receipt selects verification, never a launch port.
+                if policy is None and q['scope'] == 'native-account-free':
+                    policy = CodexNativeQualificationPolicy()
+                if type(policy) is CodexQualificationPolicy:
+                    verifier = CodexQualificationVerifier(policy)
+                elif type(policy) is CodexNativeQualificationPolicy:
+                    verifier = CodexNativeQualificationVerifier(policy)
+                else:
                     raise EOSValidationError('Concrete collector policy is unavailable', 'unsupported-capability')
-                CodexQualificationVerifier(policy).verify(root, proof, q, target)
+                verifier.verify(root, proof, q, target)
                 if proof['check_id'] != check['check_id']:
                     raise EOSValidationError('Concrete collector check differs', 'denied')
                 seen.add(check['check_id'])

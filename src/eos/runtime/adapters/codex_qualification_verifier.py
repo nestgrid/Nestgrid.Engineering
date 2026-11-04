@@ -17,6 +17,16 @@ class CodexQualificationVerifier:
     def __init__(self, policy):
         self.policy = policy
 
+    def validate_scope(self, qualification):
+        if qualification['scope'] != self.policy.scope or qualification['scope'] != 'offline-conformance':
+            raise EOSValidationError('Native method policy is not assessed', 'unsupported-capability')
+
+    def schema_contract(self, root, check):
+        prefix = 'methods/' + check + '/home/schema/'
+        documents = {name[len(prefix):]: artifacts.json_read(root, name)
+                     for name in self.manifest(root, check) if name.startswith(prefix)}
+        CodexSchemaContract().verify(documents, self.policy.requirements)
+
     def manifest(self, root, check):
         prefix = 'methods/' + check + '/'
         names = [prefix + 'plan.json', prefix + 'diagnostics/invocation.json',
@@ -92,12 +102,8 @@ class CodexQualificationVerifier:
         if not valid:
             return {'layer': 'parsing', 'criterion': 'unexpected-result'}
         if check == 'public-schema':
-            prefix += 'home/schema/'
-            manifest = self.manifest(root, check)
-            documents = {name[len(prefix):]: artifacts.json_read(root, name)
-                         for name in manifest if name.startswith(prefix)}
             try:
-                CodexSchemaContract().verify(documents, self.policy.requirements)
+                self.schema_contract(root, check)
             except EOSValidationError:
                 return {'layer': 'schema-contract', 'criterion': 'incomplete-or-incompatible-public-schema'}
         # Meaning is explicit: a loader's deliberate early rejection is only
@@ -113,8 +119,7 @@ class CodexQualificationVerifier:
         if type(check) is not str or check not in self.policy.CHECKS:
             raise EOSValidationError('Unsupported collector check', 'denied')
         # Fixed-helper policy can never be relabelled as native admission.
-        if qualification['scope'] != self.policy.scope or qualification['scope'] != 'offline-conformance':
-            raise EOSValidationError('Native method policy is not assessed', 'unsupported-capability')
+        self.validate_scope(qualification)
         if type(proof['bindings']) is not dict or set(proof['bindings']) != self.BINDINGS:
             raise EOSValidationError('Invalid collector context bindings', 'denied')
         bindings = {key: qualification[key] for key in self.BINDINGS}

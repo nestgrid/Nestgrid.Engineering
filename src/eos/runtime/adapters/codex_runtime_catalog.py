@@ -97,7 +97,9 @@ class CodexRuntimeCatalog:
                  'codex_account_identity.py', 'codex_configuration_check.py', 'codex_identity_configuration.py',
                  'codex_configuration.py', 'codex_policy.py', 'codex_qualification_collector.py',
                  'codex_qualification_policy.py', 'codex_qualification_verifier.py',
-                 'codex_qualification_files.py', 'codex_schema_contract.py')]
+                 'codex_qualification_files.py', 'codex_schema_contract.py',
+                 'codex_native_qualification_policy.py', 'codex_native_qualification_collector.py',
+                 'codex_native_qualification_verifier.py', 'codex_native_artifacts.py', 'codex_native_contract.json')]
         paths += [runtime.joinpath(name) for name in ('provider_revisions.py', 'provider_runtime_records.py',
                                                      'provider_profiles.py', 'process_supervisor.py')]
         paths += [files('eos.core').joinpath('json_records.py')]
