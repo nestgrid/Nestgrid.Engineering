@@ -90,9 +90,12 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "next_role": "Security Engineer",
-    "next_profile": "Morgan",
-    "next_action": "Scoped receipt of reviewed offline collector/verifier and precise remaining native evidence boundary; no native or actual-instance operation"
+    "state": "blocked",
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_stage": "Installed native qualification evidence boundary",
+    "next_action": "Preserve reviewed offline increment; native admission awaits assessed exact-target provenance/bootstrap/stopping policy and applicable assurance. Offline source assessment remains authorised; no native or actual-instance operation.",
+    "operator_action_eligible": false
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -117,5 +120,5 @@
     "native_collection_or_real_instance_operation": false,
     "scope_limit": "No new code/tests or native qualification claimed by this receipt; retain separately reviewed source 4e13875 and all original results"
   },
-  "subsequent_increment_applicability": "Original source/test/index receipts above remain as-of 4e13875 and Review v0.26. Collector/verifier correction 36df950 is independently confirmed in Review v0.29; IR-LE-014 resolved offline only. Current receipts/routing are in Collector Verifier Checks.json / Plan v0.49; original receipts remain untouched."
+  "subsequent_increment_applicability": "Original source/test/index receipts above remain as-of 4e13875 and Review v0.26. Collector/verifier correction 36df950 is independently confirmed by Engineering Review v0.29, IR-LE-014 resolved offline. Security v0.30 receives offline scope and retains native evidence blocker. Current receipt/routing: Collector Verifier Checks.json / Plan v0.50; original receipts untouched."
 }

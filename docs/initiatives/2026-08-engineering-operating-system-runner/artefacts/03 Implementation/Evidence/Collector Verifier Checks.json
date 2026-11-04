@@ -89,9 +89,12 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "next_role": "Security Engineer",
-    "next_profile": "Morgan",
-    "next_action": "Scoped receipt of reviewed offline collector/verifier and precise remaining native evidence boundary; no native or actual-instance operation"
+    "state": "blocked",
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_stage": "Installed native qualification evidence boundary",
+    "next_action": "Preserve reviewed offline increment; native admission awaits assessed exact-target provenance/bootstrap/stopping policy and applicable assurance. Offline source assessment remains authorised; no native or actual-instance operation.",
+    "operator_action_eligible": false
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -198,5 +201,18 @@
     "suite_sha256": "7b1be27d9593e2aeb38a15fc71d26fb42b8e75a42c796b5c34e63feb5b35c379",
     "matrix_sha256": "8e32ebcd0241ddf77939be67dff914c21c5db22bc8a2b4e8ee7b2f478670a3ed",
     "reference_checks_sha256": "44522f85726cbf78e9cb8c9b6384d7a539388f26ba8974a3aa8bf9eab9ea5ba4"
+  },
+  "security_readiness_received": {
+    "version": "0.30",
+    "commit": "68f99c5",
+    "outcome": "Reviewed offline scope received; Not Ready for native qualification/application",
+    "scope": "Four disposable offline admission/hold checks; shared Room Security assessment, not Independent Review",
+    "checks_run": 4,
+    "successful": true,
+    "evidence_directory": "eos-security-collector-readiness-50at58yh",
+    "summary_sha256": "f8f8a1734239895ba2eaddd4a452e6f2b7b06dbeadd2bffe9ab4b6ef7c63cba1",
+    "log_sha256": "648062e811a372065bde1ea7794c746348f338cb780bd39f9a433d0d4a968262",
+    "native_or_actual_instance_runtime_operation": false,
+    "blocker": "Unassessed installed native provenance/method/bootstrap/stopping policy; no operator action eligible"
   }
 }

@@ -79,5 +79,5 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Historical receipt/status/as-of routing preserved. Plan v0.49 receives independent Review v0.29 confirmation of offline source 36df950 and routes Morgan scoped readiness. No installed native policy or actual-instance operation; original observation/source metadata remain historical."
+  "routing_applicability": "Historical receipt/status/as-of routing preserved. Plan v0.50 receives independent offline confirmation (Engineering Review v0.29/source 36df950) and Security v0.30 native evidence blocker. Mason retains blocked native integration; no operator action eligible. Original observation/source metadata remain historical; no new actual-instance operation."
 }
