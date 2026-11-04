@@ -3,7 +3,7 @@
   "date": "2026-11-04",
   "owner": "Software Engineer",
   "scope": "Concrete collector/verifier exercised with fixed non-provider helper policies only; no installed native method admission",
-  "source_commit": "180a20223ee9b834abb438e30442dcd754a51bf0",
+  "source_commit": "36df9503381cdf923e989044f79c1b3975414d0c",
   "source_baseline": "c538f25",
   "source_sha256": {
     "src/eos/runtime/adapters/codex_qualification_collector.py": "ce4c9ea808a85a2896966f50facb0e9cd5f9cd2f6ea32d204f4ef7f139d7865e",
@@ -11,18 +11,18 @@
     "src/eos/runtime/adapters/codex_qualification_policy.py": "642e17952981d65a3607880a4f4fe6bc800096ce383578e6a97d57254a72860f",
     "src/eos/runtime/adapters/codex_qualification_verifier.py": "04ac04a4c6c998395bee6be22294a742096492b0a9bc4085521e87169acb73c2",
     "src/eos/runtime/adapters/codex_runtime_catalog.py": "6e908c88538a4e8edd6991c3c79b4c20696dde5f154796992644390714319a03",
-    "src/eos/runtime/adapters/codex_schema_contract.py": "e3708821bd20d1606a208cd38a00d37344867ee1ef06d9b3061d2424a7ecf84d",
+    "src/eos/runtime/adapters/codex_schema_contract.py": "2b6282c90ac51f48d52e501bf80f3342de18cdc716904dad9ce1605e763c2e3e",
     "src/eos/runtime/provider_revisions.py": "6e26b40399af209c0ac274532de4f7717661e3ea85b9acfde85c07094d867715",
-    "tests/test_qualification_collector.py": "18682bdeaf09d107029ec4a03417a6e5217a1be28df26eda6d2397e2d4888a67"
+    "tests/test_qualification_collector.py": "a5618dbaf3380a1eac46d44470ccf787bd23d17c834fa7f06c2ed212b19f144a"
   },
   "validation": {
     "schema_version": 1,
-    "scope": "Offline schema correction and regression suite; fixed non-provider helpers only",
+    "scope": "Offline resolved-schema correction and regression suite; fixed non-provider helpers only",
     "python": "3.14.5",
-    "discovered": 285,
-    "selected": 284,
-    "run": 284,
-    "passed": 283,
+    "discovered": 286,
+    "selected": 285,
+    "run": 285,
+    "passed": 284,
     "skipped": [
       {
         "id": "tests.test_native_provider_loader.NativeProviderLoaderTests.test_actual_cli_rejects_legacy_and_consumes_builtin_without_authentication",
@@ -35,16 +35,16 @@
     "errors": 0,
     "failures": 0,
     "successful": true,
-    "log_sha256": "faf5c7d6a9e0d559b6b38401db9f13c5eccdbb7b8e90eaf7b256516fa359872b",
+    "log_sha256": "b828b31b8e3dde64e84075f323043d063b11c2216b1c121c535514617fbf6932",
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false
   },
   "private_validation_receipts": {
-    "directory_name": "eos-collector-correction-d5mgl96z",
+    "directory_name": "eos-resolved-schema-validation-3jxzxd2v",
     "summary_name": "results.json",
-    "summary_sha256": "c4b60b29f1395aa532c937f21ca05328c1f5e911be5bd83d338487f7e1a8f0f5",
+    "summary_sha256": "8a7aeebad1a7af859e59238ecd2e2f0c9613156c61d9c7fbdc2fd62cba2f2545",
     "log_name": "unittest.txt",
-    "log_sha256": "faf5c7d6a9e0d559b6b38401db9f13c5eccdbb7b8e90eaf7b256516fa359872b"
+    "log_sha256": "b828b31b8e3dde64e84075f323043d063b11c2216b1c121c535514617fbf6932"
   },
   "method_assessment": {
     "installed_native_policy_assessed": false,
@@ -131,13 +131,58 @@
       "log_sha256": "ad2071a85e1aa4fc4ee884be1b31fec04b377520f4528d172fa3929edf873f88"
     }
   },
-  "correction_baseline": "3e06097a6c8e16e553f7832dc17b421cc472163a",
+  "correction_baseline": "180a20223ee9b834abb438e30442dcd754a51bf0",
   "owner_disposition": {
     "finding": "IR-LE-014",
-    "review_version": "0.27",
-    "review_commit": "d0fc0da",
+    "review_version": "0.28",
+    "review_commit": "bc6d90b",
     "disposition": "Remediate",
-    "implementation": "Conservative supported schema subset and controlled container/value validation; direct/collection/rehashed-admission rejection regressions",
+    "implementation": "Validate all resolved and directly selected targets; annotation-reference positive and direct/collection/fresh/rehashed admission rejection oracles",
     "finding_status": "Medium Open pending separate confirmation"
-  }
+  },
+  "previous_corrections": [
+    {
+      "source_commit": "180a20223ee9b834abb438e30442dcd754a51bf0",
+      "correction_baseline": "3e06097a6c8e16e553f7832dc17b421cc472163a",
+      "validation": {
+        "schema_version": 1,
+        "scope": "Offline schema correction and regression suite; fixed non-provider helpers only",
+        "python": "3.14.5",
+        "discovered": 285,
+        "selected": 284,
+        "run": 284,
+        "passed": 283,
+        "skipped": [
+          {
+            "id": "tests.test_native_provider_loader.NativeProviderLoaderTests.test_actual_cli_rejects_legacy_and_consumes_builtin_without_authentication",
+            "reason": "Explicit pinned CLI unmanaged-bootstrap regression only"
+          }
+        ],
+        "excluded": [
+          "tests.test_execution_fixture.ExecutionFixtureTests.test_unrestricted_probe_is_a_negative_oracle_not_an_isolation_pass"
+        ],
+        "errors": 0,
+        "failures": 0,
+        "successful": true,
+        "log_sha256": "faf5c7d6a9e0d559b6b38401db9f13c5eccdbb7b8e90eaf7b256516fa359872b",
+        "genuine_dispatch_enabled": false,
+        "control_verification_complete": false
+      },
+      "private_validation_receipts": {
+        "directory_name": "eos-collector-correction-d5mgl96z",
+        "summary_name": "results.json",
+        "summary_sha256": "c4b60b29f1395aa532c937f21ca05328c1f5e911be5bd83d338487f7e1a8f0f5",
+        "log_name": "unittest.txt",
+        "log_sha256": "faf5c7d6a9e0d559b6b38401db9f13c5eccdbb7b8e90eaf7b256516fa359872b"
+      },
+      "owner_disposition": {
+        "finding": "IR-LE-014",
+        "review_version": "0.27",
+        "review_commit": "d0fc0da",
+        "disposition": "Remediate",
+        "implementation": "Conservative supported schema subset and controlled container/value validation; direct/collection/rehashed-admission rejection regressions",
+        "finding_status": "Medium Open pending separate confirmation"
+      }
+    }
+  ]
 }

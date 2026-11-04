@@ -6,10 +6,10 @@
   "status": "IR-LE-014 owner correction implemented/tested pending independent confirmation; native policy absent, candidate unqualified, actual instance unchanged",
   "authority": {
     "security": "Control Verification Assessment v0.29 at d5b0e7d; concrete collector prerequisites and bounded offline handback, native/application hold retained",
-    "engineering_review": "Canonical v0.27 at d0fc0da; IR-LE-014 Medium Open pending focused re-review; earlier finding scopes retained",
+    "engineering_review": "Canonical v0.28 at bc6d90b; direct correction confirmed but IR-LE-014 remains Open for referenced targets pending current correction confirmation; earlier finding scopes retained",
     "product": "Product Brief and Scope v0.3",
     "architecture": "Architecture Pack v0.2 / ADR-010 / TDR-003",
-    "owner_plan": "Implementation Plan v0.47 / corrected collector-verifier source 180a202; earlier source/result receipts retain their separate as-of scopes"
+    "owner_plan": "Implementation Plan v0.48 / corrected collector-verifier source 36df950; earlier source/result receipts retain their separate as-of scopes"
   },
   "candidate": {
     "canonical_executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",

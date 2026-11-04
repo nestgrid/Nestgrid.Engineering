@@ -117,5 +117,5 @@
     "native_collection_or_real_instance_operation": false,
     "scope_limit": "No new code/tests or native qualification claimed by this receipt; retain separately reviewed source 4e13875 and all original results"
   },
-  "subsequent_increment_applicability": "Original source/test/index receipts above remain as-of 4e13875 and Review v0.26. Current collector/verifier correction is pinned in Collector Verifier Checks.json / Plan v0.47; IR-LE-014 remains Open pending focused independent re-review. Original receipts remain untouched."
+  "subsequent_increment_applicability": "Original source/test/index receipts above remain as-of 4e13875 and Review v0.26. Current resolved-target collector/verifier correction 36df950 is pinned in Collector Verifier Checks.json / Plan v0.48; IR-LE-014 remains Open pending focused independent confirmation. Original receipts remain untouched."
 }
