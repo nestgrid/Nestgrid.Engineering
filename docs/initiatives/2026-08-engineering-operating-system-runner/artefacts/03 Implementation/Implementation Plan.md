@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.44
-status: Offline implementation review received; IR-LE-013 resolved offline; scoped native-collector prerequisites handed to Security; native/application hold retained
+version: 0.45
+status: Security collector prerequisites received; Engineering ready with conditions at bounded offline Execute boundary; native/application hold retained
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Scoped Security assessment of next native-collector implementation prerequisites
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Morgan receives Review v0.26 and assesses security prerequisites for a concrete native collector implementation: actual vendor/version/schema/loader evidence, supported stop before authentication/helper/model effects, protected fixture/admission and uncertainty handling. Recommend the next bounded Engineering scope or precise incompatibility. Assess prerequisites only, not readiness to run the absent collector; no native or real-instance operation.
-  approval_required: ADR-010 and Engineering workflow already authorise conditioned offline implementation; Security v0.28 explicitly hands it back after readiness/conformance, now confirmed. No routine Sponsor gate. Native qualification/application require separately reviewed implementation and later scoped handover/operator confirmation; existing reserved authority remains.
-  blockers: No new finding in the reviewed offline scope; IR-LE-013 resolved there and IR-LE-009-012 retain design limits. Native collector is absent and candidate unqualified; actual native/application/backup/binding/worker operations remain withheld. Full controls/identity/continuation incomplete; both flags false, IR-PD-001 Open, genuine handovers zero.
+  next_stage: Concrete collector method assessment and bounded offline Engineering Execute
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Mason assesses exact-target methods and outer startup/stop boundaries, then implements and tests concrete evidence collection and native-specific validation offline with safe fixed non-provider helpers under Security v0.29. Keep native composition closed; route actual source/tests/evidence to separate Independent Review and scoped Security readiness before any eligible native handover.
+  approval_required: Existing ADR-010 and Engineering workflow authorise the bounded offline increment after this readiness/conformance assessment; Security v0.29 hands it back with conditions. No routine Sponsor gate. Native collection/application require applicable separately reviewed implementation, demonstrated supported stopping guarantees and a later explicit scoped handover/operator confirmation; existing reserved authority remains.
+  blockers: No demonstrated incompatibility blocks bounded offline work. Exact-target outer startup/stop, provenance and actual method/result evidence remain unestablished; native collector is absent and candidate unqualified. Actual native/instance operations remain withheld. IR-LE-013 resolved offline; IR-LE-009-012 retain design limits. Both flags false, IR-PD-001 Open, genuine handovers zero.
 ```
 
-**Current-state authority:** metadata and the final v0.44 review receipt describe current routing. The v0.43 implementation record is the independently assessed owner handover at `76be11d`. The v0.40 technical proposal is the reviewed design at `6a8e095`; its as-of finding labels and former handover are historical. The superseded v0.39 proposal is retained exactly at `933c4ec`; Review v0.24 and its separate evidence addendum remain canonical independent records. Earlier versioned sections are historical as-of receipts, including their former next actions. The enrolled snapshot's Implementation Report v0.38 remains frozen; this non-selected Plan carries subsequent handovers without silently refreshing that authority.
+**Current-state authority:** metadata and the final v0.45 Security receipt describe current routing. v0.44's prerequisite handover is completed by Security v0.29 at `d5b0e7d`; its native/application hold remains. The v0.43 implementation record is the independently assessed owner handover at `76be11d`. The v0.40 technical proposal is the reviewed design at `6a8e095`; its as-of finding labels and former handover are historical. The superseded v0.39 proposal is retained exactly at `933c4ec`; Review v0.24 and its separate evidence addendum remain canonical independent records. Earlier versioned sections are historical as-of receipts, including their former next actions. The enrolled snapshot's Implementation Report v0.38 remains frozen; this non-selected Plan carries subsequent handovers without silently refreshing that authority.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -466,7 +466,9 @@ The next authorised work is source and meaningful disposable-fixture/fixed-helpe
 **Handover: Independent Reviewer / Sentinel**, for focused code/behaviour/test/evidence review and IR-LE-013 assessment in the canonical series. Return findings to **Mason** for disposition, then **Morgan** for scoped readiness only where eligible. No automatic native/application authority or Terminal request follows. **control_verification_complete=false; genuine_dispatch_enabled=false; IR-PD-001 Open; genuine handovers 0**.
 
 
-## Review v0.26 Receipt and Collector Prerequisite Handover — 2026-11-04 (Current v0.44)
+<a id="review-v026-receipt-and-collector-prerequisite-handover--2026-11-04-current-v044"></a>
+
+## Review v0.26 Receipt and Collector Prerequisite Handover — 2026-11-04 (v0.44, completed Security handover)
 
 Received canonical **Review v0.26**, `73c82d8`, **Proceed with conditions for the bounded offline implementation**. Mason accepts its independently evidenced result: **no new findings; IR-LE-013 Resolved within the offline implementation scope**. No new remediation is required. IR-LE-009–012 retain their precise bounded proposal/design resolutions; do not promote any finding status to native compatibility, qualified updates, operator acceptance or complete controls. Source remains frozen **`4e138757023f21ea54415c671aa75cfa0c09aeec`**.
 
@@ -475,3 +477,12 @@ Sentinel independently ran **265 suite passes**, one native opt-in skip and the 
 **Explicit handover: Security Engineer / Morgan.** Assess the security prerequisites and permitted next scope for implementing the **missing concrete native collector**, not readiness to execute an absent collector. The bounded question is whether supported facilities can establish actual expected-vendor provenance, exact version/public schema and strict configuration-loader evidence with a demonstrated stop before authentication, keyring/account/helper/model effects, using fresh credential-free protected EOS fixtures. Require actual method/assessor/result/evidence bindings, source/configuration/admission checks and durable launch uncertainty; display metadata and enforcement scope separately. Recommend bounded Engineering implementation/testing or return a precise evidenced incompatibility to Mason/Gideon under existing authority. No custom isolation, wider permissions, installation, risk acceptance or new routine Sponsor gate is proposed.
 
 Before any eventual use, that concrete collector needs applicable implementation, tests, **separate assurance and a later explicit scoped supported-context handover**. Actual transition additionally needs stopped-state backup/revalidation and exact enrolled-operator preview confirmation. This receipt requests no native run, actual backup/status replay/transition/binding, login/account/keyring/model/listener/worker action or Terminal observation. **Both capability flags remain false; IR-PD-001 Open; genuine handovers 0.** Whole Plan/guide/index current-versus-historical applicability reconciled; JSON, links/anchors, whitespace, frozen-source and preservation checks pass before a separate owner commit.
+
+
+## Security v0.29 Receipt and Collector Engineering Boundary — 2026-11-04 (Current v0.45)
+
+Received **[Security v0.29](../05%20Security/Control%20Verification%20Assessment.md#native-collector-prerequisites-and-bounded-engineering-handback--2026-11-04-current-v029)** at `d5b0e7d`: **Ready with conditions for method assessment and bounded offline collector implementation; Not Ready for native collection/application**. Fresh Mason activation reconciled Role/Profile, workflow, approved Product/scope v0.3, Pack v0.2 / ADR-010 / TDR-003, frozen implementation `4e13875` and canonical Review v0.26. **Engineering readiness: Ready with conditions. Conformance confirmed** for adapter-owned methods/policy, Runtime evidence/admission/uncertainty and thin CLI delegation. No Core contract, database migration, new dependency, permission expansion, expenditure or Product/Architecture change is proposed.
+
+The next increment must audit exact-target methods **and outer bootstrap**, define fixed inputs, intended fixture-local writes and exact results/rejections, then implement concrete collector and native-specific verifier evidence with safe non-provider helpers. Carry all v0.29 conditions: supported stopping evidence before authentication/helper/model effects; assessed provenance rather than displayed identity; actual method/assessor/raw-result bindings; complete relied-upon schema/reference/gated coverage; source/contract fingerprints including collector/verifier/policy; durable intent, revalidation, bounded supervision and uncertainty without replay. Preserve strict offline records and history. Test success, wrong/earlier rejection, malformed/partial/oversized evidence, drift, interruption, concurrency, restart and packaging. An uncertain method stays unavailable; a demonstrated incompatibility returns with exact evidence to Mason/Gideon under existing authority.
+
+**Next Role/Profile: Software Engineer / Mason; stage: bounded offline Engineering Execute**, then separate canonical Engineering Review and scoped Security readiness. This receipt reaches the next Execute boundary; it adds no Sponsor gate and requests no Terminal action. No collector implementation or test run is claimed here. Existing independently confirmed offline source and 265-pass evidence retain their scope; IR-LE-013 remains resolved offline and IR-LE-009–012 remain design-limited. Native composition, actual instance operations and provider/authentication/keyring/model/helper execution remain withheld. Enrolment, configuration, frozen Report v0.38 and historical evidence are preserved. Whole-artefact and directly affected guide/index consistency checked; documentation/JSON/anchor/whitespace, frozen-source and preservation checks precede commit. **Both flags false; IR-PD-001 Open; genuine handovers 0.**
