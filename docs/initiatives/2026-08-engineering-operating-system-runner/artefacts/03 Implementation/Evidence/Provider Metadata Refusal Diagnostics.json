@@ -81,5 +81,6 @@
     "verdict": "Ready with conditions for one new operator-owned diagnostic observation then provider-free status and stop",
     "native_action_performed": false,
     "binding_or_dispatch_authorised": false
-  }
+  },
+  "applicability": "Historical diagnostic correction and scoped readiness evidence. The v0.25 diagnostic observation was consumed as f40 with account-update refusal. Current compatibility implementation and routing are in Native Account Startup Handshake evidence and the Implementation Plan; this record gives no repeat instruction."
 }

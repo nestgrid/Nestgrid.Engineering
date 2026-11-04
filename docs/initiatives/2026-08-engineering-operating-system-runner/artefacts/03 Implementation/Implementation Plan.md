@@ -3,18 +3,18 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.33
-status: Native startup handshake implemented and offline validated; focused Independent Review pending
+version: 0.34
+status: Startup handshake review received; scoped Security readiness handover
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused native startup handshake Engineering Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently assess the source-supported single-use startup barrier, privacy, schema and post-barrier/identity denials, then return to Mason and Morgan scoped readiness before any operator instruction. No replay, reset, login, binding or dispatch.
+  next_stage: Scoped corrected-startup Security readiness
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Morgan assesses Review v0.22 and the exact preserved account-update failure/instance, then records scoped readiness and any eligible new operator-owned observation before an instruction. Keep previous attempts consumed; no automatic replay, reset, login, binding or dispatch.
   approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
   blockers: Real account/keyring/authentication, complete production controls/policy and genuine continuation remain unverified; both flags false, IR-PD-001 Open and genuine handovers zero.
 ```
@@ -320,3 +320,13 @@ Morgan's source consultation identified a missing limit check in the initial sta
 
 
 Owner adversarial follow-up also closes startup-frame ambiguity before final review: top-level result/error conflicts or an invalid explicit JSON-RPC version refuse before any configuration request. Valid absent/2.0 versions remain supported; no broader envelope policy is introduced. Offline malformed-envelope and co-buffered valid-2.0 cases preserve no-identity and no-leak outcomes. Final source fingerprints and counts above supersede the earlier review inputs.
+
+
+## Startup Review Receipt and Security Handback — 2026-11-04 (Current v0.34)
+
+Received **Review v0.22**, `ea5ecc5`: Proceed with conditions/no unresolved material finding for `4afa5e6..2d478db`. Sentinel independently reproduced and confirmed both initial admission gaps resolved; **50 focused, 68 additional and 12 independent checks** retain their reviewer scopes. Owner final scope remains 231 permitted suite passes, one native opt-in skip and one connecting exclusion. Source is unchanged after the reviewed freeze.
+
+**Handover: Security Engineer / Morgan**, scoped readiness for the exact preserved instance before any new operator instruction. The f40 account-update refusal is recorded, its producer/payload remain unverified and original 4941 remains unexplained. Pinned Report v0.38, enrolment, configuration and native state remain unchanged. CVA v0.25's diagnostic attempt is consumed. Both flags false, IR-PD-001 Open, genuine handovers zero; no new routine Sponsor gate. Whole current/historical applicability and Plan/guide/evidence/Review/Security routing reconciled.
+
+
+**Owner disposition — IR-LE-007/008:** Mason accepts the two predecessor defects from the independently reproduced behaviours, not from a proposed remedy alone. IR-LE-007: initial startup admission could exceed the existing notification ceiling by one; correction `4bb66b0` checks the same limit before advance and the exact boundary cases demonstrate refusal without metadata progression. IR-LE-008: a valid-looking startup body in a conflicting result/error or invalid-version frame could advance; correction `2d478db` refuses those frames while preserving valid absent/2.0 envelopes and unrelated extensions. Both are within Engineering authority, already implemented and separately confirmed Low/Resolved in Review v0.22. No risk acceptance, permission change, identity promotion or new Sponsor decision; finding status remains Sentinel-owned.

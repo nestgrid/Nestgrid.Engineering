@@ -63,14 +63,35 @@
     "Original4941precise cause remains unknown"
   ],
   "routing": {
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "then": "Mason receipt then Morgan scoped readiness before a new operator instruction"
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "next_action": "Scoped exact-instance readiness before any new operator instruction"
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
   "IR-PD-001": "Open",
   "genuine_handovers": 0,
   "consultation_followup": "Morgan identified missing existing-limit check in initial startup branch; owner added pre-advance check and 99+startup/100+startup boundary regression before final review",
-  "engineering_followup": "Startup notifications additionally refuse conflicting result/error fields or invalid explicit jsonrpc version; valid absent/2.0 envelopes remain supported. Offline malformed-envelope and valid co-buffered 2.0 cases added before final review."
+  "engineering_followup": "Startup notifications additionally refuse conflicting result/error fields or invalid explicit jsonrpc version; valid absent/2.0 envelopes remain supported. Offline malformed-envelope and valid co-buffered 2.0 cases added before final review.",
+  "separate_review": {
+    "version": "0.22",
+    "commit": "ea5ecc5",
+    "frozen_source": "2d478db",
+    "verdict": "Proceed with conditions; no unresolved material finding",
+    "focused_passed": 50,
+    "additional_passed": 68,
+    "independent_checks": 12
+  },
+  "owner_dispositions": {
+    "IR-LE-007": {
+      "disposition": "Accept evidenced predecessor defect; corrected before final review",
+      "correction": "4bb66b0",
+      "confirmation": "Sentinel Low/Resolved in v0.22"
+    },
+    "IR-LE-008": {
+      "disposition": "Accept evidenced predecessor defect; corrected before final review",
+      "correction": "2d478db",
+      "confirmation": "Sentinel Low/Resolved in v0.22"
+    }
+  }
 }
