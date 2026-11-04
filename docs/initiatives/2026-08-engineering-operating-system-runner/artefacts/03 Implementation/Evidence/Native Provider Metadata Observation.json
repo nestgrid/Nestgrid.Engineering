@@ -79,5 +79,5 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Historical receipt/status/as-of routing preserved. Plan v0.51 / Replacement Executable Compatibility.json receive v0.50 and resolve the source-method investigation with Architecture v0.5/Security v0.31 conformance. Mason owns bounded native-policy implementation, then focused Independent Review/Security; native/application holds remain. No actual target qualification, binding, status replay or real-instance operation. Original observation/source metadata remain historical."
+  "routing_applicability": "Original observation/status/as-of routing preserved and not replayed. Plan v0.52 hands implemented non-default native policy source 1deb30e to Sentinel for focused Review, then Mason receipt/Security readiness. Current implementation/results are indexed in Collector Verifier Checks.json. Replacement remains unqualified; all native/application holds retained; no new actual-instance operation."
 }

@@ -66,9 +66,9 @@
       "scope": "Eight paired limited tag windows; not full outer bootstrap/handlers or installed provenance"
     },
     "remaining_native_prerequisites": [
-      "Assessed native policy/composition implementation and focused non-provider tests",
-      "Separate canonical Engineering Review and scoped Security readiness",
-      "Explicit supported-context handover/operator confirmation and actual exact-target version/schema/loader observations"
+      "Focused canonical Engineering Review of native source 1deb30e and changed shared hooks",
+      "Scoped Security readiness and explicit supported-context handover/operator confirmation",
+      "Actual exact-target version/schema/loader evidence; then separate stopped backup/confirmed transition and fresh strict metadata observation before binding"
     ],
     "fixture_evidence_limits": [
       "Fixed helper origin check verifies fixture output and sealed non-provider code only",
@@ -76,7 +76,7 @@
       "Schema shapes are fixture-owned structural oracles, not captured installed public schema",
       "No enforcement result or account/session observation follows from qualification plumbing"
     ],
-    "applicability": "Official-interface/cache and fixture-limit statements retain their v0.50 scope; unassessed native-policy flag describes that offline source, not the later design assessment. Current remaining prerequisites/routing reflect Plan v0.51. Exact-target source feasibility and Architecture/Security conformance are in Replacement Executable Compatibility.json; native implementation/admission remains absent."
+    "applicability": "Historical v0.50 assessment and fixture limits; remaining native prerequisites/routing now follow the v0.52 implemented native slice and focused Review. Current source/validation are in native_policy_increment; no installed observation/admission."
   },
   "preservation": {
     "real_instance_opened_by_runtime": false,
@@ -89,12 +89,11 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "ready-for-bounded-offline-implementation",
-    "next_role": "Software Engineer",
-    "next_profile": "Mason",
-    "next_stage": "Native policy implementation, then focused Independent Review and Security readiness",
-    "next_action": "Implement the source-assessed exact-target native policy and 15-document matcher from Plan v0.51; preserve the completed offline engine and assurance. Review only the changed slice. Later native observation requires its explicit scoped supported-context handover/operator confirmation; no actual-instance action or dispatch.",
-    "authority": "ADR-010; Architecture Recommendation v0.5 and Security v0.31 conformance; existing reserved decisions retained",
+    "state": "handover-ready",
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "next_stage": "Focused native-policy Engineering Review",
+    "next_action": "Review source 1deb30e and changed shared hooks under approved criteria before owner/prior conclusions; assess non-provider behaviour, then return to Mason for disposition and scoped Security handover. No native or retained-instance operation.",
     "operator_action_eligible": false,
     "native_operation_authorised": false
   },
@@ -225,5 +224,78 @@
     "native_policy_design_assessed": true,
     "native_implementation_or_observation": false,
     "offline_source_and_assurance_preserved": true
+  },
+  "native_policy_increment": {
+    "plan_version": "0.52",
+    "source_commit": "1deb30e2651c120b5227c27499404f4b94c0b63d",
+    "source_baseline": "7bd3fc3",
+    "scope": "Exact alpha.6 native policy and trusted non-default composition, verified only with non-provider helpers",
+    "source_sha256": {
+      "src/eos/runtime/adapters/codex_native_artifacts.py": "70d89db66bb9bb82a03a3ccbe9e3642f5551a1b1856477bb4b6e9b7a4b7f6bb3",
+      "src/eos/runtime/adapters/codex_native_contract.json": "ae382efe2a2008e4707379c6c5300f7baee729311b74a41ce99fe199346a73fd",
+      "src/eos/runtime/adapters/codex_native_qualification_collector.py": "ffd7295a4d93e0f583413bf60288cf4fd6fbdd9b2098f6ca53827306eb7d7953",
+      "src/eos/runtime/adapters/codex_native_qualification_policy.py": "bb2226b04381991e0672218f82dd7b3b7e8d8a8b4a46ad742d6e382ad5879105",
+      "src/eos/runtime/adapters/codex_native_qualification_verifier.py": "fdf130a4cb12b9dd812a910671034053cd1f602525404f22ffd7f492ab635e2a",
+      "src/eos/runtime/adapters/codex_qualification_collector.py": "fe851766000462a20550befb4b05615df22710ad6b9612733d6be2f49b6d0bd0",
+      "src/eos/runtime/adapters/codex_qualification_verifier.py": "fd2489ad8f64c02efcd6ca9b8558bce7bcce9eac0731f30ea5631449e604df42",
+      "src/eos/runtime/adapters/codex_runtime_catalog.py": "ee8e2ae061a7f71655ba36d5fa1b50d0b00b3b44e98d73b8696a19414dd9c2a5",
+      "src/eos/runtime/process_supervisor.py": "f883b646ef38e5e3898f843270a496f76abe7d861430f435526e956c4e6dd21d",
+      "src/eos/runtime/provider_revisions.py": "326f964eff0298330b1af3e80df5baa6672028bea2a90bb982197206f0194ae7",
+      "tests/test_native_qualification.py": "28b301b52b2982015319e01b1afe4cbe672d7e56d99b7c7e7aba73507a56341e"
+    },
+    "validation": {
+      "schema_version": 1,
+      "scope": "Native-policy and shared-path regressions; non-provider helpers only",
+      "python": "3.14.5",
+      "discovered": 298,
+      "selected": 297,
+      "run": 297,
+      "passed": 296,
+      "skipped": [
+        {
+          "id": "tests.test_native_provider_loader.NativeProviderLoaderTests.test_actual_cli_rejects_legacy_and_consumes_builtin_without_authentication",
+          "reason": "Explicit pinned CLI unmanaged-bootstrap regression only"
+        }
+      ],
+      "excluded": [
+        "tests.test_execution_fixture.ExecutionFixtureTests.test_unrestricted_probe_is_a_negative_oracle_not_an_isolation_pass"
+      ],
+      "failures": 0,
+      "errors": 0,
+      "successful": true,
+      "seconds": 72.139,
+      "log_sha256": "f43b29dfa07816239d224a5e77df3f59e7b018096dad5b16d9f7366726e272d0",
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false,
+      "native_provider_executed": false
+    },
+    "private_validation_receipts": {
+      "directory_name": "eos-native-policy-validation-91a376v1",
+      "summary_name": "results.json",
+      "summary_sha256": "9f45fa41e45f61fc66b7441c5953a97380dfc74170ac0b7a90525949da528c95",
+      "log_name": "unittest.txt",
+      "log_sha256": "f43b29dfa07816239d224a5e77df3f59e7b018096dad5b16d9f7366726e272d0"
+    },
+    "prior_validation_limitation": {
+      "directory_name": "eos-native-policy-validation-02f8xlb1",
+      "discovered": 297,
+      "selected": 296,
+      "passed": 294,
+      "native_skip": 1,
+      "errors": 1,
+      "test": "tests.test_provider_identity.ProviderIdentityTests.test_missing_startup_expires_without_issuing_config_or_account_rpc",
+      "detail": "Existing 0.2-second timing test lacked diagnostic in first suite; isolated rerun passed unchanged. Final frozen-source suite passed with test included; original receipt retained."
+    },
+    "focused_methods": 12,
+    "unchanged_offline_schema_limits_and_rules": true,
+    "shared_hooks_in_review_scope": true,
+    "native_process_executed": false,
+    "actual_instance_operation": false,
+    "native_qualification_exists": false,
+    "default_cli_collector_enabled": false,
+    "host_configuration_values_captured_or_effective_policy_verified": false,
+    "actual_qualification_transition_binding_dispatch_authorised": false,
+    "preservation_seals_unchanged": true,
+    "independent_review": "Pending"
   }
 }
