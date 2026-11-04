@@ -100,5 +100,6 @@
     "verdict": "Ready with conditions for one operator-owned corrected startup observation then provider-free status and stop",
     "native_operation_performed": false,
     "binding_or_dispatch_authorised": false
-  }
+  },
+  "applicability": "Historical reviewed source and v0.26 observation readiness. The permitted observation b2fee00e subsequently succeeded at assessed58a91f6e, then current executable changed to508388df and readiness is blocked. Current actual-evidence receipt/review and routing are in Native Provider Metadata Observation evidence and the Implementation Plan. This record authorises no repeat or binding."
 }

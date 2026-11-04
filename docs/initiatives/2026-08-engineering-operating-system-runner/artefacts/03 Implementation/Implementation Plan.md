@@ -3,18 +3,18 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.36
-status: Native metadata observation succeeded unbound; current executable seal changed and binding is blocked
+version: 0.37
+status: Actual-evidence review received; historical pass accepted and current executable readiness blocked
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Scoped actual metadata-evidence Independent Review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Assess the exact successful old-executable metadata receipt and later current executable-seal refusal separately, then return to Mason for Morgan scoped verification/current readiness. Preserve history; no binding, repin or new native instruction.
+  next_stage: Scoped actual-observation Security verification and current eligibility verdict
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Morgan receives Review v0.23 and independently records historical scoped success versus current executable-seal blockage; return the bounded compatibility/transition assessment to Mason. No binding, native replay, repin, install or restore.
   approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
   blockers: Current executable SHA-256 differs from the assessed profile; provider-status fails closed. Historical metadata success is unbound/unverified. Replacement compatibility and a supported profile transition, real identity/entitlement, complete controls/policy and genuine continuation remain unresolved; both flags false, IR-PD-001 Open, genuine handovers zero.
 ```
@@ -341,7 +341,7 @@ Mason supplies private **Corrected Startup Observation Instructions.v1.txt**, mi
 **Next Role/Profile: Software Engineer / Mason**, awaiting this operator-only input under v0.26; no new Sponsor approval required. Pinned Report v0.38, configuration/enrolment and ledger remain unchanged. Both flags false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide/evidence/review/Security applicability and routing reconciled; historical instructions are consumed, not replay authority.
 
 
-## Actual Metadata Observation Receipt and Current Seal Blocker — 2026-11-04 (Current v0.36)
+## Actual Metadata Observation Receipt and Current Seal Blocker — 2026-11-04 (Received v0.36)
 
 The authorised operator reports **exit 0 / identity-observed-unbound** for observation **b2fee00e82d94f77af012d512c9a96a3**, **2026-11-04T09:06:15.213419Z**. The two matching JSON outputs are one observation and its subsequent status. Immutable EOS ledger inspection independently matches the exact supplied receipt, observed event sequence 14, generation 8, 14 total events, same UID/principal/profile/snapshot and zero attempts/decisions/question/binding/pending operation. Old failures and original enrolment/configuration remain retained. Full sanitised receipt and identity hashes stay private; [public evidence](Evidence/Native%20Provider%20Metadata%20Observation.json) records fingerprints and scope.
 
@@ -350,3 +350,10 @@ Under reviewed source `2d478db`, success means the fixed startup/configuration/f
 A single fresh **provider-free status now refuses** with unsupported-capability / Assessed provider executable changed. Read-only file inspection confirms the same canonical path now hashes **508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44**; its modification time is **09:11:02.357695Z**, later than the observation. Static strings contain candidate **0.166.0-alpha.6**, not an executed version/capability claim; bundle metadata alone supplies no CLI version. No cause of replacement is asserted. The historical pass remains scoped to its old fingerprint; current binding/new observations are blocked, and the seal must not be bypassed or automatically updated.
 
 **Handover: Independent Reviewer / Sentinel**, scoped actual-evidence assessment, then Mason receipt and Morgan's current verification/readiness verdict. Do not replay observations, bind, reset/re-enrol, restore/install or repin. Next bounded Engineering investigation should identify the candidate's supported protocol/startup/storage/configuration assumptions and executable-dependent evidence needing renewal, then propose a supported profile transition preserving all history. Existing exact v1-to-v2 configuration repair is not a general executable-repin path. Gideon is needed only for a concrete material incompatibility/boundary change; no new generic Sponsor approval fixes a failed seal. Pinned Report v0.38 remains unchanged. Both flags false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide/evidence applicability reconciled; v0.26 instruction is consumed.
+
+
+## Actual-evidence Review Receipt — 2026-11-04 (Current v0.37)
+
+Received **Review v0.23**, `8b3ac8c`: accept historical scoped native metadata success for **58a91f6e…**, current **Not Ready** at the changed **508388df…** executable. No new finding; all eight confirmed scopes and historical v0.22 remain preserved. No raw-wire replay, executable launch or source/test rerun occurred. This is ledger/source/provenance corroboration under the trusted host model, not independent provider authentication.
+
+**Handover: Security Engineer / Morgan**, for scoped verification and current eligibility, then Mason's bounded replacement compatibility and supported transition proposal. Both operator observation instructions remain consumed; no binding, observation, reset/re-enrolment, repin, installation or restoration is eligible. Historical pass and current refusal remain distinct. Pinned Report v0.38/source/profile/configuration/history remain unchanged; both flags false, IR-PD-001 Open and genuine handovers zero. Whole Plan/guide/evidence/review/current-applicability checked; no new routine Sponsor gate.
