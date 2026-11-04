@@ -3,7 +3,7 @@
   "date": "2026-11-04",
   "owner": "Software Engineer",
   "scope": "Read-only exact-target native qualification feasibility and supported implementation route; preserves completed offline assurance, not installed compatibility or activation",
-  "status": "Bounded native policy implemented and offline-tested; focused Independent Review pending; candidate remains unqualified, native/application holds retained",
+  "status": "Native-policy source 1deb30e independently reviewed with conditions; Security readiness pending; candidate unqualified and all native/application holds retained",
   "authority": {
     "security": "Control Verification Assessment v0.30 at 68f99c5; offline scope received, native qualification/application blocked",
     "engineering_review": "Canonical v0.29 at a17b25b; IR-LE-014 resolved within offline schema-validation scope, no new finding, native hold retained",
@@ -194,7 +194,7 @@
     "implementation_scope": "Qualification/revision orchestration, strict evidence validation, backup/preview/status/recovery and disposable tests; native collector unavailable"
   },
   "required_later_validation": [
-    "Source 1deb30e implemented exact policy/contract matcher with fixed-helper tests; complete focused canonical Independent Review and Security readiness before later native observation",
+    "Focused implementation review complete in v0.30; scoped Security readiness follows before any separately authorised native observation",
     "Security scoped readiness and explicit supported-context observation handover/operator confirmation before native version/schema/loader collection",
     "Actual exact-target provenance revalidation and three account-free structural methods; passed target/context-bound qualification only, no inference from source/static package metadata",
     "Stopped backup and explicit enrolled-operator exact preview confirmation before any supported transition; preserve original enrolment/home/configuration/evidence",
@@ -215,10 +215,10 @@
   ],
   "handover_routing": {
     "state": "handover-ready",
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "next_stage": "Focused native-policy Engineering Review",
-    "next_action": "Review source 1deb30e and changed shared hooks under approved criteria before owner/prior conclusions; assess non-provider behaviour, then return to Mason for disposition and scoped Security handover. No native or retained-instance operation.",
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "next_stage": "Scoped native-policy Security readiness",
+    "next_action": "Receive source 1deb30e and canonical Review v0.30; assess readiness and exact remaining native prerequisites against CVA v0.31. Current native/application holds stay in force; no instruction to run or operate the retained instance.",
     "operator_action_eligible": false,
     "native_operation_authorised": false
   },
@@ -900,6 +900,6 @@
     "evidence_index": "Collector Verifier Checks.json / native_policy_increment",
     "feasibility_assessment": "The native_feasibility_assessment below/above retains its v0.51 as-of assessment facts; implementation is now delivered, actual native observations/admission remain absent.",
     "default_cli_collector_enabled": false,
-    "review_and_security": "Pending focused implementation assurance; method conformance v0.31 is not this assurance"
+    "review_and_security": "Canonical Review v0.30 complete, no new material finding; Mason receipt in Plan v0.53 hands scoped readiness to Morgan. No native authority."
   }
 }

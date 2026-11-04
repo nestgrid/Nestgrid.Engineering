@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.52
-status: Bounded native policy implemented and offline-tested; focused Independent Review pending, native/application holds retained
+version: 0.53
+status: Native-policy implementation independently reviewed with conditions; scoped Security readiness handover, native/application holds retained
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused Engineering Review of native-policy increment
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Establish mandate and approved criteria before inspecting the native-policy implementation and shared hooks. Independently assess the changed slice and non-provider behaviour, then reconcile canonical review continuity. Return to Mason for receipt/disposition and eligible Security handover. No native or actual-instance operation follows.
-  approval_required: Existing ADR-010, explicit Sponsor continuation, Architecture v0.5 and Security v0.31 conformance. Internal Review/Security transitions are authorised; no new routine Sponsor gate. Native collection and application retain their explicit later boundaries.
-  blockers: Independent implementation assurance and Security readiness remain outstanding; actual installed version/schema/loader observations and target qualification are absent. Default CLI collector and genuine dispatch remain unavailable. Both flags false, IR-PD-001 Open, genuine handovers zero.
+  next_stage: Scoped native-policy Security readiness
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Assess the reviewed native-policy increment at 1deb30e against CVA v0.31 and Review v0.30; receive its implementation/evidence and identify precise eligibility and remaining prerequisites for any later supported-context observation. Preserve all current native/application holds; issue no run instruction or actual-instance operation.
+  approval_required: Existing ADR-010, supplied continuation and internal Review/Security routing; no repeat implementation approval. Current native/application holds and later explicit supported-context handover/operator confirmation remain.
+  blockers: Actual installed version/schema/loader qualification remains absent; no material implementation finding in Review v0.30. Default native collection and genuine dispatch remain unavailable. Both flags false, IR-PD-001 Open, genuine handovers zero.
 ```
 
-**Current-state authority:** metadata and the final v0.52 implementation handover describe current routing. The Sponsor explicitly authorised this bounded implementation and internal Independent Review/Security transitions; all native/application holds remain. v0.51's source-supported method superseded v0.50's missing-method investigation blocker and is now implemented as a trusted, non-default native composition, with offline validation only. It supplies no native observations or application authority. The v0.50 receipt of Security v0.30 at `68f99c5` preserves the completed offline increment and its assurance. No native handover is yet eligible. Review v0.29 independently resolves IR-LE-014 within offline scope; earlier Open labels and remediation routes below are historical. Review v0.28 confirms the direct fix but retains IR-LE-014 for referenced targets; v0.47 is a partial as-of correction. Review v0.27 supersedes v0.46's owner assurance with IR-LE-014; original source/results below remain as-of evidence. v0.45's offline Execute handback is completed within its stated fixture scope; it supplies no native qualification. v0.44's prerequisite handover is completed by Security v0.29 at `d5b0e7d`; its native/application hold remains. The v0.43 implementation record is the independently assessed owner handover at `76be11d`. The v0.40 technical proposal is the reviewed design at `6a8e095`; its as-of finding labels and former handover are historical. The superseded v0.39 proposal is retained exactly at `933c4ec`; Review v0.24 and its separate evidence addendum remain canonical independent records. Earlier versioned sections are historical as-of receipts, including their former next actions. The enrolled snapshot's Implementation Report v0.38 remains frozen; this non-selected Plan carries subsequent handovers without silently refreshing that authority.
+**Current-state authority:** metadata and the final v0.53 Review receipt/Security handover describe current routing. Review v0.30 independently assesses source 1deb30e; its no-new-finding verdict supplies no native authority. The Sponsor explicitly authorised this bounded implementation and internal Independent Review/Security transitions; all native/application holds remain. v0.51's source-supported method superseded v0.50's missing-method investigation blocker and is now implemented as a trusted, non-default native composition, with offline validation only. It supplies no native observations or application authority. The v0.50 receipt of Security v0.30 at `68f99c5` preserves the completed offline increment and its assurance. No native handover is yet eligible. Review v0.29 independently resolves IR-LE-014 within offline scope; earlier Open labels and remediation routes below are historical. Review v0.28 confirms the direct fix but retains IR-LE-014 for referenced targets; v0.47 is a partial as-of correction. Review v0.27 supersedes v0.46's owner assurance with IR-LE-014; original source/results below remain as-of evidence. v0.45's offline Execute handback is completed within its stated fixture scope; it supplies no native qualification. v0.44's prerequisite handover is completed by Security v0.29 at `d5b0e7d`; its native/application hold remains. The v0.43 implementation record is the independently assessed owner handover at `76be11d`. The v0.40 technical proposal is the reviewed design at `6a8e095`; its as-of finding labels and former handover are historical. The superseded v0.39 proposal is retained exactly at `933c4ec`; Review v0.24 and its separate evidence addendum remain canonical independent records. Earlier versioned sections are historical as-of receipts, including their former next actions. The enrolled snapshot's Implementation Report v0.38 remains frozen; this non-selected Plan carries subsequent handovers without silently refreshing that authority.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -601,7 +601,9 @@ The JSON generator decompresses embedded experimental exports and validates rela
 
 Whole-artefact/current-state reconciliation covers this Plan, Architecture/Security consultation records, the directly affected guide and existing evidence indexes. Source/test freeze, canonical reviews, selected authority and retained-instance seals remain unchanged; data/reference, JSON, links, anchors and whitespace validation apply. No unchanged source suite or Independent Review is repeated for this assessment.
 
-## Bounded Native Policy Implementation — 2026-11-04 (Current v0.52)
+<a id="bounded-native-policy-implementation--2026-11-04-current-v052"></a>
+
+## Bounded Native Policy Implementation — 2026-11-04 (Historical v0.52)
 
 **Mason / Software Engineer — Ready with conditions; Engineering Execute authorised by the Sponsor's explicit continuation of Plan v0.51.** Architecture Recommendation v0.5 and Security v0.31 provide existing method conformance. No native observation, installation, credential/permission change, retained-instance operation or application authority is added. The pinned Pack/ADR/Report and original enrolment/configuration/evidence remain untouched.
 
@@ -618,3 +620,12 @@ The new native inventory checks private directories/files, forbidden `.env`/cred
 **Engineering Assurance: Assured with conditions for the implemented offline-tested slice.** No target process was executed. Source-backed startup/stopping assumptions and static vendor identity remain distinct from actual installed observations. Raw native version/schema/loader evidence, qualification admission, transition, fresh account observation, binding and affected worker controls remain absent. The default CLI still refuses `provider-qualify` before native intent/launch. **control_verification_complete=false; genuine_dispatch_enabled=false; IR-PD-001 Open; genuine handovers 0.**
 
 **Handover: Sentinel / Independent Reviewer**, for independent assessment of this changed slice under approved Product/Architecture and the existing canonical review series. Evaluate current code/behaviour before using owner or prior-review conclusions; no native or actual-instance operations are permitted. Return findings/recommendation to Mason for receipt/disposition, then an eligible explicit Security handover. The Sponsor has authorised these internal transitions. Whole-artefact consistency and directly affected guide/evidence reconciliation apply; native/application holds remain throughout.
+
+
+## Native-policy Review Receipt and Security Handover — 2026-11-04 (Current v0.53)
+
+**Mason / Software Engineer** receives canonical **Review v0.30**, **Proceed with conditions**, at `80e3006` ([canonical review](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md#current-focused-implementation-assessment--v030)). No new material finding or owner disposition is required. Source **1deb30e**, the owner 296-pass result and historical offline assurance retain their recorded scopes. Sentinel independently passed **94 focused checks**, including 15-document/899-reference source-data verification and adversarial rehashed admission. Same-provider/separate-context and incidental early Plan-summary exposure are disclosed in the canonical record; no stronger independence claim is made.
+
+The recommendation is appropriate within this implemented, non-provider-tested slice. All conditions are retained: no actual installed version/schema/loader result, effective managed/account/control verdict, operator application or genuine dispatch follows. No default collector is enabled, existing finding statuses are unchanged, and no accepted risk or native approval is inferred. The receipt completes v0.52's Review handover; it does not repeat readiness or create an approval cycle.
+
+**Explicit handover: Morgan / Security Engineer** for scoped readiness against CVA v0.31 and the exact reviewed implementation. Assess admission/private evidence, fixed methods/stopping, remaining native prerequisites and the distinction between readiness and actual observations; identify the next eligible route while preserving the Sponsor's native/application holds. This user-authorised internal transition needs no further permission. No Terminal instruction, qualification, real status/backup/transition/binding or other native operation is issued or performed. The current evidence indexes and guide reflect this handover; source, selected authority, enrolment/configuration and historical receipts remain preserved. **Both flags false; IR-PD-001 Open; genuine handovers 0.**

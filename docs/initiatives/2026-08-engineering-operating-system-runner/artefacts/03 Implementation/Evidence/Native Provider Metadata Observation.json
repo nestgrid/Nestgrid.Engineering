@@ -79,5 +79,5 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Original observation/status/as-of routing preserved and not replayed. Plan v0.52 hands implemented non-default native policy source 1deb30e to Sentinel for focused Review, then Mason receipt/Security readiness. Current implementation/results are indexed in Collector Verifier Checks.json. Replacement remains unqualified; all native/application holds retained; no new actual-instance operation."
+  "routing_applicability": "Historical observation/status and source metadata preserved, not replayed. Plan v0.53 receives native-policy Review v0.30 and hands scoped readiness to Morgan. No actual target qualification, instance operation or native/application authority; current implementation/evidence in Collector Verifier Checks.json."
 }

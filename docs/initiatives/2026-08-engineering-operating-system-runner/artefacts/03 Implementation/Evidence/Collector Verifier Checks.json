@@ -66,9 +66,9 @@
       "scope": "Eight paired limited tag windows; not full outer bootstrap/handlers or installed provenance"
     },
     "remaining_native_prerequisites": [
-      "Focused canonical Engineering Review of native source 1deb30e and changed shared hooks",
-      "Scoped Security readiness and explicit supported-context handover/operator confirmation",
-      "Actual exact-target version/schema/loader evidence; then separate stopped backup/confirmed transition and fresh strict metadata observation before binding"
+      "Scoped Security readiness against the reviewed native increment",
+      "Explicit eligible supported-context handover/operator confirmation, while current native/application holds remain",
+      "Actual exact-target version/schema/loader evidence; then separate application/account/control boundaries"
     ],
     "fixture_evidence_limits": [
       "Fixed helper origin check verifies fixture output and sealed non-provider code only",
@@ -90,10 +90,10 @@
   },
   "handover_routing": {
     "state": "handover-ready",
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "next_stage": "Focused native-policy Engineering Review",
-    "next_action": "Review source 1deb30e and changed shared hooks under approved criteria before owner/prior conclusions; assess non-provider behaviour, then return to Mason for disposition and scoped Security handover. No native or retained-instance operation.",
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "next_stage": "Scoped native-policy Security readiness",
+    "next_action": "Receive source 1deb30e and canonical Review v0.30; assess readiness and exact remaining native prerequisites against CVA v0.31. Current native/application holds stay in force; no instruction to run or operate the retained instance.",
     "operator_action_eligible": false,
     "native_operation_authorised": false
   },
@@ -296,6 +296,15 @@
     "host_configuration_values_captured_or_effective_policy_verified": false,
     "actual_qualification_transition_binding_dispatch_authorised": false,
     "preservation_seals_unchanged": true,
-    "independent_review": "Pending"
+    "independent_review": {
+      "version": "0.30",
+      "verdict": "Proceed with conditions; no new material finding",
+      "checks_passed": 94,
+      "native_or_actual_instance_operation": false,
+      "private_directory": "eos-sentinel-v030-pof7s0q4",
+      "evidence_manifest_sha256": "ab3b6a17499b6fadd6a18f9b92b0d8c0227b845b99d8c999ea20bfc96866346a",
+      "judgement_sha256": "f74537380bd5892343bf4d8dc1914c69d7fe4eca4e5d68c025bf1a9d53ba4ac1",
+      "commit": "80e3006"
+    }
   }
 }
