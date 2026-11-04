@@ -9,7 +9,7 @@
     "engineering_review": "Canonical v0.26 at 73c82d8; no new finding; IR-LE-013 resolved offline only; earlier scope limits retained",
     "product": "Product Brief and Scope v0.3",
     "architecture": "Architecture Pack v0.2 / ADR-010 / TDR-003",
-    "owner_plan": "Implementation Plan v0.45 Security receipt and offline Execute boundary / reviewed source 4e13875"
+    "owner_plan": "Implementation Plan v0.46 / collector-verifier source 3e06097; prior offline revision source 4e13875 retains its separate receipt"
   },
   "candidate": {
     "canonical_executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
@@ -214,10 +214,10 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "next_role": "Software Engineer",
-    "next_profile": "Mason",
-    "next_action": "Concrete method/outer-startup assessment and bounded offline collector/verifier implementation under Security v0.29; then separate Engineering Review and scoped Security readiness",
-    "approval_required": "Existing workflow and ADR-010; no new routine Sponsor gate; native methods/stopping require evidence, separate assurance and a later explicit scoped handover"
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "next_action": "Focused review of source/behaviour/tests/evidence, then Mason disposition and scoped Security readiness",
+    "approval_required": "Existing workflow and ADR-010; native methods/stopping and application remain withheld"
   },
   "source_freeze": "2d478dbd3aa04bf849da93ee10b547165b5e0788",
   "genuine_dispatch_enabled": false,
@@ -324,6 +324,6 @@
     "applicability": "v0.40 reviewed design retained as-of. Current source implementation/evidence is recorded in Offline Runtime Revision Checks.json and Plan v0.43; native qualification/application still absent."
   },
   "consultations_applicability": "Existing consultation summaries describe design inputs only, not independent confirmation. Canonical Review v0.25 supplies design-only assurance and v0.26 independently confirms offline source 4e13875. Security v0.29 now records concrete collector prerequisites and bounded offline handback, retaining the native/application hold.",
-  "source_freeze_applicability": "2d478db is the initial investigation/startup source only; current offline implementation source is pinned separately in Offline Runtime Revision Checks.json",
+  "source_freeze_applicability": "2d478db is the initial investigation/startup source only; prior offline revision source is indexed in Offline Runtime Revision Checks.json and current collector/verifier source separately in Collector Verifier Checks.json.",
   "not_performed_applicability": "The not_performed list is the historical v0.39 read-only assessment method. Current offline source/tests are now implemented and indexed separately; all native/real-instance exclusions remain effective."
 }

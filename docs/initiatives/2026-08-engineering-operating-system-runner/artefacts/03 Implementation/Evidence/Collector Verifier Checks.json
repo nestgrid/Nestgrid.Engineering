@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-04",
+  "owner": "Software Engineer",
+  "scope": "Concrete collector/verifier exercised with fixed non-provider helper policies only; no installed native method admission",
+  "source_commit": "3e06097a6c8e16e553f7832dc17b421cc472163a",
+  "source_baseline": "c538f25",
+  "source_sha256": {
+    "src/eos/runtime/adapters/codex_qualification_collector.py": "ce4c9ea808a85a2896966f50facb0e9cd5f9cd2f6ea32d204f4ef7f139d7865e",
+    "src/eos/runtime/adapters/codex_qualification_files.py": "0f9da2ed10ad9aa2c21c4e5fb8e81933c5bf6aee4d2219e0e43c3c1ffc209c69",
+    "src/eos/runtime/adapters/codex_qualification_policy.py": "642e17952981d65a3607880a4f4fe6bc800096ce383578e6a97d57254a72860f",
+    "src/eos/runtime/adapters/codex_qualification_verifier.py": "04ac04a4c6c998395bee6be22294a742096492b0a9bc4085521e87169acb73c2",
+    "src/eos/runtime/adapters/codex_runtime_catalog.py": "6e908c88538a4e8edd6991c3c79b4c20696dde5f154796992644390714319a03",
+    "src/eos/runtime/adapters/codex_schema_contract.py": "88c2ace36637335259cbb53366225778e7a3a6461793ec490f64719109dc8a8a",
+    "src/eos/runtime/provider_revisions.py": "6e26b40399af209c0ac274532de4f7717661e3ea85b9acfde85c07094d867715",
+    "tests/test_qualification_collector.py": "71a11b08d2d4cfde54fc7e12feb0b8e14daa02210edbe8567a7b81aa07f3bf57"
+  },
+  "validation": {
+    "schema_version": 1,
+    "scope": "Offline only; fixed non-provider helpers; no native or retained-instance Runtime operation",
+    "python": "3.14.5",
+    "discovered": 283,
+    "selected": 282,
+    "run": 282,
+    "passed": 281,
+    "skipped": [
+      {
+        "id": "tests.test_native_provider_loader.NativeProviderLoaderTests.test_actual_cli_rejects_legacy_and_consumes_builtin_without_authentication",
+        "reason": "Explicit pinned CLI unmanaged-bootstrap regression only"
+      }
+    ],
+    "excluded": [
+      "tests.test_execution_fixture.ExecutionFixtureTests.test_unrestricted_probe_is_a_negative_oracle_not_an_isolation_pass"
+    ],
+    "errors": 0,
+    "failures": 0,
+    "successful": true,
+    "log_sha256": "ad2071a85e1aa4fc4ee884be1b31fec04b377520f4528d172fa3929edf873f88",
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false
+  },
+  "private_validation_receipts": {
+    "directory_name": "eos-collector-validation-tar05l6h",
+    "summary_name": "results.json",
+    "summary_sha256": "d2ba7f36c875980c57961bac858c1b2f2bc334ad1a788aa048e528c6640322b5",
+    "log_name": "unittest.txt",
+    "log_sha256": "ad2071a85e1aa4fc4ee884be1b31fec04b377520f4528d172fa3929edf873f88"
+  },
+  "method_assessment": {
+    "installed_native_policy_assessed": false,
+    "installed_native_collector_composed": false,
+    "official_interfaces": [
+      {
+        "url": "https://learn.chatgpt.com/docs/app-server",
+        "supports": "Version-specific CLI-generated schema facility, not installed behaviour or bootstrap stop"
+      },
+      {
+        "url": "https://learn.chatgpt.com/docs/cli/reference",
+        "supports": "Experimental schema surfaces and runtime strict configuration; not a guarantee for every generation subcommand"
+      }
+    ],
+    "retained_source_cache": {
+      "directory_name": "eos-replacement-assessment-jd6w7njd",
+      "name": "source-windows.json",
+      "sha256": "d8cb75cd1f228641fa81920228d1c276e0b79b3eab10469e83a6eee088ed967b",
+      "scope": "Eight paired limited tag windows; not full outer bootstrap/handlers or installed provenance"
+    },
+    "remaining_native_prerequisites": [
+      "Assessed supported expected-vendor verification rule",
+      "Exact target outer entrypoint and version/schema/configuration-generation method/stop guarantees",
+      "Complete relied-upon alpha.6 public-schema selection and references",
+      "Applicable separate review and explicit scoped native handover/operator confirmation"
+    ],
+    "fixture_evidence_limits": [
+      "Fixed helper origin check verifies fixture output and sealed non-provider code only",
+      "Loader expected rejection proves only the fixed helper bootstrap criterion, not managed/effective configuration",
+      "Schema shapes are fixture-owned structural oracles, not captured installed public schema",
+      "No enforcement result or account/session observation follows from qualification plumbing"
+    ]
+  },
+  "preservation": {
+    "real_instance_opened_by_runtime": false,
+    "private_ledger_sha256": "a6e1cfe08fdde9213e793c423596ed93eb3960a045be873403c8884a575c46a6",
+    "private_configuration_sha256": "6de7b12bab791e557548731e366501cfc4120d89e5b719d442b6f37d9f14c6ad",
+    "private_historical_receipt_sha256": "cc2deeea7037cf05618c9ae14279b60e71d58f999890bc320962637aed9976c2",
+    "pinned_report_sha256": "953eb1a0143cbd61569b8f55d0b74532adf03d721c35249754f9962133cf366d",
+    "actual_candidate_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+    "all_seals_unchanged": true,
+    "original_native_evidence_retained": true
+  },
+  "handover_routing": {
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "next_action": "Focused review of source/behaviour/tests/evidence, then Mason disposition and scoped Security readiness"
+  },
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "IR-PD-001": "Open",
+  "genuine_handovers": 0
+}

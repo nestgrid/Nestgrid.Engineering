@@ -90,10 +90,9 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "next_role": "Software Engineer",
-    "next_profile": "Mason",
-    "next_stage": "Concrete method assessment and bounded offline Engineering Execute",
-    "next_action": "Implement concrete collector and native-specific evidence verification with safe fixed non-provider helpers under Security v0.29, then route actual source/tests/evidence through separate Independent Review and scoped Security readiness; no native or real-instance operation"
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "next_action": "Focused review of source/behaviour/tests/evidence, then Mason disposition and scoped Security readiness"
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -117,5 +116,6 @@
     "owner_receipt": "Implementation Plan v0.45; readiness/conformance confirmed at the next Engineering Execute boundary",
     "native_collection_or_real_instance_operation": false,
     "scope_limit": "No new code/tests or native qualification claimed by this receipt; retain separately reviewed source 4e13875 and all original results"
-  }
+  },
+  "subsequent_increment_applicability": "Original source/test/index receipts above remain as-of 4e13875 and Review v0.26. Current collector/verifier delta and tests are pinned separately in Collector Verifier Checks.json / Plan v0.46; unchanged historical receipts are not rerun or rewritten."
 }

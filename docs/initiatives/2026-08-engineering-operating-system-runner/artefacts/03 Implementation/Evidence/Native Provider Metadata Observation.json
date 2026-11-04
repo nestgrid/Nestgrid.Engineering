@@ -79,5 +79,5 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Historical receipt/exit2 status and its as-of routing preserved. Review v0.26 independently confirms offline source 4e13875, not native eligibility. Security v0.29 prerequisites are received in Plan v0.45: Mason proceeds to bounded offline concrete collector/verifier implementation after method assessment. No actual-instance replay, qualification, backup, transition, binding or inherited control proof."
+  "routing_applicability": "Historical receipt/status/as-of routing preserved. Plan v0.46 hands offline collector/verifier source 3e06097 to separate Independent Review; no installed native policy, actual-instance replay, qualification, backup, transition or binding. Original observation and source metadata remain historical."
 }
