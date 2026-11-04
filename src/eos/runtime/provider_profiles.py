@@ -28,12 +28,15 @@ class ProviderProfiles:
             return {}
         return {"diagnostic": {key: value[key] for key in allowed}}
 
-    def __init__(self, service, *, probe=None):
+    def __init__(self, service, *, probe=None, catalog=None, qualifier=None):
         self.service = service
         self.ledger = service.ledger
         from .composition import identity_provider
         self.adapter = identity_provider("codex",self.ledger.directory)
         self.probe = probe or self.adapter.probe
+        from .adapters.codex_runtime_catalog import CodexRuntimeCatalog
+        from .provider_revisions import ProviderRevisions
+        self.revisions = ProviderRevisions(self, catalog or CodexRuntimeCatalog(), qualifier)
 
     @contextmanager
     def _operation_lock(self):
@@ -77,7 +80,7 @@ class ProviderProfiles:
                 (not path.is_dir() if directory else not path.is_file())):
             raise EOSValidationError("Provider paths must remain private to the operator", "denied")
 
-    def _profile(self, initiative):
+    def _stored_profile(self, initiative):
         work,ctx,binding=self._actor(initiative)
         records=[e["payload"] for e in self._events(initiative) if e["kind"]=="provider-profile-prepared"]
         if len(records)!=1: raise EOSValidationError("A single prepared provider profile is required", "unavailable")
@@ -91,7 +94,15 @@ class ProviderProfiles:
         if (p["schema_version"]!=1 or p["snapshot_id"]!=work["snapshot_id"] or
                 p["principal_binding_id"]!=binding["principal_binding_id"] or p["uid"]!=os.getuid()):
             raise EOSValidationError("Provider profile authority changed", "conflicting-authority")
-        return self.adapter.validate(p)
+        return p
+
+    def _profile(self, initiative):
+        base = self._stored_profile(initiative)
+        p, _, _, _, qualification = self.revisions.current(initiative, base)
+        runtime = self.revisions.catalog.get(qualification['descriptor_id']) if qualification else None
+        if runtime:
+            self.revisions.catalog.check_executable(runtime, p['executable'])
+        return self.adapter.validate(p, runtime=runtime)
 
     def _advance(self, initiative, generation, kind, payload, *, also=()):
         with self.ledger.transaction():
@@ -119,28 +130,70 @@ class ProviderProfiles:
         return self.status(initiative)
 
     def status(self, initiative):
-        self._actor(initiative)
+        work, _, _ = self._actor(initiative)
         records=self._events(initiative)
         profiles=[e["payload"] for e in records if e["kind"]=="provider-profile-prepared"]
         base={"schema_version":1,"genuine_dispatch_enabled":False,"control_verification_complete":False,
               "identity_verification":"unverified"}
         if not profiles: return {**base,"state":"profile-not-prepared"}
-        p,_=self._profile(initiative)
-        observations=[e for e in records if e["kind"]=="provider-identity-observed"]
-        binds=[e for e in records if e["kind"]=="provider-identity-bound"]
+        stored = self._stored_profile(initiative)
+        p, revision, cutoff, transition, qualification = self.revisions.current(initiative, stored)
+        runtime = self.revisions.catalog.get(qualification['descriptor_id']) if qualification else None
+        changed = False
+        try:
+            self._profile(initiative)
+        except EOSValidationError as exc:
+            if exc.code != 'unsupported-capability' or 'executable' not in str(exc).lower():
+                raise
+            # Read-only diagnosis validates retained content, not the changed
+            # executable. It cannot be used as native admission.
+            descriptor = runtime or self.revisions.catalog.predecessor(p)
+            self.adapter.predecessor_content(p, descriptor)
+            changed = True
+        recent_records = [e for e in records if e['sequence'] > cutoff]
+        observations=[e for e in recent_records if e["kind"]=="provider-identity-observed"]
+        if any(not self.revisions.receipt_matches(p, revision, e['payload'], legacy=cutoff == 0) for e in observations):
+            raise EOSValidationError('Observation belongs to another runtime revision', 'denied')
+        binds=[e for e in recent_records if e["kind"]=="provider-identity-bound"]
         last_bind=binds[-1] if binds else None
         expected=last_bind["payload"]["identity"] if last_bind else None
-        recent=[e for e in records if e["sequence"]>(last_bind["sequence"] if last_bind else 0)]
+        recent=[e for e in recent_records if e["sequence"]>(last_bind["sequence"] if last_bind else 0)]
         drift=any(e["kind"]=="provider-identity-drifted" for e in recent)
-        lifecycle=[e for e in records if e["kind"] in {"provider-observation-started","provider-identity-observed","provider-observation-failed","provider-observation-reconciled"}]
+        lifecycle=[e for e in recent_records if e["kind"] in {"provider-observation-started","provider-identity-observed","provider-observation-failed","provider-observation-reconciled"}]
         last=lifecycle[-1] if lifecycle else None
         state="identity-observed-unbound" if observations else "identity-unobserved"
         if expected: state="expected-bound-metadata-only"
         if drift: state="identity-drifted"
         if last and last["kind"]=="provider-observation-started": state="observation-uncertain"
         elif last and last["kind"] in {"provider-observation-failed","provider-observation-reconciled"}: state="identity-unavailable" if not drift else "identity-drifted"
-        return {**base,"state":state,"profile_id":p["profile_id"],**self.adapter.public(p),
-                "expected_identity":expected,"latest_observation":observations[-1]["payload"] if observations else None,
+        latest = observations[-1]['payload'] if observations else None
+        operation_pending = False
+        try:
+            self.revisions._pending(records)
+        except EOSValidationError as exc:
+            if exc.code != 'unavailable':
+                raise
+            operation_pending = True
+        from .adapters.codex_policy import PINNED_HELPER_SHA256
+        observed_seal = None
+        if changed:
+            path = Path(p['executable'])
+            try:
+                if path == path.resolve(strict=True) and path.is_file():
+                    observed_seal = self.adapter._sha(path)
+            except OSError:
+                pass
+        return {**base,"state":'executable-changed' if changed else state,"profile_id":p["profile_id"],**self.adapter.public(p),
+                'runtime_revision': revision, 'runtime_executable_sha256': p['executable_sha256'],
+                'observed_changed_executable_sha256': observed_seal, 'worker_executable_sha256': PINNED_HELPER_SHA256,
+                'last_transition': transition, 'runtime_qualification_scope': qualification['scope'] if qualification else None,
+                'native_eligible': not changed and not operation_pending and work['state'] in {'ready', 'blocked'} and
+                    not work['question'] and not self.ledger.db.execute('SELECT 1 FROM attempts WHERE initiative=?', (initiative,)).fetchone() and
+                    (not qualification or qualification['scope'] == 'native-account-free'),
+                'runtime_operation_pending': operation_pending,
+                'worker_eligibility': 'unverified-and-disabled',
+                'historical_observation_count': sum(e['kind'] == 'provider-identity-observed' for e in records if e['sequence'] <= cutoff) + (len(observations) if changed else 0),
+                "expected_identity":expected,"latest_observation":None if changed else latest,
                 "last_operation":last["kind"] if last else None,
                 "latest_failure":last["payload"] if last and last["kind"]=="provider-observation-failed" else None,
                 "pending_observation_id":last["payload"]["observation_id"] if state=="observation-uncertain" else None}
@@ -151,7 +204,13 @@ class ProviderProfiles:
 
     def _observe(self, initiative, profile_id, *, confirm=False, reconcile=False):
         work,ctx,actor=self._actor(initiative,mutate=True)
+        self.revisions._pending(self._events(initiative))
         p,cfg=self._profile(initiative)
+        _, _, _, _, qualification = self.revisions.current(initiative, self._stored_profile(initiative))
+        if qualification and qualification['scope'] == 'offline-conformance':
+            from .adapters.codex_account_probe import CodexAccountProbe
+            if isinstance(self.probe, CodexAccountProbe):
+                raise EOSValidationError('Offline qualification cannot admit native observation', 'unsupported-capability')
         if not confirm or p["profile_id"]!=profile_id:
             raise EOSValidationError("Explicit current profile observation confirmation required", "denied")
         state=self.status(initiative)
@@ -182,6 +241,8 @@ class ProviderProfiles:
                 "configuration_sha256":p["configuration_sha256"],"executable_sha256":p["executable_sha256"],
                 "observed_at":datetime.now(timezone.utc).isoformat(),"method":"native-metadata-only",
                 "verification":"unverified"}
+            if qualification:
+                receipt['runtime_revision'] = state['runtime_revision']
             # Preserve only bounded provenance, never account responses or diagnostics.
             for key in ("argv_sha256","effective_config_sha256","feature_registry_sha256"):
                 value=result.get(key)
@@ -208,10 +269,13 @@ class ProviderProfiles:
 
     def _bind(self, initiative, profile_id, observation_id, *, confirm=False, reconcile=False):
         work,_,_=self._actor(initiative,mutate=True)
+        self.revisions._pending(self._events(initiative))
         p,_=self._profile(initiative);state=self.status(initiative)
         latest=state["latest_observation"]
         if (not confirm or profile_id!=p["profile_id"] or not latest or latest["observation_id"]!=observation_id or
-                state["last_operation"]!="provider-identity-observed" or latest["generation"]!=work["generation"]):
+                state["last_operation"]!="provider-identity-observed" or latest["generation"]!=work["generation"] or
+                not self.revisions.receipt_matches(p, state['runtime_revision'], latest,
+                    legacy=state['last_transition'] is None)):
             raise EOSValidationError("Current successful metadata and explicit operator binding required", "denied")
         if state["expected_identity"] and not reconcile:
             raise EOSValidationError("Expected identity replacement requires explicit trusted reconciliation", "denied")
@@ -228,3 +292,18 @@ class ProviderProfiles:
         with self._operation_lock():
             return ProviderProfileUpdate(self).run(initiative, profile_id, confirm=confirm,
                 snapshot_id=snapshot_id, reconcile=reconcile)
+
+    def qualify(self, initiative, profile_id, descriptor_id, *, confirm=False):
+        return self.revisions.qualify(initiative, profile_id, descriptor_id, confirm=confirm)
+
+    def backup(self, initiative, profile_id, *, confirm=False):
+        return self.revisions.backup(initiative, profile_id, confirm=confirm)
+
+    def transition_preview(self, initiative, profile_id, descriptor_id, qualification_id, backup_path):
+        return self.revisions.preview(initiative, profile_id, descriptor_id, qualification_id, backup_path)
+
+    def transition(self, initiative, preview, *, confirm=False):
+        return self.revisions.transition(initiative, preview, confirm=confirm)
+
+    def transition_file(self, initiative, path, *, confirm=False):
+        return self.revisions.transition_file(initiative, path, confirm=confirm)

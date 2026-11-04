@@ -13,7 +13,8 @@ def parser():
     result.add_argument("--version", action="version", version="EOS local CLI 0.1.0")
     commands = result.add_subparsers(dest="command", required=True)
     for name in ("context", "start", "status", "pause", "resume", "enrol", "decision", "export", "execute",
-                 "provider-prepare", "provider-status", "provider-observe", "provider-bind", "provider-update"):
+                 "provider-prepare", "provider-status", "provider-observe", "provider-bind", "provider-update",
+                 "provider-qualify", "provider-backup", "provider-transition-preview", "provider-transition"):
         command = commands.add_parser(name)
         command.add_argument("--root", required=True, type=Path)
         command.add_argument("--initiative", required=True)
@@ -33,6 +34,17 @@ def parser():
             command.add_argument("--snapshot", help="Explicit current snapshot; only unchanged-authority owner-handover refresh is eligible.")
         if name == "provider-bind":
             command.add_argument("--observation-id", required=True)
+        if name in {'provider-qualify', 'provider-backup', 'provider-transition-preview'}:
+            command.add_argument('--profile-id', required=True)
+        if name in {'provider-qualify', 'provider-backup', 'provider-transition'}:
+            command.add_argument('--confirm', action='store_true', help='Exact enrolled-operator action; native/application hold remains until separately authorised.')
+        if name in {'provider-qualify', 'provider-transition-preview'}:
+            command.add_argument('--descriptor-id', required=True, help='Code-owned exact build descriptor; cannot confer qualification.')
+        if name == 'provider-transition-preview':
+            command.add_argument('--qualification-id', required=True)
+            command.add_argument('--backup-file', required=True, type=Path)
+        if name == 'provider-transition':
+            command.add_argument('--preview-file', required=True, type=Path, help='Private controller/previews/TRANSITION_ID.json containing the exact prior preview.')
         if name == "start":
             command.add_argument("--snapshot", required=True)
         if name == "enrol":
@@ -79,6 +91,15 @@ def main(argv=None):
             value = service.provider_observe(args.initiative, args.profile_id, confirm=args.confirm, reconcile=args.reconcile)
         elif args.command == "provider-bind":
             value = service.provider_bind(args.initiative, args.profile_id, args.observation_id, confirm=args.confirm, reconcile=args.reconcile)
+        elif args.command == 'provider-qualify':
+            value = service.provider_qualify(args.initiative, args.profile_id, args.descriptor_id, confirm=args.confirm)
+        elif args.command == 'provider-backup':
+            value = service.provider_backup(args.initiative, args.profile_id, confirm=args.confirm)
+        elif args.command == 'provider-transition-preview':
+            value = service.provider_transition_preview(args.initiative, args.profile_id, args.descriptor_id,
+                args.qualification_id, args.backup_file)
+        elif args.command == 'provider-transition':
+            value = service.provider_transition(args.initiative, args.preview_file, confirm=args.confirm)
         else:
             value = getattr(service, args.command)(args.initiative)
         if args.json:

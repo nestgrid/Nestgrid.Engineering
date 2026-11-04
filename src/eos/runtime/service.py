@@ -295,6 +295,22 @@ class RuntimeService:
         from .provider_profiles import ProviderProfiles
         return ProviderProfiles(self).bind(initiative, profile_id, observation_id, confirm=confirm, reconcile=reconcile)
 
+    def provider_qualify(self, initiative, profile_id, descriptor_id, *, confirm=False):
+        from .provider_profiles import ProviderProfiles
+        return ProviderProfiles(self).qualify(initiative, profile_id, descriptor_id, confirm=confirm)
+
+    def provider_backup(self, initiative, profile_id, *, confirm=False):
+        from .provider_profiles import ProviderProfiles
+        return ProviderProfiles(self).backup(initiative, profile_id, confirm=confirm)
+
+    def provider_transition_preview(self, initiative, profile_id, descriptor_id, qualification_id, backup_path):
+        from .provider_profiles import ProviderProfiles
+        return ProviderProfiles(self).transition_preview(initiative, profile_id, descriptor_id, qualification_id, backup_path)
+
+    def provider_transition(self, initiative, preview_path, *, confirm=False):
+        from .provider_profiles import ProviderProfiles
+        return ProviderProfiles(self).transition_file(initiative, preview_path, confirm=confirm)
+
     def _record_execution_events(self, initiative, request, events, scope):
         """Atomically retain a bounded batch; Runtime supplies ordering and receipt time.
 
