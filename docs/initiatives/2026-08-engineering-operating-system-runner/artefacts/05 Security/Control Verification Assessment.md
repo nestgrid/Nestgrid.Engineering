@@ -3,26 +3,26 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
-version: 0.24
-status: Post-login provider-free status corroborated; ready with conditions for one operator-owned unbound metadata observation
+version: 0.25
+status: First observation refused with exact cause unretained; ready with conditions for one new operator-owned diagnostic observation
 owner: Security Engineer
 produced_by: Security Engineer
 consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
-date: 2026-11-03
+date: 2026-11-04
 related_decisions: ADR-010, TDR-003
 related_work_items: SC-01, SC-02, IR-PD-001
 genuine_dispatch_enabled: false
 control_verification_complete: false
 handover_routing:
-  next_stage: Engineering receipt and one operator-owned unbound metadata observation
+  next_stage: Engineering receipt and one new operator-owned diagnostic observation with provider-free status
   next_role: Software Engineer
   next_profile: Mason
-  next_action: Mason receives v0.24 in the non-selected handback and gives exactly one explicit operator-owned provider-observe instruction for the retained v2 profile in the supported Terminal context, with current seals/authority/idle state revalidated. Receive only the sanitised result/private receipt and stop before binding or any further native action. No account query by this caller, repeat login, automatic retry, validation promotion or dispatch; preserve pinned Report and instance history.
-  approval_required: Existing approved Product/scope v0.3, Pack v0.2, ADR-010, explicit operator confirmation and scoped assurance; no new routine Sponsor cycle. Supported trusted-native authentication/service traffic and renewal remain within the existing boundary. Downstream assurance and reserved decisions remain.
-  blockers: No concrete blocker to this one bounded observation on the inspected current instance. Actual Direct/Secrets distinction, keyring/backend availability, authenticated identity/entitlement, complete controls/policy and genuine continuation remain unverified and cannot be inferred from login or status. Both flags false, IR-PD-001 Open, genuine handovers zero.
+  next_action: Mason receives v0.25 and issues exactly one new explicit operator-owned provider-observe instruction on reviewed diagnostic source for the retained profile in supported Terminal, followed by one provider-free provider-status regardless of the observation exit. Return only the sanitised outcome/closed diagnostics and stop. The old observation is consumed; no implicit replay, reconcile, login, reset, guard relaxation, binding or dispatch. Preserve pinned Report and private history.
+  approval_required: Existing approved Product/scope v0.3, Pack v0.2, ADR-010, reviewed diagnostic delta and explicit enrolled-operator confirmation; no new routine Sponsor cycle. Current admission checks, supported native maintenance authority, downstream assurance and reserved decisions remain.
+  blockers: No concrete blocker to this new bounded diagnostic attempt on the inspected idle failure state. The original guard branch/method cannot be reconstructed; new evidence may still be refused or unavailable and cannot promise success. Actual backend, authenticated identity/entitlement, full controls/policy and genuine continuation remain unverified. Both flags false, IR-PD-001 Open, genuine handovers zero.
 ```
 
-**Applicability:** v0.24 at the end of this assessment alone governs current readiness and routing. Earlier sections, including v0.23's completed login-only handover, preserve their historical scope and evidence. They request no repeat login, repair, fixture or additional operation; the sole eligible next native action is the conditional one-observation boundary below.
+**Applicability:** v0.25 at the end alone governs current readiness and routing. The v0.24 observation was consumed by the recorded refusal; it authorises no replay. All earlier verdicts/instructions retain their historical scope. Only the new conditional diagnostic attempt and provider-free outcome retrieval below are eligible.
 
 ## Original Preflight and Disposition — 2026-10-30
 
@@ -527,7 +527,9 @@ This verdict gives **no account metadata observation, expected-identity binding 
 Whole-artefact consistency checked against current metadata, Review v0.19, Report v0.38 / Plan v0.26, public correction evidence, approved authority and immutable instance observations. Earlier v0.22 preparation/metadata instructions and original missing-instance assumptions are expressly historical; v0.23 alone defines the login-only route. Only this assessment is edited. Source/tests, canonical review, selected owner Report and all private evidence/state remain unchanged; no account/keyring/login/model/enforcement/helper/listener/network operation, native or test rerun, host change or commit is performed by this assessment.
 
 
-## Post-login Status Verification and One-observation Handover — 2026-11-03 (Current v0.24)
+## Post-login Status Verification and One-observation Handover — 2026-11-03 (Historical v0.24; observation consumed by refusal)
+
+The one authorised observation below ended as denied/account, observation `4941e2bfdd8c445fbfbdcad93209ef6b`. Its exact guard/method was not retained. The original instructions are consumed history; the diagnostic correction, reviewed source and any new operator action are governed only by v0.25 below.
 
 **Ready with conditions for exactly one operator-owned unbound metadata observation in the supported macOS Terminal context; no concrete blocker in the inspected scope.** Fresh Morgan / Security Engineer activation reconciled Room, Role/Profile, Engineering Stage, approved Product/scope **v0.3**, Pack **v0.2**, ADR-010 and the current handover. **Next Role/Profile: Software Engineer / Mason**, for the non-selected owner receipt and one precise operator instruction, then stop for its sanitised outcome. This is scoped readiness, not verified authentication, entitlement, complete controls or release acceptance.
 
@@ -553,3 +555,28 @@ Keep the reviewed fixed stdio sequence: **initialize/initialized → config/read
 Success records **observed local native-account claims only**, using the existing selected-reference hashes and safe provenance, and must remain **unbound/unverified**. Stop before expected-identity binding, automated authentication/entitlement/control promotion, routing or dispatch. Failure, refusal or uncertainty preserves its truthful unavailable/uncertain state and prior evidence; return only the sanitised CLI result/failure stage/private receipt to Mason/Morgan before another instruction. Do not share raw native/account responses, email, session identifiers, browser codes/URLs or credentials; no automatic retry, account repair, fallback, cleanup or permission widening follows.
 
 **control_verification_complete=false; genuine_dispatch_enabled=false; IR-PD-001 Medium/Open; genuine executable-routed handovers 0.** No new Sponsor cycle, material finding, risk acceptance or delivery credit follows. Existing separate-assurance triggers, downstream obligations and exact-evidence Architecture routing remain. Whole-artefact consistency checked: v0.24 metadata/route govern; v0.23 and all older handovers are historical. Only this Security assessment is changed and committed with the configured W identity. Pinned Report, source/tests, instance/configuration/credentials and private receipts remain unchanged. Security ran no provider-status, account/native/keyring/model/helper/listener operation, test or network request.
+
+
+## Refusal Evidence and New Diagnostic-observation Readiness — 2026-11-04 (Current v0.25)
+
+**Ready with conditions for one new explicit operator-owned diagnostic observation, followed by one provider-free status, then stop at the outcome. No concrete blocker in this bounded scope.** Fresh Morgan / Security Engineer activation reconciled Room, Role/Profile, Engineering Stage and approved Product/scope v0.3, Pack v0.2 / ADR-010. Existing trusted-runtime authentication/service traffic and native maintenance authority remain unchanged. **Next Role/Profile: Software Engineer / Mason**, for the non-selected receipt and exact new instruction; no new routine Sponsor cycle is required.
+
+### Evidence and limits
+
+At HEAD **`032611abc1720a1549eb228a037f0bc38f0dbb63`**, canonical [Review v0.21](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md), commit **`1d4b0bceeb123b151d0e3a2bf047300b6f1cab39`**, recommends **Proceed with conditions / no unresolved material finding** for final source **`16654d044ccd799de525b521afcba56d69c7f6d8`**. Mason receives it in non-selected **Plan v0.31**. Reviewer **42 focused passes at each freeze** and **four supplemental checks** remain separate from owner **223 permitted passes / one native opt-in skip / one connecting oracle exclusion**, 225 discovered. No tests were repeated here. Source/tests/scripts remain unchanged after the review; all three [diagnostic evidence](../03%20Implementation/Evidence/Provider%20Metadata%20Refusal%20Diagnostics.json) fingerprints match current and frozen files.
+
+Independently read the non-secret original failure receipt at **`.../eos-operator-instance-qd9118hz/unbound-observation-failure-4941e2bf-receipt.json`**, SHA-256 **`4d292cc978f1696d9bd622df2206116de36b2cb94c4fd8398ba90c2c9da450e1`**. It records operator exit **2**, **denied/account**, observation **`4941e2bfdd8c445fbfbdcad93209ef6b`**, identity-unavailable and null expected/pending identity. The adapter discarded the exact method/branch and raw streams. The receipt's zero-row immutable native-log observation is owner evidence, not proof no native event occurred; Security did not reopen native logs or retrieve raw content. The original cause remains unknowable from retained evidence. Neither likely source behaviour nor new categories can retrofit it or establish authentication changed/login failed.
+
+Immutable read-only EOS SQLite independently confirms **blocked generation 5**, ten events, started **sequence 9** and terminal failed **sequence 10** for that observation, **zero worker attempts/decisions**, no question, no identity/binding history and no unfinished repair or pending observation. The failure has no retrofitted diagnostic. Same UID **501**, principal **`a95b1ead-31e6-4acc-9872-fc28b09e58d9`**, rights **[]**, v2 profile **`9799a211ab2a4886ac3e56e0813f9ce5`**, snapshot **`af0b4ba33ee705230c7c9b0dc98032ce6f274b2460b2309153aaa9e900c2623c`**, current selected authority and config/helper seals remain valid. Pinned Report v0.38 remains SHA-256 **`953eb1a0…`** and configuration **`6de7b12b…`**; no resealing is required. Ledger bytes remained unchanged by inspection, SHA-256 **`71c3c60f70c7bc9ba711b7e1521bbc104c9a123eefd0a35bbd47986a7a751443`**.
+
+The reviewed change adds only closed reason, local awaited-request phase and statically mapped method category at the two existing denied branches. Runtime independently requires exact keys/types/enums; malformed diagnostics are omitted. Five known guarded notifications and the known refresh request have closed categories; unknown/secret-bearing strings remain unknown. No payload, raw method/diagnostic text, credential or provider account/session data is retained. Both guards, protocol/parameters, configuration, transport bounds and capability states remain unchanged. The notification error now describes refusal without claiming an authentication change.
+
+### One new operator action and mandatory stop
+
+Mason may issue **one new provider-observe** for the existing initiative/state directory and exact profile above, with explicit **--confirm**, on reviewed source in the supported operator Terminal. Runtime must still revalidate the enrolled principal/current authority/seals, eligible idle state, generation and operation lease at its existing boundaries. This verdict does not replay the old observation ID or bypass admission. **Do not use --reconcile**: the recorded failure is terminal and pending is null. No repeat login, reset, repair, permission change or guard relaxation is authorised.
+
+Keep the existing fixed metadata protocol and non-proactive-refresh parameters. Supported native discovery/authentication maintenance/renewal may occur; this is not offline or side-effect-free execution. Actual Direct/Secrets selection and backend/identity/entitlement remain unverified; no unsupported inspection is required. A refused new attempt should expose closed reason/phase/category **if it reaches an instrumented guard**. Other failures may remain unavailable without that diagnostic; success is also possible and must remain observed/unverified/unbound. Phase identifies the local awaited request, not provider-side causation, and a category named auth change is not proof of an account-state change. No result establishes the original cause or guarantees successful identity inspection.
+
+After the single attempt, run **one provider-free provider-status regardless of its exit code**, retaining the observation exit separately so exit 2 does not skip outcome retrieval. Return only sanitised outcome JSON/closed diagnostic fields and the private receipt to Mason/Morgan, then stop. Do not collect raw native stderr/messages, payloads, email, account/session/token data or browser codes/URLs. No automatic loop, retry, reconciliation, binding, authentication/control promotion, routing or dispatch follows. Unexpected/uncertain output requires scoped diagnosis before any further instruction.
+
+**control_verification_complete=false; genuine_dispatch_enabled=false; IR-PD-001 Medium/Open; genuine executable-routed handovers 0.** This manual verdict creates no delivery credit, risk acceptance or new material finding. Whole-artefact consistency checked: v0.25 metadata/route agree with the consumed v0.24 history, Review v0.21 and Plan v0.31. Only this Security assessment changes and is committed using configured W attribution. Selected Report, source/tests, credentials, configuration and private state/receipts remain unchanged. No provider-status, native/account/keyring/model/helper/listener operation, log-content retrieval, test rerun or network request was performed by Security.
