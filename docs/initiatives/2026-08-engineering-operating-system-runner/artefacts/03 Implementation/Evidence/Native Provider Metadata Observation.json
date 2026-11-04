@@ -79,5 +79,5 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Recorded as-of route at Security v0.27, now fulfilled by assessment/proposal in Implementation Plan v0.39. The observation and all recorded verdicts above remain historical evidence; current routing follows the Plan to Sentinel for focused proposal review only."
+  "routing_applicability": "Recorded as-of route at Security v0.27, fulfilled by initial Plan v0.39. Review v0.24 returned that proposal for revision; Plan v0.40 records owner dispositions and revised proposal. Observation/verdicts above remain historical evidence; current route is Sentinel focused reassessment only, with findings Open."
 }

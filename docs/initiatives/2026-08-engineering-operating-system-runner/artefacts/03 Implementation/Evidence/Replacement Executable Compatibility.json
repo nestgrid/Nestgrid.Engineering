@@ -3,13 +3,13 @@
   "date": "2026-11-04",
   "owner": "Software Engineer",
   "scope": "Bounded read-only replacement executable assessment and transition proposal; not installed compatibility or activation assurance",
-  "status": "Proposal ready with conditions for focused review; replacement Not Ready for activation",
+  "status": "Revised proposal v0.40 ready for focused review; IR-LE-009-013 remain Open; replacement Not Ready",
   "authority": {
     "security": "Control Verification Assessment v0.27, assessment/proposal only",
-    "engineering_review": "Local EOS Engineering Independent Review v0.23",
+    "engineering_review": "Canonical v0.24 at de11457 plus limited supplemental addendum c4484da; findings remain Open, no second formally sequenced review claimed",
     "product": "Product Brief and Scope v0.3",
     "architecture": "Architecture Pack v0.2 / ADR-010 / TDR-003",
-    "owner_plan": "Implementation Plan v0.39"
+    "owner_plan": "Implementation Plan v0.40"
   },
   "candidate": {
     "canonical_executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
@@ -180,12 +180,12 @@
     }
   ],
   "proposal": {
-    "kind": "Dedicated ledger-only executable-binding revision; no configuration version bump",
-    "admission": "Exact known observed/unbound v2 blocked idle predecessor, enrolled actor/current authority/config/home/snapshot, no bound/drift/pending/attempt/decision/question, exact assessed source/target and confirmed generation",
-    "target_selection": "Reviewed code-owned descriptor with qualification evidence; no arbitrary user hash or trust-installed switch",
-    "confirmation": "Exact unique transition ID, profile/revision, old/new hash, generation, principal, snapshot/configuration and assessment digest; enrolled local operator only",
+    "kind": "Reusable ledger-only executable-binding revision; narrow stopped observed/unbound v2 admission; no configuration version bump or instance-specific algorithm",
+    "admission": "Supported predecessor representation and confirmed actual current profile/revision/generation, enrolled actor/current authority/config/home/snapshot; stopped blocked idle and no bound/drift/pending/attempt/decision/question; exact reviewed descriptor plus passed scoped qualification",
+    "target_selection": "Reviewed code-owned build descriptor data plus protected exact-target qualification; no pair-specific migration algorithm, eligibility-flip source edit, arbitrary hash or trust-installed switch",
+    "confirmation": "Provider-free preview issues exact unique transition ID and canonical payload digest, profile/revision, old/new identity, qualification, generation, principal, snapshot/configuration; enrolled local operator explicitly confirms that preview",
     "atomicity": "Lease plus BEGIN IMMEDIATE; ordered intent/completion, active revision and one generation increment commit together. No external effect or separately committed pending state",
-    "recovery": "Rollback leaves old revision; commit exposes complete new revision. Lost acknowledgement is inspected read-only by known ID; no blind replay, duplicate activation or auto-resume",
+    "recovery": "Rollback leaves old revision; commit exposes complete new revision. Read-only status discovers latest exact committed transition by profile/revision or pre-issued ID after lost output; no blind replay, duplicate activation or auto-resume",
     "eligibility": "New revision starts identity-unobserved. Preserve old receipts as history; revision/sequence/provenance cutoff enforced by profile/status/observe/bind",
     "separation": "Adapter owns assessed descriptors/native checks, Runtime owns transition and admission, CLI owns thin confirmation; worker control pin not promoted",
     "native_instruction_issued": false,
@@ -193,7 +193,7 @@
     "applied": false
   },
   "required_later_validation": [
-    "Focused independent proposal review, owner disposition and applicable Security readiness before progressing beyond current mandate",
+    "Focused separate reassessment of v0.40 owner dispositions/revised proposal, then Mason receipt and eligible Security readiness; IR-LE-009-013 remain Open until canonical reviewer action",
     "Exact installed target version/schema and account-free configuration loading under an explicitly scoped supported-context handover; published source/static strings are insufficient",
     "Meaningful offline preservation, refusal, revision-selection, atomicity/restart/pause/concurrency and no-effect tests before any live transition",
     "Explicit local-operator transition only after target qualification and applicable implementation review; preserve the existing enrolled instance",
@@ -215,12 +215,111 @@
   "handover_routing": {
     "next_role": "Independent Reviewer",
     "next_profile": "Sentinel",
-    "next_action": "Focused proposal review in canonical series, return to Mason for disposition and Morgan for scoped readiness where eligible",
+    "next_action": "Focused v0.40 proposal reassessment in canonical series, then Mason disposition and Morgan only where eligible; current findings remain Open",
     "approval_required": "Existing workflow/assurance; no new routine Sponsor gate or automatic implementation/native authority"
   },
   "source_freeze": "2d478dbd3aa04bf849da93ee10b547165b5e0788",
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
   "IR-PD-001": "Open",
-  "genuine_handovers": 0
+  "genuine_handovers": 0,
+  "proposal_revision": {
+    "version": "0.40",
+    "scope": "Revised recommendation only; no qualification receipt exists and no transition is implemented or applied",
+    "qualification_record": {
+      "storage": "Proposed strict versioned protected-ledger event, produced by trusted Runtime validation of an explicitly reviewed qualification operation; never imported as a model assertion",
+      "fields": [
+        "schema_version",
+        "qualification_id",
+        "descriptor_id and descriptor_sha256",
+        "adapter_contract_revision and adapter_source_sha256",
+        "canonical_executable and executable_sha256",
+        "platform and architecture",
+        "observed_version and version_evidence_sha256",
+        "integrity_provenance_checks",
+        "public_schema_checks and schema_artifact_sha256",
+        "configuration_template_sha256 and fixture_configuration_sha256",
+        "per_check criterion/result/method/evidence hashes",
+        "scope",
+        "principal_binding_id",
+        "authority_refs and snapshot_id",
+        "operation_id",
+        "generation and event sequence"
+      ],
+      "scopes": "Pre-transition account-free structural compatibility only; startup/account observation, expected identity and execution controls remain unverified",
+      "admission": "Runtime requires the exact reviewed descriptor, same candidate hash/source/contract/configuration/authority and passed required checks; missing, stale, failed, unavailable or unsupported evidence refuses",
+      "native_entry": "Dedicated explicitly scoped qualifier, not normal provider-status or v1 repair. Validate retained predecessor provenance plus exact candidate independently; launch only later reviewed account-free version/public-schema/loader checks in fresh credential-free EOS fixtures, never the real home",
+      "no_circular_claim": "Qualification admits a ledger transition and later eligible observation; it does not claim that real metadata observation or controls passed",
+      "durability": "Unlike the ledger-only transition, a native qualification operation must record intent before launch and terminal result/uncertainty using existing durable-operation principles. Append accepted qualification with a generation advance; never auto-replay uncertain launch",
+      "current_receipt_exists": false
+    },
+    "relied_upon_contract": [
+      {
+        "source": "codex_account_probe.py",
+        "surface": "app-server --strict-config with explicit overrides, stdio transport and fixed clean environment; initialize(experimentalApi=true), initialized; no thread/turn/model request",
+        "qualification": "Exact target version/public command and schema checks, strict loader expected rejection before authentication; effective native behaviour remains later observation"
+      },
+      {
+        "source": "codex_account_startup.py / codex_account_probe.py",
+        "surface": "One managed-ChatGPT account/updated startup snapshot before config/read; authMode/planType and account agreement, all later auth traffic refused",
+        "qualification": "Public schema and offline positive/negative protocol fixtures; actual startup timing/order remains later metadata observation"
+      },
+      {
+        "source": "codex_configuration_check.py",
+        "surface": "config/read(includeLayers=true), experimentalFeature/list(limit=1000), complete explicit raw CLI layer/origins, feature exclusions, no nextCursor",
+        "qualification": "Exact target schema and account-free loader plus adapter boundary fixtures; effective real configuration/features remain later observation"
+      },
+      {
+        "source": "codex_account_identity.py / codex_account_probe.py",
+        "surface": "account/read(refreshToken=false), accountSession/list(refreshWorkspaceMetadata=false), account/read(refreshToken=false); stable active session/user/workspace/backend; shutdown and final seal checks",
+        "qualification": "Exact target public account/session result schema and offline validator cases; actual selected account/session consistency remains later observation"
+      },
+      {
+        "source": "codex_provider_home.py / codex_identity_configuration.py",
+        "surface": "Same protected home/configuration v2, native built-in provider and keyring-only policy, bounded arg0 aliases, no auth.json fallback",
+        "qualification": "Source and protected-path/configuration invariants; no credential inspection, backend forcing or inherited identity/control claim"
+      }
+    ],
+    "operator_recovery": {
+      "preview": "Provider-free exact predecessor/target/qualification/profile/context/generation preview with transition ID and canonical payload digest BEFORE confirmation; retainable output, not a capability grant",
+      "status": "Read-only structured executable-changed/unqualified state with stored active revision and latest committed transition; historical observations marked ineligible. Never turn a mismatch into a successful profile validation",
+      "lost_acknowledgement": "Find the latest exact committed transition by profile/revision or pre-issued ID; inspect read-only. Stale/contradictory data refuses; never repeat automatically",
+      "refusals": "Closed refusal output linked to preview ID where available; unauthorised or pre-admission failures must not mutate ledger merely to populate status history"
+    },
+    "required_tests_delta": [
+      "qualification integrity/provenance, target/source/contract/configuration mismatch, missing/unavailable/stale check and unsupported scope rejection",
+      "qualification launch intent/uncertainty and no automatic retry",
+      "preview-before-confirmation and recovery without a remembered output ID",
+      "structured changed-executable status with no native launch or eligibility promotion"
+    ],
+    "architecture_consultation": {
+      "role": "Solution Architect",
+      "profile": "Gideon",
+      "date": "2026-11-04",
+      "recommendation": "Reusable descriptor/qualification/transition records with stopped observed/unbound first support; separate byte/provenance/contract/control claims; visible temporary divergence and same-descriptor convergence. No material Architecture/Sponsor boundary presently demonstrated",
+      "authority_limit": "Consultation only; no finding closure, implementation, native action or Role/authority change"
+    },
+    "owner_dispositions": {
+      "IR-LE-009": "Partly agree; reusable mechanics and per-build data, first supported admission remains stopped observed/unbound. Bound-profile update path explicitly unsupported and returned to Architecture before proposed; no Product target waiver or complete steady-state support claim",
+      "IR-LE-010": "Agree; define protected qualification/check/evidence bindings, separate candidate assessment and ordering before transition/observation/binding",
+      "IR-LE-011": "Clarify distinct bytes, provenance, contract compatibility and scoped control evidence; seal refusal retained, no version-range or signature-display compatibility inference",
+      "IR-LE-012": "Agree; explicit temporary metadata/worker divergence with execution unavailable, converge on same target descriptor only after affected evidence renewal",
+      "IR-LE-013": "Agree with recovery intent; preview before confirmation, discoverable committed transition and changed-executable status; no unauthorised audit write"
+    },
+    "canonical_finding_status": "IR-LE-009 High/Open, IR-LE-010-012 Medium/Open, IR-LE-013 Low/Open; owner dispositions are not independent confirmation or accepted risk",
+    "claim_separation": {
+      "exact_bytes": "Seal assessed bytes and detect replacement; no vendor-origin or compatibility claim",
+      "vendor_provenance": "Supported expected-vendor verification/provenance, not mere displayed signing metadata; not performed by owner revision",
+      "contract_compatibility": "Exact-target adapter/schema/configuration/startup assumptions; source windows are investigation evidence only",
+      "execution_controls": "Exact target/effective policy/environment/composition enforcement; no inference from metadata qualification"
+    },
+    "execution_convergence": {
+      "temporary_state": "Candidate metadata descriptor may later be structurally qualified while worker/fixture qualification remains historical predecessor; predecessor absent so those current execution paths unavailable",
+      "next_step": "Use same target descriptor for fixture/runtime identity, renew affected exact-target control/composition evidence, require matching applicable qualification at execution admission",
+      "preserve": "Archived old fixtures/receipts keep original hashes; no constant-only promotion",
+      "current_flags": "both false"
+    },
+    "upgrade_scope": "Reusable revision algorithm, not a hard-coded profile/generation/pair. Bound-profile transitions unsupported in this increment; source descriptor/evidence additions do not equal new migration code. No automatic adoption of vendor updates, runtime installation, binary restoration or promised binary rollback."
+  },
+  "consultations_applicability": "Existing Solution Architect/Security consultation summaries describe v0.39 inputs only; they are not v0.40 independent assurance or authority. Revised Architecture advice is recorded below; no revised Security verdict exists."
 }
