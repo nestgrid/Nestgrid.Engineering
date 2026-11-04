@@ -63,9 +63,9 @@
     "Original4941precise cause remains unknown"
   ],
   "routing": {
-    "next_role": "Security Engineer",
-    "next_profile": "Morgan",
-    "next_action": "Scoped exact-instance readiness before any new operator instruction"
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Await one explicit operator-owned corrected observation and local status under v0.26; receive sanitised outcome before further action"
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -93,5 +93,12 @@
       "correction": "2d478db",
       "confirmation": "Sentinel Low/Resolved in v0.22"
     }
+  },
+  "scoped_security_verdict": {
+    "version": "0.26",
+    "commit": "1899425",
+    "verdict": "Ready with conditions for one operator-owned corrected startup observation then provider-free status and stop",
+    "native_operation_performed": false,
+    "binding_or_dispatch_authorised": false
   }
 }

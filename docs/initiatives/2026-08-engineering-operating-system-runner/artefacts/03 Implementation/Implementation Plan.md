@@ -3,18 +3,18 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.34
-status: Startup handshake review received; scoped Security readiness handover
+version: 0.35
+status: Corrected startup scoped verdict received; one operator-owned observation is next
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Scoped corrected-startup Security readiness
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Morgan assesses Review v0.22 and the exact preserved account-update failure/instance, then records scoped readiness and any eligible new operator-owned observation before an instruction. Keep previous attempts consumed; no automatic replay, reset, login, binding or dispatch.
+  next_stage: One corrected startup observation and provider-free status
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive Security v0.26 and issue one exact-profile corrected startup observation followed by one provider-free status; await sanitised EOS outputs and stop before further native action or binding. Preserve all old attempts and selected authority; no replay loop, reset or login.
   approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
   blockers: Real account/keyring/authentication, complete production controls/policy and genuine continuation remain unverified; both flags false, IR-PD-001 Open and genuine handovers zero.
 ```
@@ -322,7 +322,7 @@ Morgan's source consultation identified a missing limit check in the initial sta
 Owner adversarial follow-up also closes startup-frame ambiguity before final review: top-level result/error conflicts or an invalid explicit JSON-RPC version refuse before any configuration request. Valid absent/2.0 versions remain supported; no broader envelope policy is introduced. Offline malformed-envelope and co-buffered valid-2.0 cases preserve no-identity and no-leak outcomes. Final source fingerprints and counts above supersede the earlier review inputs.
 
 
-## Startup Review Receipt and Security Handback — 2026-11-04 (Current v0.34)
+## Startup Review Receipt and Security Handback — 2026-11-04 (Received v0.34)
 
 Received **Review v0.22**, `ea5ecc5`: Proceed with conditions/no unresolved material finding for `4afa5e6..2d478db`. Sentinel independently reproduced and confirmed both initial admission gaps resolved; **50 focused, 68 additional and 12 independent checks** retain their reviewer scopes. Owner final scope remains 231 permitted suite passes, one native opt-in skip and one connecting exclusion. Source is unchanged after the reviewed freeze.
 
@@ -330,3 +330,12 @@ Received **Review v0.22**, `ea5ecc5`: Proceed with conditions/no unresolved mate
 
 
 **Owner disposition — IR-LE-007/008:** Mason accepts the two predecessor defects from the independently reproduced behaviours, not from a proposed remedy alone. IR-LE-007: initial startup admission could exceed the existing notification ceiling by one; correction `4bb66b0` checks the same limit before advance and the exact boundary cases demonstrate refusal without metadata progression. IR-LE-008: a valid-looking startup body in a conflicting result/error or invalid-version frame could advance; correction `2d478db` refuses those frames while preserving valid absent/2.0 envelopes and unrelated extensions. Both are within Engineering authority, already implemented and separately confirmed Low/Resolved in Review v0.22. No risk acceptance, permission change, identity promotion or new Sponsor decision; finding status remains Sentinel-owned.
+
+
+## Corrected Startup Verdict Receipt — 2026-11-04 (Current v0.35)
+
+Received **Security v0.26**, `1899425`: ready with conditions for one new operator-owned corrected observation and one provider-free status, then stop. Morgan corroborates Review v0.22, both owner dispositions and the exact unchanged instance/seals/history. Source remains frozen `2d478db`; no extra tests, status or native operations are repeated for this receipt. The actual producer/payload of f40 remain unverified, and no auth-continuity or retrospective 4941 claim follows.
+
+Mason supplies private **Corrected Startup Observation Instructions.v1.txt**, mirrored in Operator Next Actions and fingerprinted in **corrected-startup-observation-instruction-receipt.json**. The syntax-checked block invokes exactly one explicit --confirm observation on the same initiative/state/profile, retains its exit and requests exactly one provider-free status regardless of that exit. Existing Runtime principal/authority/seal/idle/generation/lease admission remains required. No --reconcile, repeat login, reset, profile repair, permission change, binding or loop. Missing/invalid startup or later updates may still refuse; any success stays observed/unverified/unbound. Supported native service/auth maintenance may occur. Return only sanitised EOS JSON and exit, then stop for scoped assessment before further native action.
+
+**Next Role/Profile: Software Engineer / Mason**, awaiting this operator-only input under v0.26; no new Sponsor approval required. Pinned Report v0.38, configuration/enrolment and ledger remain unchanged. Both flags false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide/evidence/review/Security applicability and routing reconciled; historical instructions are consumed, not replay authority.
