@@ -47,9 +47,9 @@
     "Existing observation consumed; no retry or reconcile instruction from Engineering submission"
   ],
   "routing": {
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "then": "Mason receipt and Morgan scoped failure verdict before further operator instruction"
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "next_action": "Scoped failure verdict before any further operator instruction"
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -66,5 +66,13 @@
       "mcpServer/oauthLogin/completed"
     ],
     "coverage": "All five use closed categories; known credential-refresh request also classified; unknown strings remain unknown"
+  },
+  "separate_review": {
+    "version": "0.21",
+    "commit": "1d4b0bc",
+    "frozen_source": "16654d0",
+    "verdict": "Proceed with conditions; no material finding",
+    "focused_passed_at_each_freeze": 42,
+    "supplemental_offline_checks": 4
   }
 }

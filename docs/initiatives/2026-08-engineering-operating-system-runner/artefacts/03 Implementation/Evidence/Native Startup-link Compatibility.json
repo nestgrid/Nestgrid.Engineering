@@ -98,5 +98,6 @@
     "verdict": "Ready with conditions for exactly one operator-owned unbound metadata observation",
     "binding_or_dispatch_authorised": false,
     "native_operation_performed": false
-  }
+  },
+  "applicability": "Historical source/status and scoped readiness evidence as of 2026-11-03. The one initial observation was consumed with denied/account; current routing and diagnostic limits are in the Implementation Plan and Provider Metadata Refusal Diagnostics evidence. No repeat instruction follows from this retained record."
 }

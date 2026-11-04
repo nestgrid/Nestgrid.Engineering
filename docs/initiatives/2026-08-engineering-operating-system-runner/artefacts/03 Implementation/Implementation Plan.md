@@ -3,18 +3,18 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.30
-status: Refusal diagnostics implemented and offline validated; focused Independent Review pending
+version: 0.31
+status: Refusal diagnostic review received; scoped Security failure verdict pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused metadata-refusal diagnostic review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently assess the closed-enum diagnostic delta, unchanged refusal guards and evidence privacy, then return to Mason for receipt and Morgan scoped failure verdict. No native retry, guard relaxation, login, reset or binding.
+  next_stage: Scoped failure and diagnostic-observation Security verdict
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Morgan receives Review v0.21, preserved first-failure evidence and unchanged guarded diagnostic correction; record the scoped failure verdict and any eligible new operator-owned diagnostic step before an instruction. No inferred original cause, automatic replay, guard relaxation, login, reset or binding.
   approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
   blockers: Real account/keyring/authentication, complete production controls/policy and genuine continuation remain unverified; both flags false, IR-PD-001 Open and genuine handovers zero.
 ```
@@ -276,3 +276,10 @@ Validate both guard branches at first/second account reads with offline helpers,
 **Assured with conditions for the diagnostic delta only.** Both original refusal branches still fail with denied; no request is added and no notification is accepted newly. The adapter records fixed local phase/reason/category at rejection; Runtime independently rejects extra keys, non-string and non-enumerated values. Known method names become closed categories; unknown/secret-bearing names and all payloads remain discarded. The internal notification error wording now describes a refusal rather than claiming an authentication change. Existing historic failure remains unchanged and opaque.
 
 Owner validation: **42 focused tests pass**; **223 permitted suite tests pass**, one native opt-in skip, one connecting oracle excluded (225 discovered). Both guard branches at first/second account reads, unknown-method redaction, restart persistence, malformed diagnostic injection and preservation of an existing expected binding are exercised. Package build and link/whitespace checks pass. [Scoped evidence](Evidence/Provider%20Metadata%20Refusal%20Diagnostics.json) preserves source fingerprints and the original failure limits. No account/keyring/model/helper/listener run or real instance mutation. **Handover: Independent Reviewer / Sentinel**, then Mason receipt and Morgan scoped verdict before any further operator instruction. No new Sponsor gate; both flags false, IR-PD-001 Open and genuine handovers zero. Whole Plan/guide/Review/Security applicability checked; pinned Report/configuration remain unchanged.
+
+
+## Refusal Review Receipt and Security Handback — 2026-11-04 (Current v0.31)
+
+Received canonical **Review v0.21**, `1d4b0bc`: Proceed with conditions/no material finding for `4d84552..16654d0`. Sentinel independently passed **42 focused tests** at both initial/final freezes and **four supplemental offline checks**; no native operations or source remediation. Owner final scope remains 223 permitted passes, one native opt-in skip and one connecting oracle exclusion. Source and privacy/guard behaviour are unchanged after the assessed freeze.
+
+**Handover: Security Engineer / Morgan**, for the scoped failure verdict before any new operator instruction. The first observation remains denied/account with its branch/method not recorded; evidence cannot reconstruct it or prove changed authentication. Same private original failure receipt, snapshot/profile/configuration and ledger history are preserved. Existing one-observation authority is consumed; the closed diagnostic change itself requests no new native action, --reconcile, login, binding or dispatch. No new routine Sponsor gate; both flags false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide/evidence and historical applicability reconciled with Review/Security; pinned Report v0.38 remains untouched.
