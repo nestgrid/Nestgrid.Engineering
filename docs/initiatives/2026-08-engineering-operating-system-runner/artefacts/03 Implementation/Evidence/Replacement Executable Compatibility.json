@@ -3,13 +3,13 @@
   "date": "2026-11-04",
   "owner": "Software Engineer",
   "scope": "Bounded read-only replacement executable assessment and transition proposal; not installed compatibility or activation assurance",
-  "status": "Ready with conditions at bounded offline Engineering Execute boundary under Security v0.28; candidate unqualified; no implementation or qualification receipt yet",
+  "status": "Bounded offline implementation complete at 4e13875, pending separate source review; actual candidate unqualified and instance unchanged",
   "authority": {
     "security": "Control Verification Assessment v0.28 at 32b9dc4; bounded offline implementation only, native/application hold retained",
     "engineering_review": "Canonical v0.25 at 6335a2a; Proceed with conditions, proposal only; prior v0.24/addendum preserved with recorded limits",
     "product": "Product Brief and Scope v0.3",
     "architecture": "Architecture Pack v0.2 / ADR-010 / TDR-003",
-    "owner_plan": "Implementation Plan v0.42 readiness/conformance receipt / reviewed v0.40 technical design at 6a8e095"
+    "owner_plan": "Implementation Plan v0.43 implementation/assurance; reviewed v0.40 design at 6a8e095"
   },
   "candidate": {
     "canonical_executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
@@ -189,13 +189,14 @@
     "eligibility": "New revision starts identity-unobserved. Preserve old receipts as history; revision/sequence/provenance cutoff enforced by profile/status/observe/bind",
     "separation": "Adapter owns assessed descriptors/native checks, Runtime owns transition and admission, CLI owns thin confirmation; worker control pin not promoted",
     "native_instruction_issued": false,
-    "implemented": false,
-    "applied": false
+    "implemented": true,
+    "applied": false,
+    "implementation_scope": "Qualification/revision orchestration, strict evidence validation, backup/preview/status/recovery and disposable tests; native collector unavailable"
   },
   "required_later_validation": [
-    "Mason received Review v0.25 and Security v0.28, confirmed readiness/conformance for offline implementation; separate implementation review and later scoped Security handover precede native operations",
+    "Focused independent source/behaviour/test/evidence review of 4e13875 and owner dispositions, then applicable scoped Security readiness",
     "Exact installed target version/schema and account-free configuration loading under an explicitly scoped supported-context handover; published source/static strings are insufficient",
-    "Meaningful offline preservation, refusal, revision-selection, atomicity/restart/pause/concurrency and no-effect tests before any live transition",
+    "Owner offline tests now passed as indexed; separate confirmation and later native collector implementation/assurance remain required before live qualification/application",
     "Explicit local-operator transition only after target qualification and applicable implementation review; preserve the existing enrolled instance",
     "Fresh eligible metadata observation before any separate expected-identity binding; no inherited old receipt",
     "Affected exact-target tool/network/operator/controller/control-composition verification before reliance or genuine dispatch; no blanket retake or automatic promotion"
@@ -213,10 +214,10 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "next_role": "Software Engineer",
-    "next_profile": "Mason",
-    "next_action": "Bounded offline implementation/tests/assurance of reviewed descriptor, qualification, revision/admission, preview/status and recovery design, then separate canonical Engineering Review and scoped Security",
-    "approval_required": "Existing ADR-010/workflow and explicit Security v0.28 handback; no new routine Sponsor gate. No native/application/operator authority follows automatically"
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "next_action": "Focused offline implementation review and IR-LE-013 assessment, then Mason disposition and Morgan where eligible",
+    "approval_required": "Existing workflow/assurance and ADR-010, no routine Sponsor gate; native/application authority withheld"
   },
   "source_freeze": "2d478dbd3aa04bf849da93ee10b547165b5e0788",
   "genuine_dispatch_enabled": false,
@@ -306,7 +307,7 @@
       "IR-LE-012": "Agree; explicit temporary metadata/worker divergence with execution unavailable, converge on same target descriptor only after affected evidence renewal",
       "IR-LE-013": "Agree with recovery intent; preview before confirmation, discoverable committed transition and changed-executable status; no unauthorised audit write"
     },
-    "canonical_finding_status": "IR-LE-009-012 Resolved at bounded proposal/design level in v0.25; IR-LE-013 Low/Open for implementation evidence. No qualification/implementation/control confirmation.",
+    "canonical_finding_status": "IR-LE-009-012 retain design-only resolutions in v0.25; IR-LE-013 Low/Open has owner implementation evidence at 4e13875 pending separate review.",
     "claim_separation": {
       "exact_bytes": "Seal assessed bytes and detect replacement; no vendor-origin or compatibility claim",
       "vendor_provenance": "Supported expected-vendor verification/provenance, not mere displayed signing metadata; not performed by owner revision",
@@ -319,7 +320,10 @@
       "preserve": "Archived old fixtures/receipts keep original hashes; no constant-only promotion",
       "current_flags": "both false"
     },
-    "upgrade_scope": "Reusable revision algorithm, not a hard-coded profile/generation/pair. Bound-profile transitions unsupported in this increment; source descriptor/evidence additions do not equal new migration code. No automatic adoption of vendor updates, runtime installation, binary restoration or promised binary rollback."
+    "upgrade_scope": "Reusable revision algorithm, not a hard-coded profile/generation/pair. Bound-profile transitions unsupported in this increment; source descriptor/evidence additions do not equal new migration code. No automatic adoption of vendor updates, runtime installation, binary restoration or promised binary rollback.",
+    "applicability": "v0.40 reviewed design retained as-of. Current source implementation/evidence is recorded in Offline Runtime Revision Checks.json and Plan v0.43; native qualification/application still absent."
   },
-  "consultations_applicability": "Existing consultation summaries describe design inputs only, not independent confirmation. Canonical Review v0.25 supplies design-only assurance; Security v0.28 separately records offline readiness and native/application hold."
+  "consultations_applicability": "Existing consultation summaries describe design inputs only, not independent confirmation. Canonical Review v0.25 supplies design-only assurance; Security v0.28 separately records offline readiness and native/application hold.",
+  "source_freeze_applicability": "2d478db is the initial investigation/startup source only; current offline implementation source is pinned separately in Offline Runtime Revision Checks.json",
+  "not_performed_applicability": "The not_performed list is the historical v0.39 read-only assessment method. Current offline source/tests are now implemented and indexed separately; all native/real-instance exclusions remain effective."
 }

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-04",
+  "owner": "Software Engineer",
+  "scope": "Implemented offline runtime revision logic and disposable fixed-helper tests; not native qualification or actual application",
+  "source_commit": "4e138757023f21ea54415c671aa75cfa0c09aeec",
+  "source_baseline": "630891f",
+  "source_sha256": {
+    "src/eos/runtime/adapters/codex_runtime_catalog.py": "a92a3ba182ff8ee2004182bde877551f86c8d9ca52505ed55ab4b433af4b97a2",
+    "src/eos/runtime/adapters/codex_provider_profile.py": "bd347355c415e677f79ac7357d533f0b4ec4f2366d9200b7eef9003016a72486",
+    "src/eos/runtime/provider_runtime_records.py": "e030745bc799fe91ceb25bdfec06ad76201191883ffc5c524aaa6f30fe332f7d",
+    "src/eos/runtime/provider_revisions.py": "ce49b036cace7da4bde6729dc60e4079e2267cfa15e0a7642d15955438521e61",
+    "src/eos/runtime/provider_profiles.py": "7c243a8a8d5a96c9d1003fab2fd5782a74a0e5fbe06cda2b62ae2426f3b6cf4f",
+    "src/eos/runtime/service.py": "8e4708ca95a753a8afef5729e0d773d6538fcad06bf39ca5ddd44ea845f459f6",
+    "src/eos/interfaces/cli.py": "a489c25a28b389667981f2d898078715249622cd1db4b97e1332afc31305aa38",
+    "tests/test_provider_revisions.py": "814acb44e8522d3be4c0e3566d326814728065652935442dc844e932ba852b11"
+  },
+  "validation": {
+    "schema_version": 1,
+    "date": "2026-11-04",
+    "scope": "Disposable offline tests and safe fixed non-provider helpers only",
+    "python": "3.14.5",
+    "discovered": 267,
+    "selected": 266,
+    "run": 266,
+    "passed": 265,
+    "skipped": [
+      {
+        "id": "tests.test_native_provider_loader.NativeProviderLoaderTests.test_actual_cli_rejects_legacy_and_consumes_builtin_without_authentication",
+        "reason": "Explicit pinned CLI unmanaged-bootstrap regression only"
+      }
+    ],
+    "excluded": [
+      "tests.test_execution_fixture.ExecutionFixtureTests.test_unrestricted_probe_is_a_negative_oracle_not_an_isolation_pass"
+    ],
+    "failures": 0,
+    "errors": 0,
+    "successful": true,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false,
+    "log_sha256": "a55f74bec69f23694ea79a1d8afba5a554d4c80113a34eb947fdb00d1d7df059"
+  },
+  "private_validation_receipts": {
+    "directory_name": "eos-offline-revisions-validation-naqy2_dc",
+    "summary_name": "results.json",
+    "summary_sha256": "751377c7996570ccb8304bc972e0270ff10e47f4a7f651f8d65720504b6f10e3",
+    "log_name": "unittest.txt",
+    "log_sha256": "a55f74bec69f23694ea79a1d8afba5a554d4c80113a34eb947fdb00d1d7df059"
+  },
+  "capabilities_implemented": [
+    "Code-owned exact-build descriptors and strict versioned qualification records",
+    "Durable qualification intent/result/uncertainty with closed composition",
+    "Stopped-state private EOS-ledger backup as separate fixture-tested prerequisite",
+    "Read-only exact preview and protected-preview-file confirmation",
+    "Single transaction intent/completion/revision publication with one generation advance",
+    "Revision/provenance/sequence cutoffs and retained historical observations",
+    "Read-only changed/missing-executable status and discoverable committed transition after lost output",
+    "Independent metadata and worker eligibility; no worker pin promotion"
+  ],
+  "verification_cases": [
+    "Two successive fixture builds through reusable revision mechanics",
+    "Fixture enrolment/snapshot/configuration/all historical events preserved",
+    "Malformed, missing, failed, stale, altered or escaped qualification evidence refuses",
+    "Bound/drifted/busy/pending/foreign-actor states refuse",
+    "Precommit rollback, restart/lost-output lookup, explicit retry, duplicate and stale confirmation refusal",
+    "Pause before/after commit and qualification uncertainty preservation",
+    "Old receipts cannot bind; new same-revision mocked observation binds separately",
+    "Offline qualification cannot admit real CodexAccountProbe or shipped transition composition",
+    "Shipped provider-qualify exits unsupported without process/ledger mutation",
+    "Shipped executor still refuses without controls and retains normal dispatch-blocked audit",
+    "Source/zipapp qualification fingerprints agree"
+  ],
+  "limitations": [
+    "Native collector is deliberately not composed. The shipped qualification command returns unsupported before intent/launch; a later reviewed collector and scoped handover are still required",
+    "All new qualification/transition/binding receipts in tests belong to disposable fixtures. No actual enrolled profile was qualified, changed, rebound, backed up or replayed",
+    "Expected vendor-provenance policy is descriptor data, not verified signature/origin evidence",
+    "First transition support remains stopped blocked observed/unbound v2; bound-profile updates unsupported",
+    "Historical worker/helper pins and all previous native evidence retain their exact scope; no control promotion",
+    "Python 3.12 compatibility remains unverified; observed validation Python 3.14.5",
+    "IR-LE-013 owner implementation evidence only, pending separate Independent Review"
+  ],
+  "preservation": {
+    "real_instance_opened_by_runtime": false,
+    "private_ledger_sha256": "a6e1cfe08fdde9213e793c423596ed93eb3960a045be873403c8884a575c46a6",
+    "private_configuration_sha256": "6de7b12bab791e557548731e366501cfc4120d89e5b719d442b6f37d9f14c6ad",
+    "private_historical_receipt_sha256": "cc2deeea7037cf05618c9ae14279b60e71d58f999890bc320962637aed9976c2",
+    "pinned_report_sha256": "953eb1a0143cbd61569b8f55d0b74532adf03d721c35249754f9962133cf366d",
+    "actual_candidate_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+    "all_seals_unchanged": true,
+    "original_native_evidence_retained": true
+  },
+  "handover_routing": {
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "next_action": "Review exact implementation, tests and evidence before prior conclusions; assess IR-LE-013 separately, then Mason disposition and scoped Security where eligible"
+  },
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "IR-PD-001": "Open",
+  "genuine_handovers": 0
+}
