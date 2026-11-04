@@ -98,6 +98,7 @@ class CodexAccountProbe:
                                 startup.accept(item.get('params'))
                                 diagnostic = None
                                 notifications += 1
+                                if notifications > 100: raise EOSValidationError("Native notification limit exceeded", "protocol-error")
                                 advance()  # First config request follows validated readiness.
                                 continue
                             if method.startswith(("account", "auth", "gatewayOAuth")) or "oauthLogin" in method:

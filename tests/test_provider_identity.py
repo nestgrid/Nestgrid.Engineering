@@ -32,6 +32,7 @@ class ProviderIdentityTests(unittest.TestCase):
         self.event_id=4;self.event_method='account/updated'
         self.startup_params={'authMode':'chatgpt','planType':'pro'}
         self.startup_method='account/updated'
+        self.startup_noise=0
         self.write_helper()
         self.pin=patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(self.helper.read_bytes()).hexdigest())
         self.pin.start();self.addCleanup(self.pin.stop)
@@ -64,6 +65,7 @@ for raw in sys.stdin:
  if request.get('method')=='initialized':
   if mode not in ('configuration-only','startup-missing','startup-co-buffered','startup-before-initialize'):
    events=[startup,startup] if mode=='startup-duplicate' else [startup]
+   events=[dict(method='notice/info',params={{}})]*{self.startup_noise!r}+events
    if mode=='startup-request': events[0]={{**startup,'id':77}}
    sys.stdout.write(''.join(json.dumps(event)+'\\n' for event in events));sys.stdout.flush()
   continue
@@ -71,6 +73,7 @@ for raw in sys.stdin:
  expected={{1:'initialize',2:'config/read',3:'experimentalFeature/list',4:'account/read',5:'accountSession/list',6:'account/read'}}
  assert request['method']==expected[ident]
  if mode=='startup-missing': assert ident==1
+ if mode=='startup-noise' and {self.startup_noise!r}>=100: assert ident==1
  if ident==1 and mode in ('startup-co-buffered','startup-before-initialize'):
   events=[dict(id=ident,result=values[ident]),startup]
   if mode=='startup-before-initialize': events.reverse()
@@ -348,6 +351,23 @@ for raw in sys.stdin:
             failure=profiles.status('test')['latest_failure']
         self.assertEqual(failure['diagnostic'],{'reason':'startup-snapshot-unavailable','method_category':'unknown','phase':'startup-account'})
         self.assertEqual(failure['stage'],'startup')
+
+    def test_startup_counts_towards_existing_notification_limit(self):
+        for noise, allowed in ((99,True),(100,False)):
+            with self.subTest(noise=noise):
+                other=ProviderIdentityTests();other.setUp()
+                try:
+                    other.mode='startup-noise';other.startup_noise=noise;other.write_helper()
+                    with patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(other.helper.read_bytes()).hexdigest()):
+                        state=other.prepare()
+                        if allowed:
+                            self.assertEqual(other.observe(state)['state'],'identity-observed-unbound')
+                        else:
+                            with self.assertRaises(EOSValidationError):other.observe(state)
+                            failure=other.profiles.status('test')['latest_failure']
+                            self.assertEqual(failure['failure'],'protocol-error')
+                            self.assertIsNone(other.profiles.status('test')['latest_observation'])
+                finally:other.doCleanups()
 
     def test_runtime_rejects_untrusted_diagnostic_fields_and_preserves_expected_binding(self):
         state=self.observe(self.prepare())
