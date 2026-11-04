@@ -3,8 +3,8 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
-version: 0.31
-status: Bounded native qualification method conforms; Engineering implementation and review handback, without native authority
+version: 0.32
+status: Ready with conditions for reviewed native-policy source; native/application holds retained
 owner: Security Engineer
 produced_by: Security Engineer
 consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
@@ -14,15 +14,15 @@ related_work_items: SC-01, SC-02, IR-PD-001
 genuine_dispatch_enabled: false
 control_verification_complete: false
 handover_routing:
-  next_stage: Engineering native-policy implementation and separate review
+  next_stage: Engineering Security receipt, then explicit supported-context native-observation/operator-authority boundary
   next_role: Software Engineer
   next_profile: Mason
-  next_action: Implement and test the code-owned exact-target policy and native evidence verification specified by v0.31, then obtain separate canonical Engineering Review. Preserve the completed offline collector and IR-LE-014 assurance. No provider trial or actual-instance operation follows from this method assessment.
-  approval_required: Existing ADR-010 and internal workflow only; no new approval or native authority. Later collection retains reviewed implementation and explicit scoped supported-context handover/operator confirmation; actual transition retains stopped backup, revalidation and exact preview confirmation.
-  blockers: No Product or architectural incompatibility established by the completed method assessment. Native collection/application await applicable implementation, review and later scoped handover; installed version/schema/loader results are not supplied here. Both flags false, IR-PD-001 Open, genuine handovers zero.
+  next_action: Receive v0.32 in the owner Plan and reconcile directly affected guide/index applicability; stop at the explicit supported-context native-observation/operator-authority boundary. Do not repeat unchanged readiness or enable the default collector. Current holds permit no run instruction or actual-instance operation.
+  approval_required: Existing ADR-010 and authorised internal transitions need no new Sponsor approval. Current user native/application holds remain absolute; later native collection needs an explicit scoped supported-context handover and operator authority. Later application retains its separate confirmations.
+  blockers: No implementation blocker established in the reviewed slice. Actual installed version/schema/loader observations and applicable supported-context/operator authority remain absent; default native collection and genuine dispatch remain unavailable. Both flags false, IR-PD-001 Open, genuine handovers zero.
 ```
 
-**Applicability:** v0.31 at the end governs method conformance and the Engineering handback. It receives completed owner source-audit evidence and supported-host static signing observations, refining v0.29/v0.30's former method/provenance uncertainty without granting native collection or application. The entire v0.30 and earlier body, including former current-state labels and heading anchors, is preserved below as as-of history. Source `36df950` and Engineering Review v0.29 retain their completed offline scope and IR-LE-014 resolution; source `4e13875` and Review v0.26 retain their earlier offline scope. No installed version/schema/loader qualification, actual-instance operation, complete controls or risk acceptance is supplied.
+**Applicability:** only this metadata and the final v0.32 readiness/handback govern current status and routing. v0.31's method and vendor-rule conditions remain applicable; its implementation/review handback is completed by source `1deb30e`, canonical Review v0.30 at `80e3006` and Mason's Plan v0.53 receipt. The entire pre-existing body below, including v0.31, older current-state labels, instructions and heading anchors, is preserved verbatim as as-of history; it supplies no present run authority. Source `36df950` / Review v0.29 / IR-LE-014 retain their completed offline scope. v0.32 supplies scoped Security source readiness only, with no installed qualification, actual-instance operation, full controls, risk acceptance or native/application authorisation. Mason owns onward receipt and stops at the explicit supported-context/operator-authority boundary under the current holds.
 
 ## Original Preflight and Disposition — 2026-10-30
 
@@ -781,3 +781,47 @@ The reported full experimental release output is **467 files / 4617815 bytes**. 
 **Handback and limits:** Mason implements the fixed audited invocations/result criteria and native verifier, tests them with non-provider helpers, obtains separate canonical Engineering Review and returns eligible readiness through the existing workflow. Durable intent, bounded supervision, uncertainty/no replay and target/context revalidation remain mandatory. Only later explicitly scoped collection can produce installed version/schema/loader observations. Successful **strict managed/effective configuration verification remains mandatory in the separately authorised native metadata observation before binding or execution**; ignored managed requirements in this preflight cannot weaken that later gate. Transition retains stopped backup, revalidation and exact enrolled-operator preview confirmation. Earlier controls are neither inherited nor rerun automatically.
 
 Only this CVA is amended; Mason receives/reconciles the directly affected owner records and the parent handles the separate commit. Historical body/anchors, source/tests, pinned Pack/ADR/Report, canonical review and retained instance are preserved. Retained evidence integrity and document/history/link/whitespace/scope checks support this amendment; no provider/signature check, native trial, credential/private-key/keychain lookup or actual-instance operation is run. **control_verification_complete=false; genuine_dispatch_enabled=false; IR-PD-001 Open; genuine handovers 0.**
+
+
+<a id="reviewed-native-policy-readiness-and-owner-handback--2026-11-04-current-v032"></a>
+
+## Reviewed Native Policy Readiness and Owner Handback — 2026-11-04 (Current v0.32)
+
+**Morgan / Security Engineer — Ready with conditions for the reviewed source/implementation slice. No remaining implementation blocker identified within this assessment. Native observation and application remain unauthorised under the current user holds.** Security readiness is complete for this handover; return to **Mason / Software Engineer for receipt**, then stop at the explicit supported-context native-observation/operator-authority boundary. No further unchanged readiness cycle or routine Sponsor approval is required.
+
+Fresh activation reconciled Engineering Room, Security Role/Morgan Profile, Engineering Context/workflow, approved Product/scope **v0.3**, Pack **v0.2**, **ADR-010/TDR-003**, Architecture Recommendation **v0.5**, [Plan v0.53](../03%20Implementation/Implementation%20Plan.md) and final [CVA v0.31](#native-qualification-method-conformance--2026-11-04-current-v031). Clean entry HEAD **`bed75d3b86783e824908b5e673a123274c36484a`** receives canonical [Engineering Review v0.30](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md#current-focused-implementation-assessment--v030), **`80e3006`**, **Proceed with conditions / no new material finding**. Exact freeze **`1deb30e2651c120b5227c27499404f4b94c0b63d`**, baseline **`7bd3fc3986784d2b01361c75b843d7783f4eb5e2`**, comprises eleven changed source/data/test files including shared collector/verifier, supervision, source fingerprint and admission hooks. This is Security's scoped receipt, not Independent Review, implementation or release assurance.
+
+### Readiness, evidence and limits
+
+| Boundary | Security assessment |
+| --- | --- |
+| Fixed methods and stopping | Source implements the v0.31 exact-target policy, fixed environment/private home and sibling scratch, restrictive child mask, bounded streams and complete result criteria. Reserved-builtin rejection proves only unmanaged bootstrap/profile resolution; earlier/different errors or child reachability refuse. No actual version/schema/loader behaviour is observed here. |
+| Private evidence and admission | Durable intent, source/target/context revalidation, private bounded artifact inventory, raw contract matching and evidence recomputation support the implemented slice. Native inventory permits only enumerated bootstrap effects; the native contract snapshot leaves the offline schema engine and limits unchanged. Cancellation/uncertainty cannot authorise replay. These checks retain the approved trusted-host model, not a new isolation claim. |
+| Composition | Native collection is an explicit trusted, non-default composition. The shipped CLI/default profiles still have no qualifier/launch port; selecting a fixed verifier for protected native-receipt replay grants no collection authority. No configuration flag, pass label or readiness verdict can enable native operations or genuine dispatch. |
+| Vendor identity | Retain v0.31's Apple chain/content, Team `2DC432GLL2`, identifier `codex`, canonical-target and exact-byte rule. Retained static receipts agree with the implemented requirement; they are not fresh host checks. Exact-leaf comparison still fails, advisory mapping remains unresolved, and no unaffected-certificate, fresh non-revocation, notarization, Gatekeeper or source/binary reproducibility claim is added. No invented exact-leaf prerequisite; a target-specific adverse restriction or failed required trust check still stops dependent use. |
+| Installed and later controls | Installed version/schema/loader qualification remains absent. Structural qualification cannot supply strict managed/effective configuration, real account/session/backend consistency, identity binding, worker permissions/tools/network or controller/operator protection. Historical SC-01/SC-02 and IR-LE-014 assurance retain their exact original scopes; none is inherited by the replacement. |
+
+**Actual Security checks:** Python **3.14.5**, **four selected disposable non-provider tests passed**, zero failures/errors/skips: durable private collection/admission with default refusal; fully rehashed contract mutation refusal; injected `.env` refusal before launch; cancellation/restart without replay. Only private synthetic stdio/Python helpers ran. The runner rejected process launches outside its private fixtures and network/listener audit events; native opt-in was unset before import, its module was not selected, and the connecting oracle was not run. This is corroboration of the specific boundaries, not a repeat suite or technical-isolation attestation.
+
+All **eleven** source/data/test hashes match the freeze and [owner index](../03%20Implementation/Evidence/Collector%20Verifier%20Checks.json); source/tests/scripts have no freeze delta. The current canonical review equals its `80e3006` bytes. **Seven retained owner/reviewer receipts** match recorded digests. Owner **296 passed / one native skip**, with one connecting exclusion, and reviewer **94 focused passes** are received evidence, not Security test counts. The original owner suite's **294 passes / one skip / one timing error** remains retained; its log matches its summary. The unchanged 0.2-second startup test's isolated/final success does not erase that first limitation. Python **3.12 remains unverified**. The completed 35-file vendor-source programme, full suite and unchanged schema engine were not repeated.
+
+Private evidence: **`/private/tmp/eos-morgan-v032-5vu6km2x/`**, directory **0700**, retained files **0600**. Reconciliation includes the original timing receipts and read-only validation of retained v0.31 static-result stream hashes/requirement; it refreshes no installed fact.
+
+| Private file | SHA-256 |
+| --- | --- |
+| `readiness_checks.py` | `afb813ff19af3a10188e75783830e2115ba9a9dd23dd8ba2d13667cd6adeb687` |
+| `checks.log` | `089d06c6dbdcb167e4f642068059f2e94feb1956517d36a6e5042898018867b4` |
+| `results.json` | `58b3c1c7eb85c30ae5f853e203a2080d9d467eccc4712a81f19776ef316cc9cb` |
+| `evidence-reconciliation.json` | `23b11a9e7a1c6e4cf8376e949a839a62d1a6209ac85deb835fba8e44932c2a25` |
+
+### Exact next boundary
+
+**Mason receives this verdict and reconciles the owner Plan/guide/index, then stops at actual observation and operator authority.** Existing bounded implementation and internal handovers are already authorised; this receipt requires no new Sponsor approval. Source readiness does not lift the user's absolute native/application holds, enable the default CLI collector or authorise an actual-instance operation. No Terminal/run instruction is issued.
+
+The technical basis for a later scoped observation is the reviewed exact trusted composition and v0.31 method envelope: required static provenance plus the three account-free structural methods, fresh private fixtures, fixed criteria, complete retained diagnostics/inventory, before/after target/context validation and durable terminal/uncertainty handling. **That future observation is not currently eligible:** it needs explicit supported-context handover and scoped operator authority superseding the applicable hold. Mason must identify that supported context and exact assessed composition before any instruction; no live-OS retry, default-CLI enablement or further readiness review is inferred. Unsupported/unavailable/failed criteria remain refusal, with no automatic fallback or replay.
+
+Even a later qualified receipt supplies no application authority. Actual transition retains separate stopped backup, revalidation, current exact preview and enrolled-operator confirmation. The new revision remains identity-unobserved until separately authorised fresh **strict managed/effective configuration and account/session observation**, before expectation binding; affected exact-target worker/control evidence remains mandatory before dispatch. A concrete later incompatibility returns through Mason, consulting Gideon/Morgan for its precise implementation/design/security boundary; remedy or risk acceptance is never automatic. No present evidence establishes such an implementation blocker.
+
+**Whole-artefact/current-state check:** v0.32 metadata, applicability, verdict and Mason route agree; the entire pre-existing body and all heading/explicit anchors remain unchanged as history. Directly affected owner Plan/guide/index are handed to Mason for receipt, without editing their ownership. Selected Pack/ADR-010/TDR-003/Report v0.38/eos.json repository hashes are unchanged; real-instance preservation is by non-access, not fresh seal/status verification. Links/anchors, whitespace, freeze equality and the single-file repository change are checked. Only this CVA is updated; no commit or attribution is authored. No installed/native/helper/version/schema/loader/signature/Gatekeeper, credential/account/keychain/model/listener/worker, actual-instance API/status/backup/qualification/transition/bind/readstate, installation or host-permission operation was performed.
+
+**control_verification_complete=false; genuine_dispatch_enabled=false; IR-PD-001 Medium/Open; genuine executable-routed handovers 0.** No new finding, canonical closure, risk acceptance, Product acceptance or genuine handover credit follows. Security stops at this owner handback.
