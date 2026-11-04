@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.46
-status: Offline collector/verifier implemented and tested; separate Engineering Review requested; native/application hold retained
+version: 0.47
+status: IR-LE-014 owner remediation implemented and tested; focused independent re-review requested; native/application hold retained
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused Independent Review of offline collector/verifier implementation
+  next_stage: Focused independent re-review of IR-LE-014 correction
   next_role: Independent Reviewer
   next_profile: Sentinel
-  next_action: Review source 3e06097 and resulting behaviour/evidence against approved authority and Security v0.29 conditions; independently test offline collection, verifier, source/fixture/admission and recovery boundaries. Record canonical findings, then return to Mason for disposition and Morgan for scoped Security readiness where eligible.
+  next_action: Sentinel independently reviews correction 180a202 against original collector source 3e06097, checks contradictory/malformed schema rejection through collection and admission, and assesses IR-LE-014. Return to Mason for disposition, then Morgan for scoped Security readiness only where eligible.
   approval_required: Existing ADR-010 and Engineering workflow; no routine Sponsor gate. Native collection/application remain withheld pending exact-target methods/provenance/stopping evidence, separately reviewed applicable implementation and later explicit scoped handover/operator confirmation.
-  blockers: Offline implementation complete for fixed non-provider helper policies only. No assessed installed native method policy or vendor/bootstrap/stop evidence; candidate remains unqualified. Both flags false, IR-PD-001 Open, genuine handovers zero.
+  blockers: IR-LE-014 Medium Open pending independent confirmation; owner correction is not closure. No assessed native policy/provenance/bootstrap stopping evidence; candidate unqualified, native/application operations withheld. Both flags false, IR-PD-001 Open, genuine handovers zero.
 ```
 
-**Current-state authority:** metadata and the final v0.46 implementation/assurance record describe current routing. v0.45's offline Execute handback is completed within its stated fixture scope; it supplies no native qualification. v0.44's prerequisite handover is completed by Security v0.29 at `d5b0e7d`; its native/application hold remains. The v0.43 implementation record is the independently assessed owner handover at `76be11d`. The v0.40 technical proposal is the reviewed design at `6a8e095`; its as-of finding labels and former handover are historical. The superseded v0.39 proposal is retained exactly at `933c4ec`; Review v0.24 and its separate evidence addendum remain canonical independent records. Earlier versioned sections are historical as-of receipts, including their former next actions. The enrolled snapshot's Implementation Report v0.38 remains frozen; this non-selected Plan carries subsequent handovers without silently refreshing that authority.
+**Current-state authority:** metadata and the final v0.47 remediation record describe current routing. Review v0.27 supersedes v0.46's owner assurance with IR-LE-014; original source/results below remain as-of evidence. v0.45's offline Execute handback is completed within its stated fixture scope; it supplies no native qualification. v0.44's prerequisite handover is completed by Security v0.29 at `d5b0e7d`; its native/application hold remains. The v0.43 implementation record is the independently assessed owner handover at `76be11d`. The v0.40 technical proposal is the reviewed design at `6a8e095`; its as-of finding labels and former handover are historical. The superseded v0.39 proposal is retained exactly at `933c4ec`; Review v0.24 and its separate evidence addendum remain canonical independent records. Earlier versioned sections are historical as-of receipts, including their former next actions. The enrolled snapshot's Implementation Report v0.38 remains frozen; this non-selected Plan carries subsequent handovers without silently refreshing that authority.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -490,7 +490,9 @@ The next increment must audit exact-target methods **and outer bootstrap**, defi
 **Next Role/Profile: Software Engineer / Mason; stage: bounded offline Engineering Execute**, then separate canonical Engineering Review and scoped Security readiness. This receipt reaches the next Execute boundary; it adds no Sponsor gate and requests no Terminal action. No collector implementation or test run is claimed here. Existing independently confirmed offline source and 265-pass evidence retain their scope; IR-LE-013 remains resolved offline and IR-LE-009–012 remain design-limited. Native composition, actual instance operations and provider/authentication/keyring/model/helper execution remain withheld. Enrolment, configuration, frozen Report v0.38 and historical evidence are preserved. Whole-artefact and directly affected guide/index consistency checked; documentation/JSON/anchor/whitespace, frozen-source and preservation checks precede commit. **Both flags false; IR-PD-001 Open; genuine handovers 0.**
 
 
-## Offline Collector and Verifier Implementation — 2026-11-04 (Current v0.46)
+<a id="offline-collector-and-verifier-implementation--2026-11-04-current-v046"></a>
+
+## Offline Collector and Verifier Implementation — 2026-11-04 (v0.46, reviewed; schema remediation below)
 
 **Implemented; Engineering Assurance: Assured with conditions for offline fixture policies only.** Source **`3e06097a6c8e16e553f7832dc17b421cc472163a`**, baseline `c538f25`, adds concrete bounded collection and independent recomputation from actual helper invocations, retained diagnostics and generated schema artifacts. [Collector Verifier Checks](Evidence/Collector%20Verifier%20Checks.json) pins eight source/test files, actual validation receipts and the method-assessment limits. Runtime keeps legacy offline proofs/history while refusing normalised-only native proofs and relabelled fixture evidence. Core contract, database schema and shipped native composition are unchanged.
 
@@ -501,3 +503,14 @@ Code-owned fixture policy seals each fixed interpreter/script and exact invocati
 **Concrete method limit:** official version-specific schema facilities and the retained candidate-tag windows remain investigation evidence. The windows omit outer bootstrap/generation handlers; neither installed expected-vendor verification nor an alpha.6 pre-authentication/keyring/helper stop is established. Consequently **no native method policy is assessed or composed**. Fixture criteria/shape selections and fixed-helper origin checks are visibly offline, not installed signer/schema/version observations. This is a real remaining prerequisite, not a native success or permission to trial the binary. Native qualification, transition, binding, backup/status replay and provider operations remain withheld; no Terminal instruction follows.
 
 **Handover: Independent Reviewer / Sentinel**, then **Mason** for disposition and **Morgan** for scoped readiness where eligible. Whole Plan and directly affected guide/index state are reconciled; links/anchors, JSON, whitespace, source and preservation checks precede commit. Frozen Report v0.38, enrolment, configuration and original receipts are untouched. **control_verification_complete=false; genuine_dispatch_enabled=false; IR-PD-001 Open; genuine handovers 0.**
+
+
+## IR-LE-014 Disposition and Correction — 2026-11-04 (Current v0.47)
+
+Received canonical **Review v0.27**, `d0fc0da`, **Revise**. **Disposition: Remediate.** Sentinel's actual impossible/narrowed-schema counterexamples establish that matching selected keys is insufficient; this contradicts the required trustworthy structural criterion. Mason accepts the evidence and fixes it within approved adapter/Runtime boundaries. No risk acceptance, native permission or general schema engine is proposed. **IR-LE-014 remains Medium/Open until separate confirmation.**
+
+Correction **`180a20223ee9b834abb438e30442dcd754a51bf0`**, delta from `3e06097`, conservatively rejects unmodelled constraining keywords, contradictory/narrowed relied-upon fields and extra mandatory input, validates schema/enum/container/value types, and converts malformed shapes to controlled refusal. Existing bounded reference and gated coverage remain. Regressions exercise direct validation, actual fixed-helper collection and rehashed evidence readmission; malformed cases produce known failed results rather than incidental execution uncertainty. This is a supported structural subset, not full JSON Schema or installed native compatibility.
+
+**Engineering Assurance: Assured with conditions for this corrected offline scope.** Python **3.14.5**: **285 discovered / 284 selected / 283 passed / one native opt-in skip**, with the same single connecting oracle excluded. All **18** collector test methods and packaging/runtime regressions pass. [Collector Verifier Checks](Evidence/Collector%20Verifier%20Checks.json) preserves both original and correction receipts and current eight-file fingerprints. Native policy remains absent; actual instance, enrolment, configuration, frozen Report and original evidence remain untouched.
+
+**Handover: Independent Reviewer / Sentinel** for focused correction confirmation, then **Mason** and **Morgan** where eligible. Whole-artefact/directly affected guide/index consistency, JSON/hash/link/anchor/whitespace and preservation checks precede commit. No new Sponsor gate or Terminal action. **Both flags false; IR-PD-001 Open; genuine handovers 0.**

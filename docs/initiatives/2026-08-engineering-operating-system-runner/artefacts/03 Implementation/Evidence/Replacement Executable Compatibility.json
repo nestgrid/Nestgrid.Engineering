@@ -3,13 +3,13 @@
   "date": "2026-11-04",
   "owner": "Software Engineer",
   "scope": "Bounded read-only replacement executable assessment and transition proposal; not installed compatibility or activation assurance",
-  "status": "Offline implementation independently confirmed with conditions in v0.26; native collector absent, candidate unqualified, actual instance unchanged",
+  "status": "IR-LE-014 owner correction implemented/tested pending independent confirmation; native policy absent, candidate unqualified, actual instance unchanged",
   "authority": {
     "security": "Control Verification Assessment v0.29 at d5b0e7d; concrete collector prerequisites and bounded offline handback, native/application hold retained",
-    "engineering_review": "Canonical v0.26 at 73c82d8; no new finding; IR-LE-013 resolved offline only; earlier scope limits retained",
+    "engineering_review": "Canonical v0.27 at d0fc0da; IR-LE-014 Medium Open pending focused re-review; earlier finding scopes retained",
     "product": "Product Brief and Scope v0.3",
     "architecture": "Architecture Pack v0.2 / ADR-010 / TDR-003",
-    "owner_plan": "Implementation Plan v0.46 / collector-verifier source 3e06097; prior offline revision source 4e13875 retains its separate receipt"
+    "owner_plan": "Implementation Plan v0.47 / corrected collector-verifier source 180a202; earlier source/result receipts retain their separate as-of scopes"
   },
   "candidate": {
     "canonical_executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
@@ -216,8 +216,7 @@
   "handover_routing": {
     "next_role": "Independent Reviewer",
     "next_profile": "Sentinel",
-    "next_action": "Focused review of source/behaviour/tests/evidence, then Mason disposition and scoped Security readiness",
-    "approval_required": "Existing workflow and ADR-010; native methods/stopping and application remain withheld"
+    "next_action": "Focused independent confirmation of frozen IR-LE-014 correction, then Mason receipt and scoped Security readiness where eligible"
   },
   "source_freeze": "2d478dbd3aa04bf849da93ee10b547165b5e0788",
   "genuine_dispatch_enabled": false,

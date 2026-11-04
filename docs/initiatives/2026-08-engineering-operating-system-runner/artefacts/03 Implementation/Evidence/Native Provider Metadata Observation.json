@@ -79,5 +79,5 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Historical receipt/status/as-of routing preserved. Plan v0.46 hands offline collector/verifier source 3e06097 to separate Independent Review; no installed native policy, actual-instance replay, qualification, backup, transition or binding. Original observation and source metadata remain historical."
+  "routing_applicability": "Historical receipt/status/as-of routing preserved. Plan v0.47 routes corrected offline collector/verifier source 180a202 for focused independent re-review of IR-LE-014. No installed native policy or actual-instance operation; original observation/source metadata remain historical."
 }
