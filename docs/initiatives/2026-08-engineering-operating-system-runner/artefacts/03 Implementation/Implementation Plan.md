@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.40
-status: Revised transition proposal ready for focused review; IR-LE-009-013 remain Open; current executable Not Ready
+version: 0.41
+status: Reviewed transition design received; scoped Security readiness pending; candidate unqualified
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused review of revised transition proposal and owner dispositions for IR-LE-009-013
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently assess the v0.40 revised proposal and owner dispositions against approved Product/Pack criteria; only afterwards consult canonical v0.24 findings/history for continuity. Record recommendation in the canonical series, then return to Mason and Morgan where eligible. No implementation, transition or native action follows automatically.
+  next_stage: Scoped Security readiness for reviewed transition design and bounded offline implementation
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Morgan assesses reviewed Plan v0.40 technical design and canonical Review v0.25 conditions, then records scoped readiness and exact next Engineering boundary in the Control Verification Assessment. No native qualification, live transition, status replay, binding, pin change or dispatch; preserve selected Report and instance/evidence.
   approval_required: Existing Engineering workflow and focused independent assurance; no new routine Sponsor gate. Security v0.27 authorises assessment/proposal only. Subsequent implementation and supported-context validation need an explicit applicable handover; exact local operator confirmation remains required before any later transition.
-  blockers: Canonical Review v0.24 retains IR-LE-009 High/Open, IR-LE-010-012 Medium/Open and IR-LE-013 Low/Open pending separate reassessment. Candidate is unqualified and no transition is implemented/applied; current seal refuses. Bound-profile transition is unsupported in this increment. Full controls/identity and genuine continuation remain incomplete; both flags false, IR-PD-001 Open, genuine handovers zero.
+  blockers: IR-LE-009-012 are resolved at proposal/design level only in Review v0.25; IR-LE-013 Low/Open requires implementation evidence. No qualification or transition implementation exists, candidate seal still refuses. Full controls/identity/continuation remain incomplete; both flags false, IR-PD-001 Open, genuine handovers zero.
 ```
 
-**Current-state authority:** metadata and the final v0.40 section describe the current recommendation. The superseded v0.39 proposal is retained exactly at `933c4ec`; Review v0.24 and its separate evidence addendum remain canonical independent records. Earlier versioned sections are historical as-of receipts, including their former next actions. The enrolled snapshot's Implementation Report v0.38 remains frozen; this non-selected Plan carries subsequent handovers without silently refreshing that authority.
+**Current-state authority:** metadata and the final v0.41 receipt describe current routing. The v0.40 technical proposal is the reviewed design at `6a8e095`; its as-of finding labels and former handover are historical. The superseded v0.39 proposal is retained exactly at `933c4ec`; Review v0.24 and its separate evidence addendum remain canonical independent records. Earlier versioned sections are historical as-of receipts, including their former next actions. The enrolled snapshot's Implementation Report v0.38 remains frozen; this non-selected Plan carries subsequent handovers without silently refreshing that authority.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -372,7 +372,7 @@ Received **Security v0.27**, `4f21948`: historical scoped metadata **PASS** for 
 **Next responsible Role/Profile: Software Engineer / Mason**, at the bounded compatibility assessment/proposal boundary under v0.27. Binding/native work stops on the real seal blocker. Operator Next Actions records the hold; no new Terminal command is issued. Both flags false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide/evidence/review/Security current/historical applicability reconciled; JSON/link/whitespace and unchanged-source/ledger fingerprints checked, no source/native/test replay.
 
 
-## Replacement Executable Assessment and Revised Transition Recommendation — 2026-11-04 (Current v0.40)
+## Replacement Executable Assessment and Revised Transition Recommendation — 2026-11-04 (v0.40, reviewed technical proposal)
 
 **Recommend the revised bounded transition for focused review; Not Ready for implementation or activation.** Received canonical **Review v0.24**, `de11457`, and separate evidence addendum `c4484da`. IR-LE-009–012 remain proposal blockers and IR-LE-013 an implementation condition until Sentinel reassesses; owner dispositions below neither close findings nor accept their risk. The addendum reproduces cached evidence with an explicit inspection-order limitation; it is **not a second formally sequenced review** or a revalidation of the original review's provenance.
 
@@ -427,3 +427,10 @@ During this increment, profile metadata qualification may name the replacement w
 **Engineering assurance: Assured with conditions for revised proposal only.** Source boundaries and failure/eligibility paths were inspected. Proposed tests include exact qualification/provenance/scope/staleness rejection; native qualification intent/uncertainty; reusable revisions without instance constants; bound/drift/pending/busy refusal; all preservation/cutoff/atomicity/restart/pause/concurrency cases; preview/changed-seal status and lost-output recovery; explicit capability divergence and no automatic dispatch. No source/native tests or candidate operations were run for this documentation-only revision. Validate JSON/fingerprints, links/anchors/whitespace and whole-artefact consistency before commit; selected Report v0.38, source/tests and live enrolment/configuration/ledger/evidence remain untouched.
 
 **Handover: Independent Reviewer / Sentinel** for focused reassessment of this revised proposal, then **Mason** for disposition and **Morgan** only where eligible. This is Engineering's next Recommend boundary: canonical findings remain Open and implementation/application/native actions remain blocked. No current Sponsor decision or Terminal action is required. **control_verification_complete=false; genuine_dispatch_enabled=false; IR-PD-001 Open; genuine handovers 0**.
+
+
+## Review v0.25 Receipt and Scoped Security Handover — 2026-11-04 (Current v0.41)
+
+Received canonical **Review v0.25**, `6335a2a`, **Proceed with conditions for proposal receipt/readiness only**. Mason accepts its scoped design confirmation: **IR-LE-009–012 Resolved at bounded proposal/design level**, not implementation, qualification or risk acceptance. Existing owner dispositions remain applicable; no new remediation is inferred. **IR-LE-013 Low/Open** is retained as a required implementation/test obligation for preview, changed-seal status and lost-output recovery, with its unauthorised-write limit intact. Earlier finding confirmations retain their exact scopes; IR-PD-001 stays Open. The review documents its actual ordering and embedded historical-reference exposure; it does not certify the earlier v0.24 addendum as a second formal review.
+
+**Handover: Security Engineer / Morgan** for scoped readiness of the reviewed v0.40 design and its next bounded Engineering scope under ADR-010. Assess the exact qualification/admission/backup/operator and capability-separation conditions; state what may proceed offline and what remains withheld. No source implementation, native instruction, actual qualification or live transition follows from this receipt. No new Sponsor decision is identified. Source/tests, snapshot-pinned Report v0.38 and private state/evidence remain unchanged; prior preservation/documentation checks retain scope and links/current applicability are checked for this receipt. Both flags false, genuine handovers 0.

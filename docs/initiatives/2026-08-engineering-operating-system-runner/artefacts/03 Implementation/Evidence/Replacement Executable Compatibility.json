@@ -3,13 +3,13 @@
   "date": "2026-11-04",
   "owner": "Software Engineer",
   "scope": "Bounded read-only replacement executable assessment and transition proposal; not installed compatibility or activation assurance",
-  "status": "Revised proposal v0.40 ready for focused review; IR-LE-009-013 remain Open; replacement Not Ready",
+  "status": "Reviewed technical proposal accepted with conditions; scoped Security readiness pending; candidate unqualified",
   "authority": {
     "security": "Control Verification Assessment v0.27, assessment/proposal only",
-    "engineering_review": "Canonical v0.24 at de11457 plus limited supplemental addendum c4484da; findings remain Open, no second formally sequenced review claimed",
+    "engineering_review": "Canonical v0.25 at 6335a2a; Proceed with conditions, proposal only; prior v0.24/addendum preserved with recorded limits",
     "product": "Product Brief and Scope v0.3",
     "architecture": "Architecture Pack v0.2 / ADR-010 / TDR-003",
-    "owner_plan": "Implementation Plan v0.40"
+    "owner_plan": "Implementation Plan v0.41 receipt / reviewed v0.40 technical proposal at 6a8e095"
   },
   "candidate": {
     "canonical_executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
@@ -193,7 +193,7 @@
     "applied": false
   },
   "required_later_validation": [
-    "Focused separate reassessment of v0.40 owner dispositions/revised proposal, then Mason receipt and eligible Security readiness; IR-LE-009-013 remain Open until canonical reviewer action",
+    "Mason received Review v0.25; Morgan scoped readiness next. Applicable implementation/readiness and separate source/evidence review precede later native operations.",
     "Exact installed target version/schema and account-free configuration loading under an explicitly scoped supported-context handover; published source/static strings are insufficient",
     "Meaningful offline preservation, refusal, revision-selection, atomicity/restart/pause/concurrency and no-effect tests before any live transition",
     "Explicit local-operator transition only after target qualification and applicable implementation review; preserve the existing enrolled instance",
@@ -213,10 +213,10 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "next_action": "Focused v0.40 proposal reassessment in canonical series, then Mason disposition and Morgan only where eligible; current findings remain Open",
-    "approval_required": "Existing workflow/assurance; no new routine Sponsor gate or automatic implementation/native authority"
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "next_action": "Scoped readiness for reviewed technical proposal and precise bounded offline Engineering handback; no native/live action",
+    "approval_required": "Existing workflow and ADR-010; no new routine Sponsor gate. Qualification/application/operator confirmation retain distinct boundaries"
   },
   "source_freeze": "2d478dbd3aa04bf849da93ee10b547165b5e0788",
   "genuine_dispatch_enabled": false,
@@ -306,7 +306,7 @@
       "IR-LE-012": "Agree; explicit temporary metadata/worker divergence with execution unavailable, converge on same target descriptor only after affected evidence renewal",
       "IR-LE-013": "Agree with recovery intent; preview before confirmation, discoverable committed transition and changed-executable status; no unauthorised audit write"
     },
-    "canonical_finding_status": "IR-LE-009 High/Open, IR-LE-010-012 Medium/Open, IR-LE-013 Low/Open; owner dispositions are not independent confirmation or accepted risk",
+    "canonical_finding_status": "IR-LE-009-012 Resolved at bounded proposal/design level in v0.25; IR-LE-013 Low/Open for implementation evidence. No qualification/implementation/control confirmation.",
     "claim_separation": {
       "exact_bytes": "Seal assessed bytes and detect replacement; no vendor-origin or compatibility claim",
       "vendor_provenance": "Supported expected-vendor verification/provenance, not mere displayed signing metadata; not performed by owner revision",

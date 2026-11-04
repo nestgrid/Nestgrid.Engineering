@@ -79,5 +79,5 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Recorded as-of route at Security v0.27, fulfilled by initial Plan v0.39. Review v0.24 returned that proposal for revision; Plan v0.40 records owner dispositions and revised proposal. Observation/verdicts above remain historical evidence; current route is Sentinel focused reassessment only, with findings Open."
+  "routing_applicability": "Historical route at Security v0.27 fulfilled by initial v0.39 proposal and revised v0.40. Canonical Review v0.25 accepts bounded design only; Plan v0.41 receives it and routes Morgan scoped readiness. Historical observation remains unbound/unverified, with no inherited target or control eligibility."
 }
