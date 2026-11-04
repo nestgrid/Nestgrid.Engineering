@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-04",
+  "owner": "Software Engineer",
+  "scope": "Bounded read-only replacement executable assessment and transition proposal; not installed compatibility or activation assurance",
+  "status": "Proposal ready with conditions for focused review; replacement Not Ready for activation",
+  "authority": {
+    "security": "Control Verification Assessment v0.27, assessment/proposal only",
+    "engineering_review": "Local EOS Engineering Independent Review v0.23",
+    "product": "Product Brief and Scope v0.3",
+    "architecture": "Architecture Pack v0.2 / ADR-010 / TDR-003",
+    "owner_plan": "Implementation Plan v0.39"
+  },
+  "candidate": {
+    "canonical_executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+    "sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+    "size_bytes": 269004816,
+    "mtime_utc": "2026-11-04T09:11:02.357695Z",
+    "static_version_candidate": "0.166.0-alpha.6",
+    "native_version_executed_or_verified": false,
+    "bundle_version": "1",
+    "bundle_id": "com.openai.codex.cli",
+    "binary_correspondence_to_published_tag_verified": false
+  },
+  "predecessor": {
+    "pinned_version": "0.166.0-alpha.5.1",
+    "sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+    "historical_observation_id": "b2fee00e82d94f77af012d512c9a96a3",
+    "observation_verification": "unverified / unbound",
+    "applicability": "Historical only; not transferred to candidate"
+  },
+  "preserved_context": {
+    "profile_id": "9799a211ab2a4886ac3e56e0813f9ce5",
+    "configuration_version": 2,
+    "principal_binding_id": "a95b1ead-31e6-4acc-9872-fc28b09e58d9",
+    "snapshot_id": "af0b4ba33ee705230c7c9b0dc98032ce6f274b2460b2309153aaa9e900c2623c",
+    "uid": 501,
+    "state": "blocked",
+    "generation": 8,
+    "events": 14,
+    "attempts": 0,
+    "decisions": 0,
+    "expected_identity": null,
+    "pending_observation_id": null,
+    "ledger_sha256": "a6e1cfe08fdde9213e793c423596ed93eb3960a045be873403c8884a575c46a6",
+    "configuration_file_sha256": "6de7b12bab791e557548731e366501cfc4120d89e5b719d442b6f37d9f14c6ad",
+    "configuration_sha256": "30197ce0827c895da3922a802ae92ba366120f864a8e03956ffae4b8f0bcd9f0",
+    "pinned_report_sha256": "953eb1a0143cbd61569b8f55d0b74532adf03d721c35249754f9962133cf366d",
+    "historical_private_receipt_sha256": "cc2deeea7037cf05618c9ae14279b60e71d58f999890bc320962637aed9976c2",
+    "identity_reference_hashes_exported": false
+  },
+  "method": {
+    "candidate_operations": "Read-only byte hash, filesystem/bundle metadata and static text inspection; no execution",
+    "live_state": "Read-only immutable SQLite and known non-secret seals/receipt; no status replay",
+    "source": "Official OpenAI tagged source windows, complete numbered tool-rendered lines, normalised joined text plus final newline",
+    "old_tag": "rust-v0.166.0-alpha.5.1",
+    "candidate_tag": "rust-v0.166.0-alpha.6",
+    "reviewed_windows": 8,
+    "reviewed_lines_per_tag": 424,
+    "private_source_window_cache_name": "source-windows.json",
+    "private_source_window_cache_sha256": "d8cb75cd1f228641fa81920228d1c276e0b79b3eab10469e83a6eee088ed967b",
+    "hash_limit": "Window hashes are not whole raw upstream file hashes, whole-release equality or binary reproducibility evidence",
+    "whole_release_diff_obtained": false,
+    "exact_upstream_commit_resolved": false
+  },
+  "reviewed_source_windows": [
+    {
+      "id": "routing_startup",
+      "path": "codex-rs/app-server/src/request_processors/account_processor/workspace_routing.rs",
+      "first_line": 219,
+      "last_line": 280,
+      "line_count_per_tag": 62,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/app-server/src/request_processors/account_processor/workspace_routing.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/app-server/src/request_processors/account_processor/workspace_routing.rs",
+      "normalised_tool_rendered_window_sha256": "a764f348d19d31d7fd46700ae0bcfabe34b00a57b0a0e895df81b71083457138",
+      "equal_in_reviewed_window": true
+    },
+    {
+      "id": "keyring_selection",
+      "path": "codex-rs/login/src/auth/storage.rs",
+      "first_line": 598,
+      "last_line": 647,
+      "line_count_per_tag": 50,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/login/src/auth/storage.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/login/src/auth/storage.rs",
+      "normalised_tool_rendered_window_sha256": "ff161c33bedeb0e7781731eaf5ac0db21ff73bc6e81234c7ececf162bebac8ce",
+      "equal_in_reviewed_window": true
+    },
+    {
+      "id": "alias_layout",
+      "path": "codex-rs/arg0/src/lib.rs",
+      "first_line": 317,
+      "last_line": 399,
+      "line_count_per_tag": 83,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/arg0/src/lib.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/arg0/src/lib.rs",
+      "normalised_tool_rendered_window_sha256": "406b33cf4e8f7549bdb6cdfbb01b8d6ebe022235f5c1d949dae6af903b8c059c",
+      "equal_in_reviewed_window": true
+    },
+    {
+      "id": "appserver_cli",
+      "path": "codex-rs/cli/src/main.rs",
+      "first_line": 1169,
+      "last_line": 1247,
+      "line_count_per_tag": 79,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/cli/src/main.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/cli/src/main.rs",
+      "normalised_tool_rendered_window_sha256": "a27174d63f0bf566f68ba496a49063f5578e200f614b1cd1797e42cd49a40755",
+      "equal_in_reviewed_window": true
+    },
+    {
+      "id": "keyring_namespace",
+      "path": "codex-rs/login/src/auth/storage.rs",
+      "first_line": 255,
+      "last_line": 272,
+      "line_count_per_tag": 18,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/login/src/auth/storage.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/login/src/auth/storage.rs",
+      "normalised_tool_rendered_window_sha256": "2b914110db0b59dd056408c036fe42700a0799db19ec1293d548b1ea45cc780b",
+      "equal_in_reviewed_window": true
+    },
+    {
+      "id": "storage_read_migration",
+      "path": "codex-rs/login/src/auth/storage.rs",
+      "first_line": 365,
+      "last_line": 446,
+      "line_count_per_tag": 82,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/login/src/auth/storage.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/login/src/auth/storage.rs",
+      "normalised_tool_rendered_window_sha256": "f0a24499845d12f289780285b2e635dd56cb8cc681b544e340435e29751aad5b",
+      "equal_in_reviewed_window": true
+    },
+    {
+      "id": "storage_feature_default",
+      "path": "codex-rs/features/src/lib.rs",
+      "first_line": 1105,
+      "last_line": 1110,
+      "line_count_per_tag": 6,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/features/src/lib.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/features/src/lib.rs",
+      "normalised_tool_rendered_window_sha256": "38034c2b4999a7969040366814567662c213d167df4f3e4d80dd97854d2261ac",
+      "equal_in_reviewed_window": true
+    },
+    {
+      "id": "permission_profile_shape",
+      "path": "codex-rs/config/src/permissions_toml.rs",
+      "first_line": 102,
+      "last_line": 145,
+      "line_count_per_tag": 44,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/config/src/permissions_toml.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/config/src/permissions_toml.rs",
+      "normalised_tool_rendered_window_sha256": "74876310e475e64a6bf9441b5e860a902301d29e4946d78eb5055b9d275b66bf",
+      "equal_in_reviewed_window": true
+    }
+  ],
+  "assessment": [
+    {
+      "surface": "Startup workspace-routing notification and initial account read",
+      "result": "No difference in reviewed source window; installed ordering and full protocol/session schema unverified"
+    },
+    {
+      "surface": "Explicit keyring selection, namespace derivation and backend loading",
+      "result": "No difference in reviewed source windows; preserve same home and keyring-only policy. Published feature default does not establish effective backend or availability"
+    },
+    {
+      "surface": "arg0 aliases and strict app-server stdio entry",
+      "result": "No difference in reviewed source windows; installed startup and configuration loading unverified"
+    },
+    {
+      "surface": "Granular permission profile shape",
+      "result": "No difference in reviewed source window; effective policy and native enforcement not verified"
+    },
+    {
+      "surface": "Existing profile-update operation",
+      "result": "Exact unobserved v1-to-v2 repair; ineligible for this observed/unbound v2 instance. Do not widen it as a generic repin"
+    },
+    {
+      "surface": "Provider-free/source and earlier native evidence",
+      "result": "Retain recorded scopes. Native old-helper evidence does not qualify replacement or new production composition"
+    }
+  ],
+  "proposal": {
+    "kind": "Dedicated ledger-only executable-binding revision; no configuration version bump",
+    "admission": "Exact known observed/unbound v2 blocked idle predecessor, enrolled actor/current authority/config/home/snapshot, no bound/drift/pending/attempt/decision/question, exact assessed source/target and confirmed generation",
+    "target_selection": "Reviewed code-owned descriptor with qualification evidence; no arbitrary user hash or trust-installed switch",
+    "confirmation": "Exact unique transition ID, profile/revision, old/new hash, generation, principal, snapshot/configuration and assessment digest; enrolled local operator only",
+    "atomicity": "Lease plus BEGIN IMMEDIATE; ordered intent/completion, active revision and one generation increment commit together. No external effect or separately committed pending state",
+    "recovery": "Rollback leaves old revision; commit exposes complete new revision. Lost acknowledgement is inspected read-only by known ID; no blind replay, duplicate activation or auto-resume",
+    "eligibility": "New revision starts identity-unobserved. Preserve old receipts as history; revision/sequence/provenance cutoff enforced by profile/status/observe/bind",
+    "separation": "Adapter owns assessed descriptors/native checks, Runtime owns transition and admission, CLI owns thin confirmation; worker control pin not promoted",
+    "native_instruction_issued": false,
+    "implemented": false,
+    "applied": false
+  },
+  "required_later_validation": [
+    "Focused independent proposal review, owner disposition and applicable Security readiness before progressing beyond current mandate",
+    "Exact installed target version/schema and account-free configuration loading under an explicitly scoped supported-context handover; published source/static strings are insufficient",
+    "Meaningful offline preservation, refusal, revision-selection, atomicity/restart/pause/concurrency and no-effect tests before any live transition",
+    "Explicit local-operator transition only after target qualification and applicable implementation review; preserve the existing enrolled instance",
+    "Fresh eligible metadata observation before any separate expected-identity binding; no inherited old receipt",
+    "Affected exact-target tool/network/operator/controller/control-composition verification before reliance or genuine dispatch; no blanket retake or automatic promotion"
+  ],
+  "consultations": {
+    "Solution Architect": "Ledger-only revision conforms within approved Architecture; one atomic transaction sufficient without external effects",
+    "Security Engineer": "Strict predecessor/target admission and revision cutoff required; consultation grants no execution/application authority"
+  },
+  "not_performed": [
+    "Candidate/native helper execution",
+    "Account/keyring/model/listener operation",
+    "Provider-status replay",
+    "Source or native test run",
+    "Source/pin/configuration/credential/permission change",
+    "Transition, reset, restore, install, re-enrolment or reconcile"
+  ],
+  "handover_routing": {
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "next_action": "Focused proposal review in canonical series, return to Mason for disposition and Morgan for scoped readiness where eligible",
+    "approval_required": "Existing workflow/assurance; no new routine Sponsor gate or automatic implementation/native authority"
+  },
+  "source_freeze": "2d478dbd3aa04bf849da93ee10b547165b5e0788",
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "IR-PD-001": "Open",
+  "genuine_handovers": 0
+}

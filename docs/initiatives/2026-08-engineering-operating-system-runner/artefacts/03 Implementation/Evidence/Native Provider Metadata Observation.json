@@ -78,5 +78,6 @@
     "historical_verdict": "Scoped PASS at old assessed executable",
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
-  }
+  },
+  "routing_applicability": "Recorded as-of route at Security v0.27, now fulfilled by assessment/proposal in Implementation Plan v0.39. The observation and all recorded verdicts above remain historical evidence; current routing follows the Plan to Sentinel for focused proposal review only."
 }
