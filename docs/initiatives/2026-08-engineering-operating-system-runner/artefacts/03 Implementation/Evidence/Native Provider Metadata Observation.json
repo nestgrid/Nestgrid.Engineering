@@ -79,5 +79,5 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Historical observation/status and source metadata preserved, not replayed. Plan v0.53 receives native-policy Review v0.30 and hands scoped readiness to Morgan. No actual target qualification, instance operation or native/application authority; current implementation/evidence in Collector Verifier Checks.json."
+  "routing_applicability": "Original observation/status/source metadata preserved and not replayed. Plan v0.54 receives native-policy Review v0.30 and Security v0.32; internal assurance complete, no implementation blocker. Held at actual installed observation/supported-context/operator authority. No target qualification, instance operation or native/application authority."
 }

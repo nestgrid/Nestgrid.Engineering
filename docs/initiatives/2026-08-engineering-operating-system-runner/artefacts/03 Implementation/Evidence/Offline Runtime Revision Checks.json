@@ -90,13 +90,14 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "handover-ready",
-    "next_role": "Security Engineer",
-    "next_profile": "Morgan",
-    "next_stage": "Scoped native-policy Security readiness",
-    "next_action": "Receive source 1deb30e and canonical Review v0.30; assess readiness and exact remaining native prerequisites against CVA v0.31. Current native/application holds stay in force; no instruction to run or operate the retained instance.",
+    "state": "held-at-native-observation-boundary",
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_stage": "Supported-context native observation and operator authority",
+    "next_action": "Preserve completed reviewed source 1deb30e and Security v0.32; stop before native/actual-instance operations. Identify exact supported context/composition and obtain separately scoped handover/operator authority superseding the applicable hold before any future instruction. No repeat unchanged readiness or default collector enablement.",
     "operator_action_eligible": false,
-    "native_operation_authorised": false
+    "native_operation_authorised": false,
+    "implementation_blocker": false
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -121,5 +122,5 @@
     "native_collection_or_real_instance_operation": false,
     "scope_limit": "No new code/tests or native qualification claimed by this receipt; retain separately reviewed source 4e13875 and all original results"
   },
-  "subsequent_increment_applicability": "Earlier offline source/test receipts retain their as-of scopes. Native slice 1deb30e independently assessed in Review v0.30; current Plan v0.53 receives the verdict and routes scoped Security readiness. Current source/results: Collector Verifier Checks.json / native_policy_increment. All native/application holds remain."
+  "subsequent_increment_applicability": "Original offline source/test/index receipts retain their as-of scopes. Native slice 1deb30e has canonical Review v0.30 and Security v0.32 readiness, received in Plan v0.54; current source/results in Collector Verifier Checks.json / native_policy_increment. Held at installed observation/supported-context/operator authority; no native or actual-instance operation."
 }

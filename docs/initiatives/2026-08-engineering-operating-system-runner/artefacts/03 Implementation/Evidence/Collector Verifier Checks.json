@@ -66,9 +66,9 @@
       "scope": "Eight paired limited tag windows; not full outer bootstrap/handlers or installed provenance"
     },
     "remaining_native_prerequisites": [
-      "Scoped Security readiness against the reviewed native increment",
-      "Explicit eligible supported-context handover/operator confirmation, while current native/application holds remain",
-      "Actual exact-target version/schema/loader evidence; then separate application/account/control boundaries"
+      "Exact reviewed composition/supported context and explicit scoped handover/operator authority superseding the applicable hold before any instruction",
+      "Actual exact-target static provenance revalidation and version/schema/loader evidence; no replay or fallback",
+      "Separate stopped backup/confirmed transition, fresh strict managed/account observation before binding and affected worker/control verification before dispatch"
     ],
     "fixture_evidence_limits": [
       "Fixed helper origin check verifies fixture output and sealed non-provider code only",
@@ -76,7 +76,7 @@
       "Schema shapes are fixture-owned structural oracles, not captured installed public schema",
       "No enforcement result or account/session observation follows from qualification plumbing"
     ],
-    "applicability": "Historical v0.50 assessment and fixture limits; remaining native prerequisites/routing now follow the v0.52 implemented native slice and focused Review. Current source/validation are in native_policy_increment; no installed observation/admission."
+    "applicability": "Historical v0.50 method-gap receipt and original offline-source flag retain their as-of scope. Native implementation 1deb30e is now independently reviewed in v0.30 and Security-ready with conditions in v0.32. Current source/evidence and remaining holds are in native_policy_increment / Plan v0.54; installed observations/admission remain absent."
   },
   "preservation": {
     "real_instance_opened_by_runtime": false,
@@ -89,13 +89,14 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "handover-ready",
-    "next_role": "Security Engineer",
-    "next_profile": "Morgan",
-    "next_stage": "Scoped native-policy Security readiness",
-    "next_action": "Receive source 1deb30e and canonical Review v0.30; assess readiness and exact remaining native prerequisites against CVA v0.31. Current native/application holds stay in force; no instruction to run or operate the retained instance.",
+    "state": "held-at-native-observation-boundary",
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_stage": "Supported-context native observation and operator authority",
+    "next_action": "Preserve completed reviewed source 1deb30e and Security v0.32; stop before native/actual-instance operations. Identify exact supported context/composition and obtain separately scoped handover/operator authority superseding the applicable hold before any future instruction. No repeat unchanged readiness or default collector enablement.",
     "operator_action_eligible": false,
-    "native_operation_authorised": false
+    "native_operation_authorised": false,
+    "implementation_blocker": false
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -305,6 +306,18 @@
       "evidence_manifest_sha256": "ab3b6a17499b6fadd6a18f9b92b0d8c0227b845b99d8c999ea20bfc96866346a",
       "judgement_sha256": "f74537380bd5892343bf4d8dc1914c69d7fe4eca4e5d68c025bf1a9d53ba4ac1",
       "commit": "80e3006"
+    },
+    "security_readiness": {
+      "version": "0.32",
+      "commit": "faa5c6f",
+      "verdict": "Ready with conditions; no implementation blocker",
+      "checks_passed": 4,
+      "private_directory": "eos-morgan-v032-5vu6km2x",
+      "checks_log_sha256": "089d06c6dbdcb167e4f642068059f2e94feb1956517d36a6e5042898018867b4",
+      "results_sha256": "58b3c1c7eb85c30ae5f853e203a2080d9d467eccc4712a81f19776ef316cc9cb",
+      "handover_validation_sha256": "6733a2be6ac60993ef9b60de85e565abb68bdd38b9d6bbd7217118e939ef12f6",
+      "native_or_actual_instance_operation": false,
+      "native_application_holds_lifted": false
     }
   }
 }

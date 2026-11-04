@@ -3,7 +3,7 @@
   "date": "2026-11-04",
   "owner": "Software Engineer",
   "scope": "Read-only exact-target native qualification feasibility and supported implementation route; preserves completed offline assurance, not installed compatibility or activation",
-  "status": "Native-policy source 1deb30e independently reviewed with conditions; Security readiness pending; candidate unqualified and all native/application holds retained",
+  "status": "Native source 1deb30e independently reviewed and Security-ready with conditions; held at actual observation/operator-authority boundary; candidate unqualified",
   "authority": {
     "security": "Control Verification Assessment v0.30 at 68f99c5; offline scope received, native qualification/application blocked",
     "engineering_review": "Canonical v0.29 at a17b25b; IR-LE-014 resolved within offline schema-validation scope, no new finding, native hold retained",
@@ -194,7 +194,7 @@
     "implementation_scope": "Qualification/revision orchestration, strict evidence validation, backup/preview/status/recovery and disposable tests; native collector unavailable"
   },
   "required_later_validation": [
-    "Focused implementation review complete in v0.30; scoped Security readiness follows before any separately authorised native observation",
+    "Implementation, focused Review v0.30 and Security v0.32 readiness complete. Actual native observation awaits separately scoped supported-context handover/operator authority superseding the applicable hold; do not repeat unchanged readiness.",
     "Security scoped readiness and explicit supported-context observation handover/operator confirmation before native version/schema/loader collection",
     "Actual exact-target provenance revalidation and three account-free structural methods; passed target/context-bound qualification only, no inference from source/static package metadata",
     "Stopped backup and explicit enrolled-operator exact preview confirmation before any supported transition; preserve original enrolment/home/configuration/evidence",
@@ -214,13 +214,14 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "state": "handover-ready",
-    "next_role": "Security Engineer",
-    "next_profile": "Morgan",
-    "next_stage": "Scoped native-policy Security readiness",
-    "next_action": "Receive source 1deb30e and canonical Review v0.30; assess readiness and exact remaining native prerequisites against CVA v0.31. Current native/application holds stay in force; no instruction to run or operate the retained instance.",
+    "state": "held-at-native-observation-boundary",
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_stage": "Supported-context native observation and operator authority",
+    "next_action": "Preserve completed reviewed source 1deb30e and Security v0.32; stop before native/actual-instance operations. Identify exact supported context/composition and obtain separately scoped handover/operator authority superseding the applicable hold before any future instruction. No repeat unchanged readiness or default collector enablement.",
     "operator_action_eligible": false,
-    "native_operation_authorised": false
+    "native_operation_authorised": false,
+    "implementation_blocker": false
   },
   "source_freeze": "2d478dbd3aa04bf849da93ee10b547165b5e0788",
   "genuine_dispatch_enabled": false,
@@ -326,7 +327,7 @@
     "upgrade_scope": "Reusable revision algorithm, not a hard-coded profile/generation/pair. Bound-profile transitions unsupported in this increment; source descriptor/evidence additions do not equal new migration code. No automatic adoption of vendor updates, runtime installation, binary restoration or promised binary rollback.",
     "applicability": "v0.40 reviewed design retained as-of. Current source implementation/evidence is recorded in Offline Runtime Revision Checks.json and Plan v0.43; native qualification/application still absent."
   },
-  "consultations_applicability": "Architecture v0.5 / Security v0.31 method conformance retained as-of. Plan v0.52 / source 1deb30e delivers the non-default native slice and changed shared hooks; independent implementation review and scoped Security readiness remain. Old offline assurance retains its original source/scope; no actual native qualification.",
+  "consultations_applicability": "Architecture v0.5 / Security v0.31 method conformance retained as-of; their implementation handbacks are consumed. Source 1deb30e has focused Review v0.30 and Security v0.32 readiness with conditions, received in Plan v0.54. Historical offline assurance retains its source/scope; no native qualification or application follows.",
   "source_freeze_applicability": "2d478db is the initial investigation/startup source only; prior offline revision source is indexed in Offline Runtime Revision Checks.json and current collector/verifier source separately in Collector Verifier Checks.json.",
   "not_performed_applicability": "The not_performed list is the historical v0.39 read-only assessment method. Current offline source/tests are now implemented and indexed separately; all native/real-instance exclusions remain effective.",
   "native_feasibility_assessment": {
@@ -895,11 +896,11 @@
     }
   },
   "native_implementation_applicability": {
-    "plan_version": "0.52",
+    "plan_version": "0.54",
     "source_commit": "1deb30e2651c120b5227c27499404f4b94c0b63d",
     "evidence_index": "Collector Verifier Checks.json / native_policy_increment",
     "feasibility_assessment": "The native_feasibility_assessment below/above retains its v0.51 as-of assessment facts; implementation is now delivered, actual native observations/admission remain absent.",
     "default_cli_collector_enabled": false,
-    "review_and_security": "Canonical Review v0.30 complete, no new material finding; Mason receipt in Plan v0.53 hands scoped readiness to Morgan. No native authority."
+    "review_and_security": "Review v0.30 / 80e3006 and Security v0.32 / faa5c6f complete; Plan v0.54 receives them. No implementation blocker or native/application authority; installed observation and explicit supported-context/operator authority remain absent."
   }
 }
