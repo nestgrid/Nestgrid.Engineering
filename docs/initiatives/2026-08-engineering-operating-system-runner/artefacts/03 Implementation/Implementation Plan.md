@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.43
-status: Offline runtime revision implementation and owner assurance complete; independent source review pending; native/application hold retained
+version: 0.44
+status: Offline implementation review received; IR-LE-013 resolved offline; scoped native-collector prerequisites handed to Security; native/application hold retained
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused Independent Review of offline runtime revision implementation and evidence
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently review source 4e13875, offline behaviour/tests and the Offline Runtime Revision Checks index against approved criteria before owner/prior-review conclusions. Assess IR-LE-013 implementation evidence in the canonical series, then return to Mason for dispositions and scoped Security where eligible. No native qualifier, actual instance operation or dispatch.
+  next_stage: Scoped Security assessment of next native-collector implementation prerequisites
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Morgan receives Review v0.26 and assesses security prerequisites for a concrete native collector implementation: actual vendor/version/schema/loader evidence, supported stop before authentication/helper/model effects, protected fixture/admission and uncertainty handling. Recommend the next bounded Engineering scope or precise incompatibility. Assess prerequisites only, not readiness to run the absent collector; no native or real-instance operation.
   approval_required: ADR-010 and Engineering workflow already authorise conditioned offline implementation; Security v0.28 explicitly hands it back after readiness/conformance, now confirmed. No routine Sponsor gate. Native qualification/application require separately reviewed implementation and later scoped handover/operator confirmation; existing reserved authority remains.
-  blockers: Separate implementation review and any dispositions remain. Native collector is not composed; installed candidate has no qualification receipt and actual profile is unchanged. IR-LE-013 Low/Open and IR-PD-001 Open; bound-profile upgrades unsupported, full controls/identity/continuation incomplete. Both flags false, genuine handovers zero.
+  blockers: No new finding in the reviewed offline scope; IR-LE-013 resolved there and IR-LE-009-012 retain design limits. Native collector is absent and candidate unqualified; actual native/application/backup/binding/worker operations remain withheld. Full controls/identity/continuation incomplete; both flags false, IR-PD-001 Open, genuine handovers zero.
 ```
 
-**Current-state authority:** metadata and the final v0.43 implementation/assurance section describe current routing. The v0.40 technical proposal is the reviewed design at `6a8e095`; its as-of finding labels and former handover are historical. The superseded v0.39 proposal is retained exactly at `933c4ec`; Review v0.24 and its separate evidence addendum remain canonical independent records. Earlier versioned sections are historical as-of receipts, including their former next actions. The enrolled snapshot's Implementation Report v0.38 remains frozen; this non-selected Plan carries subsequent handovers without silently refreshing that authority.
+**Current-state authority:** metadata and the final v0.44 review receipt describe current routing. The v0.43 implementation record is the independently assessed owner handover at `76be11d`. The v0.40 technical proposal is the reviewed design at `6a8e095`; its as-of finding labels and former handover are historical. The superseded v0.39 proposal is retained exactly at `933c4ec`; Review v0.24 and its separate evidence addendum remain canonical independent records. Earlier versioned sections are historical as-of receipts, including their former next actions. The enrolled snapshot's Implementation Report v0.38 remains frozen; this non-selected Plan carries subsequent handovers without silently refreshing that authority.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -447,7 +447,9 @@ The next authorised work is source and meaningful disposable-fixture/fixed-helpe
 **Next Role/Profile: Software Engineer / Mason; stage: bounded offline Engineering Execute.** No implementation or source-test run is claimed by this receipt. The actual instance, selected Report v0.38 and all original evidence remain untouched; native qualification/helper/version/schema/loader runs, real status replay, actual transition/repin, binding, login/account/keyring/model/listener/worker operation, installation/reset/permission or credential changes remain withheld. No Terminal action is requested. The candidate is unqualified; **both flags false, IR-PD-001 Open, genuine handovers 0**. Whole-artefact and directly affected guide/index applicability reconciled; documentation/JSON/anchor/whitespace and unchanged-source/preservation checks complete before commit.
 
 
-## Offline Runtime Revision Implementation and Engineering Assurance — 2026-11-04 (Current v0.43)
+<a id="offline-runtime-revision-implementation-and-engineering-assurance--2026-11-04-current-v043"></a>
+
+## Offline Runtime Revision Implementation and Engineering Assurance — 2026-11-04 (v0.43, reviewed implementation record)
 
 **Implemented and Assured with conditions for the bounded offline scope.** Source/test commit **`4e138757023f21ea54415c671aa75cfa0c09aeec`** implements the reviewed v0.40 design under v0.42 readiness/conformance and Security v0.28. The [evidence index](Evidence/Offline%20Runtime%20Revision%20Checks.json) pins all eight changed source/test files and private validation receipts. The snapshot-selected Report v0.38 remains deliberately frozen; this non-selected Plan supplies the current implementation report/assurance and handover without changing enrolled authority.
 
@@ -462,3 +464,14 @@ The next authorised work is source and meaningful disposable-fixture/fixed-helpe
 **Owner assurance:** reviewed Architecture traceability, non-granting qualification, default closed composition, atomicity/uncertainty, strict evidence/provenance, legacy v1 repair isolation, status/recovery and packaging. Both capability flags remain false and shipped genuine execution still refuses without controls. The real private ledger/configuration/historical receipt, frozen Report and installed executable fingerprints match their prior seals after testing. IR-LE-013 has owner completion evidence only; Sentinel owns separate confirmation. No new dependency, cost, Role, gate, permission relaxation or Product/Architecture deviation. Whole Plan and directly affected guide/index applicability reconciled; JSON/hash/link/anchor/whitespace checks precede commit.
 
 **Handover: Independent Reviewer / Sentinel**, for focused code/behaviour/test/evidence review and IR-LE-013 assessment in the canonical series. Return findings to **Mason** for disposition, then **Morgan** for scoped readiness only where eligible. No automatic native/application authority or Terminal request follows. **control_verification_complete=false; genuine_dispatch_enabled=false; IR-PD-001 Open; genuine handovers 0**.
+
+
+## Review v0.26 Receipt and Collector Prerequisite Handover — 2026-11-04 (Current v0.44)
+
+Received canonical **Review v0.26**, `73c82d8`, **Proceed with conditions for the bounded offline implementation**. Mason accepts its independently evidenced result: **no new findings; IR-LE-013 Resolved within the offline implementation scope**. No new remediation is required. IR-LE-009–012 retain their precise bounded proposal/design resolutions; do not promote any finding status to native compatibility, qualified updates, operator acceptance or complete controls. Source remains frozen **`4e138757023f21ea54415c671aa75cfa0c09aeec`**.
+
+Sentinel independently ran **265 suite passes**, one native opt-in skip and the same single connecting-oracle exclusion, plus **seven additional disposable checks** for second-connection contention/pause, uncertainty across restart, backup integrity/history/immutability, rehashed wrong-source proof, hardlinked backup refusal and repeated status byte preservation. These results are separate from Mason's indexed run. All eight source/test fingerprints match. The review documents its actual inspection sequence and exposure limits; no source remediation or native operation was performed by the reviewer. Enrolment/configuration/selected Report/history and installed bytes retain their seals; no real Runtime operation or new actual qualification receipt exists.
+
+**Explicit handover: Security Engineer / Morgan.** Assess the security prerequisites and permitted next scope for implementing the **missing concrete native collector**, not readiness to execute an absent collector. The bounded question is whether supported facilities can establish actual expected-vendor provenance, exact version/public schema and strict configuration-loader evidence with a demonstrated stop before authentication, keyring/account/helper/model effects, using fresh credential-free protected EOS fixtures. Require actual method/assessor/result/evidence bindings, source/configuration/admission checks and durable launch uncertainty; display metadata and enforcement scope separately. Recommend bounded Engineering implementation/testing or return a precise evidenced incompatibility to Mason/Gideon under existing authority. No custom isolation, wider permissions, installation, risk acceptance or new routine Sponsor gate is proposed.
+
+Before any eventual use, that concrete collector needs applicable implementation, tests, **separate assurance and a later explicit scoped supported-context handover**. Actual transition additionally needs stopped-state backup/revalidation and exact enrolled-operator preview confirmation. This receipt requests no native run, actual backup/status replay/transition/binding, login/account/keyring/model/listener/worker action or Terminal observation. **Both capability flags remain false; IR-PD-001 Open; genuine handovers 0.** Whole Plan/guide/index current-versus-historical applicability reconciled; JSON, links/anchors, whitespace, frozen-source and preservation checks pass before a separate owner commit.

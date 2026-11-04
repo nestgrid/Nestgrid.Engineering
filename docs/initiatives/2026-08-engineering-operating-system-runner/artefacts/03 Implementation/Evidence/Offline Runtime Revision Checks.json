@@ -77,7 +77,7 @@
     "First transition support remains stopped blocked observed/unbound v2; bound-profile updates unsupported",
     "Historical worker/helper pins and all previous native evidence retain their exact scope; no control promotion",
     "Python 3.12 compatibility remains unverified; observed validation Python 3.14.5",
-    "IR-LE-013 owner implementation evidence only, pending separate Independent Review"
+    "IR-LE-013 independently resolved in offline scope by v0.26; native readiness and operator acceptance remain unproved"
   ],
   "preservation": {
     "real_instance_opened_by_runtime": false,
@@ -90,12 +90,23 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "next_action": "Review exact implementation, tests and evidence before prior conclusions; assess IR-LE-013 separately, then Mason disposition and scoped Security where eligible"
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "next_action": "Assess missing concrete native-collector prerequisites and next bounded Engineering scope; no native or real-instance operation"
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
   "IR-PD-001": "Open",
-  "genuine_handovers": 0
+  "genuine_handovers": 0,
+  "independent_review_received": {
+    "version": "0.26",
+    "commit": "73c82d8",
+    "verdict": "Proceed with conditions for bounded offline implementation only",
+    "new_findings": false,
+    "IR-LE-013": "Resolved within independently tested offline scope",
+    "independent_suite_passes": 265,
+    "additional_checks": 7,
+    "native_or_real_instance_runtime_operation": false,
+    "scope_limit": "No installed runtime qualification, operator acceptance or full controls"
+  }
 }

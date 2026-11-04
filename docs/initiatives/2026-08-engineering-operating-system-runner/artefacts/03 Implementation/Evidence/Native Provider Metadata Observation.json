@@ -79,5 +79,5 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Historical receipt/exit2 status at old source remain unchanged. Plan v0.43 records offline implementation at 4e13875 and routes separate source review. New structured changed-executable status is code/fixture evidence only, not a real-instance replay, native eligibility or transferred observation."
+  "routing_applicability": "Historical receipt/exit2 status preserved. Review v0.26 independently confirms offline source 4e13875, not native eligibility. Plan v0.44 receives that review and routes Morgan to assess missing collector prerequisites. No actual-instance replay, qualification, backup, transition, binding or inherited control proof."
 }
