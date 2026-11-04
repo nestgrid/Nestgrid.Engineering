@@ -30,6 +30,8 @@ class ProviderIdentityTests(unittest.TestCase):
         self.helper=self.f.base.resolve()/'native-metadata-stand-in'
         self.mode='complete';self.subject='native-user-a'
         self.event_id=4;self.event_method='account/updated'
+        self.startup_params={'authMode':'chatgpt','planType':'pro'}
+        self.startup_method='account/updated'
         self.write_helper()
         self.pin=patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(self.helper.read_bytes()).hexdigest())
         self.pin.start();self.addCleanup(self.pin.stop)
@@ -54,14 +56,25 @@ class ProviderIdentityTests(unittest.TestCase):
 import json,os,sys,time
 assert 'OPENAI_API_KEY' not in os.environ
 mode={self.mode!r}
+startup=dict(method={self.startup_method!r},params={self.startup_params!r})
 values={{1:{{'userAgent':'fixed-oracle'}},2:{metadata!r},3:{{'data':{flags!r},'nextCursor':None}},
 4:{self.account()!r},5:{self.sessions()!r},6:{self.account()!r}}}
 for raw in sys.stdin:
  request=json.loads(raw)
- if request.get('method')=='initialized': continue
+ if request.get('method')=='initialized':
+  if mode not in ('configuration-only','startup-missing','startup-co-buffered','startup-before-initialize'):
+   events=[startup,startup] if mode=='startup-duplicate' else [startup]
+   if mode=='startup-request': events[0]={{**startup,'id':77}}
+   sys.stdout.write(''.join(json.dumps(event)+'\\n' for event in events));sys.stdout.flush()
+  continue
  ident=request['id']
  expected={{1:'initialize',2:'config/read',3:'experimentalFeature/list',4:'account/read',5:'accountSession/list',6:'account/read'}}
  assert request['method']==expected[ident]
+ if mode=='startup-missing': assert ident==1
+ if ident==1 and mode in ('startup-co-buffered','startup-before-initialize'):
+  events=[dict(id=ident,result=values[ident]),startup]
+  if mode=='startup-before-initialize': events.reverse()
+  sys.stdout.write(''.join(json.dumps(event)+'\\n' for event in events));sys.stdout.flush();continue
  if mode=='configuration-only': assert ident <= 3
  if mode in ('diagnostic-notification','diagnostic-request') and ident=={self.event_id!r}:
   event=dict(method={self.event_method!r},params={{'private':'RAW_SECRET_DO_NOT_EXPORT','email':'never-export@example.invalid'}})
@@ -253,6 +266,88 @@ for raw in sys.stdin:
                         other.profiles=ProviderProfiles(other.service)
                         self.assertEqual(other.profiles.status('test'),status)
                 finally:other.doCleanups()
+
+    def test_co_buffered_initial_snapshot_completes_unbound(self):
+        self.mode='startup-co-buffered';self.write_helper()
+        with patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(self.helper.read_bytes()).hexdigest()):
+            state=self.observe(self.prepare())
+        self.assertEqual(state['state'],'identity-observed-unbound')
+        self.assertIsNone(state['expected_identity'])
+        self.assertFalse(state['genuine_dispatch_enabled'])
+
+    def test_startup_snapshot_malformed_foreign_duplicate_and_early_refuse(self):
+        cases=(('complete',None),('complete',{}),('complete',{'authMode':'apikey'}),
+               ('complete',{'authMode':'chatgptAuthTokens'}),('complete',{'authMode':None}),
+               ('complete',{'authMode':'chatgpt','planType':[]}),
+               ('complete',{'authMode':'chatgpt','planType':'RAW_SECRET'}),
+               ('complete',{'authMode':'chatgpt','token':'RAW_SECRET'}),
+               ('startup-duplicate',{'authMode':'chatgpt','planType':'pro'}),
+               ('startup-before-initialize',{'authMode':'chatgpt','planType':'pro'}))
+        for mode, params in cases:
+            with self.subTest(mode=mode,params=params):
+                other=ProviderIdentityTests();other.setUp()
+                try:
+                    other.mode=mode;other.startup_params=params;other.write_helper()
+                    with patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(other.helper.read_bytes()).hexdigest()):
+                        state=other.prepare()
+                        with self.assertRaises(EOSValidationError):other.observe(state)
+                        status=other.profiles.status('test')
+                        self.assertEqual(status['state'],'identity-unavailable')
+                        self.assertIsNone(status['latest_observation'])
+                        self.assertNotIn('RAW_SECRET',json.dumps(other.service.export('test')))
+                finally:other.doCleanups()
+
+    def test_startup_snapshot_plan_mismatch_refuses_before_identity(self):
+        self.startup_params={'authMode':'chatgpt','planType':'free'};self.write_helper()
+        with patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(self.helper.read_bytes()).hexdigest()):
+            state=self.prepare()
+            with self.assertRaises(EOSValidationError):self.observe(state)
+            failure=self.profiles.status('test')['latest_failure']
+        self.assertEqual(failure['diagnostic']['reason'],'startup-snapshot-mismatch')
+        self.assertEqual(failure['diagnostic']['phase'],'account-read-before')
+
+    def test_every_post_startup_phase_refuses_account_updates(self):
+        for ident, phase in ((2,'configuration'),(3,'features'),(4,'account-read-before'),(5,'session-list'),(6,'account-read-after')):
+            with self.subTest(ident=ident):
+                other=ProviderIdentityTests();other.setUp()
+                try:
+                    other.mode='diagnostic-notification';other.event_id=ident;other.write_helper()
+                    with patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(other.helper.read_bytes()).hexdigest()):
+                        state=other.prepare()
+                        with self.assertRaises(EOSValidationError):other.observe(state)
+                        failure=other.profiles.status('test')['latest_failure']
+                        self.assertEqual(failure['diagnostic'],{'reason':'auth-notification-refused','method_category':'account-update','phase':phase})
+                finally:other.doCleanups()
+
+    def test_startup_window_refuses_other_auth_notifications_and_server_requests(self):
+        for mode, method, reason in (('complete','account/rateLimits/updated','auth-notification-refused'),
+                                     ('complete','account/login/completed','auth-notification-refused'),
+                                     ('complete','auth/RAW_SECRET','auth-notification-refused'),
+                                     ('startup-request','account/updated','unsolicited-request')):
+            with self.subTest(mode=mode,method=method):
+                other=ProviderIdentityTests();other.setUp()
+                try:
+                    other.mode=mode;other.startup_method=method;other.write_helper()
+                    with patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(other.helper.read_bytes()).hexdigest()):
+                        state=other.prepare()
+                        with self.assertRaises(EOSValidationError):other.observe(state)
+                        failure=other.profiles.status('test')['latest_failure']
+                        self.assertEqual(failure['diagnostic']['reason'],reason)
+                        self.assertEqual(failure['diagnostic']['phase'],'startup-account')
+                        self.assertNotIn('RAW_SECRET',json.dumps(other.service.export('test')))
+                finally:other.doCleanups()
+
+    def test_missing_startup_expires_without_issuing_config_or_account_rpc(self):
+        self.mode='startup-missing';self.write_helper()
+        with patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(self.helper.read_bytes()).hexdigest()):
+            state=self.prepare()
+            class FastProbe:
+                def observe(self,p,c,**kwargs):return CodexAccountProbe().observe(p,c,timeout=.2,**kwargs)
+            profiles=ProviderProfiles(self.service,probe=FastProbe())
+            with self.assertRaises(EOSValidationError):profiles.observe('test',state['profile_id'],confirm=True)
+            failure=profiles.status('test')['latest_failure']
+        self.assertEqual(failure['diagnostic'],{'reason':'startup-snapshot-unavailable','method_category':'unknown','phase':'startup-account'})
+        self.assertEqual(failure['stage'],'startup')
 
     def test_runtime_rejects_untrusted_diagnostic_fields_and_preserves_expected_binding(self):
         state=self.observe(self.prepare())

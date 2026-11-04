@@ -3,18 +3,18 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.32
-status: Scoped failure verdict received; one operator-owned diagnostic observation is the next dependency
+version: 0.33
+status: Native startup handshake implemented and offline validated; focused Independent Review pending
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: One new operator-owned diagnostic observation and provider-free status
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Receive Security v0.25 and issue the single exact-profile diagnostic observation followed by one provider-free status; await its sanitised outcome and stop before another native operation. Preserve original failure and authority; no replay loop, reconcile, login, reset, guard relaxation or binding.
+  next_stage: Focused native startup handshake Engineering Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Independently assess the source-supported single-use startup barrier, privacy, schema and post-barrier/identity denials, then return to Mason and Morgan scoped readiness before any operator instruction. No replay, reset, login, binding or dispatch.
   approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
   blockers: Real account/keyring/authentication, complete production controls/policy and genuine continuation remain unverified; both flags false, IR-PD-001 Open and genuine handovers zero.
 ```
@@ -285,10 +285,32 @@ Received canonical **Review v0.21**, `1d4b0bc`: Proceed with conditions/no mater
 **Handover: Security Engineer / Morgan**, for the scoped failure verdict before any new operator instruction. The first observation remains denied/account with its branch/method not recorded; evidence cannot reconstruct it or prove changed authentication. Same private original failure receipt, snapshot/profile/configuration and ledger history are preserved. Existing one-observation authority is consumed; the closed diagnostic change itself requests no new native action, --reconcile, login, binding or dispatch. No new routine Sponsor gate; both flags false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide/evidence and historical applicability reconciled with Review/Security; pinned Report v0.38 remains untouched.
 
 
-## Scoped Diagnostic Verdict Receipt — 2026-11-04 (Current v0.32)
+## Scoped Diagnostic Verdict Receipt — 2026-11-04 (Historical v0.32; diagnostic action consumed below)
 
 Received **Security v0.25**, `f180414`, ready with conditions for **one new explicit operator-owned diagnostic observation followed by one provider-free status**, then stop. Morgan independently corroborates the reviewed source, original non-secret failure receipt and unchanged actual instance bindings/seals/terminal failure. Original branch/method remains unknowable; the new record can describe only its new attempt and does not promise success or verified authentication. No new material finding, scope change or routine Sponsor gate.
 
 Mason supplies private **Diagnostic Provider Observation Instructions.v1.txt**, mirrored in Operator Next Actions and fingerprinted in **diagnostic-observation-instruction-receipt.json**. The block preserves observation exit separately and obtains exactly one local status regardless of that exit. It uses the same initiative/state/profile and explicit --confirm under existing Runtime admission/seal/lease checks. No --reconcile is applicable to the terminal old failure; no repeat login, reset/repair, guard/permission change, binding or automatic loop. Supported native service traffic/maintenance may occur. Receive only sanitised EOS JSON/closed diagnostic fields and exit, then scoped diagnosis before further action.
 
 **Next responsible Role/Profile: Software Engineer / Mason**, awaiting the operator-only input under v0.25. Source/tests, pinned Report v0.38, configuration, enrolment and ledger are unchanged after review. No new account/keyring/model/helper/listener operation, actual status rerun or test rerun was performed for this receipt-only handback. Both flags false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide/evidence/Review/Security applicability reconciled; previous one-observation and intermediate review/verdict handovers are historical completed steps.
+
+
+## Account-update Trigger and Startup Handshake Plan — 2026-11-04 (v0.33)
+
+**Ready with conditions for this bounded compatibility correction.** Diagnostic observation `f40e40fa…` establishes account-update/auth-notification-refused while awaiting account-read-before. Same retained instance is blocked generation 6, zero worker attempts and no identity/pending operation. Its exact notification payload was discarded; no claim that an actual account change occurred. The original `4941e2bf…` remains unexplained. Private receipt `account-update-refusal-f40e40fa-receipt.json` preserves the new invocation only; both earlier observation instructions are consumed.
+
+Pinned [message processor](https://github.com/openai/codex/blob/rust-v0.166.0-alpha.5.1/codex-rs/app-server/src/message_processor.rs) connection_initialized invokes [workspace-routing notification](https://github.com/openai/codex/blob/rust-v0.166.0-alpha.5.1/codex-rs/app-server/src/request_processors/account_processor/workspace_routing.rs) on the connection. That asynchronous path resolves routing and publishes account/updated for a stable owner; the same method is not proof of a change. Current blanket refusal therefore conflicts with supported startup publication. This explains the protocol incompatibility without attributing the retained actual event to that producer beyond available evidence.
+
+Implement an explicit internal startup barrier: initialize/initialized, then exactly one schema-valid managed-ChatGPT account/updated snapshot **before any config/read request**. Close the window permanently at that snapshot; then preserve config/features/account-before/session/account-after RPCs and all existing account/auth, unsolicited-request and late-output refusals. No extra RPC, opt-out, timed grace period, authentication/storage/permission change or human gate. Bind no identity from the notification. Require its mode/available plan to agree with first account read; retain stable session/user/workspace/backend and before/after checks. Missing startup expires within the existing deadline, malformed/foreign/duplicate/other-auth traffic refuses, including co-buffered messages. The configuration-only test path remains separate without this claim.
+
+Morgan consultation confirms this stricter barrier fits Pack v0.2/ADR-010; no new Sponsor gate. Gideon is consulted for bounded conformance, not Architecture redesign. Preserve expected bindings, sticky drift, original events and current enrolment/configuration; pinned Report v0.38 remains unchanged. Test positive ordering and schema, missing/malformed/duplicate startup, same-buffer boundaries, updates after startup and account-response consistency, and existing privacy/identity/authority paths. Then separate focused review and Morgan scoped readiness before any native instruction. No real native/account/keyring/model/helper/listener action for implementation. Both flags false, IR-PD-001 Open, genuine handovers zero.
+
+
+### Startup handshake conformance, assurance and review handover
+
+**Gideon — Solution Architect:** conforms with conditions to approved Product/scope/Pack/ADR-010/TDR-003; no material reserved boundary or new human gate/artefact. **Morgan — Security Engineer:** the explicit barrier closes before config/read and fits bounded implementation, with all later auth/account notifications refused. Neither consultation proves the retained event's producer or native authentication.
+
+**Engineering assurance: Assured with conditions for implemented/offline scope.** The adapter now waits for its exact initial managed-ChatGPT snapshot and validates typed closed mode/plan before configuration. The startup window closes immediately; first-account mode/available-plan consistency supplements unchanged two-read/session/workspace/backend checks. All later/duplicate/foreign/malformed notifications and unsolicited requests refuse, including co-buffered boundaries. Existing deadline/transport/shutdown, profile authority/seals/binding/drift and configuration-only limits are preserved. Runtime independently constrains the added startup-phase/reason enums; no raw snapshot or method content is persisted.
+
+**48 focused tests pass; 229 permitted suite tests pass**, one native opt-in skipped and one connecting oracle excluded (231 discovered). Co-buffered initial response/snapshot, early/duplicate/invalid/foreign startup, timeout without config/account requests, every post-barrier phase, first-read plan mismatch and existing privacy/identity/restart/authority paths are covered. Package build, Markdown links and whitespace checks pass. [Scoped evidence](Evidence/Native%20Account%20Startup%20Handshake.json) records the source chain, fingerprints and limits. No real instance/configuration update or native/account/keyring/model/helper/listener action occurred.
+
+**Handover: Independent Reviewer / Sentinel**, then Mason receipt and Morgan scoped verdict before any new operator instruction. CVA v0.25 is consumed; no replay or inferred binding. Pinned Report v0.38 stays unchanged. Both flags false, IR-PD-001 Open, genuine handovers zero. Whole-artefact consistency and directly affected guide/evidence/authority applicability reconciled; older source/diagnostic evidence retains its as-of scope.

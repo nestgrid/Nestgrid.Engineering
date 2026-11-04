@@ -10,11 +10,12 @@ from eos.core.json_records import canonical, loads, digest
 from .codex_configuration import inline_arguments
 from .codex_configuration_check import _validate_configuration
 from .codex_account_identity import observed_identity
+from .codex_account_startup import CodexAccountStartup
 
 
 class CodexAccountProbe:
     @staticmethod
-    def _refusal(reason, method, expected_id):
+    def _refusal(reason, method, expected_id, *, startup_wait=False):
         # Export a closed category, never the received method or notification body.
         categories = {
             "account/updated": "account-update",
@@ -27,7 +28,7 @@ class CodexAccountProbe:
         phases = {1: "initialize", 2: "configuration", 3: "features",
                   4: "account-read-before", 5: "session-list", 6: "account-read-after"}
         return {"reason": reason, "method_category": categories.get(method, "unknown") if type(method) is str else "unknown",
-                "phase": phases[expected_id]}
+                "phase": "startup-account" if startup_wait else phases[expected_id]}
 
     def observe(self, profile, configuration, *, revalidate, timeout=20, configuration_only=False):
         argv = [profile["executable"], "app-server", "--strict-config", *inline_arguments(configuration), "--listen", "stdio://"]
@@ -41,6 +42,7 @@ class CodexAccountProbe:
         if configuration_only: requests=requests[:2]
         target=3 if configuration_only else 6
         stage="startup"; diagnostic=None
+        startup = None if configuration_only else CodexAccountStartup()
         try:
             revalidate()
             process = subprocess.Popen(argv, cwd=profile["home"],
@@ -54,8 +56,16 @@ class CodexAccountProbe:
             send({"id":1,"method":"initialize","params":{"clientInfo":{"name":"eos_local_identity","version":"0.1.0"},
                                                            "capabilities":{"experimentalApi":True}}})
             next_request = 0
+            def advance():
+                nonlocal next_request, expected_id, stage
+                if next_request < len(requests):
+                    expected_id,method,params=requests[next_request];next_request+=1
+                    stage={2:"configuration",3:"configuration",4:"account",5:"sessions",6:"account"}[expected_id]
+                    send({"id":expected_id,"method":method,"params":params})
             while target not in values:
                 if time.monotonic() >= deadline:
+                    if startup is not None and startup.pending and 1 in seen:
+                        diagnostic = self._refusal('startup-snapshot-unavailable', None, expected_id, startup_wait=True)
                     raise EOSValidationError("Native identity metadata deadline exceeded", "unavailable")
                 ready = selector.select(timeout=0.05)
                 if not ready and process.poll() is not None:
@@ -77,13 +87,21 @@ class CodexAccountProbe:
                         item=loads(raw.decode("utf-8"))
                         if not isinstance(item,dict): raise EOSValidationError("Invalid native metadata message", "protocol-error")
                         if "method" in item:
+                            startup_wait = startup is not None and startup.pending and 1 in seen
                             if "id" in item:
-                                diagnostic = self._refusal("unsolicited-request", item.get("method"), expected_id)
+                                diagnostic = self._refusal("unsolicited-request", item.get("method"), expected_id, startup_wait=startup_wait)
                                 raise EOSValidationError("Unsolicited native request refused", "denied")
                             method=item.get("method")
                             if not isinstance(method,str): raise EOSValidationError("Invalid native notification", "protocol-error")
+                            if method == 'account/updated' and startup_wait:
+                                diagnostic = self._refusal('startup-snapshot-invalid', method, expected_id, startup_wait=True)
+                                startup.accept(item.get('params'))
+                                diagnostic = None
+                                notifications += 1
+                                advance()  # First config request follows validated readiness.
+                                continue
                             if method.startswith(("account", "auth", "gatewayOAuth")) or "oauthLogin" in method:
-                                diagnostic = self._refusal("auth-notification-refused", method, expected_id)
+                                diagnostic = self._refusal("auth-notification-refused", method, expected_id, startup_wait=startup_wait)
                                 raise EOSValidationError("Authentication-related notification refused", "denied")
                             notifications+=1
                             if notifications > 100: raise EOSValidationError("Native notification limit exceeded", "protocol-error")
@@ -92,15 +110,19 @@ class CodexAccountProbe:
                         if type(ident) is not int or ident != expected_id or ident in seen or "error" in item or not isinstance(item.get("result"),dict):
                             raise EOSValidationError("Native metadata response unavailable or mismatched", "protocol-error")
                         seen.add(ident);values[ident]=item["result"]
-                        if ident==1: send({"method":"initialized"})
+                        if ident==1:
+                            send({"method":"initialized"})
+                            if startup is not None:
+                                continue  # No further RPC until the one startup snapshot.
                         if ident==3:
                             # Raw CLI layer/settings must be closed before account metadata.
                             # No separate requirements-read claim is made by this transport.
                             metadata_bindings=_validate_configuration({2:values[3],3:values[2]}, None, configuration)
-                        if next_request < len(requests):
-                            expected_id,method,params=requests[next_request];next_request+=1
-                            stage={2:"configuration",3:"configuration",4:"account",5:"sessions",6:"account"}[expected_id]
-                            send({"id":expected_id,"method":method,"params":params})
+                        if ident == 4 and startup is not None:
+                            diagnostic = self._refusal('startup-snapshot-mismatch', 'account/updated', expected_id)
+                            startup.validate_account(values[4])
+                            diagnostic = None
+                        advance()
             if buffers["stdout"].strip(): raise EOSValidationError("Trailing native metadata is ambiguous", "protocol-error")
             stage="shutdown";process.stdin.close()
             # Drain to EOF and reject late responses/auth changes instead of losing a race.
@@ -128,6 +150,8 @@ class CodexAccountProbe:
                     "message_count":len(seen), "discarded_notifications":notifications, "discarded_stderr_bytes":stderr_bytes}
         except EOSValidationError as exc:
             exc.metadata_stage=stage
+            if diagnostic is None and startup is not None and startup.pending and 1 in seen:
+                diagnostic = self._refusal('startup-snapshot-unavailable', None, expected_id, startup_wait=True)
             if diagnostic is not None:
                 exc.metadata_diagnostic=diagnostic
             raise

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-04",
+  "scope": "Explicit pinned native account startup handshake before configuration/identity RPCs",
+  "trigger": {
+    "observation_id": "f40e40fa6b1f4a8b835f6e3aff91da5e",
+    "failure": "denied",
+    "stage": "account",
+    "reason": "auth-notification-refused",
+    "method_category": "account-update",
+    "phase": "account-read-before",
+    "private_receipt_sha256": "c666c9fe7b7d84cb9814c6f1a344865f5a309b74633dfc6560cc09ef4ada12c2",
+    "meaning": "This attempt refused account/updated; neither payload nor notification producer is retained"
+  },
+  "primary_source": [
+    {
+      "url": "https://github.com/openai/codex/blob/rust-v0.166.0-alpha.5.1/codex-rs/app-server/src/message_processor.rs",
+      "path": "connection_initialized invokes routing readiness notification"
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/rust-v0.166.0-alpha.5.1/codex-rs/app-server/src/request_processors/account_processor/workspace_routing.rs",
+      "path": "notify_workspace_routing_to_connection conditionally sends an account update after routing resolution under stable owner generation"
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/rust-v0.166.0-alpha.5.1/codex-rs/app-server/src/request_processors/account_processor.rs",
+      "path": "current_account_updated_notification carries mode/plan, no owner generation or identity"
+    }
+  ],
+  "correction": {
+    "protocol": "initialize/initialized -> one validated ChatGPT startup snapshot -> config/read -> experimentalFeature/list -> account/read(false) -> accountSession/list(false) -> account/read(false)",
+    "startup_window": "Opens only after initialize response and initialized send, closes at first valid snapshot before config/read",
+    "schema": "Only authMode and optional planType; managed ChatGPT mode and pinned PlanType values; first-account mode/available-plan agreement",
+    "post_barrier_updates": "All refused, including during configuration and first account read",
+    "absence": "Existing bounded deadline or transport failure; no opt-out, fallback, added RPC or login",
+    "configuration_only": "Original account-free test path; does not establish this barrier",
+    "identity_binding_or_permission_changed": false,
+    "real_instance_changed": false
+  },
+  "consultations": {
+    "Security": "Morgan accepts bounded explicit handshake and post-barrier refusal conditions",
+    "Architecture": "Gideon confirms conformance to approved Pack v0.2/ADR-010/TDR-003, no material reserved change or new gate"
+  },
+  "source_fingerprints": {
+    "src/eos/runtime/adapters/codex_account_probe.py": "19addf98373119cd07b9eebd3b0118f99ab96bd90d7a1ee89717506baa54b4ab",
+    "src/eos/runtime/adapters/codex_account_startup.py": "bbebe7cfb25586f884c90d773ab1d1853315e2e8714b87abaca1b6e3760bb36b",
+    "src/eos/runtime/provider_profiles.py": "0e683d498c8759c4f773816c128ad4199891ba7b85ee0c57e98c138a662a3a19",
+    "tests/test_provider_identity.py": "f545b55054b02f56725a5515977bd4560d518440bb6db3faaa64265377575514"
+  },
+  "validation": {
+    "focused_passed": 48,
+    "discovered": 231,
+    "selected": 230,
+    "passed": 229,
+    "native_opt_in_skipped": 1,
+    "connecting_oracle_excluded": 1,
+    "zipapp_build": "passed",
+    "native_account_keyring_model_helper_listener_operations": 0
+  },
+  "limitations": [
+    "Conditional native startup emission is not guaranteed; missing/malformed/duplicate/late events fail closed",
+    "Startup readiness claims are not identity, entitlement or proof of auth continuity",
+    "f40 trigger is consistent with source-supported startup publication but its producer/payload remain unverified",
+    "Original4941precise cause remains unknown"
+  ],
+  "routing": {
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "then": "Mason receipt then Morgan scoped readiness before a new operator instruction"
+  },
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "IR-PD-001": "Open",
+  "genuine_handovers": 0
+}

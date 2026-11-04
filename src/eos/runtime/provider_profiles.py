@@ -17,10 +17,11 @@ class ProviderProfiles:
         """Constrain adapter evidence independently; never store arbitrary text."""
         value = getattr(exc, "metadata_diagnostic", None)
         allowed = {
-            "reason": {"unsolicited-request", "auth-notification-refused"},
+            "reason": {"unsolicited-request", "auth-notification-refused", "startup-snapshot-invalid",
+                       "startup-snapshot-mismatch", "startup-snapshot-unavailable"},
             "method_category": {"account-update", "rate-limits-update", "credential-refresh", "login-completed",
                                 "gateway-auth-change", "mcp-oauth-login", "unknown"},
-            "phase": {"initialize", "configuration", "features", "account-read-before", "session-list", "account-read-after"},
+            "phase": {"initialize", "startup-account", "configuration", "features", "account-read-before", "session-list", "account-read-after"},
         }
         if (type(value) is not dict or value.keys() != allowed.keys() or
                 any(type(value[key]) is not str or value[key] not in choices for key, choices in allowed.items())):
