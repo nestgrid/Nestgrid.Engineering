@@ -95,6 +95,9 @@ class CodexAccountProbe:
                             if not isinstance(method,str): raise EOSValidationError("Invalid native notification", "protocol-error")
                             if method == 'account/updated' and startup_wait:
                                 diagnostic = self._refusal('startup-snapshot-invalid', method, expected_id, startup_wait=True)
+                                if ('result' in item or 'error' in item or
+                                        ('jsonrpc' in item and item['jsonrpc'] != '2.0')):
+                                    raise EOSValidationError('Native startup account snapshot refused', 'denied')
                                 startup.accept(item.get('params'))
                                 diagnostic = None
                                 notifications += 1

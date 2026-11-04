@@ -41,16 +41,16 @@
     "Architecture": "Gideon confirms conformance to approved Pack v0.2/ADR-010/TDR-003, no material reserved change or new gate"
   },
   "source_fingerprints": {
-    "src/eos/runtime/adapters/codex_account_probe.py": "1c71efb0ba5775805f1587150ec7fca0f35b6930919157aedc5cb6ffc188f980",
+    "src/eos/runtime/adapters/codex_account_probe.py": "15eb02c0e7adb6bd70255a264524528dbeab9e8058c462c996299a2bd4e8bfce",
     "src/eos/runtime/adapters/codex_account_startup.py": "bbebe7cfb25586f884c90d773ab1d1853315e2e8714b87abaca1b6e3760bb36b",
     "src/eos/runtime/provider_profiles.py": "0e683d498c8759c4f773816c128ad4199891ba7b85ee0c57e98c138a662a3a19",
-    "tests/test_provider_identity.py": "d0129dba5aea7c3a2cd71fee743c266c4239a4e248570b3a1635e987c8d32c54"
+    "tests/test_provider_identity.py": "072447daa51b2db6fa760267f3fb3b9b91b4c64d7e0584b9a99907132ada6042"
   },
   "validation": {
-    "focused_passed": 49,
-    "discovered": 232,
-    "selected": 231,
-    "passed": 230,
+    "focused_passed": 50,
+    "discovered": 233,
+    "selected": 232,
+    "passed": 231,
     "native_opt_in_skipped": 1,
     "connecting_oracle_excluded": 1,
     "zipapp_build": "passed",
@@ -71,5 +71,6 @@
   "control_verification_complete": false,
   "IR-PD-001": "Open",
   "genuine_handovers": 0,
-  "consultation_followup": "Morgan identified missing existing-limit check in initial startup branch; owner added pre-advance check and 99+startup/100+startup boundary regression before final review"
+  "consultation_followup": "Morgan identified missing existing-limit check in initial startup branch; owner added pre-advance check and 99+startup/100+startup boundary regression before final review",
+  "engineering_followup": "Startup notifications additionally refuse conflicting result/error fields or invalid explicit jsonrpc version; valid absent/2.0 envelopes remain supported. Offline malformed-envelope and valid co-buffered 2.0 cases added before final review."
 }

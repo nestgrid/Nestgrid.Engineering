@@ -33,6 +33,7 @@ class ProviderIdentityTests(unittest.TestCase):
         self.startup_params={'authMode':'chatgpt','planType':'pro'}
         self.startup_method='account/updated'
         self.startup_noise=0
+        self.startup_frame_extra={}
         self.write_helper()
         self.pin=patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(self.helper.read_bytes()).hexdigest())
         self.pin.start();self.addCleanup(self.pin.stop)
@@ -58,6 +59,7 @@ import json,os,sys,time
 assert 'OPENAI_API_KEY' not in os.environ
 mode={self.mode!r}
 startup=dict(method={self.startup_method!r},params={self.startup_params!r})
+startup.update({self.startup_frame_extra!r})
 values={{1:{{'userAgent':'fixed-oracle'}},2:{metadata!r},3:{{'data':{flags!r},'nextCursor':None}},
 4:{self.account()!r},5:{self.sessions()!r},6:{self.account()!r}}}
 for raw in sys.stdin:
@@ -271,7 +273,7 @@ for raw in sys.stdin:
                 finally:other.doCleanups()
 
     def test_co_buffered_initial_snapshot_completes_unbound(self):
-        self.mode='startup-co-buffered';self.write_helper()
+        self.mode='startup-co-buffered';self.startup_frame_extra={'jsonrpc':'2.0'};self.write_helper()
         with patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(self.helper.read_bytes()).hexdigest()):
             state=self.observe(self.prepare())
         self.assertEqual(state['state'],'identity-observed-unbound')
@@ -308,6 +310,20 @@ for raw in sys.stdin:
             failure=self.profiles.status('test')['latest_failure']
         self.assertEqual(failure['diagnostic']['reason'],'startup-snapshot-mismatch')
         self.assertEqual(failure['diagnostic']['phase'],'account-read-before')
+
+    def test_startup_refuses_conflicting_or_invalid_protocol_envelopes(self):
+        for extra in ({'result':{'private':'RAW_SECRET'}},{'error':{'message':'RAW_SECRET'}},{'jsonrpc':'RAW_SECRET'}):
+            with self.subTest(extra=extra):
+                other=ProviderIdentityTests();other.setUp()
+                try:
+                    other.startup_frame_extra=extra;other.write_helper()
+                    with patch('eos.runtime.adapters.codex_provider_profile.PINNED_HELPER_SHA256',hashlib.sha256(other.helper.read_bytes()).hexdigest()):
+                        state=other.prepare()
+                        with self.assertRaises(EOSValidationError):other.observe(state)
+                        self.assertEqual(other.profiles.status('test')['latest_failure']['diagnostic']['reason'],'startup-snapshot-invalid')
+                        self.assertIsNone(other.profiles.status('test')['latest_observation'])
+                        self.assertNotIn('RAW_SECRET',json.dumps(other.service.export('test')))
+                finally:other.doCleanups()
 
     def test_every_post_startup_phase_refuses_account_updates(self):
         for ident, phase in ((2,'configuration'),(3,'features'),(4,'account-read-before'),(5,'session-list'),(6,'account-read-after')):
