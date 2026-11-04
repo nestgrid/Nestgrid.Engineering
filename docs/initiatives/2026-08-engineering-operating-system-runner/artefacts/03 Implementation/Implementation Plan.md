@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.48
-status: IR-LE-014 resolved-target correction implemented and tested; focused re-review requested; native/application hold retained
+version: 0.49
+status: IR-LE-014 independently resolved offline; review received and scoped Security handover prepared; native/application hold retained
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused independent re-review of IR-LE-014 correction
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Sentinel independently reviews resolved-target correction 36df950 against 180a202, confirms direct/reference/annotation target rejection and positive collection/admission behaviour, and assesses IR-LE-014. Return to Mason for disposition, then Morgan for scoped Security readiness only where eligible.
-  approval_required: Existing ADR-010 and Engineering workflow; no routine Sponsor gate. Native collection/application remain withheld pending exact-target methods/provenance/stopping evidence, separately reviewed applicable implementation and later explicit scoped handover/operator confirmation.
-  blockers: IR-LE-014 Medium Open pending independent confirmation; owner correction is not closure. No assessed native policy/provenance/bootstrap stopping evidence; candidate unqualified, native/application operations withheld. Both flags false, IR-PD-001 Open, genuine handovers zero.
+  next_stage: Scoped Security assessment of reviewed offline collector and remaining native evidence boundary
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Receive Review v0.29 at a17b25b and source 36df950; assess fulfilled offline conditions and precise remaining native method/provenance/stopping prerequisites. Retain native/application hold and state the next eligible scope or genuine blocker without authorising a native trial or actual-instance operation.
+  approval_required: Existing ADR-010 and authorised internal transitions; no routine Sponsor gate. All native collection/application boundaries remain; no operator instruction follows from offline review.
+  blockers: No remaining IR-LE-014 blocker in reviewed offline scope. Installed native policy/composition and target provenance/bootstrap stopping evidence remain absent; candidate unqualified. Both flags false, IR-PD-001 Open, genuine handovers zero.
 ```
 
-**Current-state authority:** metadata and the final v0.48 resolved-target remediation record describe current routing. Review v0.28 confirms the direct fix but retains IR-LE-014 for referenced targets; v0.47 is a partial as-of correction. Review v0.27 supersedes v0.46's owner assurance with IR-LE-014; original source/results below remain as-of evidence. v0.45's offline Execute handback is completed within its stated fixture scope; it supplies no native qualification. v0.44's prerequisite handover is completed by Security v0.29 at `d5b0e7d`; its native/application hold remains. The v0.43 implementation record is the independently assessed owner handover at `76be11d`. The v0.40 technical proposal is the reviewed design at `6a8e095`; its as-of finding labels and former handover are historical. The superseded v0.39 proposal is retained exactly at `933c4ec`; Review v0.24 and its separate evidence addendum remain canonical independent records. Earlier versioned sections are historical as-of receipts, including their former next actions. The enrolled snapshot's Implementation Report v0.38 remains frozen; this non-selected Plan carries subsequent handovers without silently refreshing that authority.
+**Current-state authority:** metadata and the final v0.49 review receipt describe current routing. Review v0.29 independently resolves IR-LE-014 within offline scope; earlier Open labels and remediation routes below are historical. Review v0.28 confirms the direct fix but retains IR-LE-014 for referenced targets; v0.47 is a partial as-of correction. Review v0.27 supersedes v0.46's owner assurance with IR-LE-014; original source/results below remain as-of evidence. v0.45's offline Execute handback is completed within its stated fixture scope; it supplies no native qualification. v0.44's prerequisite handover is completed by Security v0.29 at `d5b0e7d`; its native/application hold remains. The v0.43 implementation record is the independently assessed owner handover at `76be11d`. The v0.40 technical proposal is the reviewed design at `6a8e095`; its as-of finding labels and former handover are historical. The superseded v0.39 proposal is retained exactly at `933c4ec`; Review v0.24 and its separate evidence addendum remain canonical independent records. Earlier versioned sections are historical as-of receipts, including their former next actions. The enrolled snapshot's Implementation Report v0.38 remains frozen; this non-selected Plan carries subsequent handovers without silently refreshing that authority.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -518,10 +518,19 @@ Correction **`180a20223ee9b834abb438e30442dcd754a51bf0`**, delta from `3e06097`,
 **Handover: Independent Reviewer / Sentinel** for focused correction confirmation, then **Mason** and **Morgan** where eligible. Whole-artefact/directly affected guide/index consistency, JSON/hash/link/anchor/whitespace and preservation checks precede commit. No new Sponsor gate or Terminal action. **Both flags false; IR-PD-001 Open; genuine handovers 0.**
 
 
-## IR-LE-014 Resolved-target Correction — 2026-11-04 (Current v0.48)
+<a id="ir-le-014-resolved-target-correction--2026-11-04-current-v048"></a>
+
+## IR-LE-014 Resolved-target Correction — 2026-11-04 (v0.48, independently confirmed below)
 
 Received canonical **Review v0.28**, `bc6d90b`, **Revise**: direct cases are fixed, but references into annotation data still bypass the subset check. **Disposition remains Remediate**, supported by Sentinel's actual collection/admission counterexamples. Correction **`36df9503381cdf923e989044f79c1b3975414d0c`**, delta from `180a202`, validates every referenced target and initial selected pointer as a schema before using it. No pointer location, including annotation data, inherits a pass from mere existence. Malformed referenced containers now produce controlled failure. No new dependency, engine, permission or Architecture change.
 
 **Owner assurance: Assured with conditions for corrected offline scope.** Direct/reference, ordinary/annotation-reference positives, collection, fresh admission and all four rehashed annotation-target failures are tested. Python **3.14.5**, **286 discovered / 285 selected / 284 passed / one native skip**, with the same connecting oracle excluded; **19** collector tests and packaging/regression checks pass. The [index](Evidence/Collector%20Verifier%20Checks.json) preserves both earlier runs and current freeze/receipts. **IR-LE-014 stays Open pending Sentinel confirmation.**
 
 **Handover: Sentinel**, then Mason disposition and eligible Morgan readiness. Native policy/application and actual-instance operations remain withheld. Whole-artefact/directly affected index/guide consistency and validation are checked; original enrolment, configuration, selected Report and evidence are preserved. No Sponsor gate or Terminal instruction. **Both flags false; IR-PD-001 Open; genuine handovers 0.**
+
+
+## Review v0.29 Receipt and Security Handover — 2026-11-04 (Current v0.49)
+
+Received canonical **Review v0.29**, `a17b25b`, **Proceed with conditions**. Mason receives **IR-LE-014 Resolved for bounded offline schema validation** at frozen `36df950`, after separate confirmation of all twelve prior negative cases, supported annotation-reference/fresh/restored positives, rehashed admission and reference bounds. Sentinel independently recorded **284 passes**, one native skip and the exact single connecting-oracle exclusion. No new finding or source correction is required. Prior finding scopes remain unchanged; no full schema/native/control claim follows.
+
+**Handover: Security Engineer / Morgan** for scoped receipt of the implemented offline collector/verifier against v0.29 conditions and the precise remaining native evidence boundary. Installed provenance, exact-target outer bootstrap/stopping and actual version/schema/loader evidence are absent; native policy stays uncomposed. Source/tests, selected Report v0.38, enrolment, configuration and original evidence are preserved. Guide/index current state is reconciled and documentation/source/preservation checks apply. No new Sponsor decision or Terminal action. **Both flags false; IR-PD-001 Open; genuine handovers 0.**

@@ -3,13 +3,13 @@
   "date": "2026-11-04",
   "owner": "Software Engineer",
   "scope": "Bounded read-only replacement executable assessment and transition proposal; not installed compatibility or activation assurance",
-  "status": "IR-LE-014 owner correction implemented/tested pending independent confirmation; native policy absent, candidate unqualified, actual instance unchanged",
+  "status": "Offline collector/verifier independently confirmed with conditions; native policy absent, candidate unqualified, actual instance unchanged",
   "authority": {
     "security": "Control Verification Assessment v0.29 at d5b0e7d; concrete collector prerequisites and bounded offline handback, native/application hold retained",
-    "engineering_review": "Canonical v0.28 at bc6d90b; direct correction confirmed but IR-LE-014 remains Open for referenced targets pending current correction confirmation; earlier finding scopes retained",
+    "engineering_review": "Canonical v0.29 at a17b25b; IR-LE-014 resolved within offline schema-validation scope, no new finding, native hold retained",
     "product": "Product Brief and Scope v0.3",
     "architecture": "Architecture Pack v0.2 / ADR-010 / TDR-003",
-    "owner_plan": "Implementation Plan v0.48 / corrected collector-verifier source 36df950; earlier source/result receipts retain their separate as-of scopes"
+    "owner_plan": "Implementation Plan v0.49 review receipt / collector-verifier source 36df950; earlier source/result receipts retain separate scopes"
   },
   "candidate": {
     "canonical_executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
@@ -214,9 +214,9 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "next_action": "Focused independent confirmation of frozen IR-LE-014 correction, then Mason receipt and scoped Security readiness where eligible"
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "next_action": "Scoped receipt of reviewed offline collector/verifier and precise remaining native evidence boundary; no native or actual-instance operation"
   },
   "source_freeze": "2d478dbd3aa04bf849da93ee10b547165b5e0788",
   "genuine_dispatch_enabled": false,

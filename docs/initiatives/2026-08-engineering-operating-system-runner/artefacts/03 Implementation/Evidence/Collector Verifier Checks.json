@@ -89,9 +89,9 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "next_action": "Focused independent confirmation of frozen IR-LE-014 correction, then Mason receipt and scoped Security readiness where eligible"
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "next_action": "Scoped receipt of reviewed offline collector/verifier and precise remaining native evidence boundary; no native or actual-instance operation"
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -138,7 +138,7 @@
     "review_commit": "bc6d90b",
     "disposition": "Remediate",
     "implementation": "Validate all resolved and directly selected targets; annotation-reference positive and direct/collection/fresh/rehashed admission rejection oracles",
-    "finding_status": "Medium Open pending separate confirmation"
+    "finding_status": "Resolved within bounded offline schema-validation scope by independent Review v0.29"
   },
   "previous_corrections": [
     {
@@ -184,5 +184,19 @@
         "finding_status": "Medium Open pending separate confirmation"
       }
     }
-  ]
+  ],
+  "independent_review_received": {
+    "version": "0.29",
+    "commit": "a17b25b",
+    "verdict": "Proceed with conditions for bounded offline scope",
+    "IR-LE-014": "Resolved within offline schema-validation scope",
+    "independent_suite_passes": 284,
+    "native_skip": 1,
+    "same_connecting_oracle_excluded": true,
+    "native_or_actual_instance_operation": false,
+    "evidence_directory": "eos-ir-v029.B1paZ6",
+    "suite_sha256": "7b1be27d9593e2aeb38a15fc71d26fb42b8e75a42c796b5c34e63feb5b35c379",
+    "matrix_sha256": "8e32ebcd0241ddf77939be67dff914c21c5db22bc8a2b4e8ee7b2f478670a3ed",
+    "reference_checks_sha256": "44522f85726cbf78e9cb8c9b6384d7a539388f26ba8974a3aa8bf9eab9ea5ba4"
+  }
 }

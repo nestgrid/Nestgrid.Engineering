@@ -79,5 +79,5 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Historical receipt/status/as-of routing preserved. Plan v0.48 routes resolved-target correction 36df950 for focused independent confirmation of IR-LE-014. No installed native policy or actual-instance operation; original observation/source metadata remain historical."
+  "routing_applicability": "Historical receipt/status/as-of routing preserved. Plan v0.49 receives independent Review v0.29 confirmation of offline source 36df950 and routes Morgan scoped readiness. No installed native policy or actual-instance operation; original observation/source metadata remain historical."
 }
