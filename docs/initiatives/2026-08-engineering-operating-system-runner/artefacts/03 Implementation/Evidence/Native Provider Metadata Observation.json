@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-04",
+  "scope": "Actual successful unbound native metadata observation; current eligibility blocked by executable replacement",
+  "observation": {
+    "observation_id": "b2fee00e82d94f77af012d512c9a96a3",
+    "profile_id": "9799a211ab2a4886ac3e56e0813f9ce5",
+    "snapshot_id": "af0b4ba33ee705230c7c9b0dc98032ce6f274b2460b2309153aaa9e900c2623c",
+    "principal_binding_id": "a95b1ead-31e6-4acc-9872-fc28b09e58d9",
+    "generation": 8,
+    "observed_at": "2026-11-04T09:06:15.213419+00:00",
+    "method": "native-metadata-only",
+    "verification": "unverified",
+    "argv_sha256": "a63cdb1e59dd801d2ce59a384f0a7437e3965ba6acf50cea8e57ab762ee9d8ca",
+    "configuration_sha256": "30197ce0827c895da3922a802ae92ba366120f864a8e03956ffae4b8f0bcd9f0",
+    "executable_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+    "effective_config_sha256": "e4c020782d32f6f5cd73a0248d9d653dab53f65e389736ffb16658333a39a4f4",
+    "feature_registry_sha256": "f4e07f44446202848120bf72d162e5b75f08e3ae600e60d424eb1c90120b59e0"
+  },
+  "identity": "Profile-scoped local-native subject/workspace/backend claims retained privately as hashes; no expected binding",
+  "operator_exit_code": 0,
+  "two_supplied_outputs": "Same single observation and subsequent status, not independent observations",
+  "private_receipt": {
+    "name": "successful-unbound-observation-b2fee00e-receipt.json",
+    "sha256": "cc2deeea7037cf05618c9ae14279b60e71d58f999890bc320962637aed9976c2"
+  },
+  "ledger": {
+    "generation": 8,
+    "events": 14,
+    "successful_event_sequence": 14,
+    "attempts": 0,
+    "decisions": 0,
+    "expected_identity": null,
+    "pending_observation_id": null,
+    "sha256": "a6e1cfe08fdde9213e793c423596ed93eb3960a045be873403c8884a575c46a6",
+    "earlier_failures_retained": true
+  },
+  "current_eligibility": {
+    "state": "blocked",
+    "provider_free_status_exit_code": 2,
+    "failure": "unsupported-capability",
+    "reason": "Assessed provider executable changed",
+    "current_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+    "assessed_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+    "static_version_candidate": "0.166.0-alpha.6",
+    "candidate_version_executed_or_verified": false,
+    "same_canonical_executable_path": true,
+    "binding_or_new_observation_instruction": false
+  },
+  "source_freeze": "2d478dbd3aa04bf849da93ee10b547165b5e0788",
+  "startup_source_evidence": "Native Account Startup Handshake.json",
+  "limits": [
+    "Receipt supports one completed fixed metadata path at the old assessed executable under trusted local-host assumptions",
+    "No independent raw wire reproduction or authenticated human/entitlement/keyring-backend/worker-composition attestation",
+    "Current replacement executable has no inherited compatibility/control evidence",
+    "No pin update, re-enrolment, native replay, binding, installation or restoration is authorised by this receipt"
+  ],
+  "routing": {
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "then": "Mason receipt then Morgan scoped verification/current eligibility verdict"
+  },
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "IR-PD-001": "Open",
+  "genuine_handovers": 0
+}

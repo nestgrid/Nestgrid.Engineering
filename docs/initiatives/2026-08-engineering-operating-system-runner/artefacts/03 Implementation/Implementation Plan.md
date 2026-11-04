@@ -3,20 +3,20 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.35
-status: Corrected startup scoped verdict received; one operator-owned observation is next
+version: 0.36
+status: Native metadata observation succeeded unbound; current executable seal changed and binding is blocked
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: One corrected startup observation and provider-free status
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Receive Security v0.26 and issue one exact-profile corrected startup observation followed by one provider-free status; await sanitised EOS outputs and stop before further native action or binding. Preserve all old attempts and selected authority; no replay loop, reset or login.
+  next_stage: Scoped actual metadata-evidence Independent Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Assess the exact successful old-executable metadata receipt and later current executable-seal refusal separately, then return to Mason for Morgan scoped verification/current readiness. Preserve history; no binding, repin or new native instruction.
   approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
-  blockers: Real account/keyring/authentication, complete production controls/policy and genuine continuation remain unverified; both flags false, IR-PD-001 Open and genuine handovers zero.
+  blockers: Current executable SHA-256 differs from the assessed profile; provider-status fails closed. Historical metadata success is unbound/unverified. Replacement compatibility and a supported profile transition, real identity/entitlement, complete controls/policy and genuine continuation remain unresolved; both flags false, IR-PD-001 Open, genuine handovers zero.
 ```
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
@@ -332,10 +332,21 @@ Received **Review v0.22**, `ea5ecc5`: Proceed with conditions/no unresolved mate
 **Owner disposition — IR-LE-007/008:** Mason accepts the two predecessor defects from the independently reproduced behaviours, not from a proposed remedy alone. IR-LE-007: initial startup admission could exceed the existing notification ceiling by one; correction `4bb66b0` checks the same limit before advance and the exact boundary cases demonstrate refusal without metadata progression. IR-LE-008: a valid-looking startup body in a conflicting result/error or invalid-version frame could advance; correction `2d478db` refuses those frames while preserving valid absent/2.0 envelopes and unrelated extensions. Both are within Engineering authority, already implemented and separately confirmed Low/Resolved in Review v0.22. No risk acceptance, permission change, identity promotion or new Sponsor decision; finding status remains Sentinel-owned.
 
 
-## Corrected Startup Verdict Receipt — 2026-11-04 (Current v0.35)
+## Corrected Startup Verdict Receipt — 2026-11-04 (Historical v0.35; observation consumed below)
 
 Received **Security v0.26**, `1899425`: ready with conditions for one new operator-owned corrected observation and one provider-free status, then stop. Morgan corroborates Review v0.22, both owner dispositions and the exact unchanged instance/seals/history. Source remains frozen `2d478db`; no extra tests, status or native operations are repeated for this receipt. The actual producer/payload of f40 remain unverified, and no auth-continuity or retrospective 4941 claim follows.
 
 Mason supplies private **Corrected Startup Observation Instructions.v1.txt**, mirrored in Operator Next Actions and fingerprinted in **corrected-startup-observation-instruction-receipt.json**. The syntax-checked block invokes exactly one explicit --confirm observation on the same initiative/state/profile, retains its exit and requests exactly one provider-free status regardless of that exit. Existing Runtime principal/authority/seal/idle/generation/lease admission remains required. No --reconcile, repeat login, reset, profile repair, permission change, binding or loop. Missing/invalid startup or later updates may still refuse; any success stays observed/unverified/unbound. Supported native service/auth maintenance may occur. Return only sanitised EOS JSON and exit, then stop for scoped assessment before further native action.
 
 **Next Role/Profile: Software Engineer / Mason**, awaiting this operator-only input under v0.26; no new Sponsor approval required. Pinned Report v0.38, configuration/enrolment and ledger remain unchanged. Both flags false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide/evidence/review/Security applicability and routing reconciled; historical instructions are consumed, not replay authority.
+
+
+## Actual Metadata Observation Receipt and Current Seal Blocker — 2026-11-04 (Current v0.36)
+
+The authorised operator reports **exit 0 / identity-observed-unbound** for observation **b2fee00e82d94f77af012d512c9a96a3**, **2026-11-04T09:06:15.213419Z**. The two matching JSON outputs are one observation and its subsequent status. Immutable EOS ledger inspection independently matches the exact supplied receipt, observed event sequence 14, generation 8, 14 total events, same UID/principal/profile/snapshot and zero attempts/decisions/question/binding/pending operation. Old failures and original enrolment/configuration remain retained. Full sanitised receipt and identity hashes stay private; [public evidence](Evidence/Native%20Provider%20Metadata%20Observation.json) records fingerprints and scope.
+
+Under reviewed source `2d478db`, success means the fixed startup/configuration/features, before/session/after account consistency, shutdown and final revalidation path completed for the recorded **58a91f6e…** executable. It supplies hashed local-native claims only, no verified human identity, entitlement, keyring backend, full controls or delivery credit. No test/native/account replay occurred for receipt reconciliation.
+
+A single fresh **provider-free status now refuses** with unsupported-capability / Assessed provider executable changed. Read-only file inspection confirms the same canonical path now hashes **508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44**; its modification time is **09:11:02.357695Z**, later than the observation. Static strings contain candidate **0.166.0-alpha.6**, not an executed version/capability claim; bundle metadata alone supplies no CLI version. No cause of replacement is asserted. The historical pass remains scoped to its old fingerprint; current binding/new observations are blocked, and the seal must not be bypassed or automatically updated.
+
+**Handover: Independent Reviewer / Sentinel**, scoped actual-evidence assessment, then Mason receipt and Morgan's current verification/readiness verdict. Do not replay observations, bind, reset/re-enrol, restore/install or repin. Next bounded Engineering investigation should identify the candidate's supported protocol/startup/storage/configuration assumptions and executable-dependent evidence needing renewal, then propose a supported profile transition preserving all history. Existing exact v1-to-v2 configuration repair is not a general executable-repin path. Gideon is needed only for a concrete material incompatibility/boundary change; no new generic Sponsor approval fixes a failed seal. Pinned Report v0.38 remains unchanged. Both flags false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide/evidence applicability reconciled; v0.26 instruction is consumed.
