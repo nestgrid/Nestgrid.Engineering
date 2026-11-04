@@ -4,6 +4,132 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.29
+status: IR-LE-014 independently resolved for bounded offline schema validation; native hold retained
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Solution Architect, Security Engineer, Quality Engineer, Project Sponsor
+date: 2026-11-04
+supersedes: v0.28 current assessment and routing; all v0.28 and earlier findings, dispositions and history preserved verbatim below
+review_scope: Plan v0.48 resolved-target correction; freeze 36df9503381cdf923e989044f79c1b3975414d0c against 180a20223ee9b834abb438e30442dcd754a51bf0; two source/test files; clean handover a6704b9b96a1f96c8b2550aa0ae8f29153c2f1c3
+review_stage: Focused Engineering correction confirmation
+review_type: Targeted independent source, behaviour and evidence re-review; private current judgement before current owner/canonical continuity
+recommendation: Proceed with conditions for bounded offline correction receipt and disposition; IR-LE-014 Resolved within that scope; no native or application authority
+next_review_trigger: Material schema policy, collector, verifier, admission or authority change; separately handed-over native implementation and applicable evidence before reliance
+related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003
+handover_routing:
+  next_stage: Engineering receipt and disposition, then eligible scoped Security readiness
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive v0.29 in the non-selected Plan, record IR-LE-014 bounded independent confirmation and reconcile directly affected guide/index applicability. Preserve all native holds and explicitly hand an eligible remaining readiness question to Morgan; no native or actual-instance operation follows automatically.
+  approval_required: Existing Product and scope v0.3, Pack v0.2, ADR-010 and authorised internal transitions; no new routine Sponsor gate. Existing reserved decisions and later native/application boundaries remain.
+  blockers: No remaining IR-LE-014 blocker in this offline correction. Native policy/composition remains unassessed, candidate unqualified and native/application/actual-instance operations withheld. Both flags false; IR-PD-001 Medium Open; genuine executable handovers zero.
+```
+
+## Current focused confirmation — v0.29
+
+**Proceed with conditions. IR-LE-014 Medium is Resolved for its bounded offline structural-schema validation obligation. No new material finding was established in this two-file correction.** The original twelve-case matrix now produces controlled rejection through direct validation, actual fixed-helper collection and rehashed admission. Supported annotation references pass fresh collection/admission; their incompatible or malformed targets refuse even after evidence hashes are refreshed. The referenced-target bypass and incidental raw-exception/uncertainty behaviour recorded in v0.28 are independently corrected. This is a completed focused review, not a native readiness verdict, full JSON Schema claim or EOS-wide reassessment.
+
+### Mandate, criteria, exposure and sequence
+
+1. Freshly read Engineering Room, `roles/Independent Reviewer.md`, Sentinel Profile, Engineering Stage, Engineering Context, Independent Review template/process, Code Review and review-gate guidance. Verified clean `releases/1.4.0` at **`a6704b9b96a1f96c8b2550aa0ae8f29153c2f1c3`**. Selected Plan **v0.48** from its heading/version only; current owner status, disposition, detailed results and evidence index were withheld until the current judgement.
+2. Before implementation inspection, refreshed approved [Product Brief v0.3](../../../artefacts/01%20Discovery/Product%20Brief.md), [Scope v0.3](../artefacts/01%20Discovery/Pilot%20Scope.md), [Pack v0.2](../artefacts/02%20Architecture/Architecture%20Pack.md), [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md) and [TDR-003](../../../decisions/TDR-003-local-eos-runtime-and-provider-boundary.md). FR-04/07/08, NFR-01/02/03, OR-03/04/05 and AC-04/07/08 govern accurate non-granting evidence, controlled failure/uncertainty and separate assurance. [Security v0.29](../artefacts/05%20Security/Control%20Verification%20Assessment.md#native-collector-prerequisites-and-bounded-engineering-handback--2026-11-04-current-v029)'s already-exposed normative conditions were freshly read for schema/reference/gated coverage, bounded evidence, private non-provider helpers and the native hold. All Product targets remain; fixtures establish no genuine handover or native control result.
+3. Inspected the current schema checker, complete two-file delta and test/helper paths at **`36df9503381cdf923e989044f79c1b3975414d0c`**, against **`180a20223ee9b834abb438e30442dcd754a51bf0`**. Both files match the exact freeze; all source/tests remain unchanged from it. Revisited unchanged verifier/admission paths needed to assess actual results. Independently ran the permitted suite, adapted the original twelve-case matrix in a **new private directory**, and added reference/positive/admission checks. Older private scripts/results were not modified.
+4. Recorded the current **bounded IR-LE-014 resolution / Proceed with conditions** judgement privately in `eos-ir-v029.B1paZ6/current-judgement-before-continuity.txt` **before reading Plan v0.48's current disposition/results or re-reading canonical v0.28/history in this activation**. Only then reconciled those records for stable-ID, owner-response and historical continuity. No owner test result or prior finding conclusion supplied proof for this confirmation.
+
+**Independence and exposure limits:** this is the same isolated reviewer context that produced v0.27/v0.28, using the **same provider**. It retains those findings, counterexamples, canonical history and earlier incidental owner-summary exposure. Fresh blindness, a different provider, separate operating account or technical isolation is not claimed. The reviewer made no source remediation; owner implementation and this confirmation remain separate work. Refreshed authority text contains historical cross-scope references, and Security conditions are normative exposure. Current detailed owner/canonical conclusions were withheld until after the private judgement; the existing context exposure is disclosed rather than treated as erased by activation.
+
+### Source and observed behaviour
+
+`codex_schema_contract.py:98–102` now applies `validate(target)` to every actual reference target before returning it. `resolve()` at lines **119–120** validates the initially selected node as well. These paths cover both references into annotation data and direct pointer selection, so a location's existence cannot bypass the same conservative assertion/container rules. The normal reference resolver, cycle/chain/depth/inventory bounds, typed compatibility checks and annotation-only support remain. No provider-neutral contract, database schema, dependency or native composition changes in this delta.
+
+| Independent evidence | Observed result |
+| --- | --- |
+| Original eight direct negatives: impossible `not`, gated enum narrowing, contradictory refresh const, unsupported `allOf`, properties array, nested required container, null type, extra required input | All eight reject with `EOSValidationError` through direct validation, fixed-helper collection and rehashed admission. Collection records known `schema-contract` failure / `provider-runtime-qualification-failed`. |
+| Four former annotation-reference failures: impossible/unsupported assertions and malformed properties/required containers | All four reject at the same three layers. No raw `AttributeError`/`TypeError`, qualification pass or incidental uncertainty remains in these cases. |
+| Supported annotation-reference schema | Passes direct validation, actual fresh sealed-helper collection and fresh evidence admission, with both flags false. Each of the four negative mutations then refuses against this previously positive evidence after schema/proof/outer receipt hashes are refreshed; restored original evidence passes again. |
+| Ordinary and annotation-only positives | Original unaltered collection/admission and harmless annotations pass. An eight-link reference chain and cross-document annotation target pass. |
+| Reference/selection boundaries | Unsupported schema selected directly inside annotation data refuses. Relied-upon cycle, 70-link over-limit chain, depth 110, 100001-element inventory, missing target, parent-path reference and remote-reference string all refuse as controlled protocol errors. These checks perform no external fetch or network operation. |
+
+The matrix scripts assert all expected outcomes rather than reporting a presumed pass from a helper's exit code. Negative schemas are generated through fresh fixed non-provider Python helpers, with the same private configuration, source/policy bindings and real verifier orchestration. Rehashed-admission checks independently challenge the recomputation; fresh success and restored-evidence positives verify that the change has not reduced the supported path to unconditional refusal.
+
+### Independent suite and private evidence
+
+**Python 3.14.5: 286 discovered, 285 selected/run, 284 passed, one native opt-in skip, zero failures/errors; 57.780 seconds.** Explicitly unset `EOS_NATIVE_PROVIDER_LOADER` **before discovery/import** and excluded exactly `tests.test_execution_fixture.ExecutionFixtureTests.test_unrestricted_probe_is_a_negative_oracle_not_an_isolation_pass`. The native-loader opt-in test stayed skipped. All **19** collector test methods ran, including `test_annotation_reference_targets_receive_full_schema_validation`; package CLI parity, source/zipapp qualification fingerprints, default/native-scope refusal and runtime regressions passed. Python 3.12 remains unverified by this run.
+
+Evidence is retained in **`/private/tmp/eos-ir-v029.B1paZ6/`**: copied suite runner, untouched copy of the prior matrix source, newly adapted `independent_matrix.py`, `matrix.log`/`matrix.json`, `reference_checks.py` and its log/JSON, pre-continuity judgement, freeze manifest and preservation inventories. Commands used `unset EOS_NATIVE_PROVIDER_LOADER`, then `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 /private/tmp/eos-ir-v029.B1paZ6/run_suite.py`; the independent scripts used `PYTHONPATH=src:.` with the same unset/bytecode setting. Original v0.27/v0.28 private evidence files and inventories are hash-compared before and after; no old script or result is rewritten.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| `suite.log` | `7b1be27d9593e2aeb38a15fc71d26fb42b8e75a42c796b5c34e63feb5b35c379` |
+| `matrix.log` | `8e32ebcd0241ddf77939be67dff914c21c5db22bc8a2b4e8ee7b2f478670a3ed` |
+| `reference-checks.log` | `44522f85726cbf78e9cb8c9b6384d7a539388f26ba8974a3aa8bf9eab9ea5ba4` |
+| Private initial judgement | `17c1a55439da88036676f91f2800fcdae2e6562c6ca2bdcab6ce377ce1c1f2a0` |
+| Freeze manifest | `9b642afc8d0fd20b406badce55d1f4f711752eeecbacf0caa52ae9e52a84e0be` |
+| `src/eos/runtime/adapters/codex_schema_contract.py` | `2b6282c90ac51f48d52e501bf80f3342de18cdc716904dad9ce1605e763c2e3e` |
+| `tests/test_qualification_collector.py` | `a5618dbaf3380a1eac46d44470ccf787bd23d17c834fa7f06c2ed212b19f144a` |
+
+All collection used fresh fixture-owned sealed Python helpers; no installed provider/candidate executable was invoked. Other subprocess checks were disposable Python/CLI/build fixtures. No actual native/provider/helper/version/schema/loader, credential/account/keyring/authentication/model/listener/worker, network/API, installation or actual-instance operation occurred. No host/provider permission change, source remediation or genuine dispatch occurred. The retained actual instance was not accessed, including for metadata/hash/status/backup. Selected Report v0.38 was untouched and supplied no conclusion; no fresh retained-instance corroboration or technical-isolation proof is claimed.
+
+## Current findings register
+
+**IR-LE-014 changes from Medium/Open to Medium/Resolved for the bounded offline schema-validation obligation only. No new finding.** IR-LE-001–013 retain their exact prior statuses and confirmation limits below, without broader reassessment. IR-LE-009–012 remain proposal/design-only and IR-LE-013 remains resolved for its offline implementation scope. IR-PD-001 remains Medium/Open in Product's series.
+
+| ID | Severity | Current status | Separate confirmation / evidence limit |
+| --- | --- | --- | --- |
+| IR-LE-001 | High | Resolved — source/behaviour confirmed | `resume` checks verified attempts and preserves handover-ready; `pause` retains completion. `dispatch` separately refuses any verified attempt for the initiative, including legacy blocked state. Regression completes once, resumes/pauses/reopens state and rejects another invocation; defensive-table regression rejects replay independently of the work-state label. No new assignment or automatic next dispatch is inferred. |
+| IR-LE-002 | Medium | Resolved — source/behaviour confirmed | Bootstrap records only an explicitly selected `workflow-choice` right with exact initiative, eligible source-role edges and pinned decision source; omission/legacy binding supplies no implicit right. Both request and answer call `_decision_right`; current snapshot revalidation binds source/configuration, and answer capture recomputes the pending-question hash. Tests reject unbound edge/outside scope without mutation, legacy rights and altered pending scope/edge/options; existing principal/stale-source/hash/atomic-consumption/replay checks pass. Local bootstrap is the declared trust root, not automatic authentication of Sponsor authority or worker containment. |
+| IR-LE-003 | Medium | Resolved — delivered CLI behaviour confirmed | String validation precedes mode enumeration. Fresh-process array/object/null/boolean/integer cases return structured `invalid-config`, exit **2**, no traceback/stdout and dispatch false. No provider attempt is enabled. |
+| IR-LE-004 | High | Resolved — corrected actual configuration binding and local-only synthetic launch confirmed | Binding resolution at `a8f0aeea1b1b0a78d4aeff24096dc67f6e65d80b` retains its exact configuration-only scope and historical 139-test result. The later retained request reached the intended local peer and correctly refused unapproved tools; it does not reopen that binding defect. At frozen `d97ddb5d90ac1ac008549b8d03bac2a6d3ee1e61`, the bounded tool exclusions/raw-layer proof and fixed-call schema correction are independently confirmed with 141 selected offline tests. v0.13 separately confirms the exact retained two-tool/eleven-case synthetic checkpoint. Complete controls, real provider identity and production composition remain unverified. No risk acceptance, genuine dispatch or genuine-handover/milestone credit. |
+| IR-LE-005 | Medium | Resolved — source/behaviour independently confirmed | Mason agrees in Report v0.27; correction `1db4296` binds Runtime and concrete policy to the persisted attempt grant. Retained empty-write-grant/pre-existing-output case and fresh regression refuse before policy/handover; permitted output still succeeds. Separate v0.15 confirmation, no native isolation or broader grant claim. |
+| IR-LE-006 | Medium | Resolved — source/behaviour independently confirmed | Mason agrees in Report v0.27; correction `1db4296` durably records distinct passed/failed/unavailable receipts with check identity/method, request/config/input/output binding. Retained success/bad-link receipts, close/reopen and safe recheck, checker-error/invalid-return sanitisation and output-mutation refusal independently verified in v0.15. Local structural policy only; no complete-policy/control claim. |
+| IR-LE-007 | Low | Resolved — startup notification ceiling independently confirmed | Initial `510246c` counts the startup snapshot but omits the existing greater-than-100 check before `advance()`, admitting 100 generic notifications plus startup. Morgan reported it; Sentinel independently reproduced it on immutable source. Mason corrected it in separate owner commit `4bb66b0`, recorded in Plan v0.33. Final owner regression and independent wire trace confirm 99 plus startup succeeds; 100 plus startup refuses before config/read. No broader control claim. |
+| IR-LE-008 | Low | Resolved — malformed startup envelope refusal independently confirmed | At `4bb66b0`, valid method/body plus top-level result/error or invalid explicit jsonrpc version advances startup. Owner adversarial review reported it; Sentinel independently reproduced all three cases on immutable source. Mason's separate `2d478db` adds startup-only conflict/version refusal before acceptance. Final independent checks cover null/object response fields and invalid version types; absent/2.0 versions and unrelated extension remain supported. No blanket extension allowlist or unrelated protocol change. |
+| IR-LE-009 | High | Resolved — bounded proposal/design only | Prior owner disposition/Architecture boundary retained. Frozen offline implementation independently exercises reusable build data and a second target revision. First support remains stopped observed/unbound v2; bound-profile upgrades and complete steady-state update coverage remain unsupported/unproved. No new Product prerequisite or native qualification is inferred. |
+| IR-LE-010 | Medium | Resolved — proposal/design only | Prior design resolution retained. Strict qualification-to-admission/source/configuration/authority/scope/evidence validation and failure/uncertainty are now independently exercised offline. The concrete offline collector is now delivered; native policy/composition remains unavailable and no native qualification receipt exists. Native collection/assessor/method/stopping evidence remains a separate implementation boundary; IR-LE-014 separately addresses the new offline schema validator. |
+| IR-LE-011 | Medium | Resolved — proposal/design only | Prior separation of byte integrity, expected-vendor provenance, contract compatibility and controls retained. Offline descriptor/check plumbing makes no actual native provenance/version/schema/loader or enforcement claim. Installed seal drift still refuses native admission correctly; no native evidence was renewed or inherited. |
+| IR-LE-012 | Medium | Resolved — proposal/design only | Prior documented-divergence alternative retained and implemented in status. Metadata-runtime versus historical worker seals/eligibility are separate; worker pin/composition are unchanged and both flags stay false. Later same-target fixture/execution convergence needs its own applicable evidence; no worker promotion or broader runtime compatibility is confirmed. |
+| IR-LE-013 | Low | Resolved — bounded offline implementation independently confirmed | At freeze 4e138757023f21ea54415c671aa75cfa0c09aeec, preview ID/canonical payload/digest precede exact confirmation; changed/missing status and last committed transition are delivered; lost-output/restart lookup returns the exact committed ID/revision; replay/stale/altered/partial/contradictory records refuse. Suite tests plus independent repeated-status byte-preservation checks passed. Owner completion and this separate review are distinct sessions/commits; no reviewed code was remediated. Native application, operator acceptance and qualification remain withheld. |
+| IR-LE-014 | Medium | Resolved — bounded offline schema validation independently confirmed | Freeze 36df950 validates actual reference targets and selected entry nodes. All original twelve negative cases now yield controlled failure through direct validation, real fixed-helper collection and rehashed admission; malformed referenced containers no longer leak raw exceptions or create incidental uncertainty. Supported annotation references pass fresh collection/admission; all four mutations refuse after rehash; restored evidence, normal positives and reference bounds pass their expected checks. Owner remediation and independent confirmation are separate. No general JSON Schema, installed/native compatibility, enforcement or application claim. |
+
+### Owner disposition, reviewer confirmation and handover
+
+| Finding | Owner response, consulted after current judgement | Separate independent confirmation |
+| --- | --- | --- |
+| IR-LE-014 | [Plan v0.48 — Resolved-target Correction](../artefacts/03%20Implementation/Implementation%20Plan.md#ir-le-014-resolved-target-correction--2026-11-04-current-v048): Mason retains **Remediate**, supplies correction `36df950` and owner **Assured with conditions**, and leaves the finding Open pending Sentinel confirmation. His result/index remain owner evidence. | **Resolved within the offline obligation**, based on the current source and independently generated behaviour/evidence above. This confirms the direct and referenced-target corrections; it supplies no Sponsor approval, risk acceptance, native prerequisite completion or genuine handover credit. |
+
+1. **Mason / Software Engineer:** receive v0.29 in the non-selected Plan, record this bounded confirmation and reconcile directly affected guide/index applicability. Preserve selected Report v0.38, enrolment/configuration and prior receipts. Do not promote the earlier design-only findings or this schema result to full runtime acceptance.
+2. **Morgan / Security Engineer, after an explicit eligible Mason handover:** assess the precisely scoped remaining readiness question and native method/provenance/stopping/admission prerequisites. Native policy is still unassessed and uncomposed; this confirmation grants no native helper/version/schema/loader trial or actual-instance operation. Any later use needs its applicable implementation assurance and explicit supported-context handover; transition retains its separate stopped backup/current preview/operator confirmation boundary.
+3. Retain the native/application hold and existing downstream Quality/Security/Platform obligations. Material changes use existing reserved authority; routine internal receipt and role transitions need no new Sponsor gate. No Terminal action is requested.
+
+**Focused review complete; handback to Mason, then eligible Morgan scoped readiness. control_verification_complete=false; genuine_dispatch_enabled=false; IR-PD-001 Medium/Open; genuine executable handovers 0.** No native/vendor/bootstrap/control, operator acceptance, milestone or release result is inferred from this offline correction.
+
+## Lifecycle and Engineering Handbook feedback
+
+**Lifecycle:** owner remediation, independent confirmation, Security readiness and later operator/native authority remain distinct. The schema obligation is now independently satisfied; its retained native boundary is explicit. **Handbook:** no new finding or methodology change; no general EOS reassessment.
+
+## Whole-artefact consistency
+
+Only v0.29 metadata, current assessment/register and routing above govern. The complete v0.28 document and all earlier findings/dispositions/history are preserved byte-for-byte below as **history**, including nested old current-state labels. All fourteen IDs/severities remain; only IR-LE-014's bounded status changes to Resolved. Only this canonical review and new private evidence are written. Source/tests, selected Report, owner Plan/guide/index and other Role artefacts are untouched; Mason owns receipt/reconciliation. Review-only diff, freeze equality, new links/anchors, whitespace, prior private-evidence preservation and current routing/history consistency are checked before handback. **No commit is made**; the parent handles the separate Role-owned review commit under the authorised W account.
+
+## Review history
+
+Complete v0.1–v0.28 history is preserved verbatim below.
+
+| Version | Date | Type | Scope / finding change | Recommendation |
+| --- | --- | --- | --- | --- |
+| 0.29 | 2026-11-04 | Focused independent resolved-target confirmation | Two files byte-match 36df9503381cdf923e989044f79c1b3975414d0c / 180a202 at clean a6704b9. Fresh criteria and disclosed prior/same-provider exposure; current source/behaviour, 284 suite passes with native skip and connecting-oracle exclusion, adapted twelve-case three-layer matrix and independent positive/admission/reference-bound checks; private judgement before current owner v0.48/canonical v0.28 continuity. IR-LE-014 resolved offline; no new finding; other scopes retained. Prior private evidence preserved | Proceed with conditions for Mason receipt/disposition then eligible Morgan scoped readiness; native/application hold, both flags false, IR-PD-001 Medium/Open, genuine handovers 0; no commit or new Sponsor gate |
+
+## Historical assessment — v0.28 and earlier
+
+The complete former v0.28 document follows unchanged. Its observations, findings, tests and next actions are as-of history, not current instructions or checks repeated by v0.29.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.28
 status: Focused correction independently reviewed; direct cases fixed but referenced-target validation remains incomplete
 owner: Independent Reviewer
