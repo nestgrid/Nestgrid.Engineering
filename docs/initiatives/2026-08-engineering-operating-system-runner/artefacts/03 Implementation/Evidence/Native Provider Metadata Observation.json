@@ -79,5 +79,5 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Historical route at Security v0.27 fulfilled by initial v0.39 proposal and revised v0.40. Canonical Review v0.25 accepts bounded design only; Plan v0.41 receives it and routes Morgan scoped readiness. Historical observation remains unbound/unverified, with no inherited target or control eligibility."
+  "routing_applicability": "Historical v0.27 assessment route completed. Review v0.25 accepts bounded design only; Security v0.28 and Plan v0.42 now route conditioned offline Engineering Execute to Mason. The recorded observation remains historical, unbound/unverified, with no inherited target or control eligibility and no native/application instruction."
 }

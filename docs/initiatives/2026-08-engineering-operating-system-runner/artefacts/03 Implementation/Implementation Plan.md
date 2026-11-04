@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.41
-status: Reviewed transition design received; scoped Security readiness pending; candidate unqualified
+version: 0.42
+status: Ready with conditions at bounded offline Engineering Execute boundary; candidate unqualified and native/application hold retained
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Scoped Security readiness for reviewed transition design and bounded offline implementation
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Morgan assesses reviewed Plan v0.40 technical design and canonical Review v0.25 conditions, then records scoped readiness and exact next Engineering boundary in the Control Verification Assessment. No native qualification, live transition, status replay, binding, pin change or dispatch; preserve selected Report and instance/evidence.
-  approval_required: Existing Engineering workflow and focused independent assurance; no new routine Sponsor gate. Security v0.27 authorises assessment/proposal only. Subsequent implementation and supported-context validation need an explicit applicable handover; exact local operator confirmation remains required before any later transition.
-  blockers: IR-LE-009-012 are resolved at proposal/design level only in Review v0.25; IR-LE-013 Low/Open requires implementation evidence. No qualification or transition implementation exists, candidate seal still refuses. Full controls/identity/continuation remain incomplete; both flags false, IR-PD-001 Open, genuine handovers zero.
+  next_stage: Bounded offline Engineering Execute and assurance
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Implement the reviewed descriptor, strict qualification, revision/admission, preview/status and recovery logic with disposable offline fixtures and safe fixed non-provider helpers under Security v0.28. Preserve real instance and pinned Report; carry IR-LE-013 implementation tests, then separate canonical Engineering Review and scoped Security. No native/application/operator instruction or genuine dispatch.
+  approval_required: ADR-010 and Engineering workflow already authorise conditioned offline implementation; Security v0.28 explicitly hands it back after readiness/conformance, now confirmed. No routine Sponsor gate. Native qualification/application require separately reviewed implementation and later scoped handover/operator confirmation; existing reserved authority remains.
+  blockers: No concrete blocker to bounded offline Execute. Implementation and qualification evidence remain absent; IR-LE-013 Low/Open requires separate confirmation. Candidate seal still refuses, bound-profile updates unsupported, full controls/identity/continuation incomplete. Both flags false, IR-PD-001 Open, genuine handovers zero.
 ```
 
-**Current-state authority:** metadata and the final v0.41 receipt describe current routing. The v0.40 technical proposal is the reviewed design at `6a8e095`; its as-of finding labels and former handover are historical. The superseded v0.39 proposal is retained exactly at `933c4ec`; Review v0.24 and its separate evidence addendum remain canonical independent records. Earlier versioned sections are historical as-of receipts, including their former next actions. The enrolled snapshot's Implementation Report v0.38 remains frozen; this non-selected Plan carries subsequent handovers without silently refreshing that authority.
+**Current-state authority:** metadata and the final v0.42 receipt describe current routing. The v0.40 technical proposal is the reviewed design at `6a8e095`; its as-of finding labels and former handover are historical. The superseded v0.39 proposal is retained exactly at `933c4ec`; Review v0.24 and its separate evidence addendum remain canonical independent records. Earlier versioned sections are historical as-of receipts, including their former next actions. The enrolled snapshot's Implementation Report v0.38 remains frozen; this non-selected Plan carries subsequent handovers without silently refreshing that authority.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -429,8 +429,19 @@ During this increment, profile metadata qualification may name the replacement w
 **Handover: Independent Reviewer / Sentinel** for focused reassessment of this revised proposal, then **Mason** for disposition and **Morgan** only where eligible. This is Engineering's next Recommend boundary: canonical findings remain Open and implementation/application/native actions remain blocked. No current Sponsor decision or Terminal action is required. **control_verification_complete=false; genuine_dispatch_enabled=false; IR-PD-001 Open; genuine handovers 0**.
 
 
-## Review v0.25 Receipt and Scoped Security Handover — 2026-11-04 (Current v0.41)
+<a id="review-v025-receipt-and-scoped-security-handover--2026-11-04-current-v041"></a>
+
+## Review v0.25 Receipt and Scoped Security Handover — 2026-11-04 (v0.41, completed Security handover)
 
 Received canonical **Review v0.25**, `6335a2a`, **Proceed with conditions for proposal receipt/readiness only**. Mason accepts its scoped design confirmation: **IR-LE-009–012 Resolved at bounded proposal/design level**, not implementation, qualification or risk acceptance. Existing owner dispositions remain applicable; no new remediation is inferred. **IR-LE-013 Low/Open** is retained as a required implementation/test obligation for preview, changed-seal status and lost-output recovery, with its unauthorised-write limit intact. Earlier finding confirmations retain their exact scopes; IR-PD-001 stays Open. The review documents its actual ordering and embedded historical-reference exposure; it does not certify the earlier v0.24 addendum as a second formal review.
 
 **Handover: Security Engineer / Morgan** for scoped readiness of the reviewed v0.40 design and its next bounded Engineering scope under ADR-010. Assess the exact qualification/admission/backup/operator and capability-separation conditions; state what may proceed offline and what remains withheld. No source implementation, native instruction, actual qualification or live transition follows from this receipt. No new Sponsor decision is identified. Source/tests, snapshot-pinned Report v0.38 and private state/evidence remain unchanged; prior preservation/documentation checks retain scope and links/current applicability are checked for this receipt. Both flags false, genuine handovers 0.
+
+
+## Security v0.28 Receipt and Engineering Execute Boundary — 2026-11-04 (Current v0.42)
+
+Received **Security v0.28**, `32b9dc4`, **Ready with conditions for bounded offline implementation**, after canonical Review v0.25's design-only confirmation. Mason freshly reconciles current Role/Profile, workflow, approved Product/scope v0.3, Pack v0.2 / ADR-010 / TDR-003, the reviewed v0.40 design and scoped Security conditions. **Engineering readiness: Ready with conditions for that offline scope; conformance confirmed within the approved Runtime/adapter/CLI and event-ledger boundaries**, supported by Gideon's recorded bounded assessment. No material Architecture/Product change, new dependency, cost, authority or Sponsor decision is identified. This receipt reaches the next **Engineering Execute boundary**; it adds no approval gate.
+
+The next authorised work is source and meaningful disposable-fixture/fixed-helper tests for descriptor/qualification/admission, durable native-qualification intent and uncertainty, atomic revision publication, unchanged enrolment/history, receipt cutoffs, explicit confirmation, read-only changed-seal status and lost-output recovery. Carry every v0.28 condition and **IR-LE-013 Low/Open** into implementation/assurance; then route actual code/evidence for separate canonical Engineering Review and scoped Security readiness. IR-LE-009–012 retain **design-only** resolutions, not source or capability confirmation.
+
+**Next Role/Profile: Software Engineer / Mason; stage: bounded offline Engineering Execute.** No implementation or source-test run is claimed by this receipt. The actual instance, selected Report v0.38 and all original evidence remain untouched; native qualification/helper/version/schema/loader runs, real status replay, actual transition/repin, binding, login/account/keyring/model/listener/worker operation, installation/reset/permission or credential changes remain withheld. No Terminal action is requested. The candidate is unqualified; **both flags false, IR-PD-001 Open, genuine handovers 0**. Whole-artefact and directly affected guide/index applicability reconciled; documentation/JSON/anchor/whitespace and unchanged-source/preservation checks complete before commit.

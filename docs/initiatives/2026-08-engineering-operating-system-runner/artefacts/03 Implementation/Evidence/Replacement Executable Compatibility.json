@@ -3,13 +3,13 @@
   "date": "2026-11-04",
   "owner": "Software Engineer",
   "scope": "Bounded read-only replacement executable assessment and transition proposal; not installed compatibility or activation assurance",
-  "status": "Reviewed technical proposal accepted with conditions; scoped Security readiness pending; candidate unqualified",
+  "status": "Ready with conditions at bounded offline Engineering Execute boundary under Security v0.28; candidate unqualified; no implementation or qualification receipt yet",
   "authority": {
-    "security": "Control Verification Assessment v0.27, assessment/proposal only",
+    "security": "Control Verification Assessment v0.28 at 32b9dc4; bounded offline implementation only, native/application hold retained",
     "engineering_review": "Canonical v0.25 at 6335a2a; Proceed with conditions, proposal only; prior v0.24/addendum preserved with recorded limits",
     "product": "Product Brief and Scope v0.3",
     "architecture": "Architecture Pack v0.2 / ADR-010 / TDR-003",
-    "owner_plan": "Implementation Plan v0.41 receipt / reviewed v0.40 technical proposal at 6a8e095"
+    "owner_plan": "Implementation Plan v0.42 readiness/conformance receipt / reviewed v0.40 technical design at 6a8e095"
   },
   "candidate": {
     "canonical_executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
@@ -193,7 +193,7 @@
     "applied": false
   },
   "required_later_validation": [
-    "Mason received Review v0.25; Morgan scoped readiness next. Applicable implementation/readiness and separate source/evidence review precede later native operations.",
+    "Mason received Review v0.25 and Security v0.28, confirmed readiness/conformance for offline implementation; separate implementation review and later scoped Security handover precede native operations",
     "Exact installed target version/schema and account-free configuration loading under an explicitly scoped supported-context handover; published source/static strings are insufficient",
     "Meaningful offline preservation, refusal, revision-selection, atomicity/restart/pause/concurrency and no-effect tests before any live transition",
     "Explicit local-operator transition only after target qualification and applicable implementation review; preserve the existing enrolled instance",
@@ -213,10 +213,10 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "next_role": "Security Engineer",
-    "next_profile": "Morgan",
-    "next_action": "Scoped readiness for reviewed technical proposal and precise bounded offline Engineering handback; no native/live action",
-    "approval_required": "Existing workflow and ADR-010; no new routine Sponsor gate. Qualification/application/operator confirmation retain distinct boundaries"
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Bounded offline implementation/tests/assurance of reviewed descriptor, qualification, revision/admission, preview/status and recovery design, then separate canonical Engineering Review and scoped Security",
+    "approval_required": "Existing ADR-010/workflow and explicit Security v0.28 handback; no new routine Sponsor gate. No native/application/operator authority follows automatically"
   },
   "source_freeze": "2d478dbd3aa04bf849da93ee10b547165b5e0788",
   "genuine_dispatch_enabled": false,
@@ -321,5 +321,5 @@
     },
     "upgrade_scope": "Reusable revision algorithm, not a hard-coded profile/generation/pair. Bound-profile transitions unsupported in this increment; source descriptor/evidence additions do not equal new migration code. No automatic adoption of vendor updates, runtime installation, binary restoration or promised binary rollback."
   },
-  "consultations_applicability": "Existing Solution Architect/Security consultation summaries describe v0.39 inputs only; they are not v0.40 independent assurance or authority. Revised Architecture advice is recorded below; no revised Security verdict exists."
+  "consultations_applicability": "Existing consultation summaries describe design inputs only, not independent confirmation. Canonical Review v0.25 supplies design-only assurance; Security v0.28 separately records offline readiness and native/application hold."
 }
