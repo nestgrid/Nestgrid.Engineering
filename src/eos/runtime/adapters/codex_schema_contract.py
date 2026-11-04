@@ -95,7 +95,11 @@ class CodexSchemaContract:
                 name = str(PurePosixPath(name).parent / file)
             if name not in documents:
                 refuse()
-            return name, pointer(documents[name], fragment)
+            target = pointer(documents[name], fragment)
+            # A JSON pointer may enter annotation data. Once referenced, that
+            # value is a schema and must satisfy exactly the same subset rules.
+            validate(target)
+            return name, target
 
         # Validate every reference, including unreachable/gated definitions.
         stack = [(name, doc, 0) for name, doc in documents.items()]
@@ -113,6 +117,7 @@ class CodexSchemaContract:
                 stack.extend((name, v, depth + 1) for v in node)
 
         def resolve(name, node):
+            validate(node)
             seen = set()
             while isinstance(node, dict) and '$ref' in node:
                 marker = (name, node['$ref'])

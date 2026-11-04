@@ -357,3 +357,44 @@ elif mode=='configuration-loader':
         q['checks'][2]['sha256']=hashlib.sha256(proof_path.read_bytes()).hexdigest()
         with self.assertRaisesRegex(EOSValidationError,'does not establish'):
             self.case.profiles.revisions._check_evidence(q,self.case.target)
+
+    def test_annotation_reference_targets_receive_full_schema_validation(self):
+        mutations = {
+            'referenced-impossible': lambda node: node.update({'not': {}}),
+            'referenced-composition': lambda node: node.update({'allOf': [{'not': {}}]}),
+            'referenced-properties': lambda node: node.update({'properties': []}),
+            'referenced-required': lambda node: node.update({'required': [[]]}),
+        }
+        schema,requirements=schema_fixture()
+        schema['examples']=[copy.deepcopy(schema['$defs']['Initialize'])]
+        schema['$defs']['Initialize']={'$ref':'#/examples/0'}
+        self.assertEqual(set(CodexSchemaContract().verify({'schema.json':schema},requirements)),CodexSchemaContract.SURFACES)
+        for label,mutate in mutations.items():
+            with self.subTest(case=label):
+                changed=copy.deepcopy(schema);mutate(changed['examples'][0])
+                with self.assertRaises(EOSValidationError):CodexSchemaContract().verify({'schema.json':changed},requirements)
+                case=QualificationCollectorTests();case.setUp()
+                try:
+                    with patch('tests.test_qualification_collector.schema_fixture',return_value=(changed,requirements)):
+                        case.policy=case.policy_for(label)
+                    case.collector.policy=case.policy
+                    with self.assertRaises(EOSValidationError):case.qualify()
+                    self.assertEqual(case.case.profiles._events('test')[-1]['kind'],'provider-runtime-qualification-failed')
+                finally:case.doCleanups()
+        # A supported annotation target genuinely passes fresh collection and
+        # admission; changing it cannot pass even after all file hashes refresh.
+        with patch('tests.test_qualification_collector.schema_fixture',return_value=(schema,requirements)):
+            self.policy=self.policy_for('referenced-positive')
+        self.collector.policy=self.policy
+        self.qualify();root,q=self.evidence()
+        self.case.profiles.revisions._check_evidence(q,self.case.target)
+        schema_path=root/'methods/public-schema/home/schema/schema.json'
+        proof_path=root/'public-schema.json';original=proof_path.read_bytes()
+        for label,mutate in mutations.items():
+            with self.subTest(readmission=label):
+                changed=copy.deepcopy(schema);mutate(changed['examples'][0]);schema_path.write_text(canonical(changed))
+                proof=loads(original.decode())
+                proof['files'][schema_path.relative_to(root).as_posix()]=hashlib.sha256(schema_path.read_bytes()).hexdigest()
+                proof_path.write_text(canonical(proof));q['checks'][2]['sha256']=hashlib.sha256(proof_path.read_bytes()).hexdigest()
+                with self.assertRaisesRegex(EOSValidationError,'does not establish'):
+                    self.case.profiles.revisions._check_evidence(q,self.case.target)
