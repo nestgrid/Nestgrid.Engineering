@@ -95,6 +95,10 @@ class CodexRuntimeCatalog:
         paths = [adapter.joinpath(name) for name in ('codex_runtime_catalog.py', 'codex_provider_profile.py',
                  'codex_provider_home.py', 'codex_account_probe.py', 'codex_account_startup.py',
                  'codex_account_identity.py', 'codex_configuration_check.py', 'codex_identity_configuration.py',
-                 'codex_configuration.py', 'codex_policy.py')]
-        paths += [runtime.joinpath(name) for name in ('provider_revisions.py', 'provider_runtime_records.py', 'provider_profiles.py')]
+                 'codex_configuration.py', 'codex_policy.py', 'codex_qualification_collector.py',
+                 'codex_qualification_policy.py', 'codex_qualification_verifier.py',
+                 'codex_qualification_files.py', 'codex_schema_contract.py')]
+        paths += [runtime.joinpath(name) for name in ('provider_revisions.py', 'provider_runtime_records.py',
+                                                     'provider_profiles.py', 'process_supervisor.py')]
+        paths += [files('eos.core').joinpath('json_records.py')]
         return digest({p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths})

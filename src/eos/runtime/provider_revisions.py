@@ -223,7 +223,21 @@ class ProviderRevisions:
             path = self._file(root / check['path'], root)
             if self._sha(path) != check['sha256']:
                 raise EOSValidationError('Qualification evidence changed', 'denied')
-            proof = records.closed(loads(path.read_text()), {'schema_version', 'check_id', 'outcome',
+            proof = loads(path.read_text())
+            if type(proof) is dict and proof.get('schema_version') == 2:
+                from .adapters.codex_qualification_verifier import CodexQualificationVerifier
+                from .adapters.codex_qualification_policy import CodexQualificationPolicy
+                policy = getattr(self.qualifier, 'policy', None)
+                if type(policy) is not CodexQualificationPolicy:
+                    raise EOSValidationError('Concrete collector policy is unavailable', 'unsupported-capability')
+                CodexQualificationVerifier(policy).verify(root, proof, q, target)
+                if proof['check_id'] != check['check_id']:
+                    raise EOSValidationError('Concrete collector check differs', 'denied')
+                seen.add(check['check_id'])
+                continue
+            if q['scope'] != 'offline-conformance':
+                raise EOSValidationError('Native qualification requires assessed concrete evidence', 'unsupported-capability')
+            proof = records.closed(proof, {'schema_version', 'check_id', 'outcome',
                        'descriptor_sha256', 'adapter_source_sha256', 'fixture_configuration_sha256', 'scope'})
             if (proof['check_id'] != check['check_id'] or proof['outcome'] != 'passed' or
                     any(proof[k] != q[k] for k in ('descriptor_sha256', 'adapter_source_sha256',
