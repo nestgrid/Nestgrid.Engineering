@@ -56,9 +56,9 @@
     "No pin update, re-enrolment, native replay, binding, installation or restoration is authorised by this receipt"
   ],
   "routing": {
-    "next_role": "Security Engineer",
-    "next_profile": "Morgan",
-    "next_action": "Scoped verification/current readiness verdict, then Mason bounded compatibility assessment"
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Bounded replacement compatibility assessment and supported versioned profile-transition proposal only"
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -71,5 +71,12 @@
     "current_verdict": "Not Ready: changed executable seal",
     "source_or_native_test_replayed": false,
     "new_finding": false
+  },
+  "scoped_security_verdict": {
+    "version": "0.27",
+    "commit": "4f21948",
+    "historical_verdict": "Scoped PASS at old assessed executable",
+    "current_verdict": "Not Ready: changed executable seal",
+    "binding_or_native_instruction": false
   }
 }

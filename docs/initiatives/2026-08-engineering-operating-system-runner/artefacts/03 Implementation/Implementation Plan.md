@@ -3,18 +3,18 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.37
-status: Actual-evidence review received; historical pass accepted and current executable readiness blocked
+version: 0.38
+status: Historical metadata pass verified; current executable Not Ready; bounded compatibility proposal required
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-04
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Scoped actual-observation Security verification and current eligibility verdict
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Morgan receives Review v0.23 and independently records historical scoped success versus current executable-seal blockage; return the bounded compatibility/transition assessment to Mason. No binding, native replay, repin, install or restore.
+  next_stage: Bounded replacement-helper compatibility assessment and supported profile-transition proposal
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Mason assesses replacement helper protocol/startup/storage/configuration compatibility and affected evidence, then proposes a supported versioned transition preserving enrolment and history. Assessment/proposal only under Security v0.27; no executable launch, binding, observation/status instruction, repin, install, restore, reset or reconcile.
   approval_required: No new routine Sponsor decision. Existing Pack local-operator bootstrap/confirmation and native account selection remain operator-only prerequisites; supported-context observation and applicable assurance retain their existing boundaries.
   blockers: Current executable SHA-256 differs from the assessed profile; provider-status fails closed. Historical metadata success is unbound/unverified. Replacement compatibility and a supported profile transition, real identity/entitlement, complete controls/policy and genuine continuation remain unresolved; both flags false, IR-PD-001 Open, genuine handovers zero.
 ```
@@ -352,8 +352,19 @@ A single fresh **provider-free status now refuses** with unsupported-capability 
 **Handover: Independent Reviewer / Sentinel**, scoped actual-evidence assessment, then Mason receipt and Morgan's current verification/readiness verdict. Do not replay observations, bind, reset/re-enrol, restore/install or repin. Next bounded Engineering investigation should identify the candidate's supported protocol/startup/storage/configuration assumptions and executable-dependent evidence needing renewal, then propose a supported profile transition preserving all history. Existing exact v1-to-v2 configuration repair is not a general executable-repin path. Gideon is needed only for a concrete material incompatibility/boundary change; no new generic Sponsor approval fixes a failed seal. Pinned Report v0.38 remains unchanged. Both flags false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide/evidence applicability reconciled; v0.26 instruction is consumed.
 
 
-## Actual-evidence Review Receipt — 2026-11-04 (Current v0.37)
+## Actual-evidence Review Receipt — 2026-11-04 (Received v0.37)
 
 Received **Review v0.23**, `8b3ac8c`: accept historical scoped native metadata success for **58a91f6e…**, current **Not Ready** at the changed **508388df…** executable. No new finding; all eight confirmed scopes and historical v0.22 remain preserved. No raw-wire replay, executable launch or source/test rerun occurred. This is ledger/source/provenance corroboration under the trusted host model, not independent provider authentication.
 
 **Handover: Security Engineer / Morgan**, for scoped verification and current eligibility, then Mason's bounded replacement compatibility and supported transition proposal. Both operator observation instructions remain consumed; no binding, observation, reset/re-enrolment, repin, installation or restoration is eligible. Historical pass and current refusal remain distinct. Pinned Report v0.38/source/profile/configuration/history remain unchanged; both flags false, IR-PD-001 Open and genuine handovers zero. Whole Plan/guide/evidence/review/current-applicability checked; no new routine Sponsor gate.
+
+
+## Historical Pass, Current Blocker and Bounded Recommendation — 2026-11-04 (Current v0.38)
+
+Received **Security v0.27**, `4f21948`: historical scoped metadata **PASS** for `b2fee00e…` / **58a91f6e…**; current **Not Ready** because executable **508388df…** differs from its seal. Same unchanged generation 8 / 14 events / no binding or pending operation. No new finding or risk acceptance; Review v0.23 and all eight prior finding confirmations remain authoritative. Candidate 0.166.0-alpha.6 remains static text, not an executed version/compatibility claim.
+
+**Engineering readiness:** Ready for the bounded assessment/proposal only; Not Ready for transition execution, expected binding or another native operation. The successful receipt stays unbound/unverified and is not transferable to the replacement. No new routine Sponsor decision is required, and no operator action is currently requested. Source/tests, pinned Report v0.38, configuration, principal/profile and all ledger history remain unchanged.
+
+**Recommended smallest next scope:** identify the candidate and compare only relied-upon protocol/startup/configuration/storage/control assumptions; retain applicable provider-free/source evidence and identify exactly which helper-dependent checks need renewal. Propose a source-controlled, explicitly confirmed versioned transition: exact old/new executable/profile bindings, current principal/authority/configuration checks, durable intent, atomic completion and conservative interruption recovery without credential handling or resets. The current observed/unbound v2 profile cannot reuse the legacy v1-to-v2 configuration repair. A future transition must preserve the old receipt as history and require a fresh eligible target observation before binding; it must not transfer old evidence or change capability flags. This proposal creates no execution, restore/install or repin instruction. Concrete material Architecture incompatibility alone routes to Gideon/existing reserved authority; focused review and Security readiness remain before any proposed changed-executable validation.
+
+**Next responsible Role/Profile: Software Engineer / Mason**, at the bounded compatibility assessment/proposal boundary under v0.27. Binding/native work stops on the real seal blocker. Operator Next Actions records the hold; no new Terminal command is issued. Both flags false, IR-PD-001 Open, genuine handovers zero. Whole Plan/guide/evidence/review/Security current/historical applicability reconciled; JSON/link/whitespace and unchanged-source/ledger fingerprints checked, no source/native/test replay.
