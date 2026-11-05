@@ -90,14 +90,18 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "held-at-native-observation-boundary",
+    "state": "one-operator-observation-authorised-awaiting-result",
     "next_role": "Software Engineer",
     "next_profile": "Mason",
-    "next_stage": "Supported-context native observation and operator authority",
-    "next_action": "Preserve completed reviewed source 1deb30e and Security v0.32; stop before native/actual-instance operations. Identify exact supported context/composition and obtain separately scoped handover/operator authority superseding the applicable hold before any future instruction. No repeat unchanged readiness or default collector enablement.",
-    "operator_action_eligible": false,
-    "native_operation_authorised": false,
-    "implementation_blocker": false
+    "next_stage": "Receive one operator-run structural qualification observation",
+    "next_action": "Await the one sealed macOS Terminal instruction result, inspect retained diagnostics and route evidence to Morgan. Agent execution, retries, transition, binding and dispatch are not authorised. Stop on changed prerequisites.",
+    "operator_action_eligible": true,
+    "native_operation_authorised": true,
+    "native_operation_scope": "One operator-run assessed static provenance plus version/schema/loader observation only",
+    "agent_native_execution_authorised": false,
+    "default_cli_collector_enabled": false,
+    "transition_authorised": false,
+    "identity_binding_authorised": false
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -122,5 +126,5 @@
     "native_collection_or_real_instance_operation": false,
     "scope_limit": "No new code/tests or native qualification claimed by this receipt; retain separately reviewed source 4e13875 and all original results"
   },
-  "subsequent_increment_applicability": "Original offline source/test/index receipts retain their as-of scopes. Native slice 1deb30e has canonical Review v0.30 and Security v0.32 readiness, received in Plan v0.54; current source/results in Collector Verifier Checks.json / native_policy_increment. Held at installed observation/supported-context/operator authority; no native or actual-instance operation."
+  "subsequent_increment_applicability": "Prior source/test/index receipts retain their as-of scopes. Native slice 1deb30e has Review v0.30 and Security v0.32. Plan v0.55 records one Sponsor-authorised operator-run structural observation, with matched prerequisites and result pending. Transition/binding/dispatch and other holds remain; no agent native operation."
 }

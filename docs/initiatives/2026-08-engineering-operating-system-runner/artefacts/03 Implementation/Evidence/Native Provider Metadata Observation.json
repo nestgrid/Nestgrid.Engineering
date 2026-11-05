@@ -79,5 +79,5 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Original observation/status/source metadata preserved and not replayed. Plan v0.54 receives native-policy Review v0.30 and Security v0.32; internal assurance complete, no implementation blocker. Held at actual installed observation/supported-context/operator authority. No target qualification, instance operation or native/application authority."
+  "routing_applicability": "Original receipt/status/source metadata preserved, not replayed or reused as target qualification. Plan v0.55 records one authorised operator-run structural observation at reviewed source 1deb30e with result pending. This authorises no new account observation, identity binding, transition or dispatch."
 }

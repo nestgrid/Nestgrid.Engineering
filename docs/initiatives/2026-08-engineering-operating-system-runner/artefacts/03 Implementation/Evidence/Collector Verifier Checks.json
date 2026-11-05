@@ -66,7 +66,7 @@
       "scope": "Eight paired limited tag windows; not full outer bootstrap/handlers or installed provenance"
     },
     "remaining_native_prerequisites": [
-      "Exact reviewed composition/supported context and explicit scoped handover/operator authority superseding the applicable hold before any instruction",
+      "Execute the supplied one-shot operator instruction only while exact context/composition/target and retained seals match; scoped authority is supplied in Plan v0.55. Stop on mismatch.",
       "Actual exact-target static provenance revalidation and version/schema/loader evidence; no replay or fallback",
       "Separate stopped backup/confirmed transition, fresh strict managed/account observation before binding and affected worker/control verification before dispatch"
     ],
@@ -89,14 +89,18 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "held-at-native-observation-boundary",
+    "state": "one-operator-observation-authorised-awaiting-result",
     "next_role": "Software Engineer",
     "next_profile": "Mason",
-    "next_stage": "Supported-context native observation and operator authority",
-    "next_action": "Preserve completed reviewed source 1deb30e and Security v0.32; stop before native/actual-instance operations. Identify exact supported context/composition and obtain separately scoped handover/operator authority superseding the applicable hold before any future instruction. No repeat unchanged readiness or default collector enablement.",
-    "operator_action_eligible": false,
-    "native_operation_authorised": false,
-    "implementation_blocker": false
+    "next_stage": "Receive one operator-run structural qualification observation",
+    "next_action": "Await the one sealed macOS Terminal instruction result, inspect retained diagnostics and route evidence to Morgan. Agent execution, retries, transition, binding and dispatch are not authorised. Stop on changed prerequisites.",
+    "operator_action_eligible": true,
+    "native_operation_authorised": true,
+    "native_operation_scope": "One operator-run assessed static provenance plus version/schema/loader observation only",
+    "agent_native_execution_authorised": false,
+    "default_cli_collector_enabled": false,
+    "transition_authorised": false,
+    "identity_binding_authorised": false
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -318,6 +322,16 @@
       "handover_validation_sha256": "6733a2be6ac60993ef9b60de85e565abb68bdd38b9d6bbd7217118e939ef12f6",
       "native_or_actual_instance_operation": false,
       "native_application_holds_lifted": false
-    }
+    },
+    "original_authority_flags_applicability": "Original authority/operation flags describe the v0.52 implementation and v0.54 receipt as-of. Plan v0.55 now records one explicit Sponsor-authorised operator structural observation only; no blanket authority and no actual result are inferred."
+  },
+  "operator_observation_authorisation": {
+    "plan_version": "0.55",
+    "authorisation_id": "eos-native-structural-2026-11-05-one",
+    "evidence_index": "Replacement Executable Compatibility.json / operator_observation_authorisation",
+    "scope": "One operator-run static provenance and three account-free version/schema/loader methods using the reviewed v0.54 composition in macOS Terminal",
+    "instruction_validation_only": true,
+    "operator_run_performed": false,
+    "transition_binding_dispatch_authorised": false
   }
 }
