@@ -195,9 +195,9 @@
   },
   "current_synthetic_candidate_increment": {
     "date": "2026-11-05",
-    "plan_version": "0.65",
+    "plan_version": "0.66",
     "scope": "Known-build synthetic conformance candidate selection and sealed plan admission only; no native preparation/execution or identity confirmation",
-    "status": "Implemented and offline tested; normal changed-code Engineering Review handover",
+    "status": "Source/offline implementation assessed by Reviewv0.34; native execution/evidence not performed",
     "source_sha256": {
       "src/eos/runtime/adapters/codex_fixture_candidate.py": "74644618286ca76a6979346c99014ff0d7d1b32783d5f9fa57f355a3801357a4",
       "src/eos/runtime/adapters/codex_execution_fixture.py": "d5bab35564deddcd1618067f7301c1f1f2ea0d05555765af4da387cecd723151",
@@ -234,7 +234,17 @@
     "native_or_account_operation_performed": false,
     "recognition_clarification_review_required": false,
     "genuine_dispatch_enabled": false,
-    "control_verification_complete": false
+    "control_verification_complete": false,
+    "independent_review": {
+      "version": "0.34",
+      "recommendation": "Proceed with conditions for offline synthetic admission only; no new finding",
+      "independent_focused_tests": 19,
+      "independent_inert_checks": 3,
+      "recognition_clarification_reviewed": false,
+      "native_execution_authorised_by_review": false,
+      "commit": "30ee5c3"
+    },
+    "source_commit": "e0d4670"
   },
   "current_increment_applicability": "Original checkpoint fields retain their historical pin/source/observation scopes. Current synthetic candidate increment changes fixture support only; it grants no native/control/execution verification and does not alter the observed account proposal."
 }
