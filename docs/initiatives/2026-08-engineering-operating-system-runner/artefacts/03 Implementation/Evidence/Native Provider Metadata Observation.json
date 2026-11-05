@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date": "2026-11-04",
-  "scope": "Actual successful unbound native metadata observation; current eligibility blocked by executable replacement",
+  "scope": "Historical successful unbound native metadata observation; receipt preserved after separately confirmed executable revision, with no fresh current observation",
   "observation": {
     "observation_id": "b2fee00e82d94f77af012d512c9a96a3",
     "profile_id": "9799a211ab2a4886ac3e56e0813f9ce5",
@@ -79,8 +79,8 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Original account receipt/status remains historical. Plan v0.59 records prepared ledger backup and exact transition preview after accepted structural qualification; no apply, new account observation, identity binding or dispatch. Await explicit confirmation of the current preview.",
-  "current_eligibility_applicability": "The current_eligibility fields above preserve the pre-qualification status/investigation as-of; they have not been replayed. The replacement now has actual structural qualification evidence, not a new account observation or active-profile adoption. Original source/receipt/pin remain historical and unchanged.",
+  "routing_applicability": "Original account receipt/status and routing remain historical. Plan v0.60 records exact confirmed ledger-only transition e1c9586538d94cc1b50665db46d2ec23 at generation 11; current replacement revision is identity-unobserved. Further provider/account/binding/work-resumption/dispatch actions remain held.",
+  "current_eligibility_applicability": "current_eligibility preserves the earlier pre-qualification executable-change investigation, not current status. The exact replacement is now structurally qualified and adopted only as a ledger revision; old observation stays historical/ineligible, with no fresh account observation or identity binding. Current provider-free status is indexed in Replacement Executable Compatibility.json / transition_application.",
   "current_structural_qualification": {
     "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
     "observed_version": "0.166.0-alpha.6",
@@ -90,5 +90,16 @@
     "evidence_index": "Replacement Executable Compatibility.json / operator_observation_result",
     "status": "Exact structural scope accepted/confirmed by CVA v0.33 and Review v0.31; not an account observation or active-profile transition"
   },
-  "last_reconciled_date": "2026-11-05"
+  "last_reconciled_date": "2026-11-05",
+  "current_transition_application": {
+    "plan_version": "0.60",
+    "transition_id": "e1c9586538d94cc1b50665db46d2ec23",
+    "generation": 11,
+    "identity_state": "identity-unobserved",
+    "latest_observation": null,
+    "expected_identity": null,
+    "old_receipt_historical_only": true,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false
+  }
 }

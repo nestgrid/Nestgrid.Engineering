@@ -2,8 +2,8 @@
   "schema_version": 1,
   "date": "2026-11-04",
   "owner": "Software Engineer",
-  "scope": "Exact-target source assessment and current actual structural-qualification receipt; no full managed/account/worker-control compatibility or application authority",
-  "status": "Accepted structural qualification retained; authorised ledger-only backup and exact transition preview prepared at generation 10; application awaiting explicit current-preview confirmation",
+  "scope": "Exact-target assessment, accepted structural qualification and explicitly confirmed ledger-only executable revision; no managed/account/worker-control compatibility or further provider authority",
+  "status": "Exact confirmed transition committed once at events 17/18, generation 11; replacement revision identity-unobserved, all further operations held",
   "authority": {
     "security": "Control Verification Assessment v0.30 at 68f99c5; offline scope received, native qualification/application blocked",
     "engineering_review": "Canonical v0.29 at a17b25b; IR-LE-014 resolved within offline schema-validation scope, no new finding, native hold retained",
@@ -194,10 +194,10 @@
     "implementation_scope": "Qualification/revision orchestration, strict evidence validation, backup/preview/status/recovery and disposable tests; native collector unavailable"
   },
   "required_later_validation": [
-    "Reviewed path revalidated accepted qualification/current instance/target; ledger-only backup and exact preview are prepared under supplied authority. Await explicit confirmation of current preview before any apply; do not repeat qualification or unchanged assurance.",
+    "Completed under exact supplied confirmation: transition e1c9586538d94cc1b50665db46d2ec23 / preview digest 09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d applied once after revalidation. Generation is 11; do not replay the consumed preview or qualification.",
     "Completed for qualification 4aca6b04050c49968ba830bbeee4d339: Security scoped readiness and explicitly authorised supported-context structural observation; no repeat instruction.",
     "Completed for this exact target/context: static provenance and three account-free structural methods, accepted within CVA v0.33 / Review v0.31 scope; no managed/account/worker-control inference.",
-    "Stopped ledger backup is prepared; explicit enrolled-operator confirmation of this current exact preview is still required before transition. Preserve original enrolment/home/configuration/evidence.",
+    "Completed: original stopped ledger backup retained, enrolled-operator confirmation supplied and exact preview applied; enrolment/home/configuration/history preserved. Further transitions need their own applicable authority and preview.",
     "Fresh separately authorised strict managed/effective native metadata observation before expectation binding; no inherited old receipt",
     "Affected exact-target control/composition evidence and scoped assurance before reliance or genuine dispatch; no blanket retake or automatic promotion"
   ],
@@ -214,17 +214,19 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "state": "awaiting-explicit-current-preview-confirmation",
+    "state": "held-after-confirmed-ledger-transition",
     "next_role": "Software Engineer",
     "next_profile": "Mason",
-    "next_stage": "Explicit Sponsor confirmation of current transition preview",
-    "next_action": "Present exact preview e1c9586538d94cc1b50665db46d2ec23 / digest 09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d and stop. Do not apply without explicit confirmation of that current preview; revalidate applicable instance/generation/qualification/source/target/backup at any later authorised apply. No provider/account/binding/dispatch operations.",
+    "next_stage": "Further provider-operation authority boundary",
+    "next_action": "Retain committed transition e1c9586538d94cc1b50665db46d2ec23 / generation 11 and stop. Do not replay application or invoke a provider, observe accounts, bind identity, resume work or dispatch. Any later scope must separately authorise the applicable strict managed/effective configuration and fresh account/session observation before binding; controls remain required before dispatch.",
     "operator_action_eligible": false,
     "native_operation_authorised": false,
     "backup_and_preview_prepared": true,
     "transition_authorised": false,
+    "transition_applied": true,
+    "transition_authorisation_consumed": true,
     "identity_binding_authorised": false,
-    "confirmation_required": true,
+    "confirmation_required": false,
     "one_shot_authorisation_consumed": true,
     "structural_assurance_complete": true
   },
@@ -332,9 +334,9 @@
     "upgrade_scope": "Reusable revision algorithm, not a hard-coded profile/generation/pair. Bound-profile transitions unsupported in this increment; source descriptor/evidence additions do not equal new migration code. No automatic adoption of vendor updates, runtime installation, binary restoration or promised binary rollback.",
     "applicability": "v0.40 reviewed design retained as-of. Current source implementation/evidence is recorded in Offline Runtime Revision Checks.json and Plan v0.43; native qualification/application still absent."
   },
-  "consultations_applicability": "Architecture v0.5 / Security v0.31 method conformance retained as-of; their implementation handbacks are consumed. Source 1deb30e has focused Review v0.30 and Security v0.32 readiness with conditions, received in Plan v0.54. Historical offline assurance retains its source/scope; no native qualification or application follows.",
+  "consultations_applicability": "Earlier Architecture/Security conformance and source assurance retain their as-of scopes and grant no native/application authority. Separately supplied preparation and exact confirmation were consumed by transition_application; no unchanged review is repeated.",
   "source_freeze_applicability": "2d478db is the initial investigation/startup source only; prior offline revision source is indexed in Offline Runtime Revision Checks.json and current collector/verifier source separately in Collector Verifier Checks.json.",
-  "not_performed_applicability": "The not_performed list is the historical v0.39 read-only assessment method. Current offline source/tests are now implemented and indexed separately; all native/real-instance exclusions remain effective.",
+  "not_performed_applicability": "The not_performed list is the historical v0.39 read-only method, not the cumulative current result. Later source/tests, one structural qualification, ledger-only backup/preview and exact confirmed application are separately indexed. No provider invocation, account operation, binding, resumption or dispatch occurred during application.",
   "native_feasibility_assessment": {
     "plan_version": "0.51",
     "date": "2026-11-04",
@@ -901,12 +903,12 @@
     }
   },
   "native_implementation_applicability": {
-    "plan_version": "0.59",
+    "plan_version": "0.60",
     "source_commit": "1deb30e2651c120b5227c27499404f4b94c0b63d",
     "evidence_index": "Collector Verifier Checks.json / native_policy_increment",
-    "feasibility_assessment": "The native_feasibility_assessment object retains v0.51 as-of source-only facts, including its then-unperformed flags. Current actual structural observation is separately recorded in operator_observation_result; active profile is not adopted/transitioned.",
+    "feasibility_assessment": "native_feasibility_assessment preserves historical v0.51 source-only facts. Actual structural evidence is operator_observation_result; the later exact ledger-only adoption is transition_application. No fresh account observation or control verification follows.",
     "default_cli_collector_enabled": false,
-    "review_and_security": "CVA v0.33 / Review v0.31 actual structural assurance complete. Plan v0.59 records separately authorised backup/preview preparation only; no transition or further provider operation."
+    "review_and_security": "CVA v0.33 / Review v0.31 structural assurance retained unchanged. Plan v0.60 records separately confirmed ledger-only application and provider-free outcome checks; no repeated qualification/unchanged review or further provider operation."
   },
   "operator_observation_authorisation": {
     "date": "2026-11-05",
@@ -1143,6 +1145,98 @@
     "further_provider_operations_authorised": false,
     "account_observation_authorised": false,
     "identity_binding_authorised": false,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false
+  },
+  "proposal_applicability": "The proposal object preserves the earlier design/implementation receipt, including its then-unapplied flag. Current actual adoption is recorded only in transition_application; it is a ledger revision and does not install or execute the provider.",
+  "transition_preparation_applicability": "transition_preparation is the historical v0.59 prepared-preview receipt at generation 10, including its then-pending confirmation/false applied flags. That exact confirmation has now been supplied and consumed once; transition_application is current. Backup and preview remain unchanged as evidence and must not be replayed.",
+  "transition_application": {
+    "date": "2026-11-05",
+    "plan_version": "0.60",
+    "supplied_authority": "Sponsor explicitly confirms transition e1c9586538d94cc1b50665db46d2ec23 / digest 09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d / expected generation 10; authorises that ledger-only application once and provider-free outcome verification. All provider/account/binding/work-resumption/dispatch operations remain held.",
+    "authority_scope": [
+      "exact-confirmed-ledger-only-transition-once",
+      "provider-free-outcome-verification"
+    ],
+    "supported_mechanism": "Frozen reviewed ProviderProfiles.transition_file(initiative, exact protected preview path, confirm=True); existing enrolled UID/principal and all admission checks; default composition with no collector/control promotion",
+    "reviewed_source": "1deb30e2651c120b5227c27499404f4b94c0b63d",
+    "private_evidence_directory": "/private/tmp/eos-transition-apply-xtrmgw",
+    "private_evidence_sha256": {
+      "apply_once.py": "d08c287f4d6745f8df08895de55598f1e0d7b09db0000dd13ea96043c3cbd4d9",
+      "preconditions.json": "ba0033052b13c733e29f3ea04e9fb6965291290c89e87bcd693975353a9bf299",
+      "application-started.json": "ea57c86e375b1c8533ec05fe5abdc741f7efb34386e5f59845bd361a32bfc002",
+      "application-receipt.json": "f6d9e4341c006623bdc6174b4b007a777cbd64bc1425f46236c11b5fe64c13ca",
+      "provider-status.json": "0f70aaf2097983ebfdc55b530428838de072568a9d43b0c126166199a64f03a1",
+      "committed-transition-events.json": "c46650397b3008c8badb39a67aa0377cf6f750ae521e1a7580aa95b8ff464fb5",
+      "validation-checks.json": "6cc0acfa7433f97b9640eb9b27d484954af72ca54c01a2d6ff907f1cee124755",
+      "provider-free-verification.json": "9d5e6291ceb60f1aa5286c2ea3945dce403255c9cfc150d41eb76caeb2c90268"
+    },
+    "result": {
+      "schema_version": 1,
+      "status": "ledger-transition-committed",
+      "transition_id": "e1c9586538d94cc1b50665db46d2ec23",
+      "preview_sha256": "09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d",
+      "generation_before": 10,
+      "generation_after": 11,
+      "runtime_revision": "e1c9586538d94cc1b50665db46d2ec23",
+      "runtime_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+      "pinned_provider_version": "0.166.0-alpha.6",
+      "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
+      "event_sequences": [
+        17,
+        18
+      ],
+      "ledger_sha256_before": "59fee4f7943ccb746143ab695b29e04fbd653cbcead2bf22cb41d2114e12832a",
+      "ledger_sha256_after": "c7701eebfd89261c82cd31d1291c7ee095712ef9816518972795ff95b9bb4029",
+      "backup_sha256": "59fee4f7943ccb746143ab695b29e04fbd653cbcead2bf22cb41d2114e12832a",
+      "checks": 106,
+      "enrolment_configuration_and_historical_events_preserved": true,
+      "qualification_and_original_receipt_preserved": true,
+      "credentials_accessed_or_changed": false,
+      "provider_home_metadata_unchanged": true,
+      "provider_or_network_invocation": false,
+      "account_observation_performed": false,
+      "identity_binding_performed": false,
+      "work_resumed": false,
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false,
+      "evidence_directory": "/private/tmp/eos-transition-apply-xtrmgw"
+    },
+    "provider_free_verification": {
+      "status": "passed",
+      "method": "SQLite mode=ro&immutable=1; comparison with original stopped backup",
+      "checks": [
+        "Committed ledger seal",
+        "Unchanged original stopped backup",
+        "Committed ledger integrity",
+        "snapshots preserved",
+        "attempts preserved",
+        "decisions preserved",
+        "Full pre-transition historical event prefix unchanged",
+        "Only work generation changed once",
+        "Exact event pair 17/18",
+        "Committed pair matches exact confirmed preview",
+        "Committed replacement identity",
+        "Read-only verification did not mutate ledger",
+        "No unfinished journal/sidecar"
+      ],
+      "generation": 11,
+      "event_sequences": [
+        17,
+        18
+      ],
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false
+    },
+    "preservation_limits": "The original 16 event rows, snapshots/attempts/decisions, work binding/snapshot/blocked state, base prepared profile, configuration, backup/preview and historical receipt are compared directly. Provider-home metadata and qualification artifacts are unchanged. No credential/keyring content was opened or modified; credential-store availability or identity is not independently verified.",
+    "remaining_holds": [
+      "provider-invocation",
+      "account-observation",
+      "identity-binding",
+      "work-resumption",
+      "genuine-dispatch"
+    ],
+    "replay_authorised": false,
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false
   }

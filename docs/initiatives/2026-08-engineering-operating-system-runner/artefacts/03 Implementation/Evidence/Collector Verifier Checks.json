@@ -67,7 +67,7 @@
     },
     "remaining_native_prerequisites": [
       "No remaining method/source/actual-structural-assurance blocker for this exact receipt; revalidate applicable context/target/source before any later authorised reliance",
-      "Backup and exact preview prepared under separate authority; applying requires explicit confirmation of current preview and existing revalidation. No native qualification or unchanged assurance repeat.",
+      "Exact stopped backup/preview and supplied confirmation are consumed by one ledger-only transition at generation 11; no repeat qualification, application or unchanged assurance. Further native/account/binding/work/dispatch actions remain held.",
       "Fresh strict managed/effective configuration/account observation before separate expectation binding, and affected worker/control verification before dispatch; none currently authorised"
     ],
     "fixture_evidence_limits": [
@@ -76,7 +76,7 @@
       "Schema shapes are fixture-owned structural oracles, not captured installed public schema",
       "No enforcement result or account/session observation follows from qualification plumbing"
     ],
-    "applicability": "Historical v0.50 method-gap receipt and original offline-source flags retain their as-of scope. Native source 1deb30e and actual structural qualification now have their distinct completed assurance. Current Plan v0.59 records ledger-only backup and exact preview preparation; active-profile adoption, further provider/account operations, binding and dispatch remain held."
+    "applicability": "Historical v0.50 method/source flags retain their offline scope. Current source/structural assurance is unchanged; Plan v0.60 records separately confirmed ledger-only adoption, not a provider run or control promotion."
   },
   "preservation": {
     "real_instance_opened_by_runtime": false,
@@ -89,17 +89,19 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "awaiting-explicit-current-preview-confirmation",
+    "state": "held-after-confirmed-ledger-transition",
     "next_role": "Software Engineer",
     "next_profile": "Mason",
-    "next_stage": "Explicit Sponsor confirmation of current transition preview",
-    "next_action": "Present exact preview e1c9586538d94cc1b50665db46d2ec23 / digest 09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d and stop. Do not apply without explicit confirmation of that current preview; revalidate applicable instance/generation/qualification/source/target/backup at any later authorised apply. No provider/account/binding/dispatch operations.",
+    "next_stage": "Further provider-operation authority boundary",
+    "next_action": "Retain committed transition e1c9586538d94cc1b50665db46d2ec23 / generation 11 and stop. Do not replay application or invoke a provider, observe accounts, bind identity, resume work or dispatch. Any later scope must separately authorise the applicable strict managed/effective configuration and fresh account/session observation before binding; controls remain required before dispatch.",
     "operator_action_eligible": false,
     "native_operation_authorised": false,
     "backup_and_preview_prepared": true,
     "transition_authorised": false,
+    "transition_applied": true,
+    "transition_authorisation_consumed": true,
     "identity_binding_authorised": false,
-    "confirmation_required": true,
+    "confirmation_required": false,
     "one_shot_authorisation_consumed": true,
     "structural_assurance_complete": true
   },
@@ -348,7 +350,7 @@
     "status": "Exact structural scope confirmed by Security v0.33 and Independent Review v0.31; application held"
   },
   "scope_applicability": "Top-level source_commit/source_sha256/validation and original scope preserve their earlier fixed-helper increment. The native_policy_increment records later implemented/reviewed code; current_native_qualification and Replacement Executable Compatibility.json record the new actual structural observation.",
-  "preservation_applicability": "The original preservation object retains its as-of offline/pre-observation seals. The authorised qualification intentionally appended events 15/16 and advanced generation to 10, changing ledger bytes; its new ledger seal is in operator_observation_result. Enrolment/profile/configuration and earlier receipt remain preserved; do not reuse the consumed pre-run ledger seal as current state.",
+  "preservation_applicability": "Original offline/pre-observation seals are historical. Qualification appended events 15/16 at generation 10; the later exact confirmed transition appended 17/18 at generation 11. Replacement Executable Compatibility.json / transition_application carries the current seal and direct backup comparisons. No historical receipt is reused as a current observation.",
   "last_reconciled_date": "2026-11-05",
   "current_transition_preparation": {
     "plan_version": "0.59",
@@ -359,5 +361,22 @@
     "qualified_receipt_unchanged": true,
     "backup_and_preview_prepared": true,
     "transition_applied": false
+  },
+  "current_transition_preparation_applicability": "current_transition_preparation retains the historical v0.59 preparation receipt at generation 10 and then-unapplied flag; current completion is current_transition_application.",
+  "current_transition_application": {
+    "plan_version": "0.60",
+    "evidence_index": "Replacement Executable Compatibility.json / transition_application",
+    "transition_id": "e1c9586538d94cc1b50665db46d2ec23",
+    "preview_sha256": "09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d",
+    "generation": 11,
+    "event_sequences": [
+      17,
+      18
+    ],
+    "transition_applied": true,
+    "identity_state": "identity-unobserved",
+    "further_operations_held": true,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false
   }
 }

@@ -90,17 +90,19 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "awaiting-explicit-current-preview-confirmation",
+    "state": "held-after-confirmed-ledger-transition",
     "next_role": "Software Engineer",
     "next_profile": "Mason",
-    "next_stage": "Explicit Sponsor confirmation of current transition preview",
-    "next_action": "Present exact preview e1c9586538d94cc1b50665db46d2ec23 / digest 09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d and stop. Do not apply without explicit confirmation of that current preview; revalidate applicable instance/generation/qualification/source/target/backup at any later authorised apply. No provider/account/binding/dispatch operations.",
+    "next_stage": "Further provider-operation authority boundary",
+    "next_action": "Retain committed transition e1c9586538d94cc1b50665db46d2ec23 / generation 11 and stop. Do not replay application or invoke a provider, observe accounts, bind identity, resume work or dispatch. Any later scope must separately authorise the applicable strict managed/effective configuration and fresh account/session observation before binding; controls remain required before dispatch.",
     "operator_action_eligible": false,
     "native_operation_authorised": false,
     "backup_and_preview_prepared": true,
     "transition_authorised": false,
+    "transition_applied": true,
+    "transition_authorisation_consumed": true,
     "identity_binding_authorised": false,
-    "confirmation_required": true,
+    "confirmation_required": false,
     "one_shot_authorisation_consumed": true,
     "structural_assurance_complete": true
   },
@@ -127,7 +129,7 @@
     "native_collection_or_real_instance_operation": false,
     "scope_limit": "No new code/tests or native qualification claimed by this receipt; retain separately reviewed source 4e13875 and all original results"
   },
-  "subsequent_increment_applicability": "Historical offline receipts and actual qualification assurance retain their scopes. Plan v0.59 now records separately authorised stopped ledger-only backup and exact preview at generation 10, with live ledger/profile unchanged. Current preview/application authority is pending explicit confirmation; no further provider operations.",
-  "preservation_applicability": "Original offline preservation seals are historical. The one authorised native qualification later appended intent/result without profile adoption; current ledger hash/generation and preserved identities/configuration/receipt are indexed in Replacement Executable Compatibility.json / operator_observation_result.",
+  "subsequent_increment_applicability": "Historical offline/source/structural receipts retain their scopes. Plan v0.60 records the exact confirmed ledger-only transition at events 17/18 and generation 11; active revision e1c9586538d94cc1b50665db46d2ec23 is identity-unobserved. No provider invocation or further operation is authorised.",
+  "preservation_applicability": "Original offline preservation seals and operator_observation_result are historical pre-transition states. Current committed ledger seal and full direct event-prefix/work/table comparisons against the original backup are indexed in Replacement Executable Compatibility.json / transition_application. Configuration, enrolment, qualification and historical receipts remain preserved.",
   "last_reconciled_date": "2026-11-05"
 }
