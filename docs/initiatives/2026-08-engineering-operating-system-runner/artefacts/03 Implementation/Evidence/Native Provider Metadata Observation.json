@@ -79,7 +79,7 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Plan v0.63 receives the consumed successful post-transition metadata observation and routes actual evidence to Morgan then applicable Independent Review. The former no-observation routes and original predecessor receipt are historical. Account selection/binding and genuine model/automatic dispatch remain held.",
+  "routing_applicability": "Current Planv0.64 receives completed Securityv0.35/Reviewv0.33 for actual observation6f4a625b... at gen13. It presents the exact fresh metadata-only account expectation for explicit Sponsor confirmation; no binding or native operation is authorised. Earlier receipt/routing/instructions remain historical. Genuine model work/automatic dispatch remain held.",
   "current_eligibility_applicability": "The original current_eligibility object remains the historical pre-qualification investigation. The adopted revision now has a fresh metadata observation6f4a625b... at gen13, unverified/unbound. post_transition_actual_observation is current actual evidence; the predecessor receipt and its eligibility labels remain historical.",
   "current_structural_qualification": {
     "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
@@ -103,7 +103,7 @@
     "control_verification_complete": false
   },
   "current_post_transition_verification": {
-    "plan_version": "0.63",
+    "plan_version": "0.64",
     "evidence_index": "Replacement Executable Compatibility.json / post_transition_verification",
     "runtime_revision": "e1c9586538d94cc1b50665db46d2ec23",
     "generation": 11,
@@ -113,12 +113,15 @@
     "security_readiness": "v0.34 / a0fe5bb",
     "operator_instruction_consumed": true,
     "current_generation": 13,
-    "actual_evidence": "post_transition_actual_observation"
+    "actual_evidence": "post_transition_actual_observation",
+    "actual_security_assessment": "v0.35 / 434f7ec",
+    "actual_independent_assessment": "v0.33 / 8f33fdf",
+    "account_binding_authorised": false
   },
   "post_transition_actual_observation": {
     "date": "2026-11-05",
-    "plan_version": "0.63",
-    "status": "Retained actual metadata receipt and ledger owner-checked; scoped Security/independent assessment pending",
+    "plan_version": "0.64",
+    "status": "Actual metadata outcome accepted within disclosed scope by Security and Independent Review; explicit metadata-only expectation confirmation pending",
     "operator_receipt": {
       "schema_version": 1,
       "status": "metadata-observed-unbound",
@@ -223,6 +226,41 @@
     "assurance_limits": "Raw native/account/effective-config responses are discarded by reviewed method. Ledger/receipt bind successful method outcome and digests; no independent replay of raw configuration/account content, complete managed-requirements attestation, actual credential backend/namespace, authenticated person/entitlement or worker controls. Normal native auth maintenance may occur; no credential-immutable claim. Historical identity references match but confer no binding authority.",
     "account_binding_authorised": false,
     "genuine_dispatch_enabled": false,
-    "control_verification_complete": false
+    "control_verification_complete": false,
+    "security_assessment": {
+      "version": "0.35",
+      "recommendation": "Proceed with conditions to applicable Independent Review; metadata-only outcome sufficient, no new finding",
+      "binding_authorised": false,
+      "commit": "434f7ec"
+    },
+    "metadata_expectation_proposal": {
+      "scope": "metadata-only-enrolled-operator-expectation",
+      "profile_id": "9799a211ab2a4886ac3e56e0813f9ce5",
+      "observation_id": "6f4a625b4e5b4b1bb572870434b10af4",
+      "runtime_revision": "e1c9586538d94cc1b50665db46d2ec23",
+      "expected_current_generation": 13,
+      "identity": {
+        "audience_sha256": "1d68af81dbdac6266ba720c45eebe6055dca2a270a6df454abaf4cef05af861f",
+        "provider_id": "codex-chatgpt",
+        "subject_sha256": "f738c6dbdfd8ca56c2cf179351c4b37ef25cabcb08577983ab369d9a0e939187",
+        "tenant_sha256": "f3abacfaa96a6fcf14fb2a0a9e85be91dbe5bb5dcf48e4635984f2c8a0bb6a75"
+      },
+      "confirmation_supplied": false,
+      "apply_authorised": false,
+      "expected_effect": "Record these fresh opaque native references as EOS comparison expectations while verification stays unverified; existing binding method revalidates current authority/profile/receipt/generation.",
+      "held_actions": [
+        "account-change",
+        "genuine-model-work",
+        "automatic-dispatch"
+      ],
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false,
+      "status": "Ready for explicit Sponsor confirmation after scoped actual assessments; unapproved/unapplied"
+    },
+    "independent_assessment": {
+      "version": "0.33",
+      "commit": "8f33fdf",
+      "recommendation": "Proceed with conditions to exact explicit Sponsor metadata-only expectation confirmation; no new finding"
+    }
   }
 }
