@@ -66,9 +66,9 @@
       "scope": "Eight paired limited tag windows; not full outer bootstrap/handlers or installed provenance"
     },
     "remaining_native_prerequisites": [
-      "Execute the supplied one-shot operator instruction only while exact context/composition/target and retained seals match; scoped authority is supplied in Plan v0.55. Stop on mismatch.",
-      "Actual exact-target static provenance revalidation and version/schema/loader evidence; no replay or fallback",
-      "Separate stopped backup/confirmed transition, fresh strict managed/account observation before binding and affected worker/control verification before dispatch"
+      "Morgan scoped verification of the exact retained actual four-check evidence; no repeated unchanged source readiness or native observation",
+      "Any later reliance retains applicable independent assurance and separately supplied application/operator authority",
+      "Stopped backup/exact preview/transition confirmation, fresh strict managed/account observation before binding and affected worker/control verification remain unauthorised and unverified"
     ],
     "fixture_evidence_limits": [
       "Fixed helper origin check verifies fixture output and sealed non-provider code only",
@@ -89,16 +89,14 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "one-operator-observation-authorised-awaiting-result",
-    "next_role": "Software Engineer",
-    "next_profile": "Mason",
-    "next_stage": "Receive one operator-run structural qualification observation",
-    "next_action": "Await the one sealed macOS Terminal instruction result, inspect retained diagnostics and route evidence to Morgan. Agent execution, retries, transition, binding and dispatch are not authorised. Stop on changed prerequisites.",
-    "operator_action_eligible": true,
-    "native_operation_authorised": true,
-    "native_operation_scope": "One operator-run assessed static provenance plus version/schema/loader observation only",
-    "agent_native_execution_authorised": false,
-    "default_cli_collector_enabled": false,
+    "state": "handover-ready",
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "next_stage": "Scoped verification of retained actual structural qualification",
+    "next_action": "Verify exact retained run 4aca6b04050c49968ba830bbeee4d339 against v0.31/v0.32 criteria and consumed v0.55 authority using read-only evidence. No new native process, retry, source readiness review, transition, binding or dispatch. Return scoped verdict and existing next authority/assurance boundary.",
+    "operator_action_eligible": false,
+    "native_operation_authorised": false,
+    "one_shot_authorisation_consumed": true,
     "transition_authorised": false,
     "identity_binding_authorised": false
   },
@@ -323,7 +321,7 @@
       "native_or_actual_instance_operation": false,
       "native_application_holds_lifted": false
     },
-    "original_authority_flags_applicability": "Original authority/operation flags describe the v0.52 implementation and v0.54 receipt as-of. Plan v0.55 now records one explicit Sponsor-authorised operator structural observation only; no blanket authority and no actual result are inferred."
+    "original_authority_flags_applicability": "The original v0.52 source-only operation/authority flags remain as-of evidence. The authorised v0.55 native observation has now completed; current_native_qualification and Plan v0.56 record actual proofs pending Security verification. No blanket authority or application follows."
   },
   "operator_observation_authorisation": {
     "plan_version": "0.55",
@@ -331,7 +329,18 @@
     "evidence_index": "Replacement Executable Compatibility.json / operator_observation_authorisation",
     "scope": "One operator-run static provenance and three account-free version/schema/loader methods using the reviewed v0.54 composition in macOS Terminal",
     "instruction_validation_only": true,
-    "operator_run_performed": false,
-    "transition_binding_dispatch_authorised": false
+    "operator_run_performed": true,
+    "transition_binding_dispatch_authorised": false,
+    "consumed": true
+  },
+  "current_native_qualification": {
+    "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
+    "observed_version": "0.166.0-alpha.6",
+    "generation": 10,
+    "evidence_index": "Replacement Executable Compatibility.json / operator_observation_result",
+    "owner_inspection": "Four proofs recompute; Security verification pending",
+    "native_run_performed_by": "Authorised local operator",
+    "agent_native_rerun": false,
+    "transition_or_binding": false
   }
 }

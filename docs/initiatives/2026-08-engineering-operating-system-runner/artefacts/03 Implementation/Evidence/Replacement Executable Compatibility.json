@@ -3,7 +3,7 @@
   "date": "2026-11-04",
   "owner": "Software Engineer",
   "scope": "Read-only exact-target native qualification feasibility and supported implementation route; preserves completed offline assurance, not installed compatibility or activation",
-  "status": "One operator-run structural observation authorised; assessed prerequisites match, instruction issued; result pending and candidate not yet qualified",
+  "status": "Actual structural qualification observed and owner-recomputed for 1deb30e/508388df; scoped Security verification pending; no profile transition or binding",
   "authority": {
     "security": "Control Verification Assessment v0.30 at 68f99c5; offline scope received, native qualification/application blocked",
     "engineering_review": "Canonical v0.29 at a17b25b; IR-LE-014 resolved within offline schema-validation scope, no new finding, native hold retained",
@@ -194,7 +194,7 @@
     "implementation_scope": "Qualification/revision orchestration, strict evidence validation, backup/preview/status/recovery and disposable tests; native collector unavailable"
   },
   "required_later_validation": [
-    "Sponsor has authorised one reviewed operator-run macOS Terminal structural observation on 2026-11-05. Execute only issued one-shot composition if prerequisites still match; no retry or repeated unchanged readiness review.",
+    "The one authorised observation completed; actual version/schema/loader/provenance proofs are retained and owner-recomputed. Morgan verifies this exact evidence without a rerun; source readiness is complete.",
     "Security scoped readiness and explicit supported-context observation handover/operator confirmation before native version/schema/loader collection",
     "Actual exact-target provenance revalidation and three account-free structural methods; passed target/context-bound qualification only, no inference from source/static package metadata",
     "Stopped backup and explicit enrolled-operator exact preview confirmation before any supported transition; preserve original enrolment/home/configuration/evidence",
@@ -214,16 +214,14 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "state": "one-operator-observation-authorised-awaiting-result",
-    "next_role": "Software Engineer",
-    "next_profile": "Mason",
-    "next_stage": "Receive one operator-run structural qualification observation",
-    "next_action": "Await the one sealed macOS Terminal instruction result, inspect retained diagnostics and route evidence to Morgan. Agent execution, retries, transition, binding and dispatch are not authorised. Stop on changed prerequisites.",
-    "operator_action_eligible": true,
-    "native_operation_authorised": true,
-    "native_operation_scope": "One operator-run assessed static provenance plus version/schema/loader observation only",
-    "agent_native_execution_authorised": false,
-    "default_cli_collector_enabled": false,
+    "state": "handover-ready",
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "next_stage": "Scoped verification of retained actual structural qualification",
+    "next_action": "Verify exact retained run 4aca6b04050c49968ba830bbeee4d339 against v0.31/v0.32 criteria and consumed v0.55 authority using read-only evidence. No new native process, retry, source readiness review, transition, binding or dispatch. Return scoped verdict and existing next authority/assurance boundary.",
+    "operator_action_eligible": false,
+    "native_operation_authorised": false,
+    "one_shot_authorisation_consumed": true,
     "transition_authorised": false,
     "identity_binding_authorised": false
   },
@@ -900,12 +898,12 @@
     }
   },
   "native_implementation_applicability": {
-    "plan_version": "0.55",
+    "plan_version": "0.56",
     "source_commit": "1deb30e2651c120b5227c27499404f4b94c0b63d",
     "evidence_index": "Collector Verifier Checks.json / native_policy_increment",
     "feasibility_assessment": "The native_feasibility_assessment below/above retains its v0.51 as-of assessment facts; implementation is now delivered, actual native observations/admission remain absent.",
     "default_cli_collector_enabled": false,
-    "review_and_security": "Review v0.30 and CVA v0.32 remain unchanged; Plan v0.55 records supplied Sponsor authority for one operator-run observation only. Other native/application holds remain; result pending."
+    "review_and_security": "Review v0.30/CVA v0.32 source assurance retained. Plan v0.56 receives the authorised actual qualification and hands scoped observed-evidence verification to Morgan. No new source review or application authority."
   },
   "operator_observation_authorisation": {
     "date": "2026-11-05",
@@ -945,7 +943,7 @@
       "operator_one_shot_consumed": false,
       "launcher_sha256": "d12fa76d945016b08bb9dc36184b4a9ae053a0a6b31d8c2e5bb3bd14b0b6260a"
     },
-    "operator_run_performed": false,
+    "operator_run_performed": true,
     "attempt_limit": 1,
     "guard": "Exclusive persistent observation-started.json; never removed or automatically retried",
     "result": "Return sanitised observation JSON; all process streams/schema/bootstrap evidence retained privately under the exact new qualification directory",
@@ -955,6 +953,97 @@
     "transition_authorised": false,
     "identity_binding_authorised": false,
     "genuine_dispatch_enabled": false,
-    "control_verification_complete": false
+    "control_verification_complete": false,
+    "consumed": true
+  },
+  "operator_observation_result": {
+    "date": "2026-11-05",
+    "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
+    "scope": "native-account-free structural qualification only",
+    "status": "Owner inspected and recomputed all four actual proofs; Security scoped verification pending",
+    "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz/qualifications/4aca6b04050c49968ba830bbeee4d339",
+    "operator_directory": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-native-qualification-operator-pcyr1bq7",
+    "source_commit": "1deb30e2651c120b5227c27499404f4b94c0b63d",
+    "adapter_source_sha256": "1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333",
+    "descriptor_id": "codex-0.166.0-alpha.6-darwin-arm64",
+    "executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+    "observed_version": "0.166.0-alpha.6",
+    "generation_before": 8,
+    "intent_generation": 9,
+    "generation_after": 10,
+    "intent_event_sequence": 15,
+    "qualified_event_sequence": 16,
+    "event_count_after": 16,
+    "attempts": 0,
+    "decisions": 0,
+    "checks": [
+      {
+        "check_id": "vendor-provenance",
+        "outcome": "passed",
+        "criterion": "static-apple-chain-team-identifier-content-only",
+        "layer": null,
+        "started": true,
+        "exit_code": 0,
+        "supervision_reason": null,
+        "proof_sha256": "dbd0865161713b1e0453fa55e6f5c9013be832b05a866219d0660cd7d55956b7"
+      },
+      {
+        "check_id": "version",
+        "outcome": "passed",
+        "criterion": "exact-installed-version-only",
+        "layer": null,
+        "started": true,
+        "exit_code": 0,
+        "supervision_reason": null,
+        "proof_sha256": "882070ab5069a4a3e13041a851337d89a64c60c02239b720bedf7eb6a23dfade"
+      },
+      {
+        "check_id": "public-schema",
+        "outcome": "passed",
+        "criterion": "assessed-release-metadata-contract-only",
+        "layer": null,
+        "started": true,
+        "exit_code": 0,
+        "supervision_reason": null,
+        "proof_sha256": "56f397f91f5de2047db6003338889e4b2b8c8ebceec4d9de681861d2c18387ac"
+      },
+      {
+        "check_id": "configuration-loader",
+        "outcome": "passed",
+        "criterion": "unmanaged-reserved-profile-rejection-only",
+        "layer": null,
+        "started": true,
+        "exit_code": 1,
+        "supervision_reason": null,
+        "proof_sha256": "e14e86c77213770740493ccc735f6dc22f05173025394dde66eea52a82837abb"
+      }
+    ],
+    "schema_output_files": 467,
+    "schema_output_bytes": 4617815,
+    "required_contract_documents": 15,
+    "operator_receipt_sha256": "987bddc947e11d91bf16d074e8847c0ae44d09aa312700ad0bc7eca911e2d700",
+    "ledger_sha256_after": "59fee4f7943ccb746143ab695b29e04fbd653cbcead2bf22cb41d2114e12832a",
+    "preservation": {
+      "active_profile_and_enrolment": true,
+      "configuration_and_prior_receipt": true,
+      "historical_events": "Operator wrapper compared original prefix before/after; owner corroborates original identities, receipt, profile digest and event sequence. No separate old full-prefix copy available for independent byte comparison.",
+      "active_executable_pin": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea"
+    },
+    "owner_inspection": {
+      "directory": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-native-qualification-receipt-767kqlmh",
+      "summary_sha256": "2735e39c61136e13ac515c6ad381f45d87f6dfba00acaa5d88d53b0abc9d7ebb",
+      "record_sha256": "04a00749d52d8adcfae7b1c5811429556434605688528c89d217c22e9dd8dd4e",
+      "intent_sha256": "2a882094542b339f869f599d725058628a1a5cd0e08d47efa80067873cfc9452",
+      "method": "Read-only immutable SQLite queries, retained artifact hashes/criteria and exact reviewed verifier recomputation; no Runtime service, process or native check rerun"
+    },
+    "security_verdict": "Pending",
+    "one_shot_authorisation_consumed": true,
+    "transition_authorised": false,
+    "identity_binding_authorised": false,
+    "default_cli_collector_enabled": false,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false,
+    "IR-PD-001": "Open",
+    "genuine_handovers": 0
   }
 }

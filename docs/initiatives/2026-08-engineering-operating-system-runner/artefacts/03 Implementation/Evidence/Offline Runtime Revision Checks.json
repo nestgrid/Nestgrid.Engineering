@@ -90,16 +90,14 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "one-operator-observation-authorised-awaiting-result",
-    "next_role": "Software Engineer",
-    "next_profile": "Mason",
-    "next_stage": "Receive one operator-run structural qualification observation",
-    "next_action": "Await the one sealed macOS Terminal instruction result, inspect retained diagnostics and route evidence to Morgan. Agent execution, retries, transition, binding and dispatch are not authorised. Stop on changed prerequisites.",
-    "operator_action_eligible": true,
-    "native_operation_authorised": true,
-    "native_operation_scope": "One operator-run assessed static provenance plus version/schema/loader observation only",
-    "agent_native_execution_authorised": false,
-    "default_cli_collector_enabled": false,
+    "state": "handover-ready",
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "next_stage": "Scoped verification of retained actual structural qualification",
+    "next_action": "Verify exact retained run 4aca6b04050c49968ba830bbeee4d339 against v0.31/v0.32 criteria and consumed v0.55 authority using read-only evidence. No new native process, retry, source readiness review, transition, binding or dispatch. Return scoped verdict and existing next authority/assurance boundary.",
+    "operator_action_eligible": false,
+    "native_operation_authorised": false,
+    "one_shot_authorisation_consumed": true,
     "transition_authorised": false,
     "identity_binding_authorised": false
   },
@@ -126,5 +124,5 @@
     "native_collection_or_real_instance_operation": false,
     "scope_limit": "No new code/tests or native qualification claimed by this receipt; retain separately reviewed source 4e13875 and all original results"
   },
-  "subsequent_increment_applicability": "Prior source/test/index receipts retain their as-of scopes. Native slice 1deb30e has Review v0.30 and Security v0.32. Plan v0.55 records one Sponsor-authorised operator-run structural observation, with matched prerequisites and result pending. Transition/binding/dispatch and other holds remain; no agent native operation."
+  "subsequent_increment_applicability": "Earlier source/test receipts retain their as-of scopes. Source 1deb30e has Review v0.30/CVA v0.32 source assurance; Plan v0.56 now hands actual operator qualification 4aca6b04050c49968ba830bbeee4d339 to Morgan for scoped verification. Active profile remains unchanged; no transition, binding or dispatch authority."
 }

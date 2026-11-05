@@ -79,5 +79,15 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Original receipt/status/source metadata preserved, not replayed or reused as target qualification. Plan v0.55 records one authorised operator-run structural observation at reviewed source 1deb30e with result pending. This authorises no new account observation, identity binding, transition or dispatch."
+  "routing_applicability": "Plan v0.56 receives the consumed single operator observation and routes its retained actual structural evidence to Morgan. No native retry, new account observation, transition, binding or dispatch follows.",
+  "current_eligibility_applicability": "The current_eligibility fields above preserve the pre-qualification status/investigation as-of; they have not been replayed. The replacement now has actual structural qualification evidence, not a new account observation or active-profile adoption. Original source/receipt/pin remain historical and unchanged.",
+  "current_structural_qualification": {
+    "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
+    "observed_version": "0.166.0-alpha.6",
+    "executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+    "active_profile_transitioned": false,
+    "new_account_observation_or_binding": false,
+    "evidence_index": "Replacement Executable Compatibility.json / operator_observation_result",
+    "status": "Owner verified; scoped Security handover"
+  }
 }
