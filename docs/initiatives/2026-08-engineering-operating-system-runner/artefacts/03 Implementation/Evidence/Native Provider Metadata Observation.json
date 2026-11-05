@@ -79,7 +79,7 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Plan v0.56 receives the consumed single operator observation and routes its retained actual structural evidence to Morgan. No native retry, new account observation, transition, binding or dispatch follows.",
+  "routing_applicability": "Plan v0.57 receives Security v0.33 and routes actual structural evidence to Sentinel under the existing review trigger. The account observation/status above remains historical; no new account observation, active-profile transition, binding or dispatch.",
   "current_eligibility_applicability": "The current_eligibility fields above preserve the pre-qualification status/investigation as-of; they have not been replayed. The replacement now has actual structural qualification evidence, not a new account observation or active-profile adoption. Original source/receipt/pin remain historical and unchanged.",
   "current_structural_qualification": {
     "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
@@ -88,6 +88,7 @@
     "active_profile_transitioned": false,
     "new_account_observation_or_binding": false,
     "evidence_index": "Replacement Executable Compatibility.json / operator_observation_result",
-    "status": "Owner verified; scoped Security handover"
-  }
+    "status": "Security v0.33 accepts structural scope; independent evidence assurance pending"
+  },
+  "last_reconciled_date": "2026-11-05"
 }

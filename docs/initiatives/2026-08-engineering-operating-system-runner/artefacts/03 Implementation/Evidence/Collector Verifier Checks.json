@@ -66,7 +66,7 @@
       "scope": "Eight paired limited tag windows; not full outer bootstrap/handlers or installed provenance"
     },
     "remaining_native_prerequisites": [
-      "Morgan scoped verification of the exact retained actual four-check evidence; no repeated unchanged source readiness or native observation",
+      "Existing independent assessment of this new actual native evidence before reliance; no unchanged source review or rerun",
       "Any later reliance retains applicable independent assurance and separately supplied application/operator authority",
       "Stopped backup/exact preview/transition confirmation, fresh strict managed/account observation before binding and affected worker/control verification remain unauthorised and unverified"
     ],
@@ -90,10 +90,10 @@
   },
   "handover_routing": {
     "state": "handover-ready",
-    "next_role": "Security Engineer",
-    "next_profile": "Morgan",
-    "next_stage": "Scoped verification of retained actual structural qualification",
-    "next_action": "Verify exact retained run 4aca6b04050c49968ba830bbeee4d339 against v0.31/v0.32 criteria and consumed v0.55 authority using read-only evidence. No new native process, retry, source readiness review, transition, binding or dispatch. Return scoped verdict and existing next authority/assurance boundary.",
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "next_stage": "Existing independent assessment of actual structural qualification before reliance",
+    "next_action": "Assess retained actual run 4aca6b04050c49968ba830bbeee4d339 under Review v0.30 next-review trigger; establish approved criteria before current owner/Security conclusions. Read-only evidence only; no native rerun or unchanged source-readiness review. Return canonical verdict to Mason, with all application/native holds retained.",
     "operator_action_eligible": false,
     "native_operation_authorised": false,
     "one_shot_authorisation_consumed": true,
@@ -338,9 +338,13 @@
     "observed_version": "0.166.0-alpha.6",
     "generation": 10,
     "evidence_index": "Replacement Executable Compatibility.json / operator_observation_result",
-    "owner_inspection": "Four proofs recompute; Security verification pending",
+    "owner_inspection": "Owner recomputation complete; Security corroborated exact four proofs and preservation limits",
     "native_run_performed_by": "Authorised local operator",
     "agent_native_rerun": false,
-    "transition_or_binding": false
-  }
+    "transition_or_binding": false,
+    "status": "Security v0.33 accepts structural scope; independent actual-evidence assurance pending"
+  },
+  "scope_applicability": "Top-level source_commit/source_sha256/validation and original scope preserve their earlier fixed-helper increment. The native_policy_increment records later implemented/reviewed code; current_native_qualification and Replacement Executable Compatibility.json record the new actual structural observation.",
+  "preservation_applicability": "The original preservation object retains its as-of offline/pre-observation seals. The authorised qualification intentionally appended events 15/16 and advanced generation to 10, changing ledger bytes; its new ledger seal is in operator_observation_result. Enrolment/profile/configuration and earlier receipt remain preserved; do not reuse the consumed pre-run ledger seal as current state.",
+  "last_reconciled_date": "2026-11-05"
 }
