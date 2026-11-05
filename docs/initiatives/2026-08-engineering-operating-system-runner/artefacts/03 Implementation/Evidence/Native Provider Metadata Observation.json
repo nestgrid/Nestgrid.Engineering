@@ -79,7 +79,7 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Original account receipt/status and routing remain historical. Plan v0.60 records exact confirmed ledger-only transition e1c9586538d94cc1b50665db46d2ec23 at generation 11; current replacement revision is identity-unobserved. Further provider/account/binding/work-resumption/dispatch actions remain held.",
+  "routing_applicability": "Original receipt/status/routing remain historical. Plan v0.61 now authorises bounded new-revision metadata verification; the new capsule is submitted for focused assurance before supported-context operator handover. No new observation yet; account selection/binding and genuine model work/automatic dispatch remain held.",
   "current_eligibility_applicability": "current_eligibility preserves the earlier pre-qualification executable-change investigation, not current status. The exact replacement is now structurally qualified and adopted only as a ledger revision; old observation stays historical/ineligible, with no fresh account observation or identity binding. Current provider-free status is indexed in Replacement Executable Compatibility.json / transition_application.",
   "current_structural_qualification": {
     "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
@@ -101,5 +101,12 @@
     "old_receipt_historical_only": true,
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false
+  },
+  "current_post_transition_verification": {
+    "plan_version": "0.61",
+    "evidence_index": "Replacement Executable Compatibility.json / post_transition_verification",
+    "runtime_revision": "e1c9586538d94cc1b50665db46d2ec23",
+    "generation": 11,
+    "native_observation_attempted": false
   }
 }

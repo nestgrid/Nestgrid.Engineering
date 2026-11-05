@@ -89,21 +89,21 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "held-after-confirmed-ledger-transition",
-    "next_role": "Software Engineer",
-    "next_profile": "Mason",
-    "next_stage": "Further provider-operation authority boundary",
-    "next_action": "Retain committed transition e1c9586538d94cc1b50665db46d2ec23 / generation 11 and stop. Do not replay application or invoke a provider, observe accounts, bind identity, resume work or dispatch. Any later scope must separately authorise the applicable strict managed/effective configuration and fresh account/session observation before binding; controls remain required before dispatch.",
+    "state": "focused-verification-assurance",
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "next_stage": "Focused new-target metadata instruction review",
+    "next_action": "Assess the new bounded operator capsule and adopted-target metadata applicability, then return to Mason for the existing Security readiness handover. Do not repeat unchanged structural qualification/source review or invoke the real provider/controller.",
+    "approval_required": "Supplied post-transition verification authority covers internal implementation/tests, assurance and eligible supported-context observation; no new routine Sponsor readiness decision. Account selection/binding and genuine model work/automatic dispatch remain held.",
+    "native_verification_authorised": true,
+    "native_operation_scope": "Reviewed fixed metadata verification only, after applicable assurance in supported operator context",
     "operator_action_eligible": false,
-    "native_operation_authorised": false,
-    "backup_and_preview_prepared": true,
+    "identity_binding_authorised": false,
     "transition_authorised": false,
     "transition_applied": true,
     "transition_authorisation_consumed": true,
-    "identity_binding_authorised": false,
-    "confirmation_required": false,
-    "one_shot_authorisation_consumed": true,
-    "structural_assurance_complete": true
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -378,5 +378,16 @@
     "further_operations_held": true,
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false
+  },
+  "post_transition_scope_applicability": "Current Plan v0.61 authorises bounded post-transition verification and supporting work. Earlier operation holds remain historical except account selection/binding, genuine model work/automatic dispatch and forbidden environment/credential changes, which continue. The completed transition and its receipt are preserved, not repeated.",
+  "current_post_transition_verification": {
+    "plan_version": "0.61",
+    "evidence_index": "Replacement Executable Compatibility.json / post_transition_verification",
+    "native_observation_attempted": false,
+    "source_changed": false,
+    "qualification_repeated": false,
+    "transition_repeated": false,
+    "focused_tests_passed": 77,
+    "operator_instruction_issued": false
   }
 }
