@@ -90,20 +90,18 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "awaiting-supported-operator-metadata-observation",
-    "next_stage": "Supported-context operator metadata observation",
-    "next_role": "Software Engineer",
-    "next_profile": "Mason",
-    "next_action": "Issue the exact seal-checked capsule instruction under Reviewv0.32/CVAv0.34; stop for supported macOS Terminal operator action. Return actual sanitised observation/status outcomes to Morgan and applicable Independent Review; no retry, binding, genuine model work or automatic dispatch.",
-    "approval_required": "Existing verification authority covers the eligible instruction; no routine new readiness approval. Explicit account selection/binding and genuine model/automatic-dispatch holds remain.",
+    "state": "actual-metadata-security-assessment",
+    "next_stage": "Scoped actual post-transition metadata Security assessment",
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "next_action": "Assess exact retained observation6f4a625b4e5b4b1bb572870434b10af4 / gen13 and preservation/provenance without native replay or Runtime API. Return to Mason then applicable Independent Review before any explicit binding decision.",
+    "approval_required": "Existing verification authority permits internal actual-evidence assessments. Account selection/expectation binding requires explicit Sponsor confirmation; genuine model work/automatic dispatch remain held.",
     "native_verification_authorised": true,
-    "native_operation_scope": "One fixed metadata observation using reviewed capsule in supported enrolled Terminal context",
-    "operator_action_eligible": true,
-    "operator_instruction_issued": true,
+    "operator_action_eligible": false,
+    "operator_instruction_consumed": true,
     "identity_binding_authorised": false,
     "transition_authorised": false,
     "transition_applied": true,
-    "transition_authorisation_consumed": true,
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false
   },
@@ -131,19 +129,22 @@
     "scope_limit": "No new code/tests or native qualification claimed by this receipt; retain separately reviewed source 4e13875 and all original results"
   },
   "subsequent_increment_applicability": "Historical offline/source/structural receipts retain their scopes. Plan v0.60 records the exact confirmed ledger-only transition at events 17/18 and generation 11; active revision e1c9586538d94cc1b50665db46d2ec23 is identity-unobserved. No provider invocation or further operation is authorised.",
-  "preservation_applicability": "Original offline preservation seals and operator_observation_result are historical pre-transition states. Current committed ledger seal and full direct event-prefix/work/table comparisons against the original backup are indexed in Replacement Executable Compatibility.json / transition_application. Configuration, enrolment, qualification and historical receipts remain preserved.",
+  "preservation_applicability": "Original source/fixture and transition/qualification receipts retain their as-of seals. Latest actual metadata at generation13 intentionally appends19/20; current seal and direct18-row preservation comparison are in Native Provider Metadata Observation.json / post_transition_actual_observation. No old receipt is current identity authority.",
   "last_reconciled_date": "2026-11-05",
   "post_transition_scope_applicability": "Current Plan v0.61 authorises bounded post-transition verification and supporting work. Earlier operation holds remain historical except account selection/binding, genuine model work/automatic dispatch and forbidden environment/credential changes, which continue. The completed transition and its receipt are preserved, not repeated.",
   "current_post_transition_verification": {
-    "plan_version": "0.62",
+    "plan_version": "0.63",
     "evidence_index": "Replacement Executable Compatibility.json / post_transition_verification",
-    "native_observation_attempted": false,
+    "native_observation_attempted": true,
     "source_changed": false,
     "qualification_repeated": false,
     "transition_repeated": false,
     "focused_tests_passed": 77,
     "operator_instruction_issued": true,
     "independent_review": "v0.32 / d4ca9b8",
-    "security_readiness": "v0.34 / a0fe5bb"
+    "security_readiness": "v0.34 / a0fe5bb",
+    "operator_instruction_consumed": true,
+    "actual_evidence": "Native Provider Metadata Observation.json / post_transition_actual_observation",
+    "current_generation": 13
   }
 }
