@@ -90,16 +90,18 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "held-at-unauthorised-application-boundary",
+    "state": "awaiting-explicit-current-preview-confirmation",
     "next_role": "Software Engineer",
     "next_profile": "Mason",
-    "next_stage": "Separate application-preparation and operator authority",
-    "next_action": "Retain confirmed structural qualification 4aca6b04050c49968ba830bbeee4d339 and stop. A later explicit scope must cover stopped backup/current exact transition preview and enrolled-operator confirmation before application; do not rerun completed code/readiness/native assurance. Account observation, binding and dispatch remain separate and unauthorised.",
+    "next_stage": "Explicit Sponsor confirmation of current transition preview",
+    "next_action": "Present exact preview e1c9586538d94cc1b50665db46d2ec23 / digest 09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d and stop. Do not apply without explicit confirmation of that current preview; revalidate applicable instance/generation/qualification/source/target/backup at any later authorised apply. No provider/account/binding/dispatch operations.",
     "operator_action_eligible": false,
     "native_operation_authorised": false,
-    "one_shot_authorisation_consumed": true,
+    "backup_and_preview_prepared": true,
     "transition_authorised": false,
     "identity_binding_authorised": false,
+    "confirmation_required": true,
+    "one_shot_authorisation_consumed": true,
     "structural_assurance_complete": true
   },
   "genuine_dispatch_enabled": false,
@@ -125,7 +127,7 @@
     "native_collection_or_real_instance_operation": false,
     "scope_limit": "No new code/tests or native qualification claimed by this receipt; retain separately reviewed source 4e13875 and all original results"
   },
-  "subsequent_increment_applicability": "Earlier source/test receipts retain their as-of scopes. Native source 1deb30e has source assurance; actual structural receipt 4aca6b04 is accepted/confirmed in CVA v0.33 and Review v0.31, received in Plan v0.58. No further readiness cycle; stop before separately authorised application/native actions.",
+  "subsequent_increment_applicability": "Historical offline receipts and actual qualification assurance retain their scopes. Plan v0.59 now records separately authorised stopped ledger-only backup and exact preview at generation 10, with live ledger/profile unchanged. Current preview/application authority is pending explicit confirmation; no further provider operations.",
   "preservation_applicability": "Original offline preservation seals are historical. The one authorised native qualification later appended intent/result without profile adoption; current ledger hash/generation and preserved identities/configuration/receipt are indexed in Replacement Executable Compatibility.json / operator_observation_result.",
   "last_reconciled_date": "2026-11-05"
 }

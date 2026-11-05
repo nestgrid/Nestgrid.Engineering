@@ -3,7 +3,7 @@
   "date": "2026-11-04",
   "owner": "Software Engineer",
   "scope": "Exact-target source assessment and current actual structural-qualification receipt; no full managed/account/worker-control compatibility or application authority",
-  "status": "Exact actual structural qualification accepted by Security v0.33 and independently confirmed in Review v0.31; application/further native actions held",
+  "status": "Accepted structural qualification retained; authorised ledger-only backup and exact transition preview prepared at generation 10; application awaiting explicit current-preview confirmation",
   "authority": {
     "security": "Control Verification Assessment v0.30 at 68f99c5; offline scope received, native qualification/application blocked",
     "engineering_review": "Canonical v0.29 at a17b25b; IR-LE-014 resolved within offline schema-validation scope, no new finding, native hold retained",
@@ -194,10 +194,10 @@
     "implementation_scope": "Qualification/revision orchestration, strict evidence validation, backup/preview/status/recovery and disposable tests; native collector unavailable"
   },
   "required_later_validation": [
-    "Actual structural qualification and existing new-native-evidence assurance are complete: CVA v0.33 / Review v0.31. No repeat unchanged readiness or observation. Separate application/operator authority is required before any backup, preview or transition.",
-    "Security scoped readiness and explicit supported-context observation handover/operator confirmation before native version/schema/loader collection",
-    "Actual exact-target provenance revalidation and three account-free structural methods; passed target/context-bound qualification only, no inference from source/static package metadata",
-    "Stopped backup and explicit enrolled-operator exact preview confirmation before any supported transition; preserve original enrolment/home/configuration/evidence",
+    "Reviewed path revalidated accepted qualification/current instance/target; ledger-only backup and exact preview are prepared under supplied authority. Await explicit confirmation of current preview before any apply; do not repeat qualification or unchanged assurance.",
+    "Completed for qualification 4aca6b04050c49968ba830bbeee4d339: Security scoped readiness and explicitly authorised supported-context structural observation; no repeat instruction.",
+    "Completed for this exact target/context: static provenance and three account-free structural methods, accepted within CVA v0.33 / Review v0.31 scope; no managed/account/worker-control inference.",
+    "Stopped ledger backup is prepared; explicit enrolled-operator confirmation of this current exact preview is still required before transition. Preserve original enrolment/home/configuration/evidence.",
     "Fresh separately authorised strict managed/effective native metadata observation before expectation binding; no inherited old receipt",
     "Affected exact-target control/composition evidence and scoped assurance before reliance or genuine dispatch; no blanket retake or automatic promotion"
   ],
@@ -214,16 +214,18 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "state": "held-at-unauthorised-application-boundary",
+    "state": "awaiting-explicit-current-preview-confirmation",
     "next_role": "Software Engineer",
     "next_profile": "Mason",
-    "next_stage": "Separate application-preparation and operator authority",
-    "next_action": "Retain confirmed structural qualification 4aca6b04050c49968ba830bbeee4d339 and stop. A later explicit scope must cover stopped backup/current exact transition preview and enrolled-operator confirmation before application; do not rerun completed code/readiness/native assurance. Account observation, binding and dispatch remain separate and unauthorised.",
+    "next_stage": "Explicit Sponsor confirmation of current transition preview",
+    "next_action": "Present exact preview e1c9586538d94cc1b50665db46d2ec23 / digest 09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d and stop. Do not apply without explicit confirmation of that current preview; revalidate applicable instance/generation/qualification/source/target/backup at any later authorised apply. No provider/account/binding/dispatch operations.",
     "operator_action_eligible": false,
     "native_operation_authorised": false,
-    "one_shot_authorisation_consumed": true,
+    "backup_and_preview_prepared": true,
     "transition_authorised": false,
     "identity_binding_authorised": false,
+    "confirmation_required": true,
+    "one_shot_authorisation_consumed": true,
     "structural_assurance_complete": true
   },
   "source_freeze": "2d478dbd3aa04bf849da93ee10b547165b5e0788",
@@ -899,12 +901,12 @@
     }
   },
   "native_implementation_applicability": {
-    "plan_version": "0.58",
+    "plan_version": "0.59",
     "source_commit": "1deb30e2651c120b5227c27499404f4b94c0b63d",
     "evidence_index": "Collector Verifier Checks.json / native_policy_increment",
     "feasibility_assessment": "The native_feasibility_assessment object retains v0.51 as-of source-only facts, including its then-unperformed flags. Current actual structural observation is separately recorded in operator_observation_result; active profile is not adopted/transitioned.",
     "default_cli_collector_enabled": false,
-    "review_and_security": "Source Review v0.30/readiness v0.32 retain their scope. Actual receipt has CVA v0.33 and Review v0.31 acceptance/confirmation, received in Plan v0.58. Application and further native authority remain withheld."
+    "review_and_security": "CVA v0.33 / Review v0.31 actual structural assurance complete. Plan v0.59 records separately authorised backup/preview preparation only; no transition or further provider operation."
   },
   "operator_observation_authorisation": {
     "date": "2026-11-05",
@@ -1069,5 +1071,79 @@
       "actual_retained_artifacts_unchanged": true
     }
   },
-  "last_reconciled_date": "2026-11-05"
+  "last_reconciled_date": "2026-11-05",
+  "transition_preparation": {
+    "date": "2026-11-05",
+    "supplied_authority": "Project Sponsor explicitly authorises stopped-state backup and exact preview using accepted qualification; apply/further provider/account/binding/dispatch held",
+    "authority_scope": [
+      "stopped-ledger-only-backup",
+      "exact-transition-preview"
+    ],
+    "status": "Prepared; awaiting explicit confirmation of current preview",
+    "existing_reviewed_source": "1deb30e2651c120b5227c27499404f4b94c0b63d",
+    "adapter_source_sha256": "1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333",
+    "preparation_directory": "/private/tmp/eos-transition-preview-preparation-q3dvmob3",
+    "preparation_receipt_sha256": "f54aef68cd6c1ec5f662c801cddcea5e9037c24d71801d3b055be490dd163166",
+    "preconditions_receipt_sha256": "7597fae797e56049822efd08cb527454a1335361070868d70e18a8d242b90e14",
+    "backup": {
+      "schema_version": 1,
+      "backup_path": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz/backups/0714cac4011c4b6dae00da423653f6c6.sqlite3",
+      "backup_sha256": "59fee4f7943ccb746143ab695b29e04fbd653cbcead2bf22cb41d2114e12832a",
+      "genuine_dispatch_enabled": false
+    },
+    "preview_file": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz/previews/e1c9586538d94cc1b50665db46d2ec23.json",
+    "preview_file_sha256": "1b405128ba58718ebb5ac9019e5568c5b0ca5df95aa4daf50e9911f7e742e485",
+    "exact_preview": {
+      "schema_version": 1,
+      "preview": {
+        "schema_version": 1,
+        "transition_id": "e1c9586538d94cc1b50665db46d2ec23",
+        "initiative_id": "2026-08-engineering-operating-system-runner",
+        "profile_id": "9799a211ab2a4886ac3e56e0813f9ce5",
+        "snapshot_id": "af0b4ba33ee705230c7c9b0dc98032ce6f274b2460b2309153aaa9e900c2623c",
+        "principal_binding_id": "a95b1ead-31e6-4acc-9872-fc28b09e58d9",
+        "generation": 10,
+        "predecessor_revision": "legacy-8ab73420c98e89ffac3b8a61a3815f98ce8894198c5ff4d586a16f790da0ca3f",
+        "predecessor_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+        "target_descriptor_id": "codex-0.166.0-alpha.6-darwin-arm64",
+        "target_descriptor_sha256": "5352221c610a765464587a9beaac94266c0eda7c9c797635ac36e78b8f8d6816",
+        "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
+        "qualification_sha256": "27e91c6af6f9167da14007c069a50dcc64a956e6b9eb3032e1ae14cb66e774d0",
+        "configuration_sha256": "30197ce0827c895da3922a802ae92ba366120f864a8e03956ffae4b8f0bcd9f0",
+        "configuration_file_sha256": "6de7b12bab791e557548731e366501cfc4120d89e5b719d442b6f37d9f14c6ad",
+        "backup_path": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz/backups/0714cac4011c4b6dae00da423653f6c6.sqlite3",
+        "backup_sha256": "59fee4f7943ccb746143ab695b29e04fbd653cbcead2bf22cb41d2114e12832a"
+      },
+      "preview_sha256": "09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d",
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false
+    },
+    "validation": {
+      "current_generation": 10,
+      "events_before_after": 16,
+      "ledger_sha256_before_after": "59fee4f7943ccb746143ab695b29e04fbd653cbcead2bf22cb41d2114e12832a",
+      "backup_quick_check": "ok",
+      "backup_mode": "0600",
+      "preview_mode": "0o600",
+      "enrolment_profile_work_unchanged": true,
+      "configuration_and_historical_receipt_unchanged": true,
+      "no_credential_or_provider_home_copy": true,
+      "only_ledger_file_backed_up": true,
+      "no_process_or_provider_operation": true,
+      "ledger_sql_writes_denied": true
+    },
+    "confirmation_required": {
+      "transition_id": "e1c9586538d94cc1b50665db46d2ec23",
+      "preview_sha256": "09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d",
+      "current_generation": 10,
+      "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
+      "scope": "Apply only this exact still-current preview, if explicitly confirmed; no account observation/binding or dispatch"
+    },
+    "transition_applied": false,
+    "further_provider_operations_authorised": false,
+    "account_observation_authorised": false,
+    "identity_binding_authorised": false,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false
+  }
 }

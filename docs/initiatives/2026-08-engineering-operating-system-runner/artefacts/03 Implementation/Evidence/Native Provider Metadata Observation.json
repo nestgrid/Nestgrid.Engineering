@@ -79,7 +79,7 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Plan v0.58 receives completed actual structural assurance and holds at unauthorised application. The original account receipt/status remains historical; no repeat, account observation, transition, binding or dispatch is authorised.",
+  "routing_applicability": "Original account receipt/status remains historical. Plan v0.59 records prepared ledger backup and exact transition preview after accepted structural qualification; no apply, new account observation, identity binding or dispatch. Await explicit confirmation of the current preview.",
   "current_eligibility_applicability": "The current_eligibility fields above preserve the pre-qualification status/investigation as-of; they have not been replayed. The replacement now has actual structural qualification evidence, not a new account observation or active-profile adoption. Original source/receipt/pin remain historical and unchanged.",
   "current_structural_qualification": {
     "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
