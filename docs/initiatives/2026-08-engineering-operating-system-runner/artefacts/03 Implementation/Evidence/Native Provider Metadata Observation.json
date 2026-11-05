@@ -79,7 +79,7 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Current Planv0.64 receives completed Securityv0.35/Reviewv0.33 for actual observation6f4a625b... at gen13. It presents the exact fresh metadata-only account expectation for explicit Sponsor confirmation; no binding or native operation is authorised. Earlier receipt/routing/instructions remain historical. Genuine model work/automatic dispatch remain held.",
+  "routing_applicability": "Planv0.65 keeps the exact proposal unapproved/unbound and records absent human-readable correlation. No new observation/login/qualification or review for this clarification. Unaffected synthetic conformance implementation proceeds through its normal source review independently; genuine model work/automatic dispatch held.",
   "current_eligibility_applicability": "The original current_eligibility object remains the historical pre-qualification investigation. The adopted revision now has a fresh metadata observation6f4a625b... at gen13, unverified/unbound. post_transition_actual_observation is current actual evidence; the predecessor receipt and its eligibility labels remain historical.",
   "current_structural_qualification": {
     "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
@@ -255,12 +255,26 @@
       ],
       "genuine_dispatch_enabled": false,
       "control_verification_complete": false,
-      "status": "Ready for explicit Sponsor confirmation after scoped actual assessments; unapproved/unapplied"
+      "status": "Exact tuple still pending; neither opaque-baseline acceptance nor intended-account confirmation supplied",
+      "intended_account_confirmed": false,
+      "opaque_baseline_accepted": false
     },
     "independent_assessment": {
       "version": "0.33",
       "commit": "8f33fdf",
       "recommendation": "Proceed with conditions to exact explicit Sponsor metadata-only expectation confirmation; no new finding"
+    },
+    "recognition_limitation": {
+      "status": "No retained human-readable account/workspace correlation",
+      "email_display_workspace_names_retained": false,
+      "hashes_establish_intended_account": false,
+      "current_app_display_proves_historical_observation": false,
+      "private_recognition_aid": "Existing signed-in desktop Profile/settings or web profile/workspace menu, viewed by the user without copying personal details or switching account; current display is not a verified observation mapping.",
+      "ui_inspection_limit": "Computer-use tool blocks this app; no bypass or account screen capture attempted.",
+      "opaque_baseline_acceptance_distinct_from_intended_account_confirmation": true,
+      "confirmation_supplied": false,
+      "proposal_unchanged": true,
+      "review_cycle_for_recognition_clarification": false
     }
   }
 }

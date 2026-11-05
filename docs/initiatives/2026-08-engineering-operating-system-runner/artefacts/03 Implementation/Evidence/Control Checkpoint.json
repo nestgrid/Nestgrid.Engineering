@@ -192,5 +192,49 @@
     "commands": "Codex Helper Commands.json",
     "unapplied_candidate": "Unapplied Candidate Profile.toml",
     "note": "Exact original bytes archived; original temp paths/hashes above remain observation provenance. Candidate is not effective policy."
-  }
+  },
+  "current_synthetic_candidate_increment": {
+    "date": "2026-11-05",
+    "plan_version": "0.65",
+    "scope": "Known-build synthetic conformance candidate selection and sealed plan admission only; no native preparation/execution or identity confirmation",
+    "status": "Implemented and offline tested; normal changed-code Engineering Review handover",
+    "source_sha256": {
+      "src/eos/runtime/adapters/codex_fixture_candidate.py": "74644618286ca76a6979346c99014ff0d7d1b32783d5f9fa57f355a3801357a4",
+      "src/eos/runtime/adapters/codex_execution_fixture.py": "d5bab35564deddcd1618067f7301c1f1f2ea0d05555765af4da387cecd723151",
+      "src/eos/runtime/adapters/codex_runtime_fixture.py": "68d1f53732651d7ade7606f5525458022d9934f30d596f937d4733d4354fcf99",
+      "src/eos/runtime/adapters/codex_native_runtime.py": "a3b4cbddc6ad18ef97bdcb9e505a8eb24dcce39d81ef30caed6d2c935525d4c3",
+      "tests/test_fixture_candidate.py": "87f4c33e919a86b486ea1853e017343886b1e2ebd0f3920328a596900c6f91fa",
+      "tests/test_execution_fixture.py": "fc2a5f7eee5cb8520061e7eeb4550fd6afa549859a68cf73dcea166ac38135ee",
+      "tests/test_native_runtime_fixture.py": "b6e15d188f83962429cb08262ec8a055dfff865f3191fd23ac87212ba4067259"
+    },
+    "tests": {
+      "conformance_modules": [
+        "test_fixture_candidate",
+        "test_execution_fixture",
+        "test_native_runtime_fixture",
+        "test_runtime_execution"
+      ],
+      "conformance_passed": 68,
+      "conformance_seconds": 9.203,
+      "metadata_import_regressions": [
+        "test_provider_identity",
+        "test_provider_revisions"
+      ],
+      "metadata_passed": 62,
+      "metadata_seconds": 25.6,
+      "total_passed": 130,
+      "failures": 0,
+      "errors": 0
+    },
+    "qualified_selected25_fingerprint": "1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333",
+    "qualified_selected25_unchanged": true,
+    "production_worker_pin_unchanged": true,
+    "enrolled_ledger_sha256": "541c65ba3bb9b4f486b82a3cea77b20ca9786d85640112141ced22b2eff2ed9b",
+    "enrolled_instance_unchanged": true,
+    "native_or_account_operation_performed": false,
+    "recognition_clarification_review_required": false,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false
+  },
+  "current_increment_applicability": "Original checkpoint fields retain their historical pin/source/observation scopes. Current synthetic candidate increment changes fixture support only; it grants no native/control/execution verification and does not alter the observed account proposal."
 }

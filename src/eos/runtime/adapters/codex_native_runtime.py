@@ -4,7 +4,7 @@ from pathlib import Path
 import os
 
 from eos.core.errors import EOSValidationError
-from .codex_control_fixture import PINNED_HELPER_SHA256
+from .codex_fixture_candidate import fixture_candidate
 from .codex_fixture_startup import validate_runtime, sha
 
 
@@ -21,8 +21,7 @@ class CodexNativeRuntime:
 
     def validate(self):
         import pwd  # Native conformance only; provider-free imports remain portable.
-        if self.helper != self.helper.resolve(strict=True) or sha(self.helper) != PINNED_HELPER_SHA256:
-            raise EOSValidationError("Native candidate changed", "unsupported-capability")
+        fixture_candidate(self.helper)
         validate_runtime(self.runtime)
         shell = Path(pwd.getpwuid(os.getuid()).pw_shell).resolve(strict=True)
         graph, files = self.bootstrap["native_dependencies"], self.bootstrap["files"]

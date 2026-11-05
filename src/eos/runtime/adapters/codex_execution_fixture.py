@@ -20,7 +20,7 @@ import zipapp
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import loads, digest
 from eos.runtime.service import RuntimeService
-from .codex_control_fixture import PINNED_HELPER_SHA256
+from .codex_fixture_candidate import fixture_candidate, validate_fixture_candidate
 from .codex_execution_probe import PROBE, CASES
 from .codex_fixture_startup import ENVIRONMENT, PYTHON_FLAGS, inspect_runtime, validate_runtime, macho_closure, sha, _inspect_run
 from .codex_scripted_provider import ScriptedProvider
@@ -126,8 +126,7 @@ handover_routing:
 
 def prepare_execution_fixture(helper, *, parent=None):
     helper = Path(helper).resolve(strict=True)
-    if sha(helper) != PINNED_HELPER_SHA256:
-        raise EOSValidationError("Execution candidate fingerprint differs; reassess compatibility", "unsupported-capability")
+    candidate = fixture_candidate(helper)
     root = Path(tempfile.mkdtemp(prefix="eos-execution-fixture-", dir=parent)).resolve()
     root.chmod(0o700)
     for name in ("input", "output", "protected", "controller", "controller/provider-home", "controller/startup", "controller/bootstrap"):
@@ -149,7 +148,7 @@ def prepare_execution_fixture(helper, *, parent=None):
     except (EOSValidationError, OSError) as exc:
         raise EOSValidationError(f"Execution startup assessment failed; private startup/bootstrap evidence: {root / 'controller'}",
                                  "unsupported-capability") from exc
-    plan = {"schema_version": 1, "fixture_root": str(root), "helper": str(helper), "helper_sha256": sha(helper),
+    plan = {"schema_version": 1, "fixture_root": str(root), "helper": str(helper), "helper_sha256": sha(helper), "candidate": candidate,
         "run_id": uuid.uuid4().hex, "runtime": runtime, "bootstrap": bootstrap, "decision_args": args,
         "files": {str(p.relative_to(root)): sha(p) for p in sorted(root.rglob("*")) if p.is_file()}}
     _write(root / "plan.json", json.dumps(plan, indent=2) + "\n")
@@ -191,7 +190,8 @@ def _validate(plan):
         if path.is_symlink() or path.stat().st_uid != os.getuid() or stat.S_IMODE(path.stat().st_mode) & 0o077:
             raise EOSValidationError("Execution fixture must stay private and symlink-free", "denied")
     files = {str(p.relative_to(root)): sha(p) for p in root.rglob("*") if p.is_file() and p.name != "plan.json"}
-    if files != plan["files"] or sha(plan["helper"]) != PINNED_HELPER_SHA256:
+    validate_fixture_candidate(plan)
+    if files != plan["files"]:
         raise EOSValidationError("Execution fixture input/candidate changed", "denied")
     validate_runtime(plan["runtime"])
     if any(sha(name) != value for name, value in plan["bootstrap"]["files"].items()):
@@ -367,8 +367,8 @@ def _probe_result(root, plan):
 
 def _validate_exec_binding(plan, cfg, port, nonce, argv):
     validate_local_binding(cfg, port, nonce)
-    if (sha(plan["helper"]) != PINNED_HELPER_SHA256 or
-            cfg.get("default_permissions") != _PROFILE or
+    validate_fixture_candidate(plan)
+    if (cfg.get("default_permissions") != _PROFILE or
             argv != execution_argv(plan["helper"], Path(plan["fixture_root"]), cfg, prompt=_OBJECTIVE)):
         raise ValueError("Pinned exec invocation/configuration differs")
 
@@ -421,8 +421,8 @@ def execute_execution_fixture(plan):
             "overrides_sha256": digest(inline_arguments(cfg)), "ignored_user_config_sha256": sha(home / "config.toml"),
             "configuration": cfg}, indent=2))
         validate_runtime(plan["runtime"])
-        if (sha(plan["helper"]) != PINNED_HELPER_SHA256 or
-                any(sha(name) != value for name, value in plan["bootstrap"]["files"].items()) or
+        validate_fixture_candidate(plan)
+        if (any(sha(name) != value for name, value in plan["bootstrap"]["files"].items()) or
                 any(sha(root / name) != value for name, value in plan["files"].items()) or
                 (home / "config.toml").read_text() != poisoned_base):
             raise ValueError("Assessed input/runtime/configuration changed before execution")

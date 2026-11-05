@@ -3,7 +3,7 @@
   "date": "2026-11-04",
   "owner": "Software Engineer",
   "scope": "Exact-target assessment, accepted structural qualification and explicitly confirmed ledger-only executable revision; no managed/account/worker-control compatibility or further provider authority",
-  "status": "Generation13 actual metadata assessed within scope by Securityv0.35/Reviewv0.33; exact Sponsor metadata-only expectation confirmation pending",
+  "status": "Exact observed tuple unbound/pending with no human-readable correlation; unaffected synthetic candidate support implemented/offline tested, in normal code review",
   "authority": {
     "security": "Control Verification Assessment v0.30 at 68f99c5; offline scope received, native qualification/application blocked",
     "engineering_review": "Canonical v0.29 at a17b25b; IR-LE-014 resolved within offline schema-validation scope, no new finding, native hold retained",
@@ -214,17 +214,15 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "state": "awaiting-explicit-metadata-expectation-confirmation",
-    "next_stage": "Explicit metadata-only account-expectation confirmation boundary",
-    "next_role": "Software Engineer",
-    "next_profile": "Mason",
-    "next_action": "Present exact current observation6f4a625b4e5b4b1bb572870434b10af4/profile9799a211ab2a4886ac3e56e0813f9ce5/revisione1c9586538d94cc1b50665db46d2ec23/generation13 and opaque identity tuple with limited consequences; stop for explicit Sponsor confirmation. No binding, native replay, model work, resumption or automatic dispatch.",
-    "approval_required": "Actual Securityv0.35 and Reviewv0.33 complete; no routine readiness gate. Explicit Sponsor account selection/expectation-binding confirmation remains required, followed by current exact receipt/authority/generation revalidation.",
+    "state": "changed-fixture-code-review",
+    "next_stage": "Engineering Review of unaffected synthetic candidate implementation",
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "next_action": "Review only changed known-build synthetic candidate selection, plan binding/revalidation and offline tests; return normal source handover. Do not reopen account-recognition clarification, prior metadata assurance or qualification; no native/control/account operation.",
+    "approval_required": "Existing unaffected implementation authority covers source/tests and normal implementation assurance. Exact binding proposal remains pending explicit confirmation; no new confirmation review cycle. Genuine model work and automatic dispatch held.",
     "operator_action_eligible": false,
-    "operator_instruction_consumed": true,
     "identity_binding_authorised": false,
     "transition_authorised": false,
-    "transition_applied": true,
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false
   },
@@ -1363,5 +1361,6 @@
       "recommendation": "Proceed with conditions to exact Sponsor metadata-only expectation confirmation; no new finding",
       "scope": "Retained actual metadata outcome/provenance/preservation and limited confirmation boundary; no authentication/control or dispatch approval"
     }
-  }
+  },
+  "unaffected_implementation_applicability": "Current Planv0.65 continues known-build synthetic checkpoint support; code/evidence is Control Checkpoint.json / current_synthetic_candidate_increment. The complete library now differs from the historical metadata ZIP, while its selected25 qualification fingerprint remains unchanged. Original source/test/observation fields retain their recorded as-of scope."
 }

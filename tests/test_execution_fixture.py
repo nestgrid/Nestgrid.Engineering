@@ -16,6 +16,7 @@ from unittest.mock import MagicMock, patch
 from eos.core.errors import EOSValidationError
 from eos.runtime.adapters import codex_execution_fixture as fixture
 from eos.runtime.adapters.codex_execution_probe import CASES, PROBE
+from eos.runtime.adapters import codex_fixture_candidate as candidate
 from eos.runtime.adapters.codex_scripted_provider import ScriptedProvider
 
 
@@ -47,8 +48,8 @@ class ExecutionFixtureTests(unittest.TestCase):
         self.helper.chmod(0o600)
         self.runtime = {"executable": sys.executable, "stdlib": str(self.base / "stdlib"),
                         "native_dependencies": {sys.executable: []}, "files": {}, "python_flags": ["-I", "-S", "-B"]}
-        for name, kwargs in (("PINNED_HELPER_SHA256", {"new": fixture.sha(self.helper)}),
-                             ("inspect_runtime", {"return_value": self.runtime}), ("validate_runtime", {"return_value": None}),
+        pin = patch.object(candidate, "PINNED_HELPER_SHA256", fixture.sha(self.helper)); pin.start(); self.addCleanup(pin.stop)
+        for name, kwargs in (("inspect_runtime", {"return_value": self.runtime}), ("validate_runtime", {"return_value": None}),
                              ("inspect_bootstrap", {"return_value": {"files": {sys.executable: fixture.sha(sys.executable)}}})):
             item = patch.object(fixture, name, **kwargs); item.start(); self.addCleanup(item.stop)
 

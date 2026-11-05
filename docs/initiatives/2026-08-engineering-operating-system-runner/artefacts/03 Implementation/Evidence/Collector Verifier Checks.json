@@ -89,17 +89,15 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "awaiting-explicit-metadata-expectation-confirmation",
-    "next_stage": "Explicit metadata-only account-expectation confirmation boundary",
-    "next_role": "Software Engineer",
-    "next_profile": "Mason",
-    "next_action": "Present exact current observation6f4a625b4e5b4b1bb572870434b10af4/profile9799a211ab2a4886ac3e56e0813f9ce5/revisione1c9586538d94cc1b50665db46d2ec23/generation13 and opaque identity tuple with limited consequences; stop for explicit Sponsor confirmation. No binding, native replay, model work, resumption or automatic dispatch.",
-    "approval_required": "Actual Securityv0.35 and Reviewv0.33 complete; no routine readiness gate. Explicit Sponsor account selection/expectation-binding confirmation remains required, followed by current exact receipt/authority/generation revalidation.",
+    "state": "changed-fixture-code-review",
+    "next_stage": "Engineering Review of unaffected synthetic candidate implementation",
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "next_action": "Review only changed known-build synthetic candidate selection, plan binding/revalidation and offline tests; return normal source handover. Do not reopen account-recognition clarification, prior metadata assurance or qualification; no native/control/account operation.",
+    "approval_required": "Existing unaffected implementation authority covers source/tests and normal implementation assurance. Exact binding proposal remains pending explicit confirmation; no new confirmation review cycle. Genuine model work and automatic dispatch held.",
     "operator_action_eligible": false,
-    "operator_instruction_consumed": true,
     "identity_binding_authorised": false,
     "transition_authorised": false,
-    "transition_applied": true,
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false
   },
@@ -395,5 +393,6 @@
     "actual_security_assessment": "v0.35 / 434f7ec",
     "actual_independent_assessment": "v0.33 / 8f33fdf",
     "account_binding_authorised": false
-  }
+  },
+  "unaffected_implementation_applicability": "Current Planv0.65 continues known-build synthetic checkpoint support; code/evidence is Control Checkpoint.json / current_synthetic_candidate_increment. The complete library now differs from the historical metadata ZIP, while its selected25 qualification fingerprint remains unchanged. Original source/test/observation fields retain their recorded as-of scope."
 }

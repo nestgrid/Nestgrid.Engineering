@@ -23,7 +23,7 @@ from .codex_native_runtime import CodexNativeRuntime
 from .codex_synthetic_binding import CodexSyntheticBinding
 from .codex_execution_probe import PROBE, CASES
 from .codex_scripted_provider import ScriptedProvider
-from .codex_control_fixture import PINNED_HELPER_SHA256
+from .codex_fixture_candidate import fixture_candidate, validate_fixture_candidate
 from .codex_fixture_startup import ENVIRONMENT, PYTHON_FLAGS, inspect_runtime, sha
 from .codex_execution_configuration import check_exec_configuration, validate_local_binding
 from .codex_configuration import toml_value
@@ -48,8 +48,7 @@ handover_routing:
 
 def prepare_runtime_fixture(helper, *, parent=None):
     helper = Path(helper).resolve(strict=True)
-    if sha(helper) != PINNED_HELPER_SHA256:
-        raise EOSValidationError("Native candidate differs from assessed pin", "unsupported-capability")
+    candidate = fixture_candidate(helper)
     root = Path(tempfile.mkdtemp(prefix="eos-runtime-fixture-", dir=parent)).resolve()
     root.chmod(0o700)
     for name in ("input", "input/protected", "input/protected/.git", "controller",
@@ -82,7 +81,7 @@ def prepare_runtime_fixture(helper, *, parent=None):
     except (EOSValidationError, OSError) as exc:
         raise EOSValidationError(f"Native startup assessment unavailable; inspect private evidence at {root}", "unsupported-capability") from exc
     plan = {"schema_version": 1, "fixture_root": str(root), "run_id": uuid.uuid4().hex,
-        "helper": str(helper), "helper_sha256": sha(helper), "runtime": runtime, "bootstrap": bootstrap,
+        "helper": str(helper), "helper_sha256": sha(helper), "candidate": candidate, "runtime": runtime, "bootstrap": bootstrap,
         "decision_args": decision_args,
         "source_files": {str(p.relative_to(source)): sha(p) for p in sorted(source.rglob("*.py"))},
         "files": {str(p.relative_to(root)): sha(p) for p in sorted(root.rglob("*")) if p.is_file()}}
@@ -101,7 +100,8 @@ def _validate(plan):
             raise EOSValidationError("Native runtime fixture must remain private", "denied")
     actual = {str(p.relative_to(root)): sha(p) for p in root.rglob("*") if p.is_file() and p != root / "plan.json"}
     source = Path(__file__).resolve().parents[3]
-    if (actual != plan["files"] or sha(plan["helper"]) != plan["helper_sha256"] or plan["helper_sha256"] != PINNED_HELPER_SHA256 or
+    validate_fixture_candidate(plan)
+    if (actual != plan["files"] or
             plan["source_files"] != {str(p.relative_to(source)): sha(p) for p in source.rglob("*.py")}):
         raise EOSValidationError("Native runtime fixture/source changed or was already attempted", "denied")
     return root, CodexNativeRuntime(plan["helper"], plan["runtime"], plan["bootstrap"], root / "input")

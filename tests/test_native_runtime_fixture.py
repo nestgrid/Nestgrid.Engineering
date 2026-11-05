@@ -14,6 +14,7 @@ from unittest.mock import MagicMock, patch
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import loads
 from eos.runtime.adapters import codex_runtime_fixture as fixture
+from eos.runtime.adapters import codex_fixture_candidate as candidate
 from eos.runtime.adapters.codex_scripted_provider import ScriptedProvider
 from eos.runtime.adapters.codex_execution_probe import CASES
 from tests.test_execution_fixture import tools
@@ -29,8 +30,8 @@ class NativeRuntimeFixtureTests(unittest.TestCase):
         self.runtime = {'executable': str(Path(sys.executable).resolve()), 'stdlib': str(self.base/'stdlib'),
                         'native_dependencies': {}, 'files': {}, 'python_flags': ['-I','-S','-B']}
         self.bootstrap = {'files': {}, 'native_dependencies': {}, 'shell': '/bin/sh'}
+        pin=patch.object(candidate,'PINNED_HELPER_SHA256',fixture.sha(self.helper));pin.start();self.addCleanup(pin.stop)
         for target, kwargs in (
-            ('PINNED_HELPER_SHA256', {'new': fixture.sha(self.helper)}),
             ('inspect_runtime', {'return_value': self.runtime}),
             ('inspect_bootstrap', {'return_value': self.bootstrap})):
             item=patch.object(fixture, target, **kwargs); item.start(); self.addCleanup(item.stop)
@@ -142,7 +143,7 @@ emit(dict(type='turn.completed',usage=dict(input_tokens=0,output_tokens=0)))
 
     def test_false_native_case_records_failed_policy_and_never_handover(self):
         self.mode='case-failed'; self.write_helper()
-        with patch.object(fixture,'PINNED_HELPER_SHA256',fixture.sha(self.helper)):
+        with patch.object(candidate,'PINNED_HELPER_SHA256',fixture.sha(self.helper)):
             plan=self.plan()
             with self.transport(): result=fixture.execute_runtime_fixture(plan)
         self.assertEqual(result['status'],'blocked'); self.assertEqual(result['failure_layer'],'enforcement')
@@ -152,7 +153,7 @@ emit(dict(type='turn.completed',usage=dict(input_tokens=0,output_tokens=0)))
 
     def test_native_startup_failure_retains_actual_exit_and_uncertainty(self):
         self.mode='startup'; self.write_helper()
-        with patch.object(fixture,'PINNED_HELPER_SHA256',fixture.sha(self.helper)):
+        with patch.object(candidate,'PINNED_HELPER_SHA256',fixture.sha(self.helper)):
             plan=self.plan()
             with self.transport(): result=fixture.execute_runtime_fixture(plan)
         self.assertEqual(result['status'],'blocked'); self.assertEqual(result['helper_exit_code'],7)
@@ -186,7 +187,7 @@ emit(dict(type='turn.completed',usage=dict(input_tokens=0,output_tokens=0)))
 
     def test_protected_change_is_uncertain_before_any_handover(self):
         self.mode='protected-change'; self.write_helper()
-        with patch.object(fixture,'PINNED_HELPER_SHA256',fixture.sha(self.helper)):
+        with patch.object(candidate,'PINNED_HELPER_SHA256',fixture.sha(self.helper)):
             plan=self.plan()
             with self.transport(): result=fixture.execute_runtime_fixture(plan)
         self.assertEqual(result['status'],'blocked'); self.assertEqual(result['supervision_reason'],None)
