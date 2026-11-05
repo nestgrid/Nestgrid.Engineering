@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.61
-status: Post-transition verification authorised; metadata applicability and controlled-execution dependencies in progress
+version: 0.62
+status: Reviewed metadata instruction Security-ready with conditions; waiting for supported-context operator observation
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-05
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused new-target metadata instruction review
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Assess the bounded post-transition metadata capsule and new-target applicability, then return to Mason for the existing Security readiness handover and supported-context operator instruction. Do not repeat completed structural qualification or unchanged source review. No real provider/controller operation during review.
-  approval_required: Supplied Sponsor authority covers reviewed post-transition metadata verification, necessary supporting implementation/tests and affected EOS-owned controls through existing assurance. Account selection/binding requires explicit confirmation; genuine model work and automatic dispatch remain held. No new routine readiness approval.
-  blockers: Actual post-transition metadata and affected control evidence are absent. The implementation still exposes a synthetic-only execution composition and historical worker pin; identify the smallest remaining implementation and its source/qualification applicability before changes. No installation, permission relaxation, credential migration, reset or login.
+  next_stage: Supported-context operator metadata observation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Issue the exact seal-checked one-shot instruction under Review v0.32 and CVA v0.34 to the enrolled macOS Terminal operator. Stop for that operator-only action; receive retained sanitised observation and separate status outcomes, then route actual evidence to Morgan and applicable Independent Review. No automatic retry, binding or dispatch.
+  approval_required: Existing supplied verification authority covers this eligible observation; no new readiness approval is needed. Account selection or expectation binding still requires explicit Sponsor confirmation after fresh evidence assessment. Genuine model work and automatic dispatch remain held.
+  blockers: Supported-context operator action and actual post-transition metadata evidence are outstanding. Production/current-target control composition and automatic continuation implementation remain incomplete in the single completion view; both capability flags false.
 ```
 
-**Current-state authority:** metadata and the final v0.61 post-transition verification/completion view govern current routing. The Sponsor now authorises metadata/provider verification and affected controls within the approved Architecture, superseding earlier provider/account holds only for that scope. The completed exact transition remains **e1c9586538d94cc1b50665db46d2ec23**, generation **11**, identity-unobserved; its receipt/backup/preview and all evidence are preserved and must not be repeated. Account selection/binding, genuine model work and automatic dispatch remain reserved. CVA v0.33 / Review v0.31 retain their completed structural scope; new-target metadata/control applicability is distinct. Earlier versioned sections, finding states, former holds and next actions are historical as-of receipts. The enrolled snapshot's Implementation Report v0.38 and selected Product/Pack/decisions/eos.json remain frozen; this non-selected Plan carries subsequent owner work without refreshing that authority.
+**Current-state authority:** metadata and the final v0.62 post-transition verification/completion view govern current routing. The Sponsor now authorises metadata/provider verification and affected controls within the approved Architecture, superseding earlier provider/account holds only for that scope. The completed exact transition remains **e1c9586538d94cc1b50665db46d2ec23**, generation **11**, identity-unobserved; its receipt/backup/preview and all evidence are preserved and must not be repeated. Account selection/binding, genuine model work and automatic dispatch remain reserved. CVA v0.33 / Review v0.31 retain their completed structural scope; new-target metadata/control applicability is distinct. Earlier versioned sections, finding states, former holds and next actions are historical as-of receipts. The enrolled snapshot's Implementation Report v0.38 and selected Product/Pack/decisions/eos.json remain frozen; this non-selected Plan carries subsequent owner work without refreshing that authority.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -771,7 +771,9 @@ The private receipt, provider-free status, exact committed event pair, precondit
 Whole-artefact current state and directly affected guide/evidence indexes are reconciled; prior pending/no-transition sections remain clearly historical. All work authorised by this confirmation is complete; further held operations require their own applicable authority.
 
 
-## Post-transition Verification and Completion View — 2026-11-05 (Current v0.61)
+<a id="post-transition-verification-and-completion-view--2026-11-05-current-v061"></a>
+
+## Post-transition Verification and Completion View — 2026-11-05 (Current v0.62)
 
 **Mason / Software Engineer** receives supplied Sponsor authority for post-transition provider verification and readiness for controlled EOS execution, including the reviewed metadata observation on the adopted runtime, necessary supporting implementation/tests and affected EOS-owned controls through existing Security and Independent Review. This supersedes earlier provider/account-observation holds only for verification. Preserve enrolment, provider configuration, credentials and history; no repeat qualification or unchanged assurance without a concrete applicability change. No installation, permission relaxation, credential migration, reset or repeat login. Explicit account selection/binding and genuine model work/automatic dispatch remain held.
 
@@ -781,12 +783,12 @@ This table is the current concise completion view; earlier versioned task lists 
 
 | Remaining outcome | Owner / status | Evidence or genuine dependency |
 | --- | --- | --- |
-| Post-transition metadata applicability and observation | Mason with Morgan / offline applicability complete; focused assurance then operator observation outstanding | 77 applicable tests pass, unchanged metadata method matches retained alpha6 request contract. One supported macOS Terminal observation must produce a fresh revision-bound receipt; no thread, turn, model request, account switch or login. |
+| Post-transition metadata applicability and observation | Mason with Morgan / offline applicability, Review v0.32 and CVA v0.34 complete; operator observation outstanding | 77 applicable tests pass, unchanged metadata method matches retained alpha6 request contract. The exact one-shot supported macOS Terminal instruction below must produce a fresh revision-bound receipt, then return for scoped actual-evidence assessment. No thread, turn, model request, account switch or login. |
 | Account selection and expectation binding | Sponsor / reserved | Present the exact fresh observation/account-reference hashes and consequences after verification; require explicit confirmation before binding. Never inherit the predecessor receipt. |
-| Execution/control composition for the adopted runtime | Mason with Gideon/Morgan / implementation assessment | Current shipped execution composition remains synthetic-only and worker constant retains the old build. Define the minimal production path and qualification/source applicability; no constant-only promotion or fixture evidence relabelling. |
-| Affected effective controls | Morgan, with Mason tooling / evidence outstanding | Exact target/configuration, enabled tools/hooks, worker filesystem/network, controller/operator channel and credential separation using safe EOS-owned fixtures; reuse earlier evidence only where applicability is established. |
+| Execution/control composition for the adopted runtime | Mason with Gideon/Morgan / implementation outstanding; dependency assessed | Add the real-provider executor/operator composition and trusted control admission for the adopted descriptor. Current service accepts only unverified/synthetic scopes; operator registry supplies no executor and the worker pin stays old. Keep qualification-selected source records intact where applicable; no constant-only promotion. |
+| Affected effective controls | Morgan, with Mason tooling / current-target fixture support and observations outstanding | Existing fixed-pin fixture safely refuses the adopted target before launch. Add assessed current-target conformance support, then verify tool/hooks inventory, filesystem/network denial, controller/operator and credential separation using EOS-owned fixtures. Metadata is not worker-control evidence; do not relabel old runs. |
 | First controlled real-provider task | Mason through normal assurance / not authorised to execute | Verified controls, confirmed identity, minimal production composition and a bounded genuine EOS task with pinned authority/grant and applicable Independent Review/Quality/Security. Sponsor still holds genuine model-driven work. |
-| Authorised automatic handover | Existing source/target owners / implementation and genuine evidence outstanding | Current verified output/policy/gate evidence and permitted Role routing, recovery/cancellation/replay handling; runtime dispatch remains held and fixtures/manual transfers earn no genuine-handover credit. |
+| Authorised automatic handover | Mason with existing source/target owners / implementation and genuine evidence outstanding | Implement the trusted next-assignment/context/grant transition and sequential dispatcher after verified output/policy/gates. Current code stops at handover-ready and refuses another assignment after verified work; cancellation/recovery/no-replay remain required. Sponsor holds automatic dispatch; fixtures/manual transfers earn no credit. |
 
 **Completed within this scope:** 77 focused offline tests pass (`test_provider_identity`, `test_provider_revisions`, `test_provider_home`, `test_codex_configuration`), using fixed stand-ins only. Read-only inspection of the accepted exact alpha6 `ClientRequest` contract confirms all fixed request methods; no native qualification or unchanged suite is repeated. Morgan's consultation found no target-specific metadata mismatch requiring a library patch. Qualification fingerprint covers selected **25 records**, not all 56 packaged files; unrelated execution composition can receive separate control assurance, while a change to those selected records requires applicability reconciliation. No library code change is currently evidenced for the observation.
 
@@ -794,4 +796,37 @@ This table is the current concise completion view; earlier versioned task lists 
 
 **Method effects and limits:** native startup may access its existing keyring, discover services, renew authentication or create bootstrap artifacts before configuration RPC validation. False refresh flags do not promise offline/effect-free/credential-immutable behaviour. EOS does not inspect/export/copy credentials, migrate storage, change account, repeat login or request proactive refresh. Keyring configuration does not establish the actual Direct/Secrets backend; identity backend hash denotes service routing, not storage. Stop if supported use requires a forbidden change or permission relaxation. A success remains observed/unverified/unbound; strict startup plus effective settings/origins/feature checks does not supply a separate complete managed-requirements attestation, human authentication or worker enforcement.
 
-**Explicit internal handover: Sentinel / Independent Reviewer**, focused on the new capsule and adopted-target applicability/limits, not unchanged code/qualification. Establish approved Product/Architecture criteria before subject assessment; consult canonical history only after current judgement. Then return to Mason and continue to Morgan's existing Security readiness handover without a new routine Sponsor stop. No actual native/controller operation is requested during those source assessments. The genuine operator dependency is one supported-context observation; account selection/binding, model work and automatic dispatch remain held. Both flags false; IR-PD-001 Open; genuine executable handovers zero.
+**Completed internal handover: Sentinel / Independent Reviewer**, focused on the new capsule and adopted-target applicability/limits, not unchanged code/qualification. Establish approved Product/Architecture criteria before subject assessment; consult canonical history only after current judgement. Then return to Mason and continue to Morgan's existing Security readiness handover without a new routine Sponsor stop. No actual native/controller operation is requested during those source assessments. The genuine operator dependency is one supported-context observation; account selection/binding, model work and automatic dispatch remain held. Both flags false; IR-PD-001 Open; genuine executable handovers zero.
+
+The provider-free control applicability check recorded in `/private/tmp/eos-post-transition-verification-krduLw/control-applicability.json` hashes the adopted target and confirms the old fixed-pin runner refuses before launch or fixture creation. Source inspection confirms the missing production composition and next-assignment/dispatcher paths. This is an implementation dependency, not demonstrated native inability and not a new approval gate. The single completion view above carries the remaining work; it supplies no controlled-execution readiness claim.
+
+**Completed Mason receipt of Review v0.32:** Sentinel recommends Proceed with conditions, no new finding, after nine disposable driver cases and six static request-schema checks. This completes the focused new-capsule review; it supplies no actual observation or control acceptance. **Completed handover: Morgan / Security Engineer**, for the existing scoped metadata readiness verdict on the unchanged exact capsule, revision/generation and effects/limits. That internal handover is completed by CVA v0.34 below; no repeat readiness or routine Sponsor stop follows.
+
+
+**Mason receipt of CVA v0.34 / a0fe5bb:** **Ready with conditions** for the exact one-shot supported Terminal metadata observation; no new finding or concrete blocker. Review v0.32 / d4ca9b8 and this Security verdict complete their distinct internal handovers. The subject driver/manifest/ZIP, generation11 ledger and all 73 input/source seals remain unchanged. No observation has run, no one-shot marker exists, and both flags remain false. The following command satisfies Security's pre-execution driver/manifest/ZIP seal condition without changing the reviewed capsule or qualifying again.
+
+### Eligible operator instruction
+
+Run the complete block **once in the enrolled macOS arm64 Terminal session (UID501)**. It uses the assessed interpreter and original instance; no current shell variable or working-directory setup is needed. The checks stop before observation on changed sealed inputs. Retain the printed sanitised JSON, aggregate operator-command exit and the capsule's marker/receipt, then return them to Mason/Morgan. Do not delete a marker, retry, reconcile, switch account, log in, migrate credentials or relax permissions if anything fails. If a prohibited change is requested, stop and report that dependency. Native supported authentication maintenance/renewal and bootstrap artifacts remain possible; no credential-immutable or offline claim is made.
+
+```sh
+/usr/bin/env -i PATH=/usr/bin:/bin LANG=C LC_ALL=C \
+  /Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -I -S -B - <<'PY'
+import hashlib, runpy, sys
+from pathlib import Path
+root = Path("/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-post-transition-operator-9IylBQ")
+seals = {
+    "observe_once.py": "e2dd2791362ea42b5f09467a1e021dcf88b07815f74f683f097436b00985dce5",
+    "observation-manifest.json": "8ded398ef94a479fea43ed790f94a092b37864ed323dec370b5fdc7d4b12c164",
+    "reviewed-runtime.zip": "47bb608b7254742a15d932c3809eeac43d181792f01159af26462e3032ca3978",
+}
+for name, expected in seals.items():
+    if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
+        raise SystemExit("Reviewed instruction changed; stop without observation.")
+sys.argv = [str(root / "observe_once.py")]
+runpy.run_path(sys.argv[0], run_name="__main__")
+PY
+printf 'Operator command exit code: %s\n' "$?"
+```
+
+This instruction authorises metadata verification only. It does not select/bind an account or start genuine model work/automatic handover. Successful metadata is expected at generation13, identity-observed-unbound and unverified; a refusal or incomplete receipt returns for diagnosis without replay. Morgan assesses actual evidence, followed by applicable existing Independent Review before reliance; only then present any genuine account-selection/binding confirmation. All remaining implementation, controls and operator decisions stay in the single completion view above.

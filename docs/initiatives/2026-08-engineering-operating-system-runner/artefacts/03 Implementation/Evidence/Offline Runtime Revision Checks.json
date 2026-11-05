@@ -90,15 +90,16 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "focused-verification-assurance",
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "next_stage": "Focused new-target metadata instruction review",
-    "next_action": "Assess the new bounded operator capsule and adopted-target metadata applicability, then return to Mason for the existing Security readiness handover. Do not repeat unchanged structural qualification/source review or invoke the real provider/controller.",
-    "approval_required": "Supplied post-transition verification authority covers internal implementation/tests, assurance and eligible supported-context observation; no new routine Sponsor readiness decision. Account selection/binding and genuine model work/automatic dispatch remain held.",
+    "state": "awaiting-supported-operator-metadata-observation",
+    "next_stage": "Supported-context operator metadata observation",
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Issue the exact seal-checked capsule instruction under Reviewv0.32/CVAv0.34; stop for supported macOS Terminal operator action. Return actual sanitised observation/status outcomes to Morgan and applicable Independent Review; no retry, binding, genuine model work or automatic dispatch.",
+    "approval_required": "Existing verification authority covers the eligible instruction; no routine new readiness approval. Explicit account selection/binding and genuine model/automatic-dispatch holds remain.",
     "native_verification_authorised": true,
-    "native_operation_scope": "Reviewed fixed metadata verification only, after applicable assurance in supported operator context",
-    "operator_action_eligible": false,
+    "native_operation_scope": "One fixed metadata observation using reviewed capsule in supported enrolled Terminal context",
+    "operator_action_eligible": true,
+    "operator_instruction_issued": true,
     "identity_binding_authorised": false,
     "transition_authorised": false,
     "transition_applied": true,
@@ -134,13 +135,15 @@
   "last_reconciled_date": "2026-11-05",
   "post_transition_scope_applicability": "Current Plan v0.61 authorises bounded post-transition verification and supporting work. Earlier operation holds remain historical except account selection/binding, genuine model work/automatic dispatch and forbidden environment/credential changes, which continue. The completed transition and its receipt are preserved, not repeated.",
   "current_post_transition_verification": {
-    "plan_version": "0.61",
+    "plan_version": "0.62",
     "evidence_index": "Replacement Executable Compatibility.json / post_transition_verification",
     "native_observation_attempted": false,
     "source_changed": false,
     "qualification_repeated": false,
     "transition_repeated": false,
     "focused_tests_passed": 77,
-    "operator_instruction_issued": false
+    "operator_instruction_issued": true,
+    "independent_review": "v0.32 / d4ca9b8",
+    "security_readiness": "v0.34 / a0fe5bb"
   }
 }

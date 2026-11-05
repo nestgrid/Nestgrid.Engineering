@@ -3,7 +3,7 @@
   "date": "2026-11-04",
   "owner": "Software Engineer",
   "scope": "Exact-target assessment, accepted structural qualification and explicitly confirmed ledger-only executable revision; no managed/account/worker-control compatibility or further provider authority",
-  "status": "Generation11 adopted revision preserved; post-transition metadata instruction and applicability submitted for focused assurance, no actual observation yet",
+  "status": "Generation11 adopted revision preserved; reviewed metadata instruction Security-ready with conditions and issued for operator-only observation; no actual observation yet",
   "authority": {
     "security": "Control Verification Assessment v0.30 at 68f99c5; offline scope received, native qualification/application blocked",
     "engineering_review": "Canonical v0.29 at a17b25b; IR-LE-014 resolved within offline schema-validation scope, no new finding, native hold retained",
@@ -214,15 +214,16 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "state": "focused-verification-assurance",
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "next_stage": "Focused new-target metadata instruction review",
-    "next_action": "Assess the new bounded operator capsule and adopted-target metadata applicability, then return to Mason for the existing Security readiness handover. Do not repeat unchanged structural qualification/source review or invoke the real provider/controller.",
-    "approval_required": "Supplied post-transition verification authority covers internal implementation/tests, assurance and eligible supported-context observation; no new routine Sponsor readiness decision. Account selection/binding and genuine model work/automatic dispatch remain held.",
+    "state": "awaiting-supported-operator-metadata-observation",
+    "next_stage": "Supported-context operator metadata observation",
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Issue the exact seal-checked capsule instruction under Reviewv0.32/CVAv0.34; stop for supported macOS Terminal operator action. Return actual sanitised observation/status outcomes to Morgan and applicable Independent Review; no retry, binding, genuine model work or automatic dispatch.",
+    "approval_required": "Existing verification authority covers the eligible instruction; no routine new readiness approval. Explicit account selection/binding and genuine model/automatic-dispatch holds remain.",
     "native_verification_authorised": true,
-    "native_operation_scope": "Reviewed fixed metadata verification only, after applicable assurance in supported operator context",
-    "operator_action_eligible": false,
+    "native_operation_scope": "One fixed metadata observation using reviewed capsule in supported enrolled Terminal context",
+    "operator_action_eligible": true,
+    "operator_instruction_issued": true,
     "identity_binding_authorised": false,
     "transition_authorised": false,
     "transition_applied": true,
@@ -1243,8 +1244,8 @@
   "post_transition_scope_applicability": "Current Plan v0.61 authorises bounded post-transition verification and supporting work. Earlier operation holds remain historical except account selection/binding, genuine model work/automatic dispatch and forbidden environment/credential changes, which continue. The completed transition and its receipt are preserved, not repeated.",
   "post_transition_verification": {
     "date": "2026-11-05",
-    "plan_version": "0.61",
-    "status": "Offline applicability validated; new-target operator instruction submitted for focused Independent Review then Security",
+    "plan_version": "0.62",
+    "status": "Reviewv0.32 and CVAv0.34 received; eligible seal-checked one-shot instruction issued; actual metadata observation outstanding",
     "supplied_authority": "Post-transition provider verification/readiness including reviewed metadata observation, necessary supporting implementation/tests and affected EOS-owned controls; no account selection/binding, genuine model work or automatic dispatch. No installation, permission relaxation, credential migration, reset or repeat login.",
     "source_freeze": "1deb30e2651c120b5227c27499404f4b94c0b63d",
     "source_changed": false,
@@ -1314,12 +1315,42 @@
     },
     "private_check_receipts": {
       "contract-applicability.json": "81a863cad2e118349e31edc50f64ac1ede9e7dddb1bb6d090cd7edb49dfae990",
+      "pre-issuance-integrity.json": "e90b7bed5b6aae58b20c514dac331555670c6d26c3dc604b9eb99ce0ebb3d920",
+      "control-applicability.json": "bff34ae9a3be10df6cb3842f46943aa503423e1329015b92bfcdac9113d1ddd3",
       "focused-tests.json": "6bc23e5bd4394b306281ac98540dbe7b235763c960af42324665b9a3d3d1fcd9"
     },
     "effects": "One fixed initialize/config/features/account-before/session-list/account-after sequence, then provider-free status. Native keyring access, service discovery, automatic authentication renewal and bootstrap artifacts may occur; no EOS proactive refresh, account selection, login, binding, model/thread/turn or worker.",
     "preservation": "Exact existing enrolment/home/configuration/history preserved; no credential reading/export/copy/fallback/migration. Do not promise unchanged token bytes or verified keyring backend; native maintenance is possible.",
     "remaining_implementation": "The actual model executor/composition, current-target control fixture support and automatic verified handover remain undelivered. Do not replace the legacy worker pin or reclassify synthetic evidence. Implement within approved Architecture with separately assessed composition; reconcile qualification applicability if any of the selected25 fingerprinted records changes.",
     "genuine_dispatch_enabled": false,
-    "control_verification_complete": false
+    "control_verification_complete": false,
+    "control_applicability": {
+      "status": "historical-control-fixture-refused-new-target",
+      "scope": "provider-free applicability only; no enforcement claim",
+      "target_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+      "reason": "Execution candidate fingerprint differs; reassess compatibility",
+      "native_helper_invoked": false,
+      "new_fixture_created": false,
+      "existing_evidence_reused_as_new": false,
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false
+    },
+    "independent_review": {
+      "version": "0.32",
+      "commit": "d4ca9b8",
+      "recommendation": "Proceed with conditions; no new finding",
+      "scope": "New metadata capsule/adopted-target applicability only; no native observation or control completion"
+    },
+    "security_readiness": {
+      "version": "0.34",
+      "commit": "a0fe5bb",
+      "verdict": "Ready with conditions for one exact supported Terminal metadata observation",
+      "operator_context": "Enrolled UID501 native macOS arm64 Terminal; exact interpreter/capsule/revision/profile/generation11",
+      "actual_observation_performed": false,
+      "account_selection_or_binding_authorised": false
+    },
+    "operator_instruction_issued": true,
+    "terminal_instruction_location": "Implementation Plan.md / Eligible operator instruction",
+    "operator_pre_execution_seals": "Driver e2dd279..., manifest8ded398..., zip47bb608... checked before running unchanged driver; full exact seals in Plan and operator_files_sha256"
   }
 }
