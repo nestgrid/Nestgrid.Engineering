@@ -3,7 +3,7 @@
   "date": "2026-11-04",
   "owner": "Software Engineer",
   "scope": "Exact-target source assessment and current actual structural-qualification receipt; no full managed/account/worker-control compatibility or application authority",
-  "status": "Actual structural qualification accepted by Security v0.33 within scope; existing independent actual-evidence assessment pending before reliance; no application authority",
+  "status": "Exact actual structural qualification accepted by Security v0.33 and independently confirmed in Review v0.31; application/further native actions held",
   "authority": {
     "security": "Control Verification Assessment v0.30 at 68f99c5; offline scope received, native qualification/application blocked",
     "engineering_review": "Canonical v0.29 at a17b25b; IR-LE-014 resolved within offline schema-validation scope, no new finding, native hold retained",
@@ -194,7 +194,7 @@
     "implementation_scope": "Qualification/revision orchestration, strict evidence validation, backup/preview/status/recovery and disposable tests; native collector unavailable"
   },
   "required_later_validation": [
-    "Security v0.33 accepted exact retained actual evidence; Sentinel assesses it under Review v0.30 existing later-native-evidence trigger before reliance, without source readiness/native reruns.",
+    "Actual structural qualification and existing new-native-evidence assurance are complete: CVA v0.33 / Review v0.31. No repeat unchanged readiness or observation. Separate application/operator authority is required before any backup, preview or transition.",
     "Security scoped readiness and explicit supported-context observation handover/operator confirmation before native version/schema/loader collection",
     "Actual exact-target provenance revalidation and three account-free structural methods; passed target/context-bound qualification only, no inference from source/static package metadata",
     "Stopped backup and explicit enrolled-operator exact preview confirmation before any supported transition; preserve original enrolment/home/configuration/evidence",
@@ -214,16 +214,17 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "state": "handover-ready",
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "next_stage": "Existing independent assessment of actual structural qualification before reliance",
-    "next_action": "Assess retained actual run 4aca6b04050c49968ba830bbeee4d339 under Review v0.30 next-review trigger; establish approved criteria before current owner/Security conclusions. Read-only evidence only; no native rerun or unchanged source-readiness review. Return canonical verdict to Mason, with all application/native holds retained.",
+    "state": "held-at-unauthorised-application-boundary",
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_stage": "Separate application-preparation and operator authority",
+    "next_action": "Retain confirmed structural qualification 4aca6b04050c49968ba830bbeee4d339 and stop. A later explicit scope must cover stopped backup/current exact transition preview and enrolled-operator confirmation before application; do not rerun completed code/readiness/native assurance. Account observation, binding and dispatch remain separate and unauthorised.",
     "operator_action_eligible": false,
     "native_operation_authorised": false,
     "one_shot_authorisation_consumed": true,
     "transition_authorised": false,
-    "identity_binding_authorised": false
+    "identity_binding_authorised": false,
+    "structural_assurance_complete": true
   },
   "source_freeze": "2d478dbd3aa04bf849da93ee10b547165b5e0788",
   "genuine_dispatch_enabled": false,
@@ -898,12 +899,12 @@
     }
   },
   "native_implementation_applicability": {
-    "plan_version": "0.57",
+    "plan_version": "0.58",
     "source_commit": "1deb30e2651c120b5227c27499404f4b94c0b63d",
     "evidence_index": "Collector Verifier Checks.json / native_policy_increment",
     "feasibility_assessment": "The native_feasibility_assessment object retains v0.51 as-of source-only facts, including its then-unperformed flags. Current actual structural observation is separately recorded in operator_observation_result; active profile is not adopted/transitioned.",
     "default_cli_collector_enabled": false,
-    "review_and_security": "Source Review v0.30/readiness v0.32 retained; CVA v0.33 accepts actual structural receipt. Plan v0.57 receives and routes existing independent actual-evidence assurance. Application is still unauthorised."
+    "review_and_security": "Source Review v0.30/readiness v0.32 retain their scope. Actual receipt has CVA v0.33 and Review v0.31 acceptance/confirmation, received in Plan v0.58. Application and further native authority remain withheld."
   },
   "operator_observation_authorisation": {
     "date": "2026-11-05",
@@ -960,7 +961,7 @@
     "date": "2026-11-05",
     "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
     "scope": "native-account-free structural qualification only",
-    "status": "Owner inspected/recomputed; Security v0.33 accepts structural scope; independent actual-evidence assurance pending",
+    "status": "Structural scope accepted by Security v0.33 and independently confirmed by Review v0.31; no new finding; no application authority",
     "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz/qualifications/4aca6b04050c49968ba830bbeee4d339",
     "operator_directory": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-native-qualification-operator-pcyr1bq7",
     "source_commit": "1deb30e2651c120b5227c27499404f4b94c0b63d",
@@ -1053,7 +1054,20 @@
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false,
     "IR-PD-001": "Open",
-    "genuine_handovers": 0
+    "genuine_handovers": 0,
+    "independent_review": {
+      "version": "0.31",
+      "commit": "f5cbaff",
+      "verdict": "Proceed with conditions for exact structural reliance; no new finding",
+      "private_directory": "/private/tmp/eos-sentinel-actual-031-j574b06c",
+      "judgement_sha256": "c459de53cc326a3609d9c11829a9b519abbdaa2201fcc34596930def7f12eaf8",
+      "evidence_manifest_sha256": "5d73be16158c401decb64d99ee8817f2bff46bd3926d96576fbcffbc683479bf",
+      "four_actual_proofs_recomputed": true,
+      "copy_only_adverse_refusals": 15,
+      "positive_control": 1,
+      "native_or_runtime_rerun": false,
+      "actual_retained_artifacts_unchanged": true
+    }
   },
   "last_reconciled_date": "2026-11-05"
 }

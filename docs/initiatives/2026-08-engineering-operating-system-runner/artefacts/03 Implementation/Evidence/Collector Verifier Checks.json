@@ -66,9 +66,9 @@
       "scope": "Eight paired limited tag windows; not full outer bootstrap/handlers or installed provenance"
     },
     "remaining_native_prerequisites": [
-      "Existing independent assessment of this new actual native evidence before reliance; no unchanged source review or rerun",
-      "Any later reliance retains applicable independent assurance and separately supplied application/operator authority",
-      "Stopped backup/exact preview/transition confirmation, fresh strict managed/account observation before binding and affected worker/control verification remain unauthorised and unverified"
+      "No remaining method/source/actual-structural-assurance blocker for this exact receipt; revalidate applicable context/target/source before any later authorised reliance",
+      "Separate authority for stopped backup/current exact transition preview and enrolled-operator application confirmation",
+      "Fresh strict managed/effective configuration/account observation before separate expectation binding, and affected worker/control verification before dispatch; none currently authorised"
     ],
     "fixture_evidence_limits": [
       "Fixed helper origin check verifies fixture output and sealed non-provider code only",
@@ -89,16 +89,17 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "handover-ready",
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "next_stage": "Existing independent assessment of actual structural qualification before reliance",
-    "next_action": "Assess retained actual run 4aca6b04050c49968ba830bbeee4d339 under Review v0.30 next-review trigger; establish approved criteria before current owner/Security conclusions. Read-only evidence only; no native rerun or unchanged source-readiness review. Return canonical verdict to Mason, with all application/native holds retained.",
+    "state": "held-at-unauthorised-application-boundary",
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_stage": "Separate application-preparation and operator authority",
+    "next_action": "Retain confirmed structural qualification 4aca6b04050c49968ba830bbeee4d339 and stop. A later explicit scope must cover stopped backup/current exact transition preview and enrolled-operator confirmation before application; do not rerun completed code/readiness/native assurance. Account observation, binding and dispatch remain separate and unauthorised.",
     "operator_action_eligible": false,
     "native_operation_authorised": false,
     "one_shot_authorisation_consumed": true,
     "transition_authorised": false,
-    "identity_binding_authorised": false
+    "identity_binding_authorised": false,
+    "structural_assurance_complete": true
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -321,7 +322,7 @@
       "native_or_actual_instance_operation": false,
       "native_application_holds_lifted": false
     },
-    "original_authority_flags_applicability": "The original v0.52 source-only operation/authority flags remain as-of evidence. The authorised v0.55 native observation has now completed; current_native_qualification and Plan v0.56 record actual proofs pending Security verification. No blanket authority or application follows."
+    "original_authority_flags_applicability": "Original v0.52 source-only operation/authority flags remain as-of evidence. The authorised native observation is completed and independently assessed in CVA v0.33 / Review v0.31. Current native qualification is recorded separately; no application or further native authority follows."
   },
   "operator_observation_authorisation": {
     "plan_version": "0.55",
@@ -338,11 +339,11 @@
     "observed_version": "0.166.0-alpha.6",
     "generation": 10,
     "evidence_index": "Replacement Executable Compatibility.json / operator_observation_result",
-    "owner_inspection": "Owner recomputation complete; Security corroborated exact four proofs and preservation limits",
+    "owner_inspection": "Owner/ Security / Independent Review receipts complete; same source, target, proofs and preserved-state limits",
     "native_run_performed_by": "Authorised local operator",
     "agent_native_rerun": false,
     "transition_or_binding": false,
-    "status": "Security v0.33 accepts structural scope; independent actual-evidence assurance pending"
+    "status": "Exact structural scope confirmed by Security v0.33 and Independent Review v0.31; application held"
   },
   "scope_applicability": "Top-level source_commit/source_sha256/validation and original scope preserve their earlier fixed-helper increment. The native_policy_increment records later implemented/reviewed code; current_native_qualification and Replacement Executable Compatibility.json record the new actual structural observation.",
   "preservation_applicability": "The original preservation object retains its as-of offline/pre-observation seals. The authorised qualification intentionally appended events 15/16 and advanced generation to 10, changing ledger bytes; its new ledger seal is in operator_observation_result. Enrolment/profile/configuration and earlier receipt remain preserved; do not reuse the consumed pre-run ledger seal as current state.",
