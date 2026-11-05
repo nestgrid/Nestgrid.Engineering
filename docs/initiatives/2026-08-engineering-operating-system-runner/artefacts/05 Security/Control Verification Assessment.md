@@ -3,6 +3,115 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
+version: 0.34
+status: Ready with conditions for one exact post-transition metadata observation; actual evidence outstanding
+owner: Security Engineer
+produced_by: Security Engineer
+consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
+date: 2026-11-05
+related_decisions: ADR-010, TDR-003
+related_work_items: SC-01, SC-02, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt and one eligible supported-context metadata observation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive v0.34 in the non-selected Plan and reconcile affected owner routing. Issue only the exact reviewed one-shot capsule instruction under the conditions below to the enrolled macOS Terminal operator, then return retained sanitised observation and separate status outcomes to Morgan for scoped actual-evidence assessment and applicable independent assurance. Preserve the completed transition and qualification; no automatic retry, binding or dispatch.
+  approval_required: Supplied Sponsor post-transition verification authority and Plan v0.61 cover this scoped readiness, internal receipt and eligible metadata observation without another routine Sponsor stop. Explicit Sponsor confirmation remains required for account selection or expectation binding. Genuine model work and automatic dispatch remain held.
+  blockers: Supported-context operator action and fresh adopted-revision metadata evidence remain outstanding. Metadata cannot establish complete managed requirements, authenticated identity or worker controls. Production/control composition and automatic continuation remain separate incomplete outcomes; both capability flags false.
+```
+
+**Current applicability:** only the v0.34 metadata, scoped verdict and Mason route above/below govern this handover. The complete former v0.33 document follows verbatim as history, including its earlier metadata, headings, findings, limits and instructions. Plan v0.61's supplied verification authority and completed transition supersede earlier application/account-observation holds solely within the new metadata scope. Historical qualification and observation instructions remain consumed; none authorises replay. This verdict does not replace Sentinel's canonical findings or Mason's completion view.
+
+<a id="post-transition-metadata-readiness-and-owner-handback--2026-11-05-current-v034"></a>
+
+## Post-transition Metadata Readiness and Owner Handback — 2026-11-05 (Current v0.34)
+
+**Ready with conditions for one exact supported macOS Terminal metadata observation, followed by provider-free status and a mandatory stop. No new material Security finding is established. Next responsible Role/Profile: Mason / Software Engineer.** This is the formal scoped Security readiness handover authorised in Plan v0.61 after Review v0.32 and Mason's receipt, completing the earlier preparation/consultation. No actual observation, account selection/binding, control completion, risk acceptance or release recommendation is supplied.
+
+### Authority and exact subject
+
+Fresh Room, Security Engineer Role/Morgan Profile and Engineering Stage reconciliation established approved Product/scope **v0.3**, Pack **v0.2**, PDR-003/004 and ADR-009/010/TDR-003 as criteria. Authority/provenance, least privilege, sanitised evidence, separation of observation from approval and uncertainty without blind replay govern this bounded subject. Plan **v0.61** now expressly routes the unchanged capsule to Morgan. Canonical [Review v0.32](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md#current-focused-metadata-assessment--v032), committed at **d4ca9b8edc82340847329ac0ae758a03cce6a08f**, recommends **Proceed with conditions / no new finding**. Its separate performer and canonical recommendation are retained; Security does not re-perform or enlarge its assurance.
+
+The subject is **/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-post-transition-operator-9IylBQ/**, not an earlier operator capsule:
+
+| Exact binding | Value |
+| --- | --- |
+| Driver `observe_once.py` SHA-256 | `e2dd2791362ea42b5f09467a1e021dcf88b07815f74f683f097436b00985dce5` |
+| Manifest SHA-256 | `8ded398ef94a479fea43ed790f94a092b37864ed323dec370b5fdc7d4b12c164` |
+| Frozen `reviewed-runtime.zip` SHA-256 | `47bb608b7254742a15d932c3809eeac43d181792f01159af26462e3032ca3978` |
+| Frozen source / selected-source fingerprint | `1deb30e2651c120b5227c27499404f4b94c0b63d` / `1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333` |
+| Adopted revision / initial generation | `e1c9586538d94cc1b50665db46d2ec23` / **11** |
+| Exact alpha6 target SHA-256 | `508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44` |
+| Accepted qualification / canonical digest | `4aca6b04050c49968ba830bbeee4d339` / `27e91c6af6f9167da14007c069a50dcc64a956e6b9eb3032e1ae14cb66e774d0` |
+| Exact prepared profile | `9799a211ab2a4886ac3e56e0813f9ce5` |
+| Supported interpreter / SHA-256 | `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14` / `bd3498159da515acf12963b736f3e7e7599619204348868e018bbbc9e0fc9343` |
+
+Security independently checked the three capsule seals, private ownership/modes, all **17** manifest input seals, **56** source/data seals and the ZIP's identical **56** entries. These are subject-identity checks, not repeated whole-library or qualification assurance. The existing qualification fingerprint selects **25** records; it does not cover all packaged files. A change to those selected records requires qualification-applicability reconciliation; other execution changes retain their own assurance obligations.
+
+Only immutable read-only SQLite SELECTs were used against the enrolled ledger: **generation 11**, **blocked**, no question, **18 events**, **zero attempts/decisions**. Its before/after SHA-256 remains **c7701eebfd89261c82cd31d1291c7ee095712ef9816518972795ff95b9bb4029**, matching the manifest, with no journal/WAL/SHM. The new capsule has **no observation-started marker or observation receipt**. This corroborates preserved current inputs; it neither reapplies the completed transition nor re-verifies its implementation.
+
+Read, without rerunning, owner **77/77** focused fixed-stand-in tests, contract/control applicability receipts and instruction validation. The latter is owner provider-free evidence only. Review v0.32's sealed private receipts confirm **nine disposable copied-driver cases** and **six static fixed-payload schema checks**. These cover success/replay, observation refusal/interruption, unavailable status, preservation/boundary failure, stale receipt, changed prerequisite and unsupported arguments. Security checked their retained seals and scope; no original driver, `--validate`, suite, native method or actual Runtime/Profiles API was executed. There is no evidenced alpha6 metadata-method mismatch requiring a library patch.
+
+### Supported effects and assurance limits
+
+Static tracing of the frozen composition confirms one existing `ProviderProfiles.observe(..., confirm=True)` call with operation locking, durable observation intent and current-profile/generation revalidation, followed by a separate provider-free status. The fixed native sequence is **initialize/initialized → validated startup account snapshot → config/read(includeLayers=true) → experimentalFeature/list → account/read(refreshToken=false) → accountSession/list(refreshWorkspaceMetadata=false) → account/read(refreshToken=false)**. Configuration/features are checked before requested account metadata. There is no thread, turn, inference, worker command, account-switch, login, binding, transition or automatic-dispatch method.
+
+The trusted native harness uses fixed argv without a shell, the prepared home as cwd/CODEX_HOME, a fixed environment, closed inherited descriptors, bounded transport/deadline and supervised process-group shutdown. Retain strict configuration, explicit complete CLI overrides, effective values/origins/raw override-layer checks, disabled feature/alternate surfaces, private controller exclusion and command-network denial. These are metadata admission checks; no worker enforcement is exercised. Native managed requirements still apply and must not widen the boundary. The client does **not** separately read/attest the complete managed-requirements object; strict startup plus effective-settings/feature hashes must not be presented as that attestation. Any remaining strict managed/effective-configuration or supported account/backend assurance required before binding or execution is not discharged by metadata success or Sponsor confirmation alone.
+
+Supported Terminal execution can access the existing native keyring, perform provider service/workspace/catalogue discovery and authentication maintenance/renewal, and create supported bootstrap artifacts **before** configuration RPC validation. False refresh parameters prohibit EOS-requested proactive refresh; they do not promise offline, effect-free or credential-immutable operation. Keep existing keyring-only configuration: no credential inspection/export/copy/migration/reset, Auto/file fallback, repeated login, account switch, installation or permission relaxation. Stop if supported use requests a forbidden change. Dedicated-home configuration does not prove a distinct keyring namespace or actual Direct/Secrets backend; an identity backend hash describes service routing, not credential storage.
+
+Native consistency checks compare the startup claim, account-before/after, active-session/user/workspace membership and allowed backend routing. They are not an atomic identity transaction or human-authentication/entitlement proof. Raw account responses, credential/session material and stderr are discarded; durable identity references are profile-scoped hashes with bounded provenance and sanitised failure categories. Do not request or share raw credential/account details. Success remains **observed / unverified / unbound**.
+
+### Minimum operator conditions and terminal handling
+
+Mason may issue the eligible instruction after receipt, under the already supplied verification authority. These are concrete conditions for that instruction; this assessment performs no operator action.
+
+1. **Exact supported operator context.** Use the enrolled local operator, **UID 501**, native macOS **arm64 Terminal**, the exact interpreter above with isolated/no-bytecode startup, the original capsule and original private instance **/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz/**. Do not retry native facilities from this assessment's restricted caller or substitute an interpreter, home, checkout, runtime or copied instance. The instruction must verify the driver/manifest/ZIP seals before execution; the driver's internal preflight seals the manifest/ZIP but is not a self-hash check.
+2. **Unchanged admission.** Retain private operator-owned capsule/instance paths and files, all manifest seals, the accepted native-account-free qualification, exact revision/profile/target/configuration, enrolled snapshot/authority, generation **11**, blocked idle work without a question/attempt, no unfinished runtime operation and no ledger sidecars. Both capability flags stay false, current identity is unobserved and expected binding is absent. The capsule's marker and terminal receipt must still be absent. Changed prerequisites stop the instruction; do not reseal or replace them silently. Existing `instruction-validation.json` is evidence, not a request to rerun validation or overwrite it.
+3. **One attempt only.** Use the unchanged driver in its default no-argument observation mode exactly once. Its exclusive **0600**, fsynced `observation-started.json` is created before preflight and remains consumed even if admission or observation fails. Never delete it, repeat qualification/transition, call reconciliation or launch a substitute observation automatically. The API's `confirm=True` confirms this metadata operation only; it does not supply Sponsor account-selection or binding confirmation.
+4. **Retain distinct outcomes.** Keep the private marker and exclusive `observation-receipt.json`, printed sanitised JSON, driver aggregate exit and separate `observation_exit_code` / `status_exit_code`. The latter are wrapper/API outcomes, not a retained raw native-process exit. The normal successful wrapper exits **0** only after observation **0**, status **0**, preservation/boundary checks and a fresh adopted-revision receipt at **generation 13**. Expected identity remains absent, state **identity-observed-unbound**, both flags false. Status success cannot overwrite observation failure.
+5. **Preserve and stop.** Require the four recorded preservation checks: enrolment binding/snapshot/blocked work/question, prepared profile, complete pre-observation event prefix through **18**, and sealed configuration/historical observation/application/preview receipts. On ordinary refusal, the wrapper exits **2** and retains sanitised reason/status when available; status failure and preservation/boundary failure are distinct. Observation interruption is marked separately. Hard termination, lost output, close/write failure or interruption outside the caught observation path may leave no complete terminal receipt: treat that as incomplete/uncertain, retain the marker/evidence and return without retry. No rollback or absence of native effects is inferred from failure.
+6. **Mandatory return and reserved boundary.** After success or failure, stop and return the sanitised outcomes/private evidence location to Mason/Morgan. Morgan assesses the actual fresh receipt, bindings, history and limits; applicable later evidence follows Review v0.32's existing assurance trigger. Only after that verification may Mason present exact fresh observation/account-reference hashes and consequences for **explicit Sponsor confirmation of account selection or expectation binding**. Never inherit the predecessor receipt. Genuine model work and automatic dispatch remain held.
+
+### Preservation, remaining work and owner return
+
+Historical structural/vendor trust limits, SC-01/SC-02 and every canonical finding/status/confirmation scope remain unchanged. No control closure or risk acceptance follows. The historical fixed-pin control fixture refuses alpha6 before native launch; that is safe applicability refusal, not native inability. Metadata is not replacement worker/control evidence. Current-target control support/observations, trusted production composition, complete policy/identity/control assurance and authorised automatic continuation remain in Mason's Plan v0.61 completion view. No constant-only promotion, reuse of old-control runs as new evidence or broader EOS reassessment is supplied.
+
+Private Security identity/admission checks are at **/private/tmp/eos-morgan-v034-dnn2t45v/**, directory **0700**, retained files **0600**:
+
+| Evidence | SHA-256 |
+| --- | --- |
+| `verify_capsule.py` | `1b3200fad8045a5e29e3a026eaf30e1c9443934744e3034366688d3a52fc40a3` |
+| `results-final.json` — **16 checks pass** | `17284bf94c47ee01dae1bcae3756b7cd192643f717de7aba148f60cfe6cd81b1` |
+
+The checker prohibits process/network effects and writes outside its new private evidence directory; real-ledger access is only **mode=ro&immutable=1**, SELECT/READ authorised. An initial checker-only guard rejected wrapping its already-open private output descriptor, leaving an empty initial result file; the corrected output writer completed the checks. No subject change or prohibited external effect occurred. The prior CVA is retained privately for exact full-document preservation verification.
+
+**Mason / Software Engineer** receives this scoped verdict, owns Plan/guide/index reconciliation and the concrete eligible Terminal instruction. The parent separately records the Security-owned commit; this activation creates none. No new routine Sponsor approval is needed for this already authorised verification. A changed subject or concrete failure returns through Mason/Morgan and the existing independent/material Architecture/risk route as applicable, with no permission widening or blind replay.
+
+Only this canonical Security record is changed in the repository. The two uncommitted owner files and committed Review v0.32 remain untouched; source, capsule, qualification, configuration, transition/backup/preview, selected Product/Pack/decisions/Report/eos.json, ledger and historical receipts remain preserved. Whole-record checks cover first current metadata/routing, full former-document byte equality, stable headings/anchors/finding scopes, links, private evidence hashes, scoped diff and whitespace. No native/helper/account/keyring/credential/network/model/worker operation, original-capsule execution/validation, actual-instance Runtime/Profiles API, installation, permission change, commit or attribution was performed.
+
+**control_verification_complete=false; genuine_dispatch_enabled=false; IR-PD-001 Medium/Open; genuine executable-routed handovers 0.** The genuine remaining operator dependency is one supported-context observation under the conditions above.
+
+## Security assessment history
+
+Complete v0.33 and earlier body, headings and history are preserved verbatim below.
+
+| Version | Date | Scope / outcome |
+| --- | --- | --- |
+| 0.34 | 2026-11-05 | Formal Plan v0.61 handover after committed Review v0.32/Mason receipt; exact new capsule identity, supported effects, separate outcomes, preservation and one-shot conditions assessed. Ready with conditions for one metadata observation; no actual observation, new finding, control closure or reserved approval. Return to Mason for receipt/instruction, then Morgan actual-evidence assessment and applicable independent assurance. |
+
+## Historical assessment — v0.33 and earlier
+
+The complete former v0.33 document follows unchanged; its current labels, holds and instructions describe their original as-of scope.
+
+
+# Control Verification Assessment — Bounded Continuation
+
+```yaml
+title: EOS Control Verification Assessment
+eos_version: 1.3.0
 version: 0.33
 status: Actual structural qualification verified within scope; independent reliance assurance and application holds retained
 owner: Security Engineer
