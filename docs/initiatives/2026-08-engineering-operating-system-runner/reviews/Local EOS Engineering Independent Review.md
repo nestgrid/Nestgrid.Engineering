@@ -4,6 +4,66 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.34
+status: Changed synthetic conformance admission independently assessed; offline scope only
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Solution Architect, Security Engineer, Quality Engineer, Project Sponsor
+date: 2026-11-05
+supersedes: v0.33 current routing; complete v0.33 and earlier body, findings, dispositions and history preserved verbatim below
+review_scope: Plan v0.65 changed synthetic known-build classifier, sealed plan admission, caller wiring and focused offline tests at source freeze e0d4670; no metadata, account-recognition or unchanged qualification reassessment
+review_stage: Existing Engineering Review of the new unaffected source increment
+review_type: Criteria first; private current judgement recorded before canonical findings and history
+recommendation: Proceed with conditions for synthetic code/data admission and offline semantics only; no new finding
+next_review_trigger: Applicable changed implementation or later evidence through existing assurance; identity clarification alone requires no new review cycle
+related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt of changed synthetic conformance review
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive v0.34 in the existing Plan/completion view. Any later native fixture/control execution requires its applicable scoped Security, supported context and evidence through the existing boundary; no native run is requested now. Keep the exact binding proposal pending.
+  approval_required: Existing bounded implementation authority covers this offline increment and review; no new gate. Exact account selection/binding remains unapproved; genuine model work and automatic dispatch remain held.
+  blockers: No new changed-code blocker. Current-target native startup, protocol, effective controls, production composition and automatic continuation remain unverified or incomplete within their existing scopes. IR-PD-001 Medium Open; genuine executable handovers zero; both flags false.
+```
+
+## Current changed-code assessment — v0.34
+
+**Proceed with conditions for synthetic code/data admission and offline semantics only. No new finding.** This is the formal Plan **v0.65** Engineering Review of actual changed conformance code/tests at **e0d4670**, separate from account recognition. Identity clarification must not trigger another review cycle; the exact binding proposal remains pending/unapproved.
+
+Fresh Room, Independent Reviewer Role, Sentinel Profile, Engineering Context and Engineering Stage were read first. Approved Product Brief/scope **v0.3**, Pack **v0.2**, **ADR-010/TDR-003** establish the criteria: fail-closed resources/capabilities, separate assurance, exact configuration/runtime evidence and no fixture-to-genuine authority promotion (FR-07/08, NFR-02, OR-04/05/06, AC-07/08). The private current judgement was recorded before canonical findings/history were consulted. Supplied summaries and historical references embedded in normative artefacts were not verdict evidence; complete blinding or authenticated performer isolation is not claimed. No reviewer remediation occurred.
+
+**Changed subject:** new `codex_fixture_candidate.py`; modified `codex_execution_fixture.py`, `codex_runtime_fixture.py`, `codex_native_runtime.py`; new `test_fixture_candidate.py` and updated `test_execution_fixture.py`, `test_native_runtime_fixture.py`. All seven file hashes match [Control Checkpoint.json / current_synthetic_candidate_increment](../artefacts/03%20Implementation/Evidence/Control%20Checkpoint.json). Relevant unchanged dependencies were inspected only to establish admission and caller semantics.
+
+- **Admission:** classification selects only the unchanged legacy alpha5.1 pin or the existing code-owned alpha6 catalog entry. The current entry requires exact bytes, a canonical regular executable without group/world write permission, and matching platform/architecture. No repository/user-supplied hash or descriptor creates support. Legacy admission retains its original pin semantics.
+- **Plan integrity and compatibility:** new plans bind descriptor, executable SHA-256, synthetic scope and both false flags. Revalidation re-derives admission and compares canonical payloads, rejecting changed bytes/hash, wrong descriptor/scope, extra fields and boolean schema substitution. Missing-descriptor plans remain legacy-only; alpha6 cannot inherit that compatibility path.
+- **Caller wiring and refusal:** both preparation paths classify before fixture allocation/startup inspection; both execution paths validate before listener/helper transport. Standalone pre-execution checks repeat candidate validation. Shared native validation and the synthetic binding retain bootstrap/input seals and revalidation before consumption. Configuration, resource restrictions and closed scripted-tool gates remain in force; unsupported behaviour cannot promote eligibility.
+
+**Verification:** **19 focused repository tests passed**, covering the new classifier plus selected affected standalone/shared preparation, refusal, configuration, success, failure and uncertainty paths. **Three additional inert reviewer oracles passed** for alpha6 standalone/shared execution wiring and direct `CodexNativeRuntime.validate` admission/changed-byte refusal. Network socket creation was blocked; process launches were restricted to fixed disposable helpers and the packaged disposable synthetic-controller fixture. All transport/native metadata prerequisites were mocked. No installed Codex, real instance/capsule, account UI/store, real controller/API, keyring or native loopback probe was used. No full unchanged suite was run.
+
+The owner's **68 conformance/runtime + 62 metadata/import regressions** remain recorded evidence, not an independently repeated 130-test result. The commit diff leaves the production worker pin, catalog and qualified selected25 sources unchanged; the checkpoint records the unchanged **1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333** fingerprint. Qualification, observation, login and historical assurance were not repeated; no real-instance preservation claim is newly established here.
+
+**Current-target limits:** inert replacements prove code/data admission and offline behaviour only. Actual alpha6 startup/loader compatibility, configuration responses, protocol/tool inventory and effective worker/network/controller controls remain unproved by these tests. No native control, startup compatibility, production executor or automatic handover is delivered by this increment. Both capability flags remain **false**; genuine handovers remain **0** and **IR-PD-001 Medium/Open**.
+
+**Continuity and handback:** after recording the current judgement, consulted v0.33 and the canonical [findings register](#current-findings-register). All fourteen IR-LE IDs, severities, statuses, confirmation scopes and owner dispositions remain unchanged; this increment does not extend earlier control/metadata confirmations. Mason owns receipt and complementary documentation/privacy consistency work. **Any later native fixture/control execution requires its applicable scoped Security/context/evidence through the exact existing boundary; no native run is requested now.** No new gate, broad EOS programme, material authority change or Handbook feedback follows. Only this canonical review is edited; the parent separately commits it.
+
+## Review history — v0.34
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.34 | 2026-11-05 | New synthetic known-build admission/caller increment at e0d4670; seven sealed files checked, 19 focused tests and three inert current-target oracles pass. No new finding or status/disposition change. | Proceed with conditions for offline synthetic semantics only; later native execution retains applicable scoped Security/context/evidence. Exact binding proposal pending; genuine/automatic dispatch held. |
+
+## Historical assessment — complete v0.33 and earlier
+
+Only v0.34 metadata, changed-code assessment and routing above govern this handback. The entire former v0.33 document follows byte-for-byte; its metadata/account-confirmation routing and consumed instructions are as-of history, not new work or authority. Full prior body, findings, dispositions, IDs, statuses and review history are preserved.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.33
 status: Actual post-transition metadata independently assessed within scope; explicit expectation-binding confirmation pending
 owner: Independent Reviewer
