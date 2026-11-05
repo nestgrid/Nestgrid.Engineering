@@ -3,6 +3,70 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
+version: 0.35
+status: Actual post-transition metadata sufficient within scope; independent evidence assessment and explicit expectation-binding confirmation pending
+owner: Security Engineer
+produced_by: Security Engineer
+consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
+date: 2026-11-05
+related_decisions: ADR-010, TDR-003
+related_work_items: SC-01, SC-02, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt then applicable independent actual-evidence assessment
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive v0.35 in the owner Plan and route the retained observation 6f4a625b4e5b4b1bb572870434b10af4 to Sentinel for applicable actual-evidence assessment under Review v0.32. After that assessment, present the exact metadata-only expectation-binding confirmation if appropriate. Preserve consumed instructions; no replay, binding or dispatch follows from this verdict.
+  approval_required: Plan v0.63 and supplied verification authority cover internal Security and applicable Independent Review without a routine Sponsor stop. Account selection or expectation binding requires explicit Sponsor confirmation and existing enrolled-operator current-receipt revalidation. Genuine model work and automatic dispatch remain held.
+  blockers: No discrepancy or new Security finding in the retained metadata result. Applicable Independent Review and explicit expectation-binding confirmation remain outstanding; authenticated identity, complete managed-requirements and worker-control assurance are not supplied. Existing production/control/continuation work remains in the owner completion view; both flags false.
+```
+
+**Current applicability:** this v0.35 metadata/verdict/routing supersedes v0.34's outstanding-observation state. The entire former document follows verbatim as history; its instructions are consumed. Fresh Room, Security Engineer Role/Morgan Profile and Engineering Stage reconciliation used approved Product/scope v0.3, Pack v0.2, PDR-003/004, ADR-009/010 and TDR-003. Plan v0.63 supplies this actual-evidence handover; no new gate or broader risk acceptance is introduced.
+
+<a id="actual-post-transition-metadata-verdict--2026-11-05-current-v035"></a>
+
+## Actual Post-transition Metadata Verdict — 2026-11-05 (Current v0.35)
+
+**Proceed with conditions to Mason, then Sentinel's applicable actual-evidence assessment.** The retained result is sufficient evidence of the reviewed metadata method's successful recorded outcome on the adopted runtime, **observed / unverified / unbound**. No new material Security finding, authenticated-identity verdict, control completion or release recommendation follows.
+
+**Exact subject:** capsule **/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-post-transition-operator-9IylBQ/**; observation **6f4a625b4e5b4b1bb572870434b10af4**, generation **13**; revision **e1c9586538d94cc1b50665db46d2ec23**, alpha6 SHA-256 **508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44**; profile **9799a211ab2a4886ac3e56e0813f9ce5**. Manifest **8ded398…**, driver **e2dd279…**, frozen ZIP **47bb608…** match their full v0.34 seals; reviewed source **1deb30e** is unchanged, not reassessed.
+
+| Retained evidence | SHA-256 / direct result |
+| --- | --- |
+| `observation-receipt.json` | `bcc019d1bef133352b88aeb96b3df9e937649ddcf413087b9ecb67ea259c6144` |
+| Consumed `observation-started.json` | `4b030da0e38e42eb1d3f266804c54aa88b1f728fb21e16b98a04fdbfc05876c0` |
+| Current real `state.sqlite3`, unchanged across assessment | `541c65ba3bb9b4f486b82a3cea77b20ca9786d85640112141ced22b2eff2ed9b` |
+
+**Direct ledger/file evidence:** only SQLite **mode=ro&immutable=1 SELECTs** were used. Unique events **19 started / 20 observed** bind the exact observation/profile; event20 equals the retained latest receipt, including runtime, configuration, generation, principal and snapshot provenance. Work remains **blocked**, no question, **20 events**, **zero attempts/decisions**, no binding event or pending observation/runtime operation evidenced. The preview identifies the original sealed backup (**16 rows**); that backup plus the private committed transition pair **17–18** exactly matches the entire current **18-row pre-observation prefix**. Enrolment/snapshot/blocked state/question are preserved; no ledger sidecars exist.
+
+The single owner actual-receipt index is [Native Provider Metadata Observation.json](../03%20Implementation/Evidence/Native%20Provider%20Metadata%20Observation.json), `post_transition_actual_observation`. Its retained Mason **92-check** receipt is owner evidence for remaining sealed inputs/source, snapshots, prepared profile and preservation comparisons; it was read, not duplicated wholesale. The four wrapper preservation booleans are true and corroborated by that evidence plus the direct comparisons above. Matching historical identity hashes establish continuity only; the fresh revision-bound receipt supplies current applicability, never inherited binding authority.
+
+**Separate outcomes and limits:** retained observation/status **0/0** are wrapper/API outcomes. Aggregate operator-command exit **0** is the Sponsor's Terminal report, not a separate raw native-exit artifact. The reviewed method requires successful supervised native completion, strict/effective configuration and startup/account/session consistency, with fixed metadata requests and false refresh parameters; these remain method assertions supported by the recorded result. Raw configuration/account responses and stderr were discarded, so their contents and native process outcome cannot be independently replayed from retained raw evidence. The receipt preserves provenance digests, not the underlying transcript.
+
+Complete managed-requirements attestation, human authentication/entitlement, actual keyring namespace/availability or Direct/Secrets backend, atomic account consistency and worker/tool/network/controller/operator-channel enforcement remain unverified. Backend/audience hashes describe routing, not credential storage. Supported startup may have used keyring access, discovery, authentication maintenance/renewal and bootstrap artifacts; false refresh flags do not establish offline or credential-immutable behaviour. No absence-of-native-effects claim is made.
+
+**Precise next confirmation:** after applicable Independent Review, it is appropriate to ask the Sponsor explicitly to record the fresh receipt's opaque references as **enrolled-local-operator metadata-only expectations**, retaining `verification=unverified`. No additional universal authentication or worker-control prerequisite is evidenced for that limited expectation record. The actual prerequisites are the existing applicable evidence assessment, explicit confirmation of this exact observation/profile/revision and references/consequences, and the existing binding method's current-receipt/generation/authority checks. Binding remains held until then; this verdict supplies no confirmation or mutation.
+
+For `provider_id=codex-chatgpt`, the exact references are subject **f738c6dbdfd8ca56c2cf179351c4b37ef25cabcb08577983ab369d9a0e939187**, tenant **f3abacfaa96a6fcf14fb2a0a9e85be91dbe5bb5dcf48e4635984f2c8a0bb6a75**, audience/backend **1d68af81dbdac6266ba720c45eebe6055dca2a270a6df454abaf4cef05af861f**. Confirmation would record an expected metadata comparison target; it would not authenticate a person, verify storage/controls, switch accounts, resume work or authorise dispatch. The earlier v0.34 assurance caveat remains for those stronger claims/use; metadata-only confirmation discharges none of them.
+
+**Handover:** Mason receives this verdict and owns the existing Plan/completion-view receipt, then explicitly routes the actual evidence to Sentinel under Review v0.32's later-evidence trigger. Sentinel owns independent judgement/findings. No repeated qualification, transition, observation, unchanged code/suite assurance or broad controls reassessment is requested. Account selection/binding, genuine model work and automatic dispatch remain held. SC-01/SC-02 and all canonical finding/status/confirmation scopes are unchanged; **IR-PD-001 Medium/Open; genuine executable handovers 0; both capability flags false**.
+
+Private Security evidence: **/private/tmp/eos-morgan-v035-goxrxw_n/**, directory **0700**, files **0600**. `actual-evidence.json` (**9 narrow checks**) SHA-256 **0d574bbd69af8fdb8d4651f6bb4f2d8a1d296b30f0c5c8de2714dec641d16722**; `assess_actual.py` **069666e92a2e5b535ef1de96e1dcd5ddfcd6e7ce01f8d33f46bcce586a635e45**. The checker permits SELECT-only ledger reads and restricts writes to that new directory, prohibiting process/network effects. No Runtime/Profiles API, native/account/keyring/network action, controller mutation, source/owner edit or commit occurred. Only this canonical Security record is updated; the parent separately commits it.
+
+## Security assessment history — v0.35
+
+| Version | Date | Scope / outcome |
+| --- | --- | --- |
+| 0.35 | 2026-11-05 | Plan v0.63 actual observation6f4a625…/generation13 assessed; sufficient within metadata scope, no new finding. Return to Mason then applicable Sentinel actual-evidence assessment before explicit metadata-only expectation-binding confirmation; stronger identity/control/dispatch claims remain unverified/held. |
+
+## Historical assessment — complete v0.34 and earlier
+
+# Control Verification Assessment — Bounded Continuation
+
+```yaml
+title: EOS Control Verification Assessment
+eos_version: 1.3.0
 version: 0.34
 status: Ready with conditions for one exact post-transition metadata observation; actual evidence outstanding
 owner: Security Engineer
