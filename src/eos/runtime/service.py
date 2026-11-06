@@ -43,8 +43,18 @@ class RuntimeService:
         snapshot = self.ledger.snapshot(ident)
         if snapshot["root"] != str(self.root):
             raise EOSValidationError("State belongs to another EOS root", "denied")
-        revalidate_snapshot(snapshot)
+        if "handover_transition" in snapshot["payload"]:
+            from .next_assignment import NextAssignment
+            NextAssignment(self).revalidate(snapshot)
+        else:
+            revalidate_snapshot(snapshot)
         return snapshot["payload"]
+
+    def record_next_assignment(self, initiative, attempt_id, edge_id, *, snapshot_id, generation):
+        """Persist an eligible next owner without creating or dispatching a Request."""
+        from .next_assignment import NextAssignment
+        return NextAssignment(self).record(initiative, attempt_id, edge_id,
+                                            snapshot_id=snapshot_id, generation=generation)
 
     def start(self, snapshot_id, initiative=None):
         context = self._snapshot(snapshot_id)
@@ -102,7 +112,8 @@ class RuntimeService:
         with self.ledger.transaction():
             work = self.ledger.work(initiative)
             completed = self.ledger.db.execute("SELECT 1 FROM attempts WHERE initiative=? AND state='verified'", (initiative,)).fetchone()
-            if completed or work["state"] == "handover-ready":
+            assigned = "handover_transition" in self.ledger.snapshot(work["snapshot_id"])["payload"]
+            if (completed and not assigned) or work["state"] == "handover-ready":
                 self.ledger.event(initiative, "pause-retained-completion", {"state": "handover-ready"})
                 return {"state": "handover-ready", "genuine_dispatch_enabled": False}
             self.ledger.db.execute("UPDATE work SET state='paused', generation=generation+1 WHERE initiative=?", (initiative,))
@@ -110,13 +121,14 @@ class RuntimeService:
         return {"state": "paused", "genuine_dispatch_enabled": False}
 
     def resume(self, initiative):
-        work = self.ledger.work(initiative)
-        self._snapshot(work["snapshot_id"])
         with self.ledger.transaction():
+            work = self.ledger.work(initiative)
+            context = self._snapshot(work["snapshot_id"])
             active = self.ledger.db.execute("SELECT id FROM attempts WHERE initiative=? AND state IN ('intent-recorded','dispatched','result-received','outcome-uncertain')", (initiative,)).fetchall()
             states = [r["state"] for r in self.ledger.db.execute("SELECT state FROM attempts WHERE initiative=? AND state IN ('intent-recorded','dispatched','result-received','outcome-uncertain')", (initiative,))]
             uncertain = any(x in {"intent-recorded", "dispatched", "outcome-uncertain"} for x in states)
             completed = self.ledger.db.execute("SELECT 1 FROM attempts WHERE initiative=? AND state='verified'", (initiative,)).fetchone()
+            completed = completed and "handover_transition" not in context
             state = "handover-ready" if completed or work["state"] == "handover-ready" else ("outcome-uncertain" if uncertain else ("result-received" if "result-received" in states else ("awaiting-decision" if work["question"] else "blocked")))
             for row in active:
                 self.ledger.db.execute("UPDATE attempts SET state='outcome-uncertain' WHERE id=? AND state IN ('intent-recorded','dispatched')", (row["id"],))
