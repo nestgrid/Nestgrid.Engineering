@@ -5,9 +5,24 @@ from eos.core.errors import EOSValidationError
 from .codex_account_identity import observed_identity
 
 
-def _unavailable(message, reason, code='unavailable'):
+def failure_details(value):
+    """Closed diagnostic only: never labels, references, raw fields or auth claims."""
+    fields = {'criterion', 'identity_reference_check', 'historical_reference_comparison', 'local_display'}
+    if (type(value) is not dict or set(value) != fields or
+            any(type(value[key]) is not str for key in fields) or
+            value.get('criterion') not in {'account-label', 'workspace-label', 'account-and-workspace-labels'} or
+            value.get('identity_reference_check') != 'passed-structural' or
+            value.get('historical_reference_comparison') != 'not-performed' or
+            value.get('local_display') != 'not-reached'):
+        return None
+    return {key: value[key] for key in sorted(fields)}
+
+
+def _unavailable(message, reason, code='unavailable', *, diagnostic=None):
     error = EOSValidationError(message, code)
     error.recognition_reason = reason
+    if diagnostic is not None:
+        error.recognition_diagnostic = failure_details(diagnostic)
     return error
 
 
@@ -37,5 +52,10 @@ def recognition(before, sessions, after, profile_id):
         raise _unavailable('Provider workspace recognition labels disagree', 'conflicting-labels', 'denied')
     workspace_label = account_workspace or session_workspace
     if not account_label or not workspace_label:
-        raise _unavailable('Provider did not supply sufficient account and workspace recognition labels', 'insufficient-labels')
+        criterion = ('account-and-workspace-labels' if not account_label and not workspace_label else
+                     'account-label' if not account_label else 'workspace-label')
+        diagnostic = {'criterion': criterion, 'identity_reference_check': 'passed-structural',
+                      'historical_reference_comparison': 'not-performed', 'local_display': 'not-reached'}
+        raise _unavailable('Provider did not supply sufficient account and workspace recognition labels',
+                           'insufficient-labels', diagnostic=diagnostic)
     return identity, {'account': account_label, 'workspace': workspace_label}

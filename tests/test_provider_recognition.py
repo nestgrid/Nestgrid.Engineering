@@ -230,3 +230,51 @@ class ProviderRecognitionTests(unittest.TestCase):
             return original(probe, *args, **kwargs)
         with patch.object(CodexRecognitionProbe, 'observe', checked):
             self.run_recognition()
+
+    def test_actual_nullable_response_shapes_reach_precise_sanitised_cli_diagnostics(self):
+        for missing in ('account', 'workspace', 'both'):
+            with self.subTest(missing=missing):
+                f = identity_tests.ProviderIdentityTests()
+                original_account, original_sessions = f.account, f.sessions
+                def account():
+                    value = original_account()
+                    if missing in ('account', 'both'):
+                        value['account']['email'] = None
+                    value['account']['workspaceName'] = None
+                    return value
+                def sessions():
+                    value = original_sessions()
+                    if missing in ('workspace', 'both'):
+                        value['sessions'][1]['workspaces'][0]['name'] = None
+                    return value
+                f.account, f.sessions = account, sessions
+                f.setUp()
+                try:
+                    state = f.observe(f.prepare())
+                    previous = state['latest_observation']
+                    generation = f.service.ledger.work('test')['generation']
+                    args = ['provider-recognise', '--root', str(f.f.root), '--initiative', 'test',
+                            '--state-dir', str(f.f.state), '--profile-id', state['profile_id'],
+                            '--expected-generation', str(generation), '--runtime-revision', state['runtime_revision'],
+                            '--previous-observation-id', previous['observation_id'], '--confirm', '--json']
+                    out, err = io.StringIO(), io.StringIO()
+                    with patch('eos.interfaces.private_recognition_display.PrivateRecognitionDisplay') as display, \
+                            redirect_stdout(out), redirect_stderr(err):
+                        self.assertEqual(main(args), 2)
+                        display.return_value.__enter__.return_value.assert_not_called()
+                    self.assertEqual(out.getvalue(), '')
+                    error = json.loads(err.getvalue())
+                    expected = 'account-and-workspace-labels' if missing == 'both' else missing + '-label'
+                    self.assertEqual(error['recognition_diagnostic']['criterion'], expected)
+                    self.assertEqual(error['recognition_diagnostic']['identity_reference_check'], 'passed-structural')
+                    self.assertEqual(error['recognition_diagnostic']['historical_reference_comparison'], 'not-performed')
+                    self.assertEqual(error['recognition_diagnostic']['local_display'], 'not-reached')
+                    current = f.profiles.status('test')
+                    self.assertEqual(current['latest_observation'], previous)
+                    self.assertEqual(f.service.ledger.work('test')['generation'], generation + 1)
+                    self.assertIsNone(current['expected_identity'])
+                    for text in (err.getvalue(), json.dumps(f.service.export('test'))):
+                        for private in ('never-export', 'display-only', 'RAW_STDERR'):
+                            self.assertNotIn(private, text)
+                finally:
+                    f.doCleanups()

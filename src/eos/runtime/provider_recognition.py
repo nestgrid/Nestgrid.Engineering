@@ -2,6 +2,7 @@
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import digest
 from .adapters.codex_recognition_probe import CodexRecognitionProbe
+from .adapters.codex_account_recognition import failure_details
 from .provider_profiles import ProviderProfiles
 
 
@@ -37,9 +38,17 @@ def recognise(service, initiative, profile_id, *, expected_generation, runtime_r
                     'unsafe-label': 'Provider supplied an unsafe or unsupported recognition label',
                 }
                 if probe.recognition_failure in limitations:
-                    error = EOSValidationError(limitations[probe.recognition_failure] +
+                    diagnostic = failure_details(probe.recognition_diagnostic)
+                    detail = {'account-label': 'account label absent', 'workspace-label': 'workspace label absent',
+                              'account-and-workspace-labels': 'account and workspace labels absent'}
+                    message = limitations[probe.recognition_failure]
+                    if diagnostic is not None:
+                        message += ' (' + detail[diagnostic['criterion']] + ')'
+                    error = EOSValidationError(message +
                         '; failed observation retained; no binding; do not retry', 'unavailable')
                     error.recognition_reason = probe.recognition_failure
+                    if diagnostic is not None:
+                        error.recognition_diagnostic = diagnostic
                     raise error from None
                 raise
             receipt = result['latest_observation']

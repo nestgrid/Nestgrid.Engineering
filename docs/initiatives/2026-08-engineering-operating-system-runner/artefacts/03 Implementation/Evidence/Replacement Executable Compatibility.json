@@ -214,13 +214,13 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "state": "operator-only-recognition-observation",
-    "next_stage": "One operator-only same-context recognition observation",
-    "next_role": "Software Engineer",
-    "next_profile": "Mason",
-    "next_action": "Issue only the exact reviewed capsule command under Plan v0.69/Review v0.35/CVA v0.36; await sanitised actual outcome and route existing scoped assessment. No agent-native run, old-proposal binding or retry.",
-    "approval_required": "One operator observation already authorised after completed assurance. New exact-proposal binding requires later explicit confirmation/current checks. No login/qualification repeat, genuine model work or automatic dispatch.",
-    "operator_action_eligible": true,
+    "state": "recognition-failure-diagnosis",
+    "next_stage": "Focused diagnostic-only Review and owner recommendation",
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "next_action": "Assess prospective closed diagnostic precision/tests only, return Mason recommendation consolidation. Gen14 and consumed capsule preserved; no native operation, old binding or new Terminal request.",
+    "approval_required": "Existing offline diagnosis/correction/consultation authority only. Return specific diagnosis and supported recommendation before another Terminal request; no changed method or fresh operator run issued.",
+    "operator_action_eligible": false,
     "identity_binding_authorised": false,
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false,
@@ -1362,5 +1362,5 @@
       "scope": "Retained actual metadata outcome/provenance/preservation and limited confirmation boundary; no authentication/control or dispatch approval"
     }
   },
-  "unaffected_implementation_applicability": "Plan v0.69 receives Review v0.35 and CVA v0.36 for the additive recognition composition and issues its one operator instruction. Earlier qualification/conformance evidence remains within its original scope. Old opaque proposal prohibited for binding; new actual outcome/recognition/confirmation outstanding."
+  "unaffected_implementation_applicability": "Plan v0.70 records actual generation14 label-completeness failure with irrecoverable per-field ambiguity; prospective diagnostic-only fix is separately tested. Prior qualification/conformance and recognition source readiness retain original scopes; consumed instruction is not retry authority."
 }

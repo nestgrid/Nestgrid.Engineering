@@ -121,7 +121,13 @@ def main(argv=None):
             print(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True))
         return 0
     except (EOSValidationError, OSError, UnicodeError) as exc:
-        print(json.dumps({"error": getattr(exc, "code", "unavailable"), "message": str(exc), "genuine_dispatch_enabled": False}), file=sys.stderr)
+        error = {"error": getattr(exc, "code", "unavailable"), "message": str(exc), "genuine_dispatch_enabled": False}
+        if args.command == 'provider-recognise':
+            from eos.runtime.adapters.codex_account_recognition import failure_details
+            diagnostic = failure_details(getattr(exc, 'recognition_diagnostic', None))
+            if diagnostic is not None:
+                error['recognition_diagnostic'] = diagnostic
+        print(json.dumps(error), file=sys.stderr)
         return 2
     finally:
         if service:

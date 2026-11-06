@@ -13,7 +13,7 @@ from eos.core.errors import EOSValidationError
 from eos.core.json_records import canonical, loads, digest
 from .codex_configuration import inline_arguments
 from .codex_configuration_check import _validate_configuration
-from .codex_account_recognition import recognition
+from .codex_account_recognition import recognition, failure_details
 from .codex_account_probe import CodexAccountProbe
 from .codex_account_startup import CodexAccountStartup
 
@@ -22,10 +22,12 @@ class CodexRecognitionProbe(CodexAccountProbe):
     def __init__(self):
         self._recognition = None
         self.recognition_failure = None
+        self.recognition_diagnostic = None
 
     def observe(self, profile, configuration, *, revalidate, timeout=20):
         self._recognition = None
         self.recognition_failure = None
+        self.recognition_diagnostic = None
         argv = [profile["executable"], "app-server", "--strict-config", *inline_arguments(configuration), "--listen", "stdio://"]
         process = None; selector = selectors.DefaultSelector()
         buffers = {"stdout": b""}; total = 0; stderr_bytes = 0; notifications = 0
@@ -147,6 +149,7 @@ class CodexRecognitionProbe(CodexAccountProbe):
             reason = getattr(exc, 'recognition_reason', None)
             if reason in {'unsafe-label', 'conflicting-labels', 'insufficient-labels'}:
                 self.recognition_failure = reason
+                self.recognition_diagnostic = failure_details(getattr(exc, 'recognition_diagnostic', None))
             exc.metadata_stage=stage
             if diagnostic is None and startup is not None and startup.pending and 1 in seen:
                 diagnostic = self._refusal('startup-snapshot-unavailable', None, expected_id, startup_wait=True)
