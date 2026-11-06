@@ -1,0 +1,127 @@
+"""Prepare-only packaging and private-input refusal, using disposable ledgers only."""
+import hashlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import shutil
+import sys
+import unittest
+from contextlib import redirect_stdout
+from unittest.mock import patch
+import zipfile
+
+from eos.core.json_records import canonical
+from eos.runtime.service import RuntimeService
+from eos.runtime.adapters.codex_runtime_catalog import CodexRuntimeCatalog
+from eos.runtime.adapters.codex_predeclared_intent import refusal
+from tests.support import Fixture
+
+
+def module(path,name):
+    spec=importlib.util.spec_from_file_location(name,path)
+    value=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(value)
+    return value
+
+
+class IntentCapsuleTests(unittest.TestCase):
+    def setUp(self):
+        self.f=Fixture();self.addCleanup(self.f.close)
+        self.root=self.f.root.resolve();self.state=self.f.state.resolve()
+        self.repo=Path(__file__).resolve().parents[1]
+        shutil.copytree(self.repo/'src',self.root/'src',ignore=shutil.ignore_patterns('__pycache__'))
+        service=RuntimeService(self.root,self.state)
+        snapshot=service.context('eos.json','test')['snapshot_id'];service.start(snapshot)
+        service.enrol('test','docs/approval.md',confirm=True)
+        failure={'observation_id':'fixture-failure','profile_id':'fixture-profile','failure':'unavailable',
+                 'stage':'identity','verification':'unverified'}
+        service.ledger.event('test','provider-observation-failed',failure)
+        service.ledger.db.execute("UPDATE work SET generation=7,state='blocked'")
+        service.close()
+        self.before=hashlib.sha256((self.state/'state.sqlite3').read_bytes()).hexdigest()
+        previous=self.f.base/'previous';previous.mkdir()
+        old={'repository':str(self.root),'state_directory':str(self.state),'initiative_id':'test',
+             'generation':6,'adapter_source_sha256':CodexRuntimeCatalog.source_sha256(),
+             'expected_files':{str(self.state/'state.sqlite3'):self.before},'python_executable':sys.executable}
+        (previous/'recognition-manifest.json').write_text(json.dumps(old))
+        (previous/'observation-started.json').write_text(json.dumps({'manifest_sha256':hashlib.sha256(
+            (previous/'recognition-manifest.json').read_bytes()).hexdigest()}))
+        receipt={'status':'blocked','observation_attempted':True,'identity_binding_performed':False,'generation':7,
+                 'provider_status':{'latest_failure':failure,'profile_id':'fixture-profile',
+                   'runtime_revision':'fixture-runtime','latest_observation':{'observation_id':'fixture-history'}}}
+        (previous/'observation-receipt.json').write_text(json.dumps(receipt))
+        self.builder=module(self.repo/'scripts/prepare-declared-intent.py','intent_builder_test')
+        self.output=self.f.base/'candidate'
+        self.result=self.builder.prepare(previous,self.output)
+        self.output=Path(self.result['capsule'])
+        self.driver=module(self.repo/'scripts/declared_intent_driver.py','intent_driver_test')
+        self.driver.BASE=self.output
+        self.path_before=list(sys.path);self.addCleanup(lambda:sys.path.__setitem__(slice(None),self.path_before))
+
+    def test_default_is_pure_immutable_prepare_only_with_complete_source_bundle(self):
+        output=io.StringIO()
+        with patch('subprocess.Popen') as launch,patch('socket.socket') as network, \
+                patch('eos.runtime.service.RuntimeService') as runtime,redirect_stdout(output):
+            self.assertEqual(self.driver.main([]),0)
+            launch.assert_not_called();network.assert_not_called();runtime.assert_not_called()
+        self.assertEqual(json.loads(output.getvalue())['status'],'prepared-only-not-issued')
+        self.assertFalse((self.output/'observation-started.json').exists())
+        self.assertEqual(hashlib.sha256((self.state/'state.sqlite3').read_bytes()).hexdigest(),self.before)
+        manifest=json.loads((self.output/'intent-manifest.json').read_text())
+        self.assertEqual(manifest['qualified_selected25'],CodexRuntimeCatalog.source_sha256())
+        self.assertEqual(len(manifest['selected25_records']),25)
+        with zipfile.ZipFile(self.output/'reviewed-runtime.zip') as bundle:
+            self.assertEqual(len(bundle.namelist()),len(manifest['repository_source_files']))
+            for path,sealed in manifest['repository_source_files'].items():
+                self.assertEqual(hashlib.sha256(bundle.read(str(Path(path).relative_to(self.root/'src')))).hexdigest(),sealed)
+        self.assertIn('NOT ISSUED. DO NOT RUN',(self.output/'Operator Next Actions.txt').read_text())
+
+    def test_unknown_independent_anchor_is_clean_no_marker_no_runtime_no_child(self):
+        output=io.StringIO()
+        with patch('eos.interfaces.private_intent_ui.PrivateIntentUI') as private, \
+                patch('eos.runtime.service.RuntimeService') as runtime,patch('subprocess.Popen') as launch,redirect_stdout(output):
+            private.return_value.__enter__.return_value.declaration.side_effect=refusal(
+                'independently-known-native-workspace-id-unavailable')
+            self.assertEqual(self.driver.main(['--execute','--confirm-one-observation']),2)
+            runtime.assert_not_called();launch.assert_not_called()
+        result=json.loads(output.getvalue())
+        self.assertEqual(result['status'],'pre-observation-limitation')
+        self.assertEqual(result['reason'],'independently-known-native-workspace-id-unavailable')
+        self.assertFalse(result['observation_attempted']);self.assertFalse(result['instruction_consumed'])
+        self.assertFalse((self.output/'observation-started.json').exists())
+        self.assertFalse((self.output/'observation-receipt.json').exists())
+        self.assertEqual(hashlib.sha256((self.state/'state.sqlite3').read_bytes()).hexdigest(),self.before)
+
+    def test_no_execution_without_explicit_one_shot_confirmation(self):
+        with patch('subprocess.Popen') as launch,redirect_stdout(io.StringIO()):
+            self.assertEqual(self.driver.main(['--execute']),2)
+            launch.assert_not_called()
+        self.assertFalse((self.output/'observation-started.json').exists())
+
+    def test_changed_shared_source_or_new_source_invalidates_prepared_binding(self):
+        target=self.root/'src/eos/runtime/service.py';original=target.read_bytes()
+        for kind in ('changed','added'):
+            extra=self.root/'src/eos/runtime/new_source.py'
+            if kind=='changed': target.write_bytes(original+b'\n# changed fixture source\n')
+            else: extra.write_text('# added fixture source\n')
+            with self.subTest(kind=kind),patch('subprocess.Popen') as launch,redirect_stdout(io.StringIO()):
+                self.assertEqual(self.driver.main([]),2)
+                launch.assert_not_called()
+            target.write_bytes(original)
+            if extra.exists(): extra.unlink()
+
+    def test_consumed_marker_is_never_reset_or_replayed(self):
+        marker=self.output/'observation-started.json';marker.write_text('fixture-consumed')
+        with patch('subprocess.Popen') as launch,redirect_stdout(io.StringIO()):
+            self.assertEqual(self.driver.main(['--execute','--confirm-one-observation']),2)
+            launch.assert_not_called()
+        self.assertEqual(marker.read_text(),'fixture-consumed')
+
+    def test_changed_proposal_driver_or_bundle_is_rejected_before_import(self):
+        for name in ('recognise_intent_once.py','reviewed-runtime.zip','intent-manifest.json'):
+            path=self.output/name;original=path.read_bytes();path.write_bytes(original+b'\nchanged')
+            with self.subTest(name=name),patch('subprocess.Popen') as launch,redirect_stdout(io.StringIO()):
+                self.assertEqual(self.driver.main([]),2)
+                launch.assert_not_called()
+            path.write_bytes(original)

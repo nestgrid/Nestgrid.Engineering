@@ -19,6 +19,11 @@ from .codex_account_startup import CodexAccountStartup
 
 
 class CodexRecognitionProbe(CodexAccountProbe):
+    refresh_workspace_metadata = True
+
+    def _project(self, before, sessions, after, profile_id):
+        return recognition(before, sessions, after, profile_id)
+
     def __init__(self):
         self._recognition = None
         self.recognition_failure = None
@@ -34,7 +39,7 @@ class CodexRecognitionProbe(CodexAccountProbe):
         seen = set(); values = {}; expected_id = 1
         deadline = time.monotonic() + timeout
         requests = [(2,"config/read",{"includeLayers":True}), (3,"experimentalFeature/list",{"limit":1000}),
-                    (4,"account/read",{"refreshToken":False}), (5,"accountSession/list",{"refreshWorkspaceMetadata":True}),
+                    (4,"account/read",{"refreshToken":False}), (5,"accountSession/list",{"refreshWorkspaceMetadata":self.refresh_workspace_metadata}),
                     (6,"account/read",{"refreshToken":False})]
         target=6
         stage="startup"; diagnostic=None
@@ -60,7 +65,7 @@ class CodexRecognitionProbe(CodexAccountProbe):
                     send({"id":expected_id,"method":method,"params":params})
             while target not in values:
                 if time.monotonic() >= deadline:
-                    if stage == 'sessions':
+                    if stage == 'sessions' and self.refresh_workspace_metadata:
                         error = EOSValidationError('Native workspace-membership refresh deadline exceeded', 'unavailable')
                         error.recognition_reason = 'membership-refresh'
                         error.recognition_diagnostic = issue_details('workspace-membership-refresh', 'deadline')
@@ -112,7 +117,7 @@ class CodexRecognitionProbe(CodexAccountProbe):
                             if notifications > 100: raise EOSValidationError("Native notification limit exceeded", "protocol-error")
                             continue  # Discard unnecessary notification bodies, including PII.
                         ident=item.get("id")
-                        if type(ident) is int and ident == expected_id == 5 and 'error' in item and 'result' not in item:
+                        if self.refresh_workspace_metadata and type(ident) is int and ident == expected_id == 5 and 'error' in item and 'result' not in item:
                             error = item['error']
                             message = error.get('message') if type(error) is dict else None
                             reasons = {'Workspace metadata request timed out': 'membership-lookup-timeout',
@@ -155,7 +160,7 @@ class CodexRecognitionProbe(CodexAccountProbe):
             if process.returncode != 0: raise EOSValidationError("Native identity process did not complete", "unavailable")
             stage="revalidation";revalidate()
             stage="identity"
-            identity, labels = recognition(values[4],values[5],values[6],profile["profile_id"])
+            identity, labels = self._project(values[4],values[5],values[6],profile["profile_id"])
             self._recognition = (identity, labels)
             return {"identity":identity, "method":"native-metadata-only", "argv_sha256":digest(argv),
                     "configuration_sha256":digest(configuration), "native_exit_code":0,
@@ -163,7 +168,7 @@ class CodexRecognitionProbe(CodexAccountProbe):
                     "message_count":len(seen), "discarded_notifications":notifications, "discarded_stderr_bytes":stderr_bytes}
         except EOSValidationError as exc:
             reason = getattr(exc, 'recognition_reason', None)
-            if reason is None and stage == 'sessions':
+            if reason is None and stage == 'sessions' and self.refresh_workspace_metadata:
                 reason = 'membership-refresh'
                 cause = ('auth-notification-refused' if diagnostic is not None and
                          diagnostic.get('reason') == 'auth-notification-refused' else 'transport-or-protocol-error')
@@ -180,7 +185,7 @@ class CodexRecognitionProbe(CodexAccountProbe):
         except (OSError, ValueError, UnicodeError, subprocess.SubprocessError, KeyError, TypeError) as exc:
             error=EOSValidationError("Native identity metadata unavailable", "unavailable")
             error.metadata_stage=stage
-            if stage == 'sessions':
+            if stage == 'sessions' and self.refresh_workspace_metadata:
                 self.recognition_failure = 'membership-refresh'
                 self.recognition_diagnostic = issue_details('workspace-membership-refresh', 'transport-or-protocol-error')
             raise error from exc

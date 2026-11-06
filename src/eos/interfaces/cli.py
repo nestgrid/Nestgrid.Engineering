@@ -14,7 +14,8 @@ def parser():
     commands = result.add_subparsers(dest="command", required=True)
     for name in ("context", "start", "status", "pause", "resume", "enrol", "decision", "export", "execute",
                  "provider-prepare", "provider-status", "provider-observe", "provider-recognise", "provider-bind", "provider-update",
-                 "provider-qualify", "provider-backup", "provider-transition-preview", "provider-transition"):
+                 "provider-qualify", "provider-backup", "provider-transition-preview", "provider-transition",
+                 "provider-declare-intent", "provider-confirm-intent"):
         command = commands.add_parser(name)
         command.add_argument("--root", required=True, type=Path)
         command.add_argument("--initiative", required=True)
@@ -34,13 +35,20 @@ def parser():
             command.add_argument("--snapshot", help="Explicit current snapshot; only unchanged-authority owner-handover refresh is eligible.")
         if name == "provider-bind":
             command.add_argument("--observation-id", required=True)
-        if name == 'provider-recognise':
+        if name in {'provider-recognise', 'provider-declare-intent'}:
             command.add_argument('--profile-id', required=True)
             command.add_argument('--expected-generation', required=True, type=int)
             command.add_argument('--runtime-revision', required=True)
             command.add_argument('--previous-observation-id', required=True)
             command.add_argument('--previous-failure-id', help='Exact current terminal observation failure; never reconciles or replays it.')
             command.add_argument('--confirm', action='store_true', help='One private recognition observation only; never binds identity.')
+        if name == 'provider-confirm-intent':
+            command.add_argument('--profile-id', required=True)
+            command.add_argument('--runtime-revision', required=True)
+            command.add_argument('--observation-id', required=True)
+            command.add_argument('--expected-generation', required=True, type=int)
+            command.add_argument('--proposal-sha256', required=True)
+            command.add_argument('--confirm', action='store_true', help='Later explicit exact metadata-proposal confirmation only; never enables dispatch.')
         if name in {'provider-qualify', 'provider-backup', 'provider-transition-preview'}:
             command.add_argument('--profile-id', required=True)
         if name in {'provider-qualify', 'provider-backup', 'provider-transition'}:
@@ -104,7 +112,26 @@ def main(argv=None):
                     expected_generation=args.expected_generation, runtime_revision=args.runtime_revision,
                     previous_observation_id=args.previous_observation_id, previous_failure_id=args.previous_failure_id,
                     display=display, confirm=args.confirm)
+        elif args.command == 'provider-declare-intent':
+            from eos.runtime.provider_intent_confirmation import observe_declared_intent
+            from .private_intent_ui import PrivateIntentUI
+            if not args.confirm:
+                raise EOSValidationError('Explicit private intent observation required', 'denied')
+            with PrivateIntentUI() as private:
+                declaration = private.declaration()
+                value = observe_declared_intent(service, args.initiative, args.profile_id,
+                    declaration=declaration, expected_generation=args.expected_generation,
+                    runtime_revision=args.runtime_revision, previous_observation_id=args.previous_observation_id,
+                    previous_failure_id=args.previous_failure_id, display=private, confirm=True)
+        elif args.command == 'provider-confirm-intent':
+            from eos.runtime.provider_intent_confirmation import confirm_intent_proposal
+            value = confirm_intent_proposal(service, args.initiative, args.profile_id,
+                runtime_revision=args.runtime_revision, observation_id=args.observation_id,
+                expected_generation=args.expected_generation, proposal_sha256=args.proposal_sha256,
+                confirm=args.confirm)
         elif args.command == "provider-bind":
+            from eos.runtime.provider_intent_confirmation import require_legacy_binding
+            require_legacy_binding(service, args.initiative, args.observation_id)
             value = service.provider_bind(args.initiative, args.profile_id, args.observation_id, confirm=args.confirm, reconcile=args.reconcile)
         elif args.command == 'provider-qualify':
             value = service.provider_qualify(args.initiative, args.profile_id, args.descriptor_id, confirm=args.confirm)
@@ -123,7 +150,10 @@ def main(argv=None):
             print(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True))
         return 0
     except (EOSValidationError, OSError, UnicodeError) as exc:
-        error = {"error": getattr(exc, "code", "unavailable"), "message": str(exc), "genuine_dispatch_enabled": False}
+        message = str(exc)
+        if args.command in {'provider-declare-intent', 'provider-confirm-intent'} and not isinstance(exc, EOSValidationError):
+            message = 'Private intent operation unavailable; no automatic retry or binding'
+        error = {"error": getattr(exc, "code", "unavailable"), "message": message, "genuine_dispatch_enabled": False}
         if args.command == 'provider-recognise':
             from eos.runtime.adapters.codex_account_recognition import failure_details
             diagnostic = failure_details(getattr(exc, 'recognition_diagnostic', None))

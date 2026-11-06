@@ -17,32 +17,8 @@ def recognise(service, initiative, profile_id, *, expected_generation, runtime_r
     # Keep the same operation lease across admission, the standard observation
     # journal, final receipt validation and local presentation.
     with profiles._operation_lock():
-        work, _, _ = profiles._actor(initiative, mutate=True)
-        state = profiles.status(initiative)
-        latest = state['latest_observation']
-        if previous_failure_id is None:
-            predecessor_matches = (state['state'] == 'identity-observed-unbound' and
-                state['last_operation'] == 'provider-identity-observed' and latest and
-                latest['generation'] == expected_generation)
-        else:
-            failure = state['latest_failure']
-            events = profiles._events(initiative)
-            starts = [e for e in events if e['kind'] == 'provider-observation-started' and
-                      e['payload'].get('observation_id') == previous_failure_id]
-            failures = [e for e in events if e['kind'] == 'provider-observation-failed' and
-                        e['payload'].get('observation_id') == previous_failure_id]
-            predecessor_matches = (type(previous_failure_id) is str and 0 < len(previous_failure_id) <= 256 and
-                state['state'] == 'identity-unavailable' and state['last_operation'] == 'provider-observation-failed' and
-                failure and failure['observation_id'] == previous_failure_id and failure['profile_id'] == profile_id and
-                len(starts) == len(failures) == 1 and starts[0]['sequence'] < failures[0]['sequence'] and
-                starts[0]['payload'].get('profile_id') == profile_id and
-                latest and latest['generation'] < expected_generation)
-        if (type(expected_generation) is not int or work['generation'] != expected_generation or
-                state['profile_id'] != profile_id or state['runtime_revision'] != runtime_revision or
-                not predecessor_matches or state['expected_identity'] is not None or not latest or
-                latest['observation_id'] != previous_observation_id or
-                not state['native_eligible']):
-            raise EOSValidationError('Recognition prerequisites changed; no observation attempted', 'conflicting-authority')
+        admit_recognition(profiles, initiative, profile_id, expected_generation, runtime_revision,
+                          previous_observation_id, previous_failure_id)
         try:
             # This explicitly authorised new observation preserves the old event.
             # The existing implementation journals intent before native invocation
@@ -109,3 +85,34 @@ def recognise(service, initiative, profile_id, *, expected_generation, runtime_r
                     'genuine_dispatch_enabled': False, 'control_verification_complete': False}
         finally:
             probe.discard_recognition()
+
+
+def admit_recognition(profiles, initiative, profile_id, expected_generation, runtime_revision,
+                      previous_observation_id, previous_failure_id):
+    work, _, _ = profiles._actor(initiative, mutate=True)
+    state = profiles.status(initiative)
+    latest = state['latest_observation']
+    if previous_failure_id is None:
+        predecessor_matches = (state['state'] == 'identity-observed-unbound' and
+            state['last_operation'] == 'provider-identity-observed' and latest and
+            latest['generation'] == expected_generation)
+    else:
+        failure = state['latest_failure']
+        events = profiles._events(initiative)
+        starts = [e for e in events if e['kind'] == 'provider-observation-started' and
+                  e['payload'].get('observation_id') == previous_failure_id]
+        failures = [e for e in events if e['kind'] == 'provider-observation-failed' and
+                    e['payload'].get('observation_id') == previous_failure_id]
+        predecessor_matches = (type(previous_failure_id) is str and 0 < len(previous_failure_id) <= 256 and
+            state['state'] == 'identity-unavailable' and state['last_operation'] == 'provider-observation-failed' and
+            failure and failure['observation_id'] == previous_failure_id and failure['profile_id'] == profile_id and
+            len(starts) == len(failures) == 1 and starts[0]['sequence'] < failures[0]['sequence'] and
+            starts[0]['payload'].get('profile_id') == profile_id and
+            latest and latest['generation'] < expected_generation)
+    if (type(expected_generation) is not int or work['generation'] != expected_generation or
+            state['profile_id'] != profile_id or state['runtime_revision'] != runtime_revision or
+            not predecessor_matches or state['expected_identity'] is not None or not latest or
+            latest['observation_id'] != previous_observation_id or
+            not state['native_eligible']):
+        raise EOSValidationError('Recognition prerequisites changed; no observation attempted', 'conflicting-authority')
+    return state

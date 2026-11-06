@@ -89,13 +89,13 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "operator-only-membership-recognition",
-    "next_stage": "One already-authorised operator membership-refresh observation",
-    "next_role": "Software Engineer",
-    "next_profile": "Mason",
-    "next_action": "Issue only mfjea2a8 reviewed capsule under Plan74/Review37/CVA38; await sanitised actual result. No new permission question, old replay, binding or automatic operation.",
-    "approval_required": "One operator step already authorised after completed assurance. New binding needs later exact confirmation/current checks; genuine/model/automatic dispatch held.",
-    "operator_action_eligible": true,
+    "state": "prepared-source-awaiting-focused-parent-assurance",
+    "next_stage": "Focused integrated source/capsule Review then Security",
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "next_action": "Plan v0.75 receives the consumed gen15 mfjea2a8 workspace-label failure; account-label presence is source inference, structural pass, historical comparison not-performed, fresh tuple unretained. No new actual proposal/binding/run. Recommendation v0.6 declared-intent source and integrated e84a5f6 partial next-assignment are offline-tested; 66-record candidate prepared and unissued. Parent routes separate focused Review then Security. No refresh/name lookup/retry/old-proposal reuse; explicit exact new-proposal confirmation and genuine/automatic holds remain.",
+    "approval_required": "Existing bounded implementation/testing/preparation authority; no new routine gate. Separate focused Review/Security before any issuance; later exact new-proposal confirmation before binding. Genuine/model/automatic work held.",
+    "operator_action_eligible": false,
     "identity_binding_authorised": false,
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false,
@@ -346,7 +346,7 @@
     "status": "Exact structural scope confirmed by Security v0.33 and Independent Review v0.31; application held"
   },
   "scope_applicability": "Top-level source_commit/source_sha256/validation and original scope preserve their earlier fixed-helper increment. The native_policy_increment records later implemented/reviewed code; current_native_qualification and Replacement Executable Compatibility.json record the new actual structural observation.",
-  "preservation_applicability": "Original source/fixture and transition/qualification receipts retain their as-of seals. Latest actual metadata at generation13 intentionally appends19/20; current seal and direct18-row preservation comparison are in Native Provider Metadata Observation.json / post_transition_actual_observation. No old receipt is current identity authority.",
+  "preservation_applicability": "Historical source/fixture/qualification/transition seals remain as-of. Gen13 metadata success, gen14 failure and gen15 consumed failure intentionally append distinct evidence. Current gen15 ledger/receipt/marker seals are in Native Provider Metadata Observation.json / membership_refresh_follow_up.actual_failure; no replay or old tuple authority.",
   "last_reconciled_date": "2026-11-05",
   "current_transition_preparation": {
     "plan_version": "0.59",
@@ -375,7 +375,7 @@
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false
   },
-  "post_transition_scope_applicability": "Current Plan v0.61 authorises bounded post-transition verification and supporting work. Earlier operation holds remain historical except account selection/binding, genuine model work/automatic dispatch and forbidden environment/credential changes, which continue. The completed transition and its receipt are preserved, not repeated.",
+  "post_transition_scope_applicability": "Plan v0.75 receives the consumed gen15 mfjea2a8 workspace-label failure; account-label presence is source inference, structural pass, historical comparison not-performed, fresh tuple unretained. No new actual proposal/binding/run. Recommendation v0.6 declared-intent source and integrated e84a5f6 partial next-assignment are offline-tested; 66-record candidate prepared and unissued. Parent routes separate focused Review then Security. No refresh/name lookup/retry/old-proposal reuse; explicit exact new-proposal confirmation and genuine/automatic holds remain.",
   "current_post_transition_verification": {
     "plan_version": "0.64",
     "evidence_index": "Replacement Executable Compatibility.json / post_transition_verification",
@@ -394,5 +394,5 @@
     "actual_independent_assessment": "v0.33 / 8f33fdf",
     "account_binding_authorised": false
   },
-  "unaffected_implementation_applicability": "Plan v0.74 receives Review v0.37/CVA v0.38 and issues one fresh membership-refresh instruction with exact data-bound terminal-failure admission. Earlier qualification/conformance/gen14/consumed evidence retain their scopes; no new native result, binding or genuine dispatch."
+  "unaffected_implementation_applicability": "Plan v0.75 receives the consumed gen15 mfjea2a8 workspace-label failure; account-label presence is source inference, structural pass, historical comparison not-performed, fresh tuple unretained. No new actual proposal/binding/run. Recommendation v0.6 declared-intent source and integrated e84a5f6 partial next-assignment are offline-tested; 66-record candidate prepared and unissued. Parent routes separate focused Review then Security. No refresh/name lookup/retry/old-proposal reuse; explicit exact new-proposal confirmation and genuine/automatic holds remain."
 }
