@@ -66,7 +66,7 @@ class IntentConfirmationTests(unittest.TestCase):
         self.assertIsNone(declaration._email)
         exported = self.f.service.export('test')
         self.assertEqual(exported['events'][:len(history['events'])],history['events'])
-        self.assertEqual(len(exported['events']),len(history['events'])+3)
+        self.assertEqual(len(exported['events']),len(history['events'])+4)
         for text in (json.dumps(exported),json.dumps(result),output.getvalue(),error.getvalue()):
             for private in ('never-export','workspace-a','display-only','RAW_SECRET','RAW_STDERR','other-private-user'):
                 self.assertNotIn(private,text)
@@ -90,7 +90,7 @@ class IntentConfirmationTests(unittest.TestCase):
         with self.assertRaises(EOSValidationError) as caught: self.observe(declaration=bad)
         self.assertEqual(caught.exception.intent_reason,'intended-account-email-mismatch')
         after = self.f.service.export('test')
-        self.assertEqual(len(after['events']),before+2)
+        self.assertEqual(len(after['events']),before+3)
         self.assertEqual(after['events'][-1]['kind'],'provider-observation-failed')
         self.assertNotIn('other@example.invalid',json.dumps(after))
         with patch('subprocess.Popen') as launch, self.assertRaises(EOSValidationError): self.observe()
@@ -168,6 +168,163 @@ class IntentConfirmationTests(unittest.TestCase):
         with redirect_stdout(out),redirect_stderr(err): self.assertEqual(main(args),2)
         self.assertIn('exact protected intent-proposal confirmation',err.getvalue())
         self.assertIsNone(self.f.profiles.status('test')['expected_identity'])
+
+    def generic_cli_bind(self, observation_id):
+        args=['provider-bind','--root',str(self.f.f.root),'--initiative','test',
+              '--state-dir',str(self.f.f.state),'--profile-id',self.state['profile_id'],
+              '--observation-id',observation_id,'--confirm','--json']
+        out,err=io.StringIO(),io.StringIO()
+        with redirect_stdout(out),redirect_stderr(err): code=main(args)
+        self.assertEqual(code,2)
+        self.assertIn('exact protected intent-proposal confirmation',err.getvalue())
+        self.assertNotIn('never-export',out.getvalue()+err.getvalue())
+
+    def assert_central_binding_refused(self, observation_id, *, restart=False):
+        service=RuntimeService(self.f.f.root,self.f.f.state) if restart else self.f.service
+        try:
+            before=service.export('test')
+            with patch('eos.runtime.provider_profiles.ProviderProfiles._bind') as bind, \
+                    patch('subprocess.Popen') as launch:
+                for reconcile in (False,True):
+                    with self.assertRaisesRegex(EOSValidationError,'exact protected intent-proposal confirmation'):
+                        service.provider_bind('test',self.state['profile_id'],observation_id,
+                                              confirm=True,reconcile=reconcile)
+                bind.assert_not_called();launch.assert_not_called()
+            self.assertEqual(service.export('test'),before)
+            self.assertIsNone(service.provider_status('test')['expected_identity'])
+        finally:
+            if restart: service.close()
+
+    def test_public_runtime_bind_rejects_proposed_receipt_without_digest(self):
+        result=self.observe()
+        self.assert_central_binding_refused(result['proposal']['observation_id'])
+        self.assert_central_binding_refused(result['proposal']['observation_id'],restart=True)
+
+    def test_public_runtime_legacy_binding_without_intent_origin_retains_existing_scope(self):
+        state=self.f.observe(self.state)  # Disposable ordinary metadata receipt; no intent marker.
+        with patch('subprocess.Popen') as launch:
+            bound=self.f.service.provider_bind('test',self.state['profile_id'],
+                state['latest_observation']['observation_id'],confirm=True)
+        launch.assert_not_called()
+        self.assertEqual(bound['state'],'expected-bound-metadata-only')
+        self.assertFalse(bound['genuine_dispatch_enabled'])
+        self.assertFalse(bound['control_verification_complete'])
+
+    def assert_incomplete_presentation_refuses(self, error):
+        def fail(*args): raise error
+        expected=EOSValidationError if isinstance(error,Exception) else type(error)
+        with self.assertRaises(expected): self.observe(display=fail)
+        state=self.f.profiles.status('test');observation_id=state['latest_observation']['observation_id']
+        self.assertNotEqual(observation_id,self.previous['observation_id'])
+        events=self.f.service.export('test')['events']
+        self.assertEqual(len([e for e in events if e['kind']=='intent-confirmation-required']),1)
+        self.assertFalse(any(e['kind']=='intent-confirmation-proposed' for e in events))
+        self.assert_central_binding_refused(observation_id)
+        self.assert_central_binding_refused(observation_id,restart=True)
+        with patch('eos.runtime.provider_profiles.ProviderProfiles._bind') as bind:
+            self.generic_cli_bind(observation_id)
+            bind.assert_not_called()
+
+    def test_display_failure_cannot_leave_a_generic_cli_or_runtime_bindable_receipt(self):
+        self.assert_incomplete_presentation_refuses(OSError('RAW_PRIVATE_INTENT'))
+
+    def test_interrupted_display_cannot_leave_a_generic_cli_or_runtime_bindable_receipt(self):
+        self.assert_incomplete_presentation_refuses(KeyboardInterrupt())
+
+    def test_system_exit_during_display_retains_requirement_after_restart(self):
+        self.assert_incomplete_presentation_refuses(SystemExit(2))
+
+    def test_interruption_after_receipt_before_presentation_refuses_binding(self):
+        with patch.object(CodexIntentProbe,'take_recognition',side_effect=KeyboardInterrupt()):
+            with self.assertRaises(KeyboardInterrupt): self.observe()
+        observation_id=self.f.profiles.status('test')['latest_observation']['observation_id']
+        self.assert_central_binding_refused(observation_id,restart=True)
+        self.generic_cli_bind(observation_id)
+
+    def test_requirement_is_committed_before_collection_and_contains_no_raw_intent(self):
+        import sqlite3
+        original=CodexIntentProbe.observe
+        def observe(probe,*args,**kwargs):
+            self.assertFalse(self.f.service.ledger.db.in_transaction)
+            db=sqlite3.connect(self.f.service.ledger.path.as_uri()+'?mode=ro',uri=True)
+            try:
+                rows=list(db.execute('SELECT kind,payload FROM events ORDER BY sequence'))
+            finally: db.close()
+            self.assertEqual(rows[-2][0],'intent-confirmation-required')
+            self.assertEqual(rows[-1][0],'provider-observation-started')
+            requirement=loads(rows[-2][1])
+            self.assertEqual(requirement['prior_generation'],self.generation)
+            self.assertEqual(requirement['expected_receipt_generation'],self.generation+2)
+            self.assertNotIn('never-export',rows[-2][1]);self.assertNotIn('workspace-a',rows[-2][1])
+            return original(probe,*args,**kwargs)
+        with patch.object(CodexIntentProbe,'observe',observe): result=self.observe()
+        requirement=next(e['payload'] for e in self.f.service.export('test')['events']
+                         if e['kind']=='intent-confirmation-required')
+        self.assertEqual(result['proposal']['intent_requirement_sha256'],digest(requirement))
+
+    def test_requirement_write_failure_never_collects_or_leaves_a_partial_marker(self):
+        before=self.f.service.export('test')
+        original=self.f.service.ledger.event
+        def event(initiative,kind,value):
+            if kind=='intent-confirmation-required': raise OSError('RAW_PRIVATE_INTENT')
+            return original(initiative,kind,value)
+        with patch.object(self.f.service.ledger,'event',side_effect=event),patch('subprocess.Popen') as launch:
+            with self.assertRaises(OSError): self.observe()
+            launch.assert_not_called()
+        self.assertEqual(self.f.service.export('test'),before)
+
+    def test_interrupted_proposal_publication_leaves_no_generic_binding_escape(self):
+        original=self.f.service.ledger.event
+        def event(initiative,kind,value):
+            if kind=='intent-confirmation-proposed': raise KeyboardInterrupt()
+            return original(initiative,kind,value)
+        with patch.object(self.f.service.ledger,'event',side_effect=event):
+            with self.assertRaises(KeyboardInterrupt): self.observe()
+        events=self.f.service.export('test')['events']
+        self.assertFalse(any(e['kind']=='intent-confirmation-proposed' for e in events))
+        observation_id=self.f.profiles.status('test')['latest_observation']['observation_id']
+        self.assert_central_binding_refused(observation_id,restart=True)
+        self.generic_cli_bind(observation_id)
+
+    def test_interrupted_precollection_requirement_cannot_escape_via_later_generic_observation(self):
+        with patch('eos.runtime.provider_profiles.ProviderProfiles._observe',side_effect=KeyboardInterrupt()):
+            with self.assertRaises(KeyboardInterrupt): self.observe()
+        self.assertTrue(any(e['kind']=='intent-confirmation-required' for e in self.f.service.export('test')['events']))
+        state=self.f.observe(self.state)  # Fixed local oracle only, ordinary metadata path.
+        self.assert_central_binding_refused(state['latest_observation']['observation_id'],restart=True)
+        self.generic_cli_bind(state['latest_observation']['observation_id'])
+
+    def test_later_receipt_and_stale_generation_cannot_reuse_exact_proposal(self):
+        result=self.observe()
+        later=self.f.observe(self.state)
+        self.assertNotEqual(later['latest_observation']['observation_id'],result['proposal']['observation_id'])
+        with self.assertRaises(EOSValidationError): self.confirm(result)
+        self.assert_central_binding_refused(later['latest_observation']['observation_id'])
+
+    def test_changed_receipt_identity_cannot_use_original_proposal(self):
+        result=self.observe()
+        row=self.f.service.ledger.db.execute("SELECT sequence,payload FROM events WHERE kind='provider-identity-observed' ORDER BY sequence DESC LIMIT 1").fetchone()
+        value=loads(row['payload']);value['identity']['subject_sha256']='0'*64
+        self.f.service.ledger.db.execute('UPDATE events SET payload=? WHERE sequence=?',(canonical(value),row['sequence']))
+        with self.assertRaises(EOSValidationError): self.confirm(result)
+        self.assert_central_binding_refused(result['proposal']['observation_id'])
+
+    def test_requirement_missing_or_changed_blocks_exact_confirmation(self):
+        result=self.observe()
+        row=self.f.service.ledger.db.execute("SELECT sequence,payload FROM events WHERE kind='intent-confirmation-required'").fetchone()
+        value=loads(row['payload']);value['principal_binding_id']='changed'
+        self.f.service.ledger.db.execute('UPDATE events SET payload=? WHERE sequence=?',(canonical(value),row['sequence']))
+        with self.assertRaises(EOSValidationError): self.confirm(result)
+        self.f.service.ledger.db.execute('DELETE FROM events WHERE sequence=?',(row['sequence'],))
+        with self.assertRaises(EOSValidationError): self.confirm(result)
+
+    def test_malformed_requirement_fails_closed_without_leaking_payload(self):
+        result=self.observe()
+        self.f.service.ledger.db.execute("UPDATE events SET payload=? WHERE kind='intent-confirmation-required'",
+                                        (canonical({'private':'RAW_PRIVATE_INTENT'}),))
+        with self.assertRaises(EOSValidationError) as caught:
+            self.f.service.provider_bind('test',self.state['profile_id'],result['proposal']['observation_id'],confirm=True)
+        self.assertNotIn('RAW_PRIVATE_INTENT',str(caught.exception))
 
     def test_private_declaration_cli_precedes_probe_and_prints_only_sanitised_result(self):
         args=['provider-declare-intent','--root',str(self.f.f.root),'--initiative','test',

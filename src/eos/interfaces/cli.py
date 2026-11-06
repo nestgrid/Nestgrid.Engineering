@@ -130,8 +130,6 @@ def main(argv=None):
                 expected_generation=args.expected_generation, proposal_sha256=args.proposal_sha256,
                 confirm=args.confirm)
         elif args.command == "provider-bind":
-            from eos.runtime.provider_intent_confirmation import require_legacy_binding
-            require_legacy_binding(service, args.initiative, args.observation_id)
             value = service.provider_bind(args.initiative, args.profile_id, args.observation_id, confirm=args.confirm, reconcile=args.reconcile)
         elif args.command == 'provider-qualify':
             value = service.provider_qualify(args.initiative, args.profile_id, args.descriptor_id, confirm=args.confirm)

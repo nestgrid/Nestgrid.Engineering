@@ -305,7 +305,11 @@ class RuntimeService:
 
     def provider_bind(self, initiative, profile_id, observation_id, *, confirm=False, reconcile=False):
         from .provider_profiles import ProviderProfiles
-        return ProviderProfiles(self).bind(initiative, profile_id, observation_id, confirm=confirm, reconcile=reconcile)
+        from .provider_intent_confirmation import require_legacy_binding
+        profiles = ProviderProfiles(self)
+        with profiles._operation_lock():
+            require_legacy_binding(self, initiative, observation_id)
+            return profiles._bind(initiative, profile_id, observation_id, confirm=confirm, reconcile=reconcile)
 
     def provider_qualify(self, initiative, profile_id, descriptor_id, *, confirm=False):
         from .provider_profiles import ProviderProfiles
