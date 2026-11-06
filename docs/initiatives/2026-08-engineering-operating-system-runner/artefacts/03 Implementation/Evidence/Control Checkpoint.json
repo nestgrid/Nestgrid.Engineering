@@ -246,5 +246,5 @@
     },
     "source_commit": "e0d4670"
   },
-  "current_increment_applicability": "Original checkpoint fields retain their historical pin/source/observation scopes. Current synthetic candidate increment changes fixture support only; it grants no native/control/execution verification and does not alter the observed account proposal."
+  "current_increment_applicability": "Original fields and synthetic candidate Review v0.34 retain their historical/source scopes. Current Plan v0.69 separately receives recognition Review v0.35/CVA v0.36 and issues its one operator instruction; no controls or genuine execution are verified thereby. Old opaque proposal prohibited for binding."
 }

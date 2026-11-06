@@ -89,13 +89,13 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "recognition-scoped-security",
-    "next_stage": "Scoped Security of reviewed recognition composition",
-    "next_role": "Security Engineer",
-    "next_profile": "Morgan",
-    "next_action": "Assess unchanged recognition source b4ca687 and exact capsule after Review v0.35/460f180; return scoped verdict to Mason before issuing the one authorised operator observation. No native operations or unchanged qualification replay.",
-    "approval_required": "Supplied 2026-11-06 authority permits the one missing-recognition observation after applicable assurance; no binding/model/automatic dispatch. Old opaque proposal prohibited for binding.",
-    "operator_action_eligible": false,
+    "state": "operator-only-recognition-observation",
+    "next_stage": "One operator-only same-context recognition observation",
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Issue only the exact reviewed capsule command under Plan v0.69/Review v0.35/CVA v0.36; await sanitised actual outcome and route existing scoped assessment. No agent-native run, old-proposal binding or retry.",
+    "approval_required": "One operator observation already authorised after completed assurance. New exact-proposal binding requires later explicit confirmation/current checks. No login/qualification repeat, genuine model work or automatic dispatch.",
+    "operator_action_eligible": true,
     "identity_binding_authorised": false,
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false,
@@ -394,5 +394,5 @@
     "actual_independent_assessment": "v0.33 / 8f33fdf",
     "account_binding_authorised": false
   },
-  "unaffected_implementation_applicability": "Plan v0.68 receives focused recognition Review v0.35 and routes scoped Security. Previous conformance/qualification evidence retains its original scope. Old opaque proposal prohibited for binding; new observation, labels and confirmation remain outstanding."
+  "unaffected_implementation_applicability": "Plan v0.69 receives Review v0.35 and CVA v0.36 for the additive recognition composition and issues its one operator instruction. Earlier qualification/conformance evidence remains within its original scope. Old opaque proposal prohibited for binding; new actual outcome/recognition/confirmation outstanding."
 }
