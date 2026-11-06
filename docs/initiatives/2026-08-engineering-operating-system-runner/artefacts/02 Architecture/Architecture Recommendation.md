@@ -21,9 +21,9 @@ handover_routing:
   next_stage: Bounded declared-intent confirmation implementation and focused Engineering Review
   next_role: Software Engineer
   next_profile: Mason
-  next_action: Mason implements the same-observation declared-intent path below, completes focused tests and routes the changed composition through separate Independent Review and Security. Continue unaffected execution/control work under the existing Plan. Preserve generation-15 failure and all historical evidence; no replay of generation-13 proposal or consumed instructions.
+  next_action: Follow the current Engineering Plan for implementation, focused tests, separate Independent Review and Security, then the eligible operator action for the same-observation declared-intent path below. Continue unaffected execution/control work under that Plan. Preserve generation-15 failure and all historical evidence; no replay of generation-13 proposal or consumed instructions.
   approval_required: Existing ADR-010 and supplied bounded correction authority; no routine Sponsor routing gate. Explicit confirmation of a new exact current proposal is still required before metadata binding. Genuine model work and automatic dispatch remain held; this guidance authorises no native run.
-  blockers: A trusted operator-to-native-workspace mapping is required before observation; no label or opaque EOS hash substitutes for it. Implementation and separate assurance are pending. Both capability flags false; IR-PD-001 Open; genuine executable handovers zero.
+  blockers: A trusted operator-to-native-workspace mapping is required before observation; no label or opaque EOS hash substitutes for it. The current Engineering Plan and canonical review/Security records own implementation and assurance progress. Both capability flags false; IR-PD-001 Open; genuine executable handovers zero.
 ```
 
 ## Current Approval and Applicability
@@ -46,7 +46,7 @@ Keep raw declarations, names and responses transient in the operator-local chann
 
 **Implementation handover and acceptance:** retain the selected native qualification/source scope and completed offline assurance unchanged. Use additive adapter/runtime/interface work for the private declaration, exact matching and proposal confirmation. Focus tests on absent optional labels, supported response shape, missing/conflicting references, ambiguous session/workspace selection, drift, stale/altered confirmation, no-observation refusal when the intent anchor is unavailable, and privacy across success/failure paths. Separate Independent Review then Security assess the changed composition before any new operator instruction. If the method cannot provide that correspondence through the supported contract, return one consolidated missing-assurance decision rather than another label-fetching fallback. No Role authority, approved Product requirement, permission boundary, expenditure or additional gate changes.
 
-Whole-artefact consistency checked: current routing is above, dated native-method and recommendation records below are historical, and the Engineering owner is reconciling the directly affected Plan/evidence/completion view. Approved Product, Pack, decisions and enrolled authority are unchanged. This conformance handover is not an implementation review, a native observation or independent assurance.
+Whole-artefact consistency checked: current routing is above, dated native-method and recommendation records below are historical, and the Engineering owner owns reconciliation of the directly affected Plan/evidence/completion view. Approved Product, Pack, decisions and enrolled authority are unchanged. This conformance handover is not an implementation review, a native observation or independent assurance.
 
 ## Native Qualification Conformance Guidance — 2026-11-04 (Historical as-of assessment)
 
