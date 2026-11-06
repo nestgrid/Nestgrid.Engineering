@@ -3,6 +3,63 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
+version: 0.37
+status: Actual recognition failure recorded; diagnosis and candidate recommendation only; no further native authority
+owner: Security Engineer
+produced_by: Security Engineer
+consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
+date: 2026-11-06
+supersedes: v0.36 current readiness and issuance route; complete former body preserved verbatim below; instruction consumed
+related_decisions: ADR-010, TDR-003
+related_work_items: SC-01, SC-02, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt and diagnosis/recommendation return at current user-request boundary
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive v0.37 and return the consolidated diagnosis and supported candidate recommendation. Diagnostic-only source assurance proceeds separately. Do not implement the alternative, request another Terminal run, replay or bind.
+  approval_required: Existing mandate covers diagnosis, consultation and offline diagnostic correction. Any future method needs direction covering membership-network/proactive-token-renewal effects and one new exact failed-state-bound observation; no generic retry authority exists.
+  blockers: Exact missing label criterion and fresh tuple were not retained. Recognition remains incomplete; the consumed instruction supplies no repeat authority. Refresh plus exact failed-state admission remains an unimplemented candidate, not native readiness.
+```
+
+**Current applicability:** v0.37 supersedes earlier readiness/issuance routes; the one-shot is consumed. Old-proposal binding and unrelated app/web evidence remain prohibited. Earlier findings/qualification scopes remain; no closure, whole-control assurance, authentication claim or risk acceptance follows.
+
+<a id="actual-recognition-failure-and-recommendation--2026-11-06-current-v037"></a>
+
+## Actual Recognition Failure and Recommendation — 2026-11-06 (Current v0.37)
+
+**Recognition failed closed; return diagnosis/recommendation to Mason. No native Ready approval or new instruction.** [Plan v0.70](../03%20Implementation/Implementation%20Plan.md), source **5cc8ded**, records failure and prospective diagnostics. Reuse completed Morgan/Gideon consultations under Product/scope v0.3, Pack v0.2 and ADR-010/TDR-003; no repeat tests, source/qualification review or instance operation.
+
+**Established outcome:** previously inspected `/private/tmp/eos-account-recognition-wozvhmnv/observation-receipt.json` and `observation-started.json`: observation/status **2/0**, generation **14**, failure **2ea7d019b4e44772aa1c44b53bd30a92**, stage `identity`, `insufficient-labels`, consumed marker. Plan v0.70 corroborates intent **21** / failure **22** through owner immutable-ledger inspection; recorded ledger SHA-256 **08406ea77923596dc8301eb1cba688b96d8018592c76487ed8cedd3342c24438**, not rechecked here. No label presentation, new successful receipt/proposal, confirmation or binding. Status retains historical **6f4a625b4e5b4b1bb572870434b10af4 / generation13**. Four preservation checks are recorded true; credential immutability is not attested.
+
+**Diagnosis:** the frozen branch follows startup/configuration/features, successful shutdown/revalidation and structural account/session/workspace-reference checks, before display: source-supported inference, not replayable wire/authentication proof. Account, workspace or both labels were absent; the old diagnostic collapsed them. Raw responses, field presence and fresh tuple were discarded. Exact criterion and old/new comparison are irrecoverable. No mapping typo, authentication failure, changed/conflicting-reference or permanent-provider-incapability verdict follows.
+
+Gideon's pinned-source assessment (references in Plan v0.70): cached session-list workspace name/kind are deliberately None; session displayName remains None even with refresh. Account-read workspace name/auth-derived email remain optional; TUI uses the same fields plus ID fallback. This explains ineffective fallbacks, not this attempt's missing dimension.
+
+**Candidate only:** additive transport with one fixed `refreshWorkspaceMetadata=true`, preserving checks/selected25, plus exact failed-state admission. Refresh can perform membership-network discovery and guarded auth reload/proactive token renewal, rechecks managed session/selected workspace without switching; labels remain optional and routing-name-cache refresh is unestablished. No direct backend/IAM, alternate-app evidence or fallback tries.
+
+Flag change alone cannot pass admission. Future direction must cover those effects and a separately sealed one-shot bound to **generation14**, failure **2ea7d019b4e44772aa1c44b53bd30a92**, exact old generation13 receipt and consumed capsule seals/marker, unchanged profile/runtime/home/authority/configuration and no intervening operation. Check under the lease; mismatch refuses. Preserve intent21/failure22 and consumed capsule. A distinct attempt journals **intent15 → observed16 on success**, with a separate unapplied proposal; failure stops. No generic retry/reconcile, reset, account switch, qualification/login repeat or old-proposal binding. New binding requires later exact confirmation/current-receipt checks. Direction is required before implementation or another operator request; no blanket risk cycle.
+
+**Separate source scope:** **5cc8ded**, owner **44 offline tests** and three frozen-ZIP oracles concern prospective diagnostics, not recovered historical criteria/native success. Source Review **v0.36** is pending at this handover; this actual-outcome record neither waits for nor supplies its verdict.
+
+**Handback:** Mason returns diagnosis/recommendation at the current user-request boundary, without a native request. Both flags false; **IR-PD-001 Medium/Open; genuine executable handovers 0**. Only this record is edited, without commit or operational action. Applicability/Plan routing were reconciled; the parent commits Security separately.
+
+## Security assessment history — v0.37
+
+| Version | Date | Scope / outcome |
+| --- | --- | --- |
+| 0.37 | 2026-11-06 | Actual generation14 insufficient-labels refusal and retained limits recorded; diagnostic correction/source review separate. Refresh plus exact failed-state admission is candidate only. Return to Mason for diagnosis/recommendation; no further native authority or finding closure. |
+
+## Historical assessment — complete v0.36 and earlier
+
+The entire former body follows byte-for-byte. Historical readiness/issuance and binding routes are subject to v0.37 applicability above. Former-document SHA-256: **61715ba26ae0fdeac0f79becd9f606595328386d7706b8b7532579f9e75129b9**.
+
+# Control Verification Assessment — Bounded Continuation
+
+```yaml
+title: EOS Control Verification Assessment
+eos_version: 1.3.0
 version: 0.36
 status: Ready with conditions for one exact operator-local recognition observation; Mason owns issuance
 owner: Security Engineer
