@@ -79,7 +79,7 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Planv0.66 preserves the exact unapproved/unbound tuple and explicitly records absent human-readable correlation. No new identity/recognition review is required or performed. Unaffected synthetic candidate implementation is separately source-reviewed in Reviewv0.34; future native control execution retains existing scoped Security/context/evidence. No binding or native replay is inferred.",
+  "routing_applicability": "Plan v0.67 routes additive same-context recognition implementation through focused Independent Review then Security. Existing opaque proposal is historical and must not be bound. One new operator-run recognition observation is authorised only after applicable assurance; no login/qualification repeat or automatic operation.",
   "current_eligibility_applicability": "The original current_eligibility object remains the historical pre-qualification investigation. The adopted revision now has a fresh metadata observation6f4a625b... at gen13, unverified/unbound. post_transition_actual_observation is current actual evidence; the predecessor receipt and its eligibility labels remain historical.",
   "current_structural_qualification": {
     "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
@@ -255,7 +255,7 @@
       ],
       "genuine_dispatch_enabled": false,
       "control_verification_complete": false,
-      "status": "Exact tuple still pending; neither opaque-baseline acceptance nor intended-account confirmation supplied",
+      "status": "Historical opaque proposal; explicitly prohibited for binding by Sponsor 2026-11-06; no confirmation supplied",
       "intended_account_confirmed": false,
       "opaque_baseline_accepted": false
     },
@@ -276,5 +276,56 @@
       "proposal_unchanged": true,
       "review_cycle_for_recognition_clarification": false
     }
+  },
+  "recognition_follow_up": {
+    "date": "2026-11-06",
+    "plan_version": "0.67",
+    "status": "Implemented/offline tested; focused Independent Review and Security pending; no instruction issued or native run performed",
+    "scope": "One new same-context private operator recognition observation and unapplied exact proposal only",
+    "authority": "Supplied Sponsor 2026-11-06 direction; no binding, login, qualification repeat, model work or automatic dispatch",
+    "historical_observation_id": "6f4a625b4e5b4b1bb572870434b10af4",
+    "historical_proposal_binding_authorised": false,
+    "expected_current_generation": 13,
+    "runtime_revision": "e1c9586538d94cc1b50665db46d2ec23",
+    "source_sha256": {
+      "src/eos/interfaces/cli.py": "4548d06ba61c36704b45e1236f7fe663944eaad81861724927a3ca457b4a2e90",
+      "src/eos/interfaces/private_recognition_display.py": "e43378983a79f43a1849bddfdef763f319521696f31b6012f5f0a962892d13f6",
+      "src/eos/runtime/adapters/codex_account_recognition.py": "76082da31ebc309ccca6cb0905b4a8b9ec123f6f3a127614f7242d51cd1e02b6",
+      "src/eos/runtime/adapters/codex_recognition_probe.py": "c2086ff7ee8bef5e50b417e5aa116a5aead73ecde7b1a2b9a2997e16f0a7769c",
+      "src/eos/runtime/provider_recognition.py": "6938f74672a38d848419aeed3c7f16450806b5d6e98b880f75862b44eb6ac123",
+      "tests/test_account_recognition.py": "d79646bf566133a723cd8ce194866dce0bbcd0061641b4aa4d5894b8e474a864",
+      "tests/test_provider_recognition.py": "48afc997672f1643cc539fc039d2b606c18d399d2b1d2641167f9eba06c1f881"
+    },
+    "owner_tests": {
+      "modules": [
+        "test_account_recognition",
+        "test_provider_recognition",
+        "test_provider_identity",
+        "test_provider_revisions",
+        "test_context_cli",
+        "test_package"
+      ],
+      "passed": 103,
+      "seconds": 32.783,
+      "failures": 0,
+      "errors": 0,
+      "scope": "Offline fixed local oracles, no real account/keyring/model/native target"
+    },
+    "selected25_fingerprint": "1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333",
+    "selected25_unchanged": true,
+    "additive_source_historically_qualified": false,
+    "capsule": "/private/tmp/eos-account-recognition-wozvhmnv",
+    "capsule_sha256": {
+      "recognition-manifest.json": "679c5682dda45a2701394f7e250d1453d6578814f7b0921c8b5438019fed47d6",
+      "reviewed-runtime.zip": "efdc059aa0ab860375365a6ccee49dabda7ed598e4322055fabdbba8c9b013a1",
+      "recognise_once.py": "2e45e1591d475d4c11f8e10c6ccfe0a8665b0b4558f4e581770ff25382b65d97",
+      "instruction-validation.json": "106ad9f6b7e66b245e2b4938bdc2d32cc386f33adbf3fccaad935a2f45d408f1"
+    },
+    "provider_free_validation": "Passed under process/network audit prohibition; generation13 and ledger541c65... unchanged; new one-shot marker absent",
+    "human_labels_retained": false,
+    "native_observation_attempted": false,
+    "binding_authorised": false,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false
   }
 }

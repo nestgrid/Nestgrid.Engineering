@@ -13,7 +13,7 @@ def parser():
     result.add_argument("--version", action="version", version="EOS local CLI 0.1.0")
     commands = result.add_subparsers(dest="command", required=True)
     for name in ("context", "start", "status", "pause", "resume", "enrol", "decision", "export", "execute",
-                 "provider-prepare", "provider-status", "provider-observe", "provider-bind", "provider-update",
+                 "provider-prepare", "provider-status", "provider-observe", "provider-recognise", "provider-bind", "provider-update",
                  "provider-qualify", "provider-backup", "provider-transition-preview", "provider-transition"):
         command = commands.add_parser(name)
         command.add_argument("--root", required=True, type=Path)
@@ -34,6 +34,12 @@ def parser():
             command.add_argument("--snapshot", help="Explicit current snapshot; only unchanged-authority owner-handover refresh is eligible.")
         if name == "provider-bind":
             command.add_argument("--observation-id", required=True)
+        if name == 'provider-recognise':
+            command.add_argument('--profile-id', required=True)
+            command.add_argument('--expected-generation', required=True, type=int)
+            command.add_argument('--runtime-revision', required=True)
+            command.add_argument('--previous-observation-id', required=True)
+            command.add_argument('--confirm', action='store_true', help='One private recognition observation only; never binds identity.')
         if name in {'provider-qualify', 'provider-backup', 'provider-transition-preview'}:
             command.add_argument('--profile-id', required=True)
         if name in {'provider-qualify', 'provider-backup', 'provider-transition'}:
@@ -89,6 +95,13 @@ def main(argv=None):
                 snapshot_id=args.snapshot, reconcile=args.reconcile)
         elif args.command == "provider-observe":
             value = service.provider_observe(args.initiative, args.profile_id, confirm=args.confirm, reconcile=args.reconcile)
+        elif args.command == 'provider-recognise':
+            from eos.runtime.provider_recognition import recognise
+            from .private_recognition_display import PrivateRecognitionDisplay
+            with PrivateRecognitionDisplay() as display:
+                value = recognise(service, args.initiative, args.profile_id,
+                    expected_generation=args.expected_generation, runtime_revision=args.runtime_revision,
+                    previous_observation_id=args.previous_observation_id, display=display, confirm=args.confirm)
         elif args.command == "provider-bind":
             value = service.provider_bind(args.initiative, args.profile_id, args.observation_id, confirm=args.confirm, reconcile=args.reconcile)
         elif args.command == 'provider-qualify':

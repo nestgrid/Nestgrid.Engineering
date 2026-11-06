@@ -214,12 +214,12 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "state": "engineering-continuation-with-exact-proposal-pending",
-    "next_stage": "Engineering continuation independent of pending identity confirmation",
-    "next_role": "Software Engineer",
-    "next_profile": "Mason",
-    "next_action": "Keep exact proposal pending and recognition limitation explicit; continue authorised offline integration using implementation Reviewv0.34 conditions. Any later native control execution needs its existing scoped Security/context/evidence; no confirmation review or native run requested now.",
-    "approval_required": "No new approval for unaffected offline implementation; exact binding remains unapproved. No login/qualification/observation repeat, genuine model work or automatic dispatch.",
+    "state": "recognition-changed-code-review",
+    "next_stage": "Focused Independent Review of additive recognition source",
+    "next_role": "Independent Reviewer",
+    "next_profile": "Sentinel",
+    "next_action": "Assess only new same-context recognition code/tests/capsule, then return Mason/Morgan Security handback. Do not bind the old opaque proposal, replay consumed instructions or repeat qualification/login.",
+    "approval_required": "Supplied 2026-11-06 authority permits the one missing-recognition observation after applicable assurance; no binding/model/automatic dispatch. Old opaque proposal prohibited for binding.",
     "operator_action_eligible": false,
     "identity_binding_authorised": false,
     "genuine_dispatch_enabled": false,
@@ -1362,5 +1362,5 @@
       "scope": "Retained actual metadata outcome/provenance/preservation and limited confirmation boundary; no authentication/control or dispatch approval"
     }
   },
-  "unaffected_implementation_applicability": "Current Planv0.66 receives Reviewv0.34 for the synthetic candidate source increment. Full product source differs from the old metadata ZIP, while selected25 fingerprint remains unchanged. Metadata/qualification/earlier tests retain their as-of scopes; exact identity proposal remains pending without human-readable correlation."
+  "unaffected_implementation_applicability": "Plan v0.67 preserves completed offline conformance work and qualification; additive recognition source is separately tested and routed for focused assurance. Old observation remains historical and the old opaque proposal must not be bound."
 }
