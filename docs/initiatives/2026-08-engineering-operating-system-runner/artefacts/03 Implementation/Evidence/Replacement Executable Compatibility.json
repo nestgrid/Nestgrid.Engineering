@@ -214,12 +214,12 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "state": "ir-le-015-owner-correction-awaiting-independent-confirmation",
-    "next_stage": "Independent correction confirmation then scoped Security",
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "next_action": "Plan v0.76 ACCEPTS IR-LE-015 Medium/Open from canonical Review v0.38/f26c41c. Central public Runtime binding guard and durable pre-collection intent requirement corrected/tested; exact confirmation binds the origin marker and current receipt under one lease. Replacement66-record candidate is prepared/unissued for separate independent confirmation then Security. Gen15 mfjea2a8 failure remains workspace-label/structural pass/not-performed comparison; no new actual observation/binding, no refresh/retry/old-proposal reuse. Selected25, current authority, partial next-assignment and genuine/automatic holds unchanged.",
-    "approval_required": "Existing bounded implementation/testing/preparation authority; no new routine gate. Separate focused Review/Security before any issuance; later exact new-proposal confirmation before binding. Genuine/model/automatic work held.",
+    "state": "review39-received-formal-security-pending",
+    "next_stage": "Formal scoped Security of unchanged corrected source and packet",
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "next_action": "Plan v0.77 receives canonical Review v0.39/36eec88: Proceed with conditions, IR-LE-015 Medium Resolved within bounded public Runtime/CLI source behaviour, no new actionable finding. Unchanged source2a73e75 and exact corrected66-record packet are formally handed to Morgan Security; formal CVA pending. Independent36 focused+8 probes pass; supplied Morgan consultation45+4 passes is not formal CVA. No source/test/packet changes or repeat tests/native run/binding/issuance; gen15 evidence, selected25/current authority and genuine/automatic holds preserved.",
+    "approval_required": "Existing bounded assurance authority; no new routine Sponsor gate. Review v0.39 scoped confirmation received; Morgan formal CVA pending before any issuance. Later exact new-proposal confirmation before binding; genuine/model/automatic work held.",
     "operator_action_eligible": false,
     "identity_binding_authorised": false,
     "genuine_dispatch_enabled": false,
@@ -1236,7 +1236,7 @@
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false
   },
-  "post_transition_scope_applicability": "Plan v0.76 ACCEPTS IR-LE-015 Medium/Open from canonical Review v0.38/f26c41c. Central public Runtime binding guard and durable pre-collection intent requirement corrected/tested; exact confirmation binds the origin marker and current receipt under one lease. Replacement66-record candidate is prepared/unissued for separate independent confirmation then Security. Gen15 mfjea2a8 failure remains workspace-label/structural pass/not-performed comparison; no new actual observation/binding, no refresh/retry/old-proposal reuse. Selected25, current authority, partial next-assignment and genuine/automatic holds unchanged.",
+  "post_transition_scope_applicability": "Plan v0.77 receives canonical Review v0.39/36eec88: Proceed with conditions, IR-LE-015 Medium Resolved within bounded public Runtime/CLI source behaviour, no new actionable finding. Unchanged source2a73e75 and exact corrected66-record packet are formally handed to Morgan Security; formal CVA pending. Independent36 focused+8 probes pass; supplied Morgan consultation45+4 passes is not formal CVA. No source/test/packet changes or repeat tests/native run/binding/issuance; gen15 evidence, selected25/current authority and genuine/automatic holds preserved.",
   "post_transition_verification": {
     "date": "2026-11-05",
     "plan_version": "0.64",
@@ -1362,5 +1362,5 @@
       "scope": "Retained actual metadata outcome/provenance/preservation and limited confirmation boundary; no authentication/control or dispatch approval"
     }
   },
-  "unaffected_implementation_applicability": "Plan v0.76 ACCEPTS IR-LE-015 Medium/Open from canonical Review v0.38/f26c41c. Central public Runtime binding guard and durable pre-collection intent requirement corrected/tested; exact confirmation binds the origin marker and current receipt under one lease. Replacement66-record candidate is prepared/unissued for separate independent confirmation then Security. Gen15 mfjea2a8 failure remains workspace-label/structural pass/not-performed comparison; no new actual observation/binding, no refresh/retry/old-proposal reuse. Selected25, current authority, partial next-assignment and genuine/automatic holds unchanged."
+  "unaffected_implementation_applicability": "Plan v0.77 receives canonical Review v0.39/36eec88: Proceed with conditions, IR-LE-015 Medium Resolved within bounded public Runtime/CLI source behaviour, no new actionable finding. Unchanged source2a73e75 and exact corrected66-record packet are formally handed to Morgan Security; formal CVA pending. Independent36 focused+8 probes pass; supplied Morgan consultation45+4 passes is not formal CVA. No source/test/packet changes or repeat tests/native run/binding/issuance; gen15 evidence, selected25/current authority and genuine/automatic holds preserved."
 }
