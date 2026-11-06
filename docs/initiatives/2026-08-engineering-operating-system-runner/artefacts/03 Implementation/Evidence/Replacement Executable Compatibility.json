@@ -214,13 +214,13 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "state": "membership-refresh-scoped-security",
-    "next_stage": "Scoped Security of reviewed membership refresh",
-    "next_role": "Security Engineer",
-    "next_profile": "Morgan",
-    "next_action": "Assess exact composition after Review v0.37/5d1a557 and return Mason issuance handback; one operator action already authorised after assurance. No native operation, replay or binding.",
-    "approval_required": "Latest Sponsor authority already covers one fresh operator observation after existing assurance, membership lookup/normal maintenance. No routine readiness approval; all binding/model/automatic holds remain.",
-    "operator_action_eligible": false,
+    "state": "operator-only-membership-recognition",
+    "next_stage": "One already-authorised operator membership-refresh observation",
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Issue only mfjea2a8 reviewed capsule under Plan74/Review37/CVA38; await sanitised actual result. No new permission question, old replay, binding or automatic operation.",
+    "approval_required": "One operator step already authorised after completed assurance. New binding needs later exact confirmation/current checks; genuine/model/automatic dispatch held.",
+    "operator_action_eligible": true,
     "identity_binding_authorised": false,
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false,
@@ -1362,5 +1362,5 @@
       "scope": "Retained actual metadata outcome/provenance/preservation and limited confirmation boundary; no authentication/control or dispatch approval"
     }
   },
-  "unaffected_implementation_applicability": "Plan v0.73 receives Review v0.37 for membership refresh/failure-bound admission. Formal scoped Security remains before one operator instruction; old qualification/conformance/gen14/consumed evidence and genuine holds are unchanged."
+  "unaffected_implementation_applicability": "Plan v0.74 receives Review v0.37/CVA v0.38 and issues one fresh membership-refresh instruction with exact data-bound terminal-failure admission. Earlier qualification/conformance/gen14/consumed evidence retain their scopes; no new native result, binding or genuine dispatch."
 }

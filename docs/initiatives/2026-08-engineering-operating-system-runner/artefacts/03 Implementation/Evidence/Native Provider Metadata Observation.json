@@ -79,7 +79,7 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Plan v0.73 receives membership source Review v0.37 and hands exact composition to Morgan scoped Security before one already-authorised operator instruction. Old consumed history preserved; no new routine approval/native run/binding.",
+  "routing_applicability": "Plan v0.74 receives source Review v0.37 and Security v0.38 and issues the exact one-shot operator membership-refresh instruction under supplied authority. No further routine approval. Await only sanitised actual outcome; old instruction/failure preserved, new binding requires later explicit confirmation, genuine/automatic dispatch held.",
   "current_eligibility_applicability": "The original current_eligibility object remains the historical pre-qualification investigation. The adopted revision now has a fresh metadata observation6f4a625b... at gen13, unverified/unbound. post_transition_actual_observation is current actual evidence; the predecessor receipt and its eligibility labels remain historical.",
   "current_structural_qualification": {
     "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
@@ -485,8 +485,8 @@
   },
   "membership_refresh_follow_up": {
     "date": "2026-11-06",
-    "plan_version": "0.73",
-    "status": "Source Review v0.37 received; formal scoped Security handover; instruction unissued",
+    "plan_version": "0.74",
+    "status": "Review v0.37 and Security v0.38 received; exact fresh operator instruction issued, unconsumed; actual observation outstanding",
     "authority": "Latest supplied Sponsor direction authorises bounded implementation/testing/assurance and one operator membership-refresh observation, network lookup and normal native authentication maintenance",
     "scope": "One refresh observation; no switch/login/export/migration/worker change/model/bind/automatic dispatch",
     "expected_generation": 14,
@@ -546,7 +546,7 @@
     "qualified_source_unchanged": true,
     "ledger_sha256": "08406ea77923596dc8301eb1cba688b96d8018592c76487ed8cedd3342c24438",
     "new_native_observation_performed": false,
-    "new_instruction_issued": false,
+    "new_instruction_issued": true,
     "new_marker_consumed": false,
     "personal_labels_retained": false,
     "binding_authorised": false,
@@ -559,6 +559,27 @@
       "recommendation": "Proceed with conditions; no new actionable findings",
       "repository_tests": 118,
       "supplementary_fixture_checks": 14,
+      "native_operation_performed": false
+    },
+    "security_assessment": {
+      "version": "0.38",
+      "commit": "ff9057a",
+      "recommendation": "Ready with conditions for one exact operator membership-refresh observation; no further routine approval"
+    },
+    "operator_instruction": {
+      "path": "/private/tmp/eos-membership-recognition-mfjea2a8/Operator Next Actions.txt",
+      "sha256": "017ca7fa748abcdc77a2fcc4847aa9318820e2cfe59be476256f273473e09704",
+      "issued": true,
+      "consumed": false,
+      "maximum_observation_calls": 1,
+      "release_change": "Administrative draft-to-issued notice only; command, runtime, driver, manifest and conditions unchanged"
+    },
+    "final_static_check": {
+      "scope": "Source/ZIP/prerequisite seals and immutable read-only state, no Runtime/provider replay",
+      "outcome": "matched",
+      "generation": 14,
+      "ledger_sha256": "08406ea77923596dc8301eb1cba688b96d8018592c76487ed8cedd3342c24438",
+      "fresh_marker_absent": true,
       "native_operation_performed": false
     }
   }
