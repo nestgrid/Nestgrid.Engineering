@@ -3,6 +3,70 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
+version: 0.38
+status: Ready with conditions for one exact operator membership-refresh observation; Mason owns issuance
+owner: Security Engineer
+produced_by: Security Engineer
+consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
+date: 2026-11-06
+supersedes: v0.37 current candidate-only hold/routing for this authorised method; full former body preserved verbatim below
+related_decisions: ADR-010, TDR-003
+related_work_items: SC-01, SC-02, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt and final issuance of one already-authorised operator instruction
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive separately committed v0.38 and issue only the reviewed mfjea2a8 capsule instruction if exact prerequisites match. Receive sanitised actual outcome through existing scoped assessment; no retry or binding.
+  approval_required: Latest Sponsor authority covers membership network lookup, normal native authentication maintenance and ONE operator observation after assurance. This completes scoped Security readiness; no further routine permission question or Sponsor readiness approval.
+  blockers: No new blocking Security defect. Actual refreshed labels remain nullable/unobserved; any changed prerequisite, refusal or presentation failure stops this attempt. Broader identity/control/continuation obligations retain their scopes.
+```
+
+**Current applicability:** v0.38 / Plan v0.73 supersede the proposal-only hold for this authorised method/one instruction. Old instruction consumption, old-binding prohibition and earlier finding/disposition/assurance scopes remain. No finding closure, broader Quality/control assurance, authentication or release claim follows.
+
+<a id="membership-recognition-readiness--2026-11-06-current-v038"></a>
+
+## Membership Recognition Readiness — 2026-11-06 (Current v0.38)
+
+**Ready with conditions; Mason issues after the parent's separate Security commit.** Fresh Room/Role/Profile/Engineering Stage reconciliation used Product/scope v0.3, Pack v0.2, ADR-010/TDR-003 and latest authority. [Plan v0.73](../03%20Implementation/Implementation%20Plan.md), **67ebbb7**, receives [Review v0.37](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md#current-focused-membership-assessment--v037), **5d1a55740a7031113a9fdf024a214c29198b4207**, for source **64e2892bdb8198157a5211de23e579ca3115be1b**. No new actionable finding.
+
+**Carried-forward evidence:** Morgan's source/capsule consultations found no blocker: 61 exact ZIP/source entries without duplicates/extras, private modes/seals, seven preserved predecessor files and absent fresh markers. Source is unchanged. Sentinel independently records **118 repository tests plus 14 supplementary fixture checks**, eight source/test seals, 61 entries, 29 prerequisites and preserved marker/ledger lineage. The eleven membership cases are included, not additional. Owner tests/audited `--validate` remain separate evidence. Security repeats none; unchanged selected25/worker qualification is not extended to additive code.
+
+Exact capsule: **/private/tmp/eos-membership-recognition-mfjea2a8/**, reviewed `Operator Next Actions.txt` and `recognise_once.py`:
+
+| Artifact | SHA-256 carried forward from consultation |
+| --- | --- |
+| `recognition-manifest.json` | `fd0bc867ca9dbccc8d86020f08ad6dc9e50bfe2f513b6672b6ba8defe647bd92` |
+| `reviewed-runtime.zip` | `eb68759e2e1a08164319790a00971246da89934b729904db078245738b08f91c` |
+| `recognise_once.py` | `72a72bd731aaae0d0033d2ca7118bf4317bac704bb3e9655806df3982f92560c` |
+
+**Issuance/operation conditions:**
+
+- Use that exact instruction, manifest and frozen composition. Require enrolled profile **9799a211ab2a4886ac3e56e0813f9ce5**, generation **14**, terminal failure **2ea7d019b4e44772aa1c44b53bd30a92**, historical success **6f4a625b4e5b4b1bb572870434b10af4 / generation13**, runtime **e1c9586538d94cc1b50665db46d2ec23**, exact accepted qualification and unchanged authority/configuration/target. Real values are instruction data, not product-code exceptions. Existing actor/idle/unbound/pending-operation guards, unique ordered start/failure and operation lease remain mandatory; mismatch refuses.
+- Preserve events21/22 and `/private/tmp/eos-account-recognition-wozvhmnv/` with its consumed marker/result/seals. The new marker must be absent initially and is created exclusively/durably before preflight, consuming this new instruction even on failure. One recognition call only; success journals **intent generation15 → observed generation16**, with a separate unapplied proposal. No generic retry/reconcile, reset, history repair or marker deletion.
+- Fixed refresh shares the **60-second** metadata deadline; account reads retain false refresh parameters. Membership lookup and normal native auth reload/renewal/bootstrap, including existing-keyring effects, are authorised. No switching, repeat login, credential inspection/export/migration, worker permission change or model execution. Configuration, before/after account, active/selected membership and shutdown checks remain; post-startup auth notifications refuse. No credential-immutability/authentication-failure inference follows.
+- Labels must match the new receipt and stay on `/dev/tty`; no recording/tracing/teeing/redirection/sharing or retained raw responses/credentials. Later confirmation requires recognising both labels. Missing/conflicting/unsafe labels, refresh/context/reference refusal or collection/display/status/preservation failure means sanitised outcome and stop without retry/fallback/binding. Committed receipts may survive late failure. No membership/app/session/old-proposal substitution. New binding requires later explicit exact-proposal confirmation and current-receipt/authority checks.
+
+**Handback:** Mason issues without another permission question, then returns sanitised actual outcome/proposal through existing scoped assessment before reliance; no new gate. Labels/recognition/success remain unverified. Genuine/model work, resumption and automatic dispatch remain held; both flags false; **IR-PD-001 Medium/Open; genuine executable handovers 0**. No unchanged assurance replay, risk acceptance or finding change.
+
+Only this record is edited, without commit. No tests, capsule/`--validate`, Runtime/Profiles, ledger or native/keyring/account operation. Whole-artefact applicability and Plan/review routing are reconciled; Mason owns receipt/issuance.
+
+## Security assessment history — v0.38
+
+| Version | Date | Scope / outcome |
+| --- | --- | --- |
+| 0.38 | 2026-11-06 | Plan v0.73 / Review v0.37 and completed consultations support Ready with conditions for the exact authorised membership-refresh one-shot. Return to Mason for issuance; no further routine approval, finding closure or stronger assurance. |
+
+## Historical assessment — complete v0.37 and earlier
+
+The entire former body follows byte-for-byte. Earlier candidate-only/readiness routes are historical subject to v0.38 applicability above. Former-document SHA-256: **aa37f7285fd86b2bf2f19e0fe5c360cea8e25f1e6f937ad4efa7c1eb8d78e2d3**.
+
+# Control Verification Assessment — Bounded Continuation
+
+```yaml
+title: EOS Control Verification Assessment
+eos_version: 1.3.0
 version: 0.37
 status: Actual recognition failure recorded; diagnosis and candidate recommendation only; no further native authority
 owner: Security Engineer
