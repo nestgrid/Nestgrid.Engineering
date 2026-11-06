@@ -79,7 +79,7 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Plan v0.67 routes additive same-context recognition implementation through focused Independent Review then Security. Existing opaque proposal is historical and must not be bound. One new operator-run recognition observation is authorised only after applicable assurance; no login/qualification repeat or automatic operation.",
+  "routing_applicability": "Plan v0.68 receives Review v0.35 and hands reviewed recognition source/capsule to Morgan for scoped Security before operator issuance. Old opaque proposal is prohibited for binding; all native/model/binding holds remain except the one new operator recognition observation after applicable assurance.",
   "current_eligibility_applicability": "The original current_eligibility object remains the historical pre-qualification investigation. The adopted revision now has a fresh metadata observation6f4a625b... at gen13, unverified/unbound. post_transition_actual_observation is current actual evidence; the predecessor receipt and its eligibility labels remain historical.",
   "current_structural_qualification": {
     "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
@@ -279,8 +279,8 @@
   },
   "recognition_follow_up": {
     "date": "2026-11-06",
-    "plan_version": "0.67",
-    "status": "Implemented/offline tested; focused Independent Review and Security pending; no instruction issued or native run performed",
+    "plan_version": "0.68",
+    "status": "Independent source Review v0.35 received; scoped Security handover pending; instruction unissued/unconsumed",
     "scope": "One new same-context private operator recognition observation and unapplied exact proposal only",
     "authority": "Supplied Sponsor 2026-11-06 direction; no binding, login, qualification repeat, model work or automatic dispatch",
     "historical_observation_id": "6f4a625b4e5b4b1bb572870434b10af4",
@@ -326,6 +326,21 @@
     "native_observation_attempted": false,
     "binding_authorised": false,
     "genuine_dispatch_enabled": false,
-    "control_verification_complete": false
+    "control_verification_complete": false,
+    "source_commit": "b4ca687",
+    "final_recognition_test_rerun": {
+      "passed": 15,
+      "seconds": 5.27,
+      "failures": 0,
+      "errors": 0,
+      "reason": "Closed limitation-attribute addition after the 103-case run"
+    },
+    "independent_review": {
+      "version": "0.35",
+      "commit": "460f180",
+      "recommendation": "Proceed with conditions to Mason then scoped Security; no new actionable finding",
+      "provider_free_cases": 42,
+      "native_operation_performed": false
+    }
   }
 }

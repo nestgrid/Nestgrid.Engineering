@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.67
-status: Authorised additive same-context recognition implementation; old proposal held as historical; focused assurance before one operator observation
+version: 0.68
+status: Recognition source review received; scoped Security handover before one operator-only observation
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-06
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused Independent Review of additive recognition implementation
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Independently assess the additive same-context recognition code/tests and sealed operator capsule; then return the source handback to Mason and Morgan for applicable scoped Security before issuing the one authorised operator instruction. Preserve the old observation/proposal as historical and prohibited for binding.
+  next_stage: Scoped Security assessment of reviewed recognition composition
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Assess source b4ca687, exact sealed capsule and Review v0.35 commit460f180 for the one new same-context recognition observation. Give the scoped Security handback to Mason before operator issuance; do not repeat unchanged qualification or run native operations.
   approval_required: Supplied 2026-11-06 direction authorises this missing-evidence observation after applicable assurance, superseding only the earlier no-observation hold. No login, qualification repeat, old instruction replay or binding is authorised. New exact confirmation remains operator/Sponsor-only; genuine model work and automatic dispatch remain held.
   blockers: Provider recognition labels are nullable; report absence/conflict explicitly. Real new observation and confirmation have not occurred. Complete qualification and existing assurance retain their original scopes; unaffected implementation continues.
 ```
 
-**Current-state authority:** metadata and the final v0.67 post-transition verification/completion view govern current routing. The new 2026-11-06 Sponsor direction permits exactly the missing same-context recognition evidence after focused assurance; the former opaque proposal must not be bound. The former observation remains historical and is not rerun by a consumed instruction. The Sponsor now authorises metadata/provider verification and affected controls within the approved Architecture, superseding earlier provider/account holds only for that scope. The completed exact transition remains **e1c9586538d94cc1b50665db46d2ec23** (committed at generation11); the new retained observation **6f4a625b4e5b4b1bb572870434b10af4** is reported observed/unverified/unbound at current generation **13**. Transition, qualification and historical observation are preserved; no repeat qualification, login or consumed observation is authorised. Account selection/binding, genuine model work and automatic dispatch remain reserved. CVA v0.33 / Review v0.31 retain their completed structural scope; new-target metadata/control applicability is distinct. Earlier versioned sections, finding states, former holds and next actions are historical as-of receipts. The enrolled snapshot's Implementation Report v0.38 and selected Product/Pack/decisions/eos.json remain frozen; this non-selected Plan carries subsequent owner work without refreshing that authority.
+**Current-state authority:** metadata and the final v0.68 post-transition verification/completion view govern current routing. The new 2026-11-06 Sponsor direction permits exactly the missing same-context recognition evidence after focused assurance; the former opaque proposal must not be bound. The former observation remains historical and is not rerun by a consumed instruction. The Sponsor now authorises metadata/provider verification and affected controls within the approved Architecture, superseding earlier provider/account holds only for that scope. The completed exact transition remains **e1c9586538d94cc1b50665db46d2ec23** (committed at generation11); the new retained observation **6f4a625b4e5b4b1bb572870434b10af4** is reported observed/unverified/unbound at current generation **13**. Transition, qualification and historical observation are preserved; no repeat qualification, login or consumed observation is authorised. Account selection/binding, genuine model work and automatic dispatch remain reserved. CVA v0.33 / Review v0.31 retain their completed structural scope; new-target metadata/control applicability is distinct. Earlier versioned sections, finding states, former holds and next actions are historical as-of receipts. The enrolled snapshot's Implementation Report v0.38 and selected Product/Pack/decisions/eos.json remain frozen; this non-selected Plan carries subsequent owner work without refreshing that authority.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -783,7 +783,9 @@ Whole-artefact current state and directly affected guide/evidence indexes are re
 
 <a id="post-transition-verification-and-completion-view--2026-11-05-current-v066"></a>
 
-## Post-transition Verification and Completion View — 2026-11-06 (Current v0.67)
+<a id="post-transition-verification-and-completion-view--2026-11-06-current-v067"></a>
+
+## Post-transition Verification and Completion View — 2026-11-06 (Current v0.68)
 
 **Mason / Software Engineer** receives supplied Sponsor authority for post-transition provider verification and readiness for controlled EOS execution, including the reviewed metadata observation on the adopted runtime, necessary supporting implementation/tests and affected EOS-owned controls through existing Security and Independent Review. This supersedes earlier provider/account-observation holds only for verification. Preserve enrolment, provider configuration, credentials and history; no repeat qualification or unchanged assurance without a concrete applicability change. No installation, permission relaxation, credential migration, reset or repeat login. Explicit account selection/binding and genuine model work/automatic dispatch remain held.
 
@@ -896,3 +898,8 @@ Limited additive transport duplication preserves all selected25 source bytes and
 **Engineering Assurance — Assured with conditions for changed source and offline behaviour:** 103 focused tests pass (recognition label/flow/CLI, metadata/revision regressions, context and packaging). Fixed local stdio oracles establish correct sequence, separate private display/captured output, new receipt/history preservation, no bind, exclusive lease, stale/refused prerequisites, unsupported/offline proof refusal, interrupted or failed observation, protocol/configuration/authentication failure, consumed generation, missing/conflicting/unsafe labels, mismatched presentation and display failure. No account/keyring/model/native target was used. An additive private capsule freezes 61 product source records, the driver and exact launch/authority/profile/target/history prerequisites. Its provider-free `--validate` passed with process/network audit prohibition and unchanged generation13 ledger; it did not consume the new one-shot marker. Existing native/static qualification is not repeated or extended to the new code. Actual label availability, supported-context observation and exact confirmation remain outstanding. Scoped source assurance is required before the capsule is issued, then the one new operator-only observation, not a readiness approval cycle. Both flags false; IR-PD-001 Open; genuine runtime handovers zero.
 
 **Explicit handover — Sentinel / Independent Reviewer:** review only the additive recognition source/tests, existing-boundary integration and exact capsule composition under this supplied authority. Establish Product/Architecture/privacy/permission criteria before code and consult prior canonical findings only after recording current judgement. No real instance operation, native launch, raw account/credential inspection, old observation replay or binding. Then return to Mason for receipt and Morgan's scoped Security assessment before the operator-only action. Evidence/seals are indexed in `Native Provider Metadata Observation.json / recognition_follow_up`. Whole current Plan/guide and directly affected owner evidence are reconciled; earlier statements are labelled historical. No new Role, gate or identity framework.
+
+
+**Mason receipt / formal Security handover — v0.68:** canonical Review **v0.35 / 460f180** confirms no new actionable blocker and **Proceed with conditions to Morgan** for source **b4ca687** and the exact capsule. Its **42 independent provider-free cases** (32 selected repository cases plus10 fake-only cases) and seven/61-record integrity checks are separate from the owner's103 tests and final15-case rerun. All prior findings/scopes are preserved. No real provider/native/qualification/account operation occurred; generation13, old receipt and both false flags remain unchanged. Receive the source finding-free handback within its offline scope; do not claim actual label availability, identity verification or effective controls from it.
+
+**Handover — Morgan / Security Engineer:** provide the existing scoped verdict on the reviewed same-context recognition composition and draft one-shot instruction before Mason issues it. New actual observation and exact confirmation remain operator-only; old proposal is prohibited for binding. The supplied authority already permits the one missing-evidence observation after applicable assurance, so no new readiness/Sponsor gate is requested. Capsule seals, no-retry/privacy constraints and preservation requirements are unchanged. Whole current owner Plan/guide/evidence routing is reconciled; historical qualification and source reviews are not reopened.

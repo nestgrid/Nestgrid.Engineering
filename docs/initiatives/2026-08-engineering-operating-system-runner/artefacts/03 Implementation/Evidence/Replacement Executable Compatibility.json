@@ -214,11 +214,11 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "state": "recognition-changed-code-review",
-    "next_stage": "Focused Independent Review of additive recognition source",
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "next_action": "Assess only new same-context recognition code/tests/capsule, then return Mason/Morgan Security handback. Do not bind the old opaque proposal, replay consumed instructions or repeat qualification/login.",
+    "state": "recognition-scoped-security",
+    "next_stage": "Scoped Security of reviewed recognition composition",
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "next_action": "Assess unchanged recognition source b4ca687 and exact capsule after Review v0.35/460f180; return scoped verdict to Mason before issuing the one authorised operator observation. No native operations or unchanged qualification replay.",
     "approval_required": "Supplied 2026-11-06 authority permits the one missing-recognition observation after applicable assurance; no binding/model/automatic dispatch. Old opaque proposal prohibited for binding.",
     "operator_action_eligible": false,
     "identity_binding_authorised": false,
@@ -1362,5 +1362,5 @@
       "scope": "Retained actual metadata outcome/provenance/preservation and limited confirmation boundary; no authentication/control or dispatch approval"
     }
   },
-  "unaffected_implementation_applicability": "Plan v0.67 preserves completed offline conformance work and qualification; additive recognition source is separately tested and routed for focused assurance. Old observation remains historical and the old opaque proposal must not be bound."
+  "unaffected_implementation_applicability": "Plan v0.68 receives focused recognition Review v0.35 and routes scoped Security. Previous conformance/qualification evidence retains its original scope. Old opaque proposal prohibited for binding; new observation, labels and confirmation remain outstanding."
 }
