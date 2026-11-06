@@ -4,6 +4,70 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.36
+status: Prospective diagnostic-only correction independently assessed; finding-free source handback to Mason; new run held
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Solution Architect, Security Engineer, Quality Engineer, Project Sponsor
+date: 2026-11-06
+supersedes: v0.35 current assessment and routing; entire former document preserved verbatim below
+review_scope: Frozen 5cc8ded six sealed diagnostic source/test files under Plan v0.70; focused fixture-only assurance
+review_stage: Existing Engineering Review of prospective label-failure diagnostics
+review_type: Approved criteria before changed code; private current judgement before canonical v0.35 findings and history
+recommendation: Proceed with conditions to Mason for diagnosis and recommendation consolidation only; no new actionable finding
+next_review_trigger: Applicable changed implementation or new evidence through existing assurance; no unchanged qualification or readiness replay
+related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt and supported-method recommendation consolidation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive v0.36 for the diagnostic-only source and consolidate the gen14 diagnosis and Gideon/Morgan recommendation before any further operator request. Preserve the consumed capsule and failure. No new Terminal instruction or native operation follows.
+  approval_required: Existing bounded authority covers this review; no new gate. Metadata refresh or exact-failure admission is an unimplemented recommendation outside this review. No login, qualification repeat, old proposal binding or new run; genuine model work and automatic dispatch remain held.
+  blockers: No new diagnostic-source blocker. Gen14 exact missing label dimension and fresh reference tuple are unretained. Existing identity, effective-control, production and automatic-continuation obligations retain their scopes. IR-PD-001 Medium Open; genuine executable handovers zero; both flags false.
+```
+
+## Current focused diagnostic assessment — v0.36
+
+**Proceed with conditions to Mason for diagnosis/recommendation consolidation. No new actionable finding.** This assesses only frozen **5cc8ded7a6a2cd1c404cc900e26e1658642984e8**'s prospective diagnostic correction under [Plan v0.70](../artefacts/03%20Implementation/Implementation%20Plan.md#post-transition-verification-and-completion-view--2026-11-06-current-v070). Review date: **2026-11-06, Europe/London**. A future metadata-refresh method or exact-failure admission is neither implemented nor reviewed; the consumed instruction supplies no repeat authority and **a new run remains held**.
+
+Fresh Engineering Room, Independent Reviewer Role, Sentinel Profile and Existing Product Review workflow were resolved. Approved [Product Brief v0.3](../../../artefacts/01%20Discovery/Product%20Brief.md), [scope v0.3](../artefacts/01%20Discovery/Pilot%20Scope.md), [Pack v0.2](../artefacts/02%20Architecture/Architecture%20Pack.md), [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md), [TDR-003](../../../decisions/TDR-003-local-eos-runtime-and-provider-boundary.md) and the supplied mandate established criteria before changed code: truthful uncertainty/identity, sanitised evidence, unchanged controls, conservative recovery and separate assurance (FR-04/07/08, NFR-01/02/05, OR-02/04, AC-07). Private current judgement was recorded **2026-11-06 11:00:42 UTC**, before consulting canonical v0.35/findings/history. Prior-review summaries embedded in owner inputs were context, not verdict evidence; complete blinding or authenticated performer isolation is not claimed. No reviewer remediation occurred.
+
+**Exact source boundary:** all six seals in [Native Provider Metadata Observation.json / recognition_follow_up / diagnostic_only_correction](../artefacts/03%20Implementation/Evidence/Native%20Provider%20Metadata%20Observation.json) match the frozen working source: `src/eos/interfaces/cli.py`, `src/eos/runtime/adapters/codex_account_recognition.py`, `src/eos/runtime/adapters/codex_recognition_probe.py`, `src/eos/runtime/provider_recognition.py`, `tests/test_account_recognition.py` and `tests/test_provider_recognition.py`. Other commit documentation, unchanged qualification/controls and capsule readiness are outside this source handback.
+
+The correction emits only four closed fields: `criterion` is `account-label`, `workspace-label` or `account-and-workspace-labels`; `identity_reference_check=passed-structural`; `historical_reference_comparison=not-performed`; `local_display=not-reached`. Exact dictionary/string typing, keys and values reject extra/raw data and false authentication/history/display claims. The probe resets stale diagnostics and propagates this projection; the coordinator preserves it through generic observation-error sanitisation and clears transient labels; only the recognition CLI error includes the revalidated object. Nullable/omitted account/session email or selected-session display name, and account routing/selected-membership workspace name, remain presentation inputs. No name is inferred from IDs, workspace kind, history or an unrelated account. The diff changes no RPC flag, permissions, admission, success flow, binding threshold, qualification or label/raw-response retention.
+
+**Actual consumed gen14 limit:** sealed receipt **7007bca15b68089365575117910fe3ec09fd3eae7cc2c6becea147876970aff3** reports attempt **2ea7d019b4e44772aa1c44b53bd30a92**, generation **14**, observation/status exits **2/0**, identity-stage `insufficient-labels`, no new successful receipt/proposal/binding and both flags false. Direct inspection of the consumed ZIP confirms the old final conjunction collapses missing account, workspace and both into the same category, after structural reference checks and before local presentation. Thus **the exact missing dimension and fresh-tuple comparison are unavailable; local display was not reached**. Structural success is source-path inference, not retained wire evidence or authentication proof. No mapping defect is established by the retained evidence, and missing display labels must not be called authentication failure. Cached-null and omitted-response fixtures establish prospective diagnostics only; they cannot reconstruct the actual responses or backfill gen14.
+
+**Independent verification: 26 focused cases passed — 12 selected repository cases and 14 reviewer-authored cases.** Repository coverage comprises eight account-recognition cases, three focused provider-recognition error/transport cases and one context CLI error case. The separate cases challenge closed typing/values/extra fields, detached projection and subclass refusal, structural refusal before presentation, stale-diagnostic reset before launch, coordinator/CLI sanitisation and six fixed-stdio account/workspace/both cases with nullable or omitted optional fields. They confirm no display, no binding/proposal, preserved prior fixture history/receipt, one failed intent generation, no attempts and both flags false. An initially mis-capitalised CLI test selector failed discovery only; the corrected exact case passed. The owner's **44 focused tests** and **three pure consumed-ZIP reproductions** remain owner evidence, not independently repeated results. The independent harness prohibits network and every subprocess except the disposable `native-metadata-stand-in`; all service/profile and SQLite activity used EOS-owned temporary fixtures.
+
+**Preservation and limits:** read/hash-only checks match all four original capsule seals, the consumed marker **9d16c1142bb89769625ebf38ca8462667be9467ecab156302953412b0defe2cc**, actual ledger **08406ea77923596dc8301eb1cba688b96d8018592c76487ed8cedd3342c24438** and selected25 fingerprint **1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333**. No actual RuntimeService/ProviderProfiles, real-ledger SQLite access/write, capsule normal/`--validate` invocation, native target/provider/account/credential/keyring access, login, qualification, binding or new run occurred. This supplies source/fixture assurance only; it establishes no actual label availability, credential immutability, authenticated identity, effective controls or qualification extension.
+
+## Current findings and handback — v0.36
+
+After recording the current judgement, reconciled canonical **v0.35** and the [preserved findings register](#current-findings-register). **No new finding; all fourteen IR-LE IDs, severities, statuses, confirmation scopes and owner dispositions remain unchanged.** Prior structural, synthetic, metadata and control assessments retain their exact scopes. **IR-PD-001 Medium/Open; genuine executable handovers 0; both capability flags false.** No new Handbook feedback or broad programme follows.
+
+**Mason owns receipt and diagnosis/recommendation consolidation with Gideon/Morgan.** This completes the focused source handback only. v0.35's issue-a-new-instruction route is historical following the consumed gen14 failure and current mandate. Preserve failure/capsule/history; do not bind the old proposal, prepare a workaround or issue another native instruction from this review. Any later implementation/evidence follows applicable existing assurance; no new routine Sponsor gate is introduced. No source/owner-document remediation, Sponsor approval or commit is authored; the parent commits this review separately.
+
+Private evidence: `/private/tmp/sentinel-diagnostic-review-i66e5sov/` (directory **0700**, files **0600**), containing the pre-continuity judgement, independent fixture harness, verification summary and exact former review bytes. Judgement SHA-256: **838aa61768fcbc921cc902a47df44e960128d711bd2c3dfc4a0a34b343112a75**.
+
+## Review history — v0.36
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.36 | 2026-11-06 | Frozen 5cc8ded six-file diagnostic-only correction; 12 selected repository and 14 independent fixture cases pass. Consumed gen14 diagnostic limits and preservation checked; no finding/status/disposition change. | Proceed with conditions to Mason for diagnosis/recommendation consolidation only; no new native instruction or run. |
+
+## Historical assessment — complete v0.35 and earlier
+
+Only v0.36 metadata, focused assessment and handback above govern current routing. The entire former document follows byte-for-byte, including all findings, dispositions and history. Earlier observation/binding instructions are historical and supply no replay or new-run authority. Former document SHA-256: **1d2e11eb39349e3117007982aeac2cb786dec10a67a852d4b903d7821656a6ad**.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.35
 status: Additive same-context recognition source and sealed capsule independently assessed; scoped Security handback and operator observation outstanding
 owner: Independent Reviewer
