@@ -3,6 +3,75 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
+version: 0.36
+status: Ready with conditions for one exact operator-local recognition observation; Mason owns issuance
+owner: Security Engineer
+produced_by: Security Engineer
+consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
+date: 2026-11-06
+supersedes: v0.35 current applicability and routing; complete former body preserved verbatim below; old opaque proposal prohibited for binding
+related_decisions: ADR-010, TDR-003
+related_work_items: SC-01, SC-02, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt and final issuance of one operator-only recognition instruction
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive separately committed v0.36 and issue only the reviewed capsule Operator Next Actions.txt instruction if exact prerequisites match. Return the single operator observation's sanitised outcome/proposal through existing scoped assessment; no retry or binding.
+  approval_required: Supplied 2026-11-06 authority and Plan v0.68 cover this observation after assurance; no new Sponsor readiness gate. New binding requires later explicit exact-proposal confirmation and current-receipt checks. Genuine model work and automatic dispatch remain held.
+  blockers: No new blocking Security defect. Actual label availability and operator recognition remain outstanding; absent/conflicting/unsafe/unrecognisable labels or any failure require stop without retry. Earlier assurance scopes remain.
+```
+
+**Current applicability:** only this v0.36 verdict and routing govern the recognition handback. The supplied Sponsor mandate prohibits binding the old observation/proposal **6f4a625b4e5b4b1bb572870434b10af4** and using unrelated app/web sessions as evidence. Any historical route below to confirm/bind that proposal is superseded. Earlier findings, qualifications, SC-01/SC-02 and assurance retain their exact scopes; no finding closure, whole-control assurance, authentication claim, risk acceptance or release recommendation is supplied.
+
+<a id="private-account-recognition-readiness--2026-11-06-current-v036"></a>
+
+## Private Account Recognition Readiness — 2026-11-06 (Current v0.36)
+
+**Ready with conditions for one exact supported macOS Terminal operator recognition observation. Next owner: Mason / Software Engineer, for final issuance. No new actionable Security blocker.** Fresh Room, Security Engineer Role/Morgan Profile and Engineering Stage reconciliation uses approved Product/scope v0.3, Pack v0.2, ADR-010/TDR-003 and the supplied mandate. [Plan v0.68](../03%20Implementation/Implementation%20Plan.md) at **161be55** supplies formal handover following canonical [Review v0.35](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md#current-focused-recognition-assessment--v035), committed separately at **460f1803e601985069e0ac82c58214c096224944**. This verdict completes that scoped assurance route; it does not issue or execute the operator command.
+
+### Evidence and exact composition
+
+Carry forward Morgan's preceding static consultation of **b4ca687bbc58e8ee03fb203e2f2709a38320f932** and `/private/tmp/eos-account-recognition-wozvhmnv/`: 61 manifest/source/ZIP records, private modes/seals, selected25 **1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333**, unchanged worker pin **58a91f6e…**, and absent one-shot markers. Source/tests/selected authority have no committed delta; no applicability change warrants repeat inspection.
+
+Review v0.35 records **42 independent provider-free cases** (32 repository / 10 fake-only), preservation and immutable read-only generation13 evidence; Morgan read the assessment without repeating tests/ledger inspection. Owner **103 tests**, final **15-case rerun** and `--validate` remain separately scoped owner evidence. Historical qualification does not qualify additive recognition code. See [Native Provider Metadata Observation.json / recognition_follow_up](../03%20Implementation/Evidence/Native%20Provider%20Metadata%20Observation.json).
+
+| Exact capsule artifact | SHA-256 carried forward from inspection and Review v0.35 |
+| --- | --- |
+| `recognition-manifest.json` | `679c5682dda45a2701394f7e250d1453d6578814f7b0921c8b5438019fed47d6` |
+| `reviewed-runtime.zip` | `efdc059aa0ab860375365a6ccee49dabda7ed598e4322055fabdbba8c9b013a1` |
+| `recognise_once.py` | `2e45e1591d475d4c11f8e10c6ccfe0a8665b0b4558f4e581770ff25382b65d97` |
+| `instruction-validation.json` | `106ad9f6b7e66b245e2b4938bdc2d32cc386f33adbf3fccaad935a2f45d408f1` |
+
+### Conditions and Security judgement
+
+- **Exact admission:** only the reviewed `Operator Next Actions.txt` and sealed `recognise_once.py`; generation **13**, blocked/idle enrolled operator, profile **9799a211ab2a4886ac3e56e0813f9ce5**, revision **e1c9586538d94cc1b50665db46d2ec23**, accepted native-account-free qualification **4aca6b04050c49968ba830bbeee4d339**, old observation **6f4a625b4e5b4b1bb572870434b10af4**, unchanged authority/configuration/target/history. Changed prerequisites stop. No target replacement, login, qualification repeat, consumed replay or permission/configuration change. The durable exclusive marker consumes the instruction even after failure.
+- **Correlation/privacy:** selection/stability checks precede labels from the same fresh before/selected-session/after metadata as the references. Missing/conflicting/unsafe/unsupported labels refuse; the new tuple need not equal history. Transient labels go only to `/dev/tty` for the matching committed receipt; no terminal refuses before observation. EOS retains allowlisted opaque provenance and sanitised outcomes. No recording, tracing, teeing, redirection or copying labels into chat; recognising both labels remains operator evidence.
+- **Preservation/failure:** the existing lease/journal preserves enrolment, configuration, snapshot, blocked state and prior events/receipts. Success is **13 → intent14 → observed15/unbound**. Failure after commit does not undo the receipt or permit another observation. Return sanitised outcome and stop without retry/reset/reconciliation/login. Successful private presentation returns the new unapplied proposal/digest and exact confirmation text; that text supplies no confirmation. Later binding requires explicit new-proposal confirmation and current receipt/generation/authority checks; never substitute the old proposal.
+- **Native authentication:** unchanged fixed RPCs, false refresh flags, sanitised environment, startup/configuration/account guards and shutdown checks bound EOS requests. Native startup may access the existing keyring, perform discovery/authentication maintenance or renewal and create bootstrap artifacts before configuration RPC validation. False refresh flags do not prove offline or credential-immutable operation. No credential inspection/export/copy/reset/migration, file/Auto fallback, forced login or account switch; stop if a forbidden change is requested. Actual credential preservation, atomic/human identity, entitlement and effective controls are not established.
+
+### Handover and retained limits
+
+**Mason receives the parent's separate commit, then may issue the exact single instruction if conditions match. No additional Sponsor readiness decision is needed.** Return sanitised actual outcome and any successful new proposal through existing scoped assessment before reliance; no unchanged qualification/code replay, broad reassessment or new gate. Binding remains separately explicit; work resumption/genuine model work/automatic dispatch remain held. Both flags false; **IR-PD-001 Medium/Open; genuine executable handovers 0**. Earlier findings/dispositions and stronger assurance obligations are unchanged.
+
+This handback uses repository reads and carried-forward consultation evidence only: no tests, capsule/`--validate`, real RuntimeService/ProviderProfiles/ledger operation or native/account/keyring/credential/network action. Only this canonical Security record is edited, without commit. Whole-artefact applicability/routing and affected Plan/review/index consistency were checked. The owner's unselected CLI guide reconciliation aligns Plan v0.68, the old-binding prohibition and historical fixture scope; this administrative prose change alters no reviewed runtime input/control and requires no repeated tests or source review. Receipt/issuance updates remain Mason's.
+
+## Security assessment history — v0.36
+
+| Version | Date | Scope / outcome |
+| --- | --- | --- |
+| 0.36 | 2026-11-06 | Plan v0.68 / Review v0.35 formal handover; carried-forward static recognition/capsule evidence supports Ready with conditions for one operator observation. Old proposal prohibited for binding; new exact confirmation required later; no new finding or stronger assurance. Return to Mason for issuance. |
+
+## Historical assessment — complete v0.35 and earlier
+
+The complete former document follows byte-for-byte, including earlier metadata, headings, findings, verdicts and history. Historical instructions are as-of records subject to v0.36 applicability above. Former-document SHA-256: **1ca4e48605a33b166bd631119463721cf4302456233f722191ba0dc7e1414b58**.
+
+# Control Verification Assessment — Bounded Continuation
+
+```yaml
+title: EOS Control Verification Assessment
+eos_version: 1.3.0
 version: 0.35
 status: Actual post-transition metadata sufficient within scope; independent evidence assessment and explicit expectation-binding confirmation pending
 owner: Security Engineer
