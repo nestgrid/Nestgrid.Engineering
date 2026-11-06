@@ -3,6 +3,90 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
+version: 0.39
+status: Ready with conditions for one exact operator-only cache-only declared-intent observation; Mason owns receipt and conditional issuance; no binding
+owner: Security Engineer
+produced_by: Security Engineer
+consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
+date: 2026-11-06
+supersedes: v0.38 current applicability and routing; complete former body preserved verbatim below; membership-refresh instruction consumed and old declared-intent candidate unissued/historical
+related_decisions: ADR-010, TDR-003
+related_work_items: SC-01, SC-02, IR-LE-015, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt and conditional issuance of the exact already-authorised operator observation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive this separate Security commit and reconcile owner Plan/guide/evidence applicability. Issue only the reviewed corrected packet instruction if independent prior knowledge and every exact current prerequisite hold. Otherwise report the precise missing-assurance limitation before collection. Return sanitised actual outcome through existing scoped assessment; no retry or binding.
+  approval_required: Existing supplied bounded authority and completed separate Review/owner/Security handbacks cover this one observation; no new routine Sponsor routing approval. This assessment issues no instruction or actual operation. Later metadata binding remains held for explicit exact fresh-proposal confirmation and current receipt/principal/profile/runtime/generation checks.
+  blockers: No remaining changed-code Security blocker established within the reviewed public Runtime/CLI boundary. Intended email and an independently known provider-native workspace ID with private prior-knowledge acknowledgement are mandatory before collection; unavailable mapping stops before observation. Effective controls and production/genuine execution remain unverified and held.
+```
+
+**Current applicability:** only this v0.39 assessment and routing govern this handback. [Plan v0.77](../03%20Implementation/Implementation%20Plan.md), owner receipt **76300dd90664f71e313b850513f6cc83a247fa68**, formally receives [canonical Review v0.39](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md#current-focused-confirmation--v039), **36eec88731be4551f53a66b835ade3a1241c33f9**, and hands unchanged corrected source **2a73e7548c4cbc37a0435ed5b24a1bd8d251aed6** and the exact replacement packet to Morgan. Earlier readiness, refresh, diagnosis and issuance text below is historical. The consumed mfjea2a8 instruction and all older proposals/candidates supply no repeat or binding authority.
+
+<a id="declared-intent-observation-readiness--2026-11-06-current-v039"></a>
+
+## Declared-intent Observation Readiness — 2026-11-06 (Current v0.39)
+
+**Ready with conditions for exactly one operator-only cache-only declared-intent metadata observation; hand back to Mason. No new actionable Security finding in this changed composition.** This completes the existing formal scoped Security step after the separate reviewer confirmation and committed owner receipt. Product/scope v0.3, approved Pack v0.2, ADR-010/TDR-003, Architecture Recommendation v0.6, Engineering Stage and the supplied bounded method remain the criteria. This is no broader control, authentication, production, release or genuine-handover clearance. The packet remains **DRAFT / PREPARED ONLY / NOT ISSUED / UNCONSUMED** at this handback; no operator command is issued here.
+
+### Corrected boundary and evidence received
+
+**IR-LE-015 is Medium/Resolved only within the public Runtime/CLI source-behaviour scope independently confirmed by Sentinel in Review v0.39.** Security receives that finding status; it does not author reviewer closure or risk acceptance. The correction applies generic binding admission inside the public `RuntimeService.provider_bind` operation lease. A separate committed `intent-confirmation-required` record precedes observation intent/collection; it contains only opaque scope/profile/runtime/principal/snapshot/predecessor references, generations and closed operator-asserted provenance. The protected proposal binds that requirement digest. Exact confirmation revalidates durable origin, ordering, current receipt and all applicable identity/authority bindings before using the existing lower binder under the same lease.
+
+Failed/incomplete presentation, interruption after receipt before display, interrupted/rolled-back proposal publication and restart cannot waive exact-proposal confirmation through the shipped public Runtime/CLI. Later ordinary observations on that profile cannot escape the requirement. The frozen lower binder remains trusted implementation; this is no isolation claim against arbitrary trusted Python or protected-ledger modification. Existing ordinary legacy receipts without declared-intent origin retain their prior metadata-only semantics.
+
+Evidence is carried forward without repeat execution in this formal documentation step:
+
+- **Morgan's corrected-slice consultation:** **45 focused tests and four supplementary scenarios passed** on a fixed export of exact source2a73e75. The two original public Runtime/incomplete-display CLI probes now refuse before and after restart with the actual lower binder unmocked, unchanged fixture history and no binding child. Abrupt process exits during private presentation and after proposal insertion retain the committed requirement; incomplete publication rolls back and both public generic interfaces refuse after reopening. These are disposable EOS-owned fixture results, not actual-instance bindings or native observations.
+- **Separate Sentinel confirmation:** **36 focused repository tests and eight supplementary independent probes passed**, including valid exact confirmation once after restart, replay/stale/mutated/missing-origin refusal, pre-collection durability/privacy and failure/interruption denial. Owner **128 relevant tests plus one final publication-interruption case** remain separately attributed. These overlapping suites are not added into a new assurance or acceptance count.
+- **Composition integrity:** the replacement manifest, unchanged driver and ZIP match the seals below; **66/66 unique** archived product source/data records match both owner2a73e75 and current source. Selected25 bytes/fingerprint and worker pin are unchanged. No unchanged qualification, native transport, private UI, driver or unaffected next-assignment assessment is reopened or extended.
+
+### Exact packet and generation15 applicability
+
+Only **`/private/tmp/eos-declared-intent-ir-le-015-20261106/`** is the corrected candidate covered by this verdict.
+
+| Artifact | Exact SHA-256 |
+| --- | --- |
+| `intent-manifest.json` | `1369ac76380711058c245663cde04a1d8050f76a640c99ae1c915918c331e568` |
+| `recognise_intent_once.py` | `ed0be478d95dbe417f2bfae27cb22c2c3c8a406450557ae40a26f78c58ad1981` |
+| `reviewed-runtime.zip` | `170103678472a38fb65afbb35dcfc0658099a7b14f5bd19e86b6f54355eb7f52` |
+
+Require initiative **2026-08-engineering-operating-system-runner**, enrolled UID **501**, profile **9799a211ab2a4886ac3e56e0813f9ce5**, runtime revision **e1c9586538d94cc1b50665db46d2ec23**, **blocked/no-question generation15**, terminal failure **d9b0de83bdaa47a895331b21d38d5bab**, historical observation **6f4a625b4e5b4b1bb572870434b10af4**, snapshot **af0b4ba33ee705230c7c9b0dc98032ce6f274b2460b2309153aaa9e900c2623c**, unchanged enrolment/current authority/configuration and the manifest's complete exact prerequisites. The history cutoff is **24**; history digest **c35c5e84fe69cccd998ba18207dd67ea5dcc71c45f5d8344731fe2ee4d8253bf** and principal-binding digest **1a3d6f462e77909523627befebb149a3484f58474356d4601902f10b9eea34cc** identify the sealed baseline. Runtime's enrolled-principal, idle/unbound/no-attempt, current receipt/profile/runtime, authority/configuration and operation-lease checks remain mandatory; mismatches refuse.
+
+Final applicability hashing found the real ledger unchanged at **80e16e91af9ac52157113eaa5c113790c07c5ceb7987fa481be47281ee652edd**, with no journal/WAL/SHM sidecar. No real ledger API/SELECT or RuntimeService was used by this formal step; stopped-state semantics are carried from Reviewv0.39 and the owner receipt, corroborated by the unchanged byte seal. All non-profile manifest prerequisites rehashed without mismatch; actual provider-home/configuration inspection was not repeated. Review/owner prerequisite checks remain attributed to them, and the driver must revalidate the complete inventory before any eligible collection. Packet privacy modes remain0700/0600 and no replacement `observation-started.json` or `observation-receipt.json` exists. Selected25 fingerprint remains **1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333**; this is integrity continuity, not qualification or effective-control verification.
+
+Generation15 remains the **workspace-label** failure: structural reference checks passed, historical comparison **not-performed**, private display not reached and fresh raw tuple unretained. Account-label presence is a source-supported branch inference, not retained wire data. No new actual success, proposal, requirement or binding exists. No equality/change of the historical tuple, authentication failure or permanent provider limitation is inferred. Generation13's old opaque proposal remains prohibited for binding. The original e1bb4a… unissued declared-intent packet and consumed mfjea2a8/predecessor evidence remain preserved as history and must not be substituted for this corrected packet.
+
+### Mandatory operator conditions and metadata limits
+
+1. **Independent anchor before observation:** the enrolled operator must already know the intended account email and the intended workspace's **provider-native ID independently before this observation**, then enter both privately and acknowledge trusted prior knowledge. A newly displayed reference, EOS digest, old opaque proposal, sole membership, category or name cannot supply that authority. This is an operator declaration under the approved local trust model, **not independently verified acquisition proof**. EOS offers no verified acquisition route for an unknown ID. If unavailable, the precise gap is **a trusted intended-workspace-to-native-ID mapping**: stop before native collection, observation intent or either one-shot/requirement marker; no blind fallback or additional label fetch.
+2. **One exact cache-only collection:** after valid intent and repeated exact preflight, create the exclusive durable one-shot marker, then commit the protected requirement before collection. Use only the reviewed fixed metadata sequence: `account/read(refreshToken=false)`, `accountSession/list(refreshWorkspaceMetadata=false)`, `account/read(refreshToken=false)`, with existing startup/configuration/features, same-context active-session/selected-workspace/membership, before/after account, shutdown and revalidation checks and the shared60-second deadline. No workspace/name refresh, account switching, login, model call, provider fallback or automatic retry. False refresh parameters do not prove credential immutability or absence of native authentication-maintenance effects; no credential inspection/export/migration or new authentication-operation instruction is supplied.
+3. **Exact correspondence, optional presentation:** declared email and native workspace ID must exactly match the newly collected account email, routing/selected workspace references and unique matching selected membership. Missing/conflicting/ambiguous/drifting references, contradictory email or declaration mismatch refuse. Names are optional presentation, never authority; absent names may be reported unavailable. Unsafe/conflicting presentation cannot imply recognition. Sanitised historical comparison matched/different/not-available is separate from names and intent; it cannot retrospectively change the retained gen15 result.
+4. **Private transient data:** enter raw declarations only via the reviewed no-echo controlling terminal; necessary private presentation stays there. No raw email/native ID/labels/responses in CLI arguments, environment, logs, tracing, recording, tee/redirection, repository or shared output. Protected requirement/proposal/receipt evidence contains only permitted opaque references, digests and sanitised matching/provenance results. Successful collection establishes local-cache consistency and declared-intent equality only: no fresh server membership, person authentication, control enforcement, independent performer identity or future validity is established.
+5. **Stop and preserve:** a missing anchor is a clean pre-observation limitation, without collection or marker consumption. Once the one-shot marker is created it stays consumed even on failure/interruption; no marker deletion/reset, replay, generic reconciliation/retry or changed-source seal relaxation. Preserve existing state/history/capsules. A successful observation would journal intent generation16 and an unbound receipt at generation17, then publish a separate protected proposal; success or printed output never binds. Committed receipts can survive later failure and remain subject to the durable exact-confirmation requirement. Return only the sanitised actual outcome through the existing scoped assessment.
+6. **Binding and execution remain held:** any later metadata-expectation bind requires explicit confirmation of the **new exact protected proposal**, current receipt/principal/profile/runtime/snapshot/generation checks and the dedicated confirmation path. Generic public binding cannot waive it; old proposals remain prohibited. No binding is performed or instructed by this verdict. Effective controls, actual Role-scoped grants, production Request/composition/sequential dispatcher and genuine work remain outstanding. The unaffected e84a5f6 next-assignment slice persists an unreserved offline next owner only; it creates no Request, dispatch or activated Role execution grant.
+
+**Handback — Mason / Software Engineer:** receive this separately committed Security assessment, reconcile the directly affected current owner Plan/guide/evidence applicability, and evaluate the independent-anchor and exact-state conditions before conditional issuance of this sole reviewed packet instruction under existing authority. No routine Sponsor approval loop is required for the supported bounded path. An unavailable mapping is a precise pre-observation limitation, not permission for blind acceptance, a new acquisition mechanism or another native attempt. Return any actual outcome for applicable scoped assessment before reliance. This Security turn changes only the CVA and issues no instruction, modifies no packet and performs no actual native/provider/profile/credential/binding operation.
+
+**Preserved limits:** IR-LE-001–014 and all existing Security/control findings keep their established scopes/dispositions; IR-LE-015 retains Sentinel's bounded Medium/Resolved status. **IR-PD-001 remains Medium/Open; genuine executable handovers0; control_verification_complete=false; genuine_dispatch_enabled=false.** Genuine/model work, resumption and automatic dispatch remain held. No risk acceptance, broader Quality/Platform/control clearance or acceptance credit is inferred. The complete prior CVA body, including all historical findings, anchors, receipts and review history, is preserved verbatim below. Current metadata, verdict, conditions and Mason routing agree; directly affected owner reconciliation remains Mason's responsibility. Documentation links/anchors, whitespace, exact history preservation and the single-file change are checked before the separate Security commit. No unchanged tests or qualification are repeated.
+
+## Security assessment history — v0.39
+
+| Version | Date | Scope / outcome |
+| --- | --- | --- |
+| 0.39 | 2026-11-06 | Planv0.77/76300dd receipt of Reviewv0.39/36eec88 plus retained Morgan45+4 consultation support Ready with conditions for the exact corrected2a73e75/66-record cache-only declared-intent one-shot. Independent anchor required before collection; IR-LE-015 Medium/Resolved only in public Runtime/CLI scope; return to Mason for receipt/conditional issuance; no binding or actual operation. |
+
+## Historical assessment — complete v0.38 and earlier
+
+The entire former body follows byte-for-byte. Its nested current labels, earlier readiness and consumed/superseded instructions are historical as-of statements, subject only to v0.39 applicability above. Former-document SHA-256: **d563610c84e4cfe97ea931c71a69dcea423a84e9fcffe8699bc0f2e6bfe50906**.
+
+# Control Verification Assessment — Bounded Continuation
+
+```yaml
+title: EOS Control Verification Assessment
+eos_version: 1.3.0
 version: 0.38
 status: Ready with conditions for one exact operator membership-refresh observation; Mason owns issuance
 owner: Security Engineer
