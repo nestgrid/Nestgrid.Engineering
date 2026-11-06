@@ -135,4 +135,5 @@ class AccountRecognitionTests(unittest.TestCase):
                 sessions['sessions'][1]['selectedWorkspaceAccountId'] = 'other'
             with self.assertRaises(EOSValidationError) as caught:
                 recognition(before, sessions, after, 'p')
-            self.assertFalse(hasattr(caught.exception, 'recognition_diagnostic'))
+            self.assertEqual(caught.exception.recognition_diagnostic['criterion'], 'identity-references')
+            self.assertEqual(caught.exception.recognition_diagnostic['identity_reference_check'], 'not-established')

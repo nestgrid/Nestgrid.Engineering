@@ -28,7 +28,7 @@ class ProviderIdentityTests(unittest.TestCase):
         self.snapshot=self.service.context('eos.json','test')['snapshot_id'];self.service.start(self.snapshot)
         self.service.enrol('test','docs/approval.md',confirm=True)
         self.helper=self.f.base.resolve()/'native-metadata-stand-in'
-        self.mode='complete';self.subject='native-user-a'
+        self.mode=getattr(self,'mode','complete');self.subject='native-user-a'
         self.event_id=4;self.event_method='account/updated'
         self.startup_params={'authMode':'chatgpt','planType':'pro'}
         self.startup_method='account/updated'
@@ -58,6 +58,7 @@ class ProviderIdentityTests(unittest.TestCase):
 import json,os,sys,time
 assert 'OPENAI_API_KEY' not in os.environ
 mode={self.mode!r}
+workspace_refreshed=False
 startup=dict(method={self.startup_method!r},params={self.startup_params!r})
 startup.update({self.startup_frame_extra!r})
 values={{1:{{'userAgent':'fixed-oracle'}},2:{metadata!r},3:{{'data':{flags!r},'nextCursor':None}},
@@ -86,7 +87,33 @@ for raw in sys.stdin:
   if mode=='diagnostic-request': event['id']=77
   print(json.dumps(event),flush=True);continue
  if ident in (4,6): assert request['params']=={{'refreshToken':False}}
- if ident==5: assert request['params']=={{'refreshWorkspaceMetadata':False}}
+ if ident==5:
+  workspace_refreshed=request['params'].get('refreshWorkspaceMetadata') is True
+  assert request['params'] in {[{'refreshWorkspaceMetadata': value} for value in getattr(self, 'workspace_refresh_values', (False,))]!r}
+  for session in values[5]['sessions']:
+   session['displayName']=None
+   if not request['params']['refreshWorkspaceMetadata']:
+    for workspace in session['workspaces']:
+     workspace['name']=None;workspace['kind']=None
+  if request['params']['refreshWorkspaceMetadata']:
+   errors={{'membership-failed':'Failed to fetch workspace metadata',
+           'membership-timeout':'Workspace metadata request timed out',
+           'membership-context-changed':'Authentication changed while listing account sessions',
+           'membership-unknown-error':'RAW_SECRET_DO_NOT_EXPORT'}}
+   if mode in errors:
+    print(json.dumps(dict(id=ident,error={{'code':-32603,'message':errors[mode]}})),flush=True);continue
+   current=values[5]['sessions'][1]
+   if mode=='membership-other-only': current['workspaces']=[{{'accountId':'other','name':'FOREIGN_NAME_DO_NOT_DISPLAY'}}]
+   if mode=='membership-duplicate': current['workspaces'].append(dict(current['workspaces'][0]))
+   if mode in ('membership-missing-name','membership-both-missing'): current['workspaces'][0]['name']=None
+   if mode=='membership-foreign-name': current['workspaces']=[{{'accountId':'other','name':'FOREIGN_NAME_DO_NOT_DISPLAY'}},{{'accountId':'workspace-a','name':None}}]
+   if mode=='membership-order': current['workspaces']=[{{'accountId':'other','name':'FOREIGN_NAME_DO_NOT_DISPLAY'}},{{'accountId':'workspace-a','name':'Selected fixture workspace'}}]
+   if mode=='membership-event':
+    print(json.dumps(dict(method='account/updated',params={{'authMode':'chatgpt','planType':'pro'}})),flush=True)
+   if mode=='membership-hang': time.sleep(20)
+ if mode in ('membership-account-missing','membership-both-missing'):
+  values[4]['account']['email']=None;values[6]['account']['email']=None
+ if mode=='membership-drift' and ident==6 and workspace_refreshed: values[6]['account']['email']='changed-during-observation@example.invalid'
  if mode=='hang': time.sleep(20)
  if mode=='request' and ident==2:
   print(json.dumps(dict(id=77,method='account/chatgptAuthTokens/refresh',params={{'private':'never-export'}})),flush=True);continue

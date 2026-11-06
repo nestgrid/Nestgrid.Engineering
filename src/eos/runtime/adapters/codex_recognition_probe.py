@@ -13,7 +13,7 @@ from eos.core.errors import EOSValidationError
 from eos.core.json_records import canonical, loads, digest
 from .codex_configuration import inline_arguments
 from .codex_configuration_check import _validate_configuration
-from .codex_account_recognition import recognition, failure_details
+from .codex_account_recognition import recognition, failure_details, issue_details
 from .codex_account_probe import CodexAccountProbe
 from .codex_account_startup import CodexAccountStartup
 
@@ -24,7 +24,7 @@ class CodexRecognitionProbe(CodexAccountProbe):
         self.recognition_failure = None
         self.recognition_diagnostic = None
 
-    def observe(self, profile, configuration, *, revalidate, timeout=20):
+    def observe(self, profile, configuration, *, revalidate, timeout=60):
         self._recognition = None
         self.recognition_failure = None
         self.recognition_diagnostic = None
@@ -34,7 +34,7 @@ class CodexRecognitionProbe(CodexAccountProbe):
         seen = set(); values = {}; expected_id = 1
         deadline = time.monotonic() + timeout
         requests = [(2,"config/read",{"includeLayers":True}), (3,"experimentalFeature/list",{"limit":1000}),
-                    (4,"account/read",{"refreshToken":False}), (5,"accountSession/list",{"refreshWorkspaceMetadata":False}),
+                    (4,"account/read",{"refreshToken":False}), (5,"accountSession/list",{"refreshWorkspaceMetadata":True}),
                     (6,"account/read",{"refreshToken":False})]
         target=6
         stage="startup"; diagnostic=None
@@ -60,6 +60,11 @@ class CodexRecognitionProbe(CodexAccountProbe):
                     send({"id":expected_id,"method":method,"params":params})
             while target not in values:
                 if time.monotonic() >= deadline:
+                    if stage == 'sessions':
+                        error = EOSValidationError('Native workspace-membership refresh deadline exceeded', 'unavailable')
+                        error.recognition_reason = 'membership-refresh'
+                        error.recognition_diagnostic = issue_details('workspace-membership-refresh', 'deadline')
+                        raise error
                     if startup is not None and startup.pending and 1 in seen:
                         diagnostic = self._refusal('startup-snapshot-unavailable', None, expected_id, startup_wait=True)
                     raise EOSValidationError("Native identity metadata deadline exceeded", "unavailable")
@@ -107,6 +112,17 @@ class CodexRecognitionProbe(CodexAccountProbe):
                             if notifications > 100: raise EOSValidationError("Native notification limit exceeded", "protocol-error")
                             continue  # Discard unnecessary notification bodies, including PII.
                         ident=item.get("id")
+                        if type(ident) is int and ident == expected_id == 5 and 'error' in item and 'result' not in item:
+                            error = item['error']
+                            message = error.get('message') if type(error) is dict else None
+                            reasons = {'Workspace metadata request timed out': 'membership-lookup-timeout',
+                                       'Failed to fetch workspace metadata': 'membership-lookup-failed',
+                                       'Authentication changed while listing account sessions': 'selected-context-changed'}
+                            reason = reasons.get(message, 'provider-rejected-refresh') if type(message) is str else 'provider-rejected-refresh'
+                            error = EOSValidationError('Native workspace-membership refresh failed', 'unavailable')
+                            error.recognition_reason = 'membership-refresh'
+                            error.recognition_diagnostic = issue_details('workspace-membership-refresh', reason)
+                            raise error
                         if type(ident) is not int or ident != expected_id or ident in seen or "error" in item or not isinstance(item.get("result"),dict):
                             raise EOSValidationError("Native metadata response unavailable or mismatched", "protocol-error")
                         seen.add(ident);values[ident]=item["result"]
@@ -147,7 +163,12 @@ class CodexRecognitionProbe(CodexAccountProbe):
                     "message_count":len(seen), "discarded_notifications":notifications, "discarded_stderr_bytes":stderr_bytes}
         except EOSValidationError as exc:
             reason = getattr(exc, 'recognition_reason', None)
-            if reason in {'unsafe-label', 'conflicting-labels', 'insufficient-labels'}:
+            if reason is None and stage == 'sessions':
+                reason = 'membership-refresh'
+                cause = ('auth-notification-refused' if diagnostic is not None and
+                         diagnostic.get('reason') == 'auth-notification-refused' else 'transport-or-protocol-error')
+                exc.recognition_diagnostic = issue_details('workspace-membership-refresh', cause)
+            if reason in {'unsafe-label', 'conflicting-labels', 'insufficient-labels', 'membership-refresh', 'identity-references'}:
                 self.recognition_failure = reason
                 self.recognition_diagnostic = failure_details(getattr(exc, 'recognition_diagnostic', None))
             exc.metadata_stage=stage
@@ -159,6 +180,9 @@ class CodexRecognitionProbe(CodexAccountProbe):
         except (OSError, ValueError, UnicodeError, subprocess.SubprocessError, KeyError, TypeError) as exc:
             error=EOSValidationError("Native identity metadata unavailable", "unavailable")
             error.metadata_stage=stage
+            if stage == 'sessions':
+                self.recognition_failure = 'membership-refresh'
+                self.recognition_diagnostic = issue_details('workspace-membership-refresh', 'transport-or-protocol-error')
             raise error from exc
         finally:
             selector.close()

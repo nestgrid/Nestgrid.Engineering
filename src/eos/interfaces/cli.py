@@ -39,6 +39,7 @@ def parser():
             command.add_argument('--expected-generation', required=True, type=int)
             command.add_argument('--runtime-revision', required=True)
             command.add_argument('--previous-observation-id', required=True)
+            command.add_argument('--previous-failure-id', help='Exact current terminal observation failure; never reconciles or replays it.')
             command.add_argument('--confirm', action='store_true', help='One private recognition observation only; never binds identity.')
         if name in {'provider-qualify', 'provider-backup', 'provider-transition-preview'}:
             command.add_argument('--profile-id', required=True)
@@ -101,7 +102,8 @@ def main(argv=None):
             with PrivateRecognitionDisplay() as display:
                 value = recognise(service, args.initiative, args.profile_id,
                     expected_generation=args.expected_generation, runtime_revision=args.runtime_revision,
-                    previous_observation_id=args.previous_observation_id, display=display, confirm=args.confirm)
+                    previous_observation_id=args.previous_observation_id, previous_failure_id=args.previous_failure_id,
+                    display=display, confirm=args.confirm)
         elif args.command == "provider-bind":
             value = service.provider_bind(args.initiative, args.profile_id, args.observation_id, confirm=args.confirm, reconcile=args.reconcile)
         elif args.command == 'provider-qualify':

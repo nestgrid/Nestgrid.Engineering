@@ -16,9 +16,15 @@ from eos.interfaces.cli import main
 from tests import test_provider_identity as identity_tests
 
 
+def recognition_fixture():
+    fixture = identity_tests.ProviderIdentityTests()
+    fixture.workspace_refresh_values = (False, True)
+    return fixture
+
+
 class ProviderRecognitionTests(unittest.TestCase):
     def setUp(self):
-        self.f = identity_tests.ProviderIdentityTests()
+        self.f = recognition_fixture()
         self.f.setUp()
         self.addCleanup(self.f.doCleanups)
         self.state = self.f.observe(self.f.prepare())
@@ -147,7 +153,7 @@ class ProviderRecognitionTests(unittest.TestCase):
     def test_recognition_transport_rejects_protocol_configuration_and_auth_failures(self):
         for mode in ('wrong-configuration', 'auth-change', 'malformed', 'error', 'late', 'missing-user'):
             with self.subTest(mode=mode):
-                f = identity_tests.ProviderIdentityTests()
+                f = recognition_fixture()
                 f.setUp()
                 try:
                     f.mode = mode
@@ -234,7 +240,7 @@ class ProviderRecognitionTests(unittest.TestCase):
     def test_actual_nullable_response_shapes_reach_precise_sanitised_cli_diagnostics(self):
         for missing in ('account', 'workspace', 'both'):
             with self.subTest(missing=missing):
-                f = identity_tests.ProviderIdentityTests()
+                f = recognition_fixture()
                 original_account, original_sessions = f.account, f.sessions
                 def account():
                     value = original_account()

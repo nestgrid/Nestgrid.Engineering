@@ -79,7 +79,7 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Plan v0.71 receives Review v0.36 and CVA v0.37 and returns diagnosis/recommendation at the requested Recommend boundary. The exact gen14 missing dimension/fresh comparison is irrecoverable; only prospective diagnostics are fixed. No method workaround, new instruction or provider operation is prepared. Direction needed before the proposed refresh/exact-failure continuation; binding and genuine dispatch held.",
+  "routing_applicability": "Plan v0.72 records the new Sponsor authority and membership-refresh implementation/capsule; focused Independent Review then Security precede one fresh operator instruction without another routine approval. Old consumed recognition/failure and diagnostic-only scopes remain historical; no binding or genuine dispatch.",
   "current_eligibility_applicability": "The original current_eligibility object remains the historical pre-qualification investigation. The adopted revision now has a fresh metadata observation6f4a625b... at gen13, unverified/unbound. post_transition_actual_observation is current actual evidence; the predecessor receipt and its eligibility labels remain historical.",
   "current_structural_qualification": {
     "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
@@ -480,6 +480,77 @@
       "independent_fixture_cases": 26,
       "new_actionable_findings": 0,
       "scope": "Prospective diagnostic-only code and retained evidence limits; no new run"
-    }
+    },
+    "as_of_scope": "Consumed first-recognition attempt and Plan v0.71 diagnosis; current authorised refresh work is membership_refresh_follow_up"
+  },
+  "membership_refresh_follow_up": {
+    "date": "2026-11-06",
+    "plan_version": "0.72",
+    "status": "Implemented/focused tests and provider-free capsule validation passed; Independent Review/Security before issuance",
+    "authority": "Latest supplied Sponsor direction authorises bounded implementation/testing/assurance and one operator membership-refresh observation, network lookup and normal native authentication maintenance",
+    "scope": "One refresh observation; no switch/login/export/migration/worker change/model/bind/automatic dispatch",
+    "expected_generation": 14,
+    "expected_profile_id": "9799a211ab2a4886ac3e56e0813f9ce5",
+    "expected_failure_id": "2ea7d019b4e44772aa1c44b53bd30a92",
+    "historical_observation_id": "6f4a625b4e5b4b1bb572870434b10af4",
+    "historical_observation_generation": 13,
+    "runtime_revision": "e1c9586538d94cc1b50665db46d2ec23",
+    "source_sha256": {
+      "src/eos/interfaces/cli.py": "51dced0a7032d5f8e28a8670ccecf3a15966b92387503a40080dd8dd89292a07",
+      "src/eos/runtime/provider_recognition.py": "247e9d2f0fc2fae74a2dc5282599b48d6ed16f9fe15602c9d8860bd2e72269f2",
+      "src/eos/runtime/adapters/codex_account_recognition.py": "a8572a1c17cc05cdf1f1b9613bdd27450804868a848e7f5e4df5ad4a65ef573d",
+      "src/eos/runtime/adapters/codex_recognition_probe.py": "0dcde2d8fd958111996c75686d94cd63c48ce7da6691616a1aa96ec9beae71af",
+      "tests/test_membership_recognition.py": "fbeff04c8afe5763731b74f3bead899ef042e6d5bad2197e0e4ba53b7491ac8d",
+      "tests/test_account_recognition.py": "df8bacc525b3d9c446dad0b141eec4fdf4575ff74f9ce9684e3182b80b5a7710",
+      "tests/test_provider_recognition.py": "7f1f37807ce1d104b70c6c8a78b77938204600a75c3041342209409f5b988b85",
+      "tests/test_provider_identity.py": "d0b4144e68f741302946821b0bfcab883d73664111cda93ea697aa1b06276980"
+    },
+    "source_boundary": "Real values are instruction/evidence data; none are hardcoded in product admission logic",
+    "native_rpc": "accountSession/list(refreshWorkspaceMetadata=true)",
+    "metadata_deadline_seconds": 60,
+    "selected_workspace_only": true,
+    "old_capsule_preserved": true,
+    "capsule": "/private/tmp/eos-membership-recognition-mfjea2a8",
+    "capsule_sha256": {
+      "recognition-manifest.json": "fd0bc867ca9dbccc8d86020f08ad6dc9e50bfe2f513b6672b6ba8defe647bd92",
+      "reviewed-runtime.zip": "eb68759e2e1a08164319790a00971246da89934b729904db078245738b08f91c",
+      "recognise_once.py": "72a72bd731aaae0d0033d2ca7118bf4317bac704bb3e9655806df3982f92560c",
+      "instruction-validation.json": "7a302e3774c9b8885e44a8b794b34e4a11f8d8204873d99d5f331aed9443db52"
+    },
+    "source_bundle_records": 61,
+    "owner_tests": {
+      "modules": [
+        "test_membership_recognition",
+        "test_account_recognition",
+        "test_provider_recognition",
+        "test_provider_identity",
+        "test_provider_revisions",
+        "test_context_cli",
+        "test_package"
+      ],
+      "passed": 118,
+      "seconds": 37.896,
+      "failures": 0,
+      "errors": 0,
+      "scope": "Offline fixed local oracles and disposable state only"
+    },
+    "final_membership_rerun": {
+      "passed": 11,
+      "seconds": 5.773,
+      "reason": "Additional uncertain-state assertion after full suite; no production source change",
+      "failures": 0,
+      "errors": 0
+    },
+    "provider_free_validation": "Passed; process/network audit prohibition; exact gen14 ledger unchanged; one-shot marker absent",
+    "qualified_selected25": "1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333",
+    "qualified_source_unchanged": true,
+    "ledger_sha256": "08406ea77923596dc8301eb1cba688b96d8018592c76487ed8cedd3342c24438",
+    "new_native_observation_performed": false,
+    "new_instruction_issued": false,
+    "new_marker_consumed": false,
+    "personal_labels_retained": false,
+    "binding_authorised": false,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false
   }
 }
