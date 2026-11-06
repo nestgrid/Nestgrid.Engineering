@@ -79,8 +79,8 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Plan v0.77 receives canonical Review v0.39/36eec88: Proceed with conditions, IR-LE-015 Medium Resolved within bounded public Runtime/CLI source behaviour, no new actionable finding. Unchanged source2a73e75 and exact corrected66-record packet are formally handed to Morgan Security; formal CVA pending. Independent36 focused+8 probes pass; supplied Morgan consultation45+4 passes is not formal CVA. No source/test/packet changes or repeat tests/native run/binding/issuance; gen15 evidence, selected25/current authority and genuine/automatic holds preserved.",
-  "current_eligibility_applicability": "Historical predecessor/v0.75 and v0.76 correction evidence retain their as-of scope. Review v0.39 separately resolves IR-LE-015 only within public Runtime/CLI source behaviour; current owner receipt routes unchanged source/packet to Morgan formal Security. Gen13 success is historical/unbound; gen15 remains workspace-label failure/comparison not-performed. No historical tuple is an expected intent baseline; no actual new collection or binding.",
+  "routing_applicability": "Plan v0.78 receives formal CVA v0.39/47155bd Ready with conditions after Review v0.39/36eec88. All read-only technical prerequisites match for unchanged source2a73e75/core66 packet. Only the administrative instruction notice is CONDITIONALLY ISSUED: run ONLY if the operator already independently knows intended native workspace ID plus email; otherwise DO NOT RUN, exact gap trusted intended-workspace-to-native-ID mapping. Knowledge is not evidenced by us. No execution/marker/new observation/proposal/binding; no refresh/retry/login/switch/qualification. Gen15, selected25/current authority and both false capability flags preserved; later exact new-proposal confirmation and genuine/automatic holds remain.",
+  "current_eligibility_applicability": "Historical predecessor/v0.75/v0.76/v0.77 records retain their as-of scopes/seals and earlier unissued/pending flags. Current security39_owner_receipt carries formal CVA readiness and administrative conditional issuance only, not executed observation or binding. Independent prior knowledge is not evidenced: without trusted intended-workspace-to-native-ID mapping plus email DO NOT RUN. Gen13 remains historical; gen15 remains workspace-label/comparison not-performed.",
   "current_structural_qualification": {
     "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
     "observed_version": "0.166.0-alpha.6",
@@ -819,7 +819,7 @@
       "as_of": "Before final legacy/publication cases; included/superseded by final evidence, not additive"
     },
     "capsule": "/private/tmp/eos-declared-intent-ir-le-015-20261106",
-    "capsule_status": "prepared-only-not-issued",
+    "capsule_status": "Core runtime packet unchanged; only administrative notice conditionally issued under CVA v0.39; not executed; original prepared seals preserved as-of",
     "capsule_sha256": {
       "reviewed-runtime.zip": "170103678472a38fb65afbb35dcfc0658099a7b14f5bd19e86b6f54355eb7f52",
       "recognise_intent_once.py": "ed0be478d95dbe417f2bfae27cb22c2c3c8a406450557ae40a26f78c58ad1981",
@@ -907,11 +907,12 @@
     "new_real_observation_or_binding": false,
     "operator_instruction_issued": false,
     "independent_confirmation": "Received: Review v0.39/36eec88 Proceed with conditions; IR-LE-015 Medium Resolved in public Runtime/CLI scope; 36 focused+8 supplementary independent cases passed; no new actionable finding",
-    "security_assessment": "Formal scoped CVA pending Morgan; supplied changed-code consultation45 focused+4 supplementary scenarios passed/no new concern is not formal CVA",
+    "security_assessment": "Received formal CVA v0.39/47155bd8835bfc7a191ce707695f5b60f78b517c Ready with conditions for one exact operator-only cache-only observation; technical prerequisites match, independent knowledge not evidenced; conditional issuance only, no actual operation",
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false,
     "genuine_handovers": 0,
-    "IR-PD-001": "Open"
+    "IR-PD-001": "Open",
+    "capsule_sha256_applicability": "Original v0.76 prepared packet seals, including old DRAFT notice, remain historical; core driver/manifest/ZIP/seal-index unchanged. Current notice hash and condition are in security39_owner_receipt."
   },
   "review39_owner_receipt": {
     "date": "2026-11-06",
@@ -961,6 +962,66 @@
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false,
     "IR-PD-001": "Open",
-    "genuine_handovers": 0
+    "genuine_handovers": 0,
+    "as_of_scope": "Historical v0.77 owner receipt/formal Security handover before the now-received CVA v0.39; unissued/pending flags and packet notice seal are as-of. Current conditional issuance is security39_owner_receipt."
+  },
+  "security39_owner_receipt": {
+    "date": "2026-11-06",
+    "plan_version": "0.78",
+    "security_version": "0.39",
+    "security_commit": "47155bd8835bfc7a191ce707695f5b60f78b517c",
+    "verdict": "Ready with conditions for exactly one operator-only cache-only declared-intent metadata observation",
+    "review_version": "0.39",
+    "review_commit": "36eec88731be4551f53a66b835ade3a1241c33f9",
+    "source_commit": "2a73e7548c4cbc37a0435ed5b24a1bd8d251aed6",
+    "IR-LE-015": "Medium/Resolved within public Runtime/CLI source-behaviour scope",
+    "instruction_status": "CONDITIONALLY ISSUED; not executed",
+    "operator_knowledge_evidenced": false,
+    "mandatory_condition": "Run ONLY if already independently knowing intended provider-native workspace ID and intended email; otherwise DO NOT RUN",
+    "precise_missing_assurance": "trusted intended-workspace-to-native-ID mapping",
+    "acquisition_route_asserted": false,
+    "private_preflight_before_collection": true,
+    "capsule": "/private/tmp/eos-declared-intent-ir-le-015-20261106",
+    "instruction_path": "/private/tmp/eos-declared-intent-ir-le-015-20261106/Operator Next Actions.txt",
+    "exact_reviewed_command": "/usr/bin/env -i PATH=/usr/bin:/bin LANG=C LC_ALL=C /Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -I -S -B /private/tmp/eos-declared-intent-ir-le-015-20261106/recognise_intent_once.py --execute --confirm-one-observation",
+    "original_draft_notice_sha256": "2fa8e7da32e08c73d04abae2181bcf7c36003a8e874b3a132db2922891af46d7",
+    "current_conditional_notice_sha256": "2e0376952f8a1a8d7a269bdc8b99eaf761cf1ae1487e44f361e9740e743d7504",
+    "administrative_notice_only_changed": true,
+    "core_runtime_command_environment_conditions_unchanged": true,
+    "core_sha256": {
+      "intent-manifest.json": "1369ac76380711058c245663cde04a1d8050f76a640c99ae1c915918c331e568",
+      "recognise_intent_once.py": "ed0be478d95dbe417f2bfae27cb22c2c3c8a406450557ae40a26f78c58ad1981",
+      "reviewed-runtime.zip": "170103678472a38fb65afbb35dcfc0658099a7b14f5bd19e86b6f54355eb7f52"
+    },
+    "current_packet_sha256": {
+      "reviewed-runtime.zip": "170103678472a38fb65afbb35dcfc0658099a7b14f5bd19e86b6f54355eb7f52",
+      "recognise_intent_once.py": "ed0be478d95dbe417f2bfae27cb22c2c3c8a406450557ae40a26f78c58ad1981",
+      "candidate-seals.json": "98626b21c5012423314408c34c8b2c90b4c0b6d2f7731a62048395459227d370",
+      "Operator Next Actions.txt": "2e0376952f8a1a8d7a269bdc8b99eaf761cf1ae1487e44f361e9740e743d7504",
+      "intent-manifest.json": "1369ac76380711058c245663cde04a1d8050f76a640c99ae1c915918c331e568"
+    },
+    "source_bundle_records": 66,
+    "manifest_prerequisite_records": 36,
+    "technical_prerequisites": "matched by hashes and immutable read-only SELECT, no RuntimeService/provider/native call",
+    "current_generation": 15,
+    "current_failure_id": "d9b0de83bdaa47a895331b21d38d5bab",
+    "ledger_sha256": "80e16e91af9ac52157113eaa5c113790c07c5ceb7987fa481be47281ee652edd",
+    "qualified_selected25": "1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333",
+    "gen15_historical_reference_comparison": "not-performed",
+    "source_test_changes_or_test_repeats": false,
+    "driver_default_validation_or_execution": false,
+    "real_native_account_or_binding_operation": false,
+    "one_shot_marker_present": false,
+    "outcome_receipt_present": false,
+    "new_successful_proposal_or_binding": false,
+    "binding_authorised": false,
+    "later_binding_condition": "Explicit exact NEW protected proposal confirmation and all current receipt/principal/profile/runtime/snapshot/generation checks",
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false,
+    "IR-PD-001": "Open",
+    "genuine_handovers": 0,
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Receive only eligible operator sanitised actual outcome through existing scoped assessment; unknown mapping stops before collection; no retry/marker reset or binding"
   }
 }

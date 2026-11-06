@@ -90,17 +90,19 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "review39-received-formal-security-pending",
-    "next_stage": "Formal scoped Security of unchanged corrected source and packet",
-    "next_role": "Security Engineer",
-    "next_profile": "Morgan",
-    "next_action": "Plan v0.77 receives canonical Review v0.39/36eec88: Proceed with conditions, IR-LE-015 Medium Resolved within bounded public Runtime/CLI source behaviour, no new actionable finding. Unchanged source2a73e75 and exact corrected66-record packet are formally handed to Morgan Security; formal CVA pending. Independent36 focused+8 probes pass; supplied Morgan consultation45+4 passes is not formal CVA. No source/test/packet changes or repeat tests/native run/binding/issuance; gen15 evidence, selected25/current authority and genuine/automatic holds preserved.",
-    "approval_required": "Existing bounded assurance authority; no new routine Sponsor gate. Review v0.39 scoped confirmation received; Morgan formal CVA pending before any issuance. Later exact new-proposal confirmation before binding; genuine/model/automatic work held.",
-    "operator_action_eligible": false,
+    "state": "conditionally-issued-operator-only-no-actual-operation",
+    "next_stage": "Conditional one operator cache-only observation then owner receipt",
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Plan v0.78 receives formal CVA v0.39/47155bd Ready with conditions after Review v0.39/36eec88. All read-only technical prerequisites match for unchanged source2a73e75/core66 packet. Only the administrative instruction notice is CONDITIONALLY ISSUED: run ONLY if the operator already independently knows intended native workspace ID plus email; otherwise DO NOT RUN, exact gap trusted intended-workspace-to-native-ID mapping. Knowledge is not evidenced by us. No execution/marker/new observation/proposal/binding; no refresh/retry/login/switch/qualification. Gen15, selected25/current authority and both false capability flags preserved; later exact new-proposal confirmation and genuine/automatic holds remain.",
+    "approval_required": "Existing authority and separate Review/owner/formal CVA handbacks complete; no routine new approval. Run ONLY with independently preknown native workspace ID plus intended email; otherwise DO NOT RUN. Later exact fresh-proposal binding confirmation and genuine/automatic holds remain.",
+    "operator_action_eligible": true,
     "identity_binding_authorised": false,
     "genuine_dispatch_enabled": false,
     "control_verification_complete": false,
-    "transition_authorised": false
+    "transition_authorised": false,
+    "operator_action_condition": "Conditional only: independent prior knowledge is not evidenced by us; trusted intended-workspace-to-native-ID mapping and intended email must already be known; otherwise DO NOT RUN",
+    "independent_operator_knowledge_evidenced": false
   },
   "genuine_dispatch_enabled": false,
   "control_verification_complete": false,
@@ -128,7 +130,7 @@
   "subsequent_increment_applicability": "Historical structural/offline qualification and exact gen11 transition retain their scopes/seals. Gen13 successful observation remains historical; gen15 is a consumed workspace-label failure. Plan v0.75 carries source/candidate continuation, not permission for another native run or binding.",
   "preservation_applicability": "Historical source/fixture/qualification/transition seals remain as-of. Gen13 metadata success, gen14 failure and gen15 consumed failure intentionally append distinct evidence. Current gen15 ledger/receipt/marker seals are in Native Provider Metadata Observation.json / membership_refresh_follow_up.actual_failure; no replay or old tuple authority.",
   "last_reconciled_date": "2026-11-05",
-  "post_transition_scope_applicability": "Plan v0.77 receives canonical Review v0.39/36eec88: Proceed with conditions, IR-LE-015 Medium Resolved within bounded public Runtime/CLI source behaviour, no new actionable finding. Unchanged source2a73e75 and exact corrected66-record packet are formally handed to Morgan Security; formal CVA pending. Independent36 focused+8 probes pass; supplied Morgan consultation45+4 passes is not formal CVA. No source/test/packet changes or repeat tests/native run/binding/issuance; gen15 evidence, selected25/current authority and genuine/automatic holds preserved.",
+  "post_transition_scope_applicability": "Plan v0.78 receives formal CVA v0.39/47155bd Ready with conditions after Review v0.39/36eec88. All read-only technical prerequisites match for unchanged source2a73e75/core66 packet. Only the administrative instruction notice is CONDITIONALLY ISSUED: run ONLY if the operator already independently knows intended native workspace ID plus email; otherwise DO NOT RUN, exact gap trusted intended-workspace-to-native-ID mapping. Knowledge is not evidenced by us. No execution/marker/new observation/proposal/binding; no refresh/retry/login/switch/qualification. Gen15, selected25/current authority and both false capability flags preserved; later exact new-proposal confirmation and genuine/automatic holds remain.",
   "current_post_transition_verification": {
     "plan_version": "0.64",
     "evidence_index": "Replacement Executable Compatibility.json / post_transition_verification",
@@ -147,5 +149,5 @@
     "actual_independent_assessment": "v0.33 / 8f33fdf",
     "account_binding_authorised": false
   },
-  "unaffected_implementation_applicability": "Plan v0.77 receives canonical Review v0.39/36eec88: Proceed with conditions, IR-LE-015 Medium Resolved within bounded public Runtime/CLI source behaviour, no new actionable finding. Unchanged source2a73e75 and exact corrected66-record packet are formally handed to Morgan Security; formal CVA pending. Independent36 focused+8 probes pass; supplied Morgan consultation45+4 passes is not formal CVA. No source/test/packet changes or repeat tests/native run/binding/issuance; gen15 evidence, selected25/current authority and genuine/automatic holds preserved."
+  "unaffected_implementation_applicability": "Plan v0.78 receives formal CVA v0.39/47155bd Ready with conditions after Review v0.39/36eec88. All read-only technical prerequisites match for unchanged source2a73e75/core66 packet. Only the administrative instruction notice is CONDITIONALLY ISSUED: run ONLY if the operator already independently knows intended native workspace ID plus email; otherwise DO NOT RUN, exact gap trusted intended-workspace-to-native-ID mapping. Knowledge is not evidenced by us. No execution/marker/new observation/proposal/binding; no refresh/retry/login/switch/qualification. Gen15, selected25/current authority and both false capability flags preserved; later exact new-proposal confirmation and genuine/automatic holds remain."
 }
