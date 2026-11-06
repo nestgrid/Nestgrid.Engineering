@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.72
-status: Sponsor-authorised membership-refresh implementation, tests and focused assurance; one fresh operator observation after handback
+version: 0.73
+status: Membership source review received; scoped Security handover before one already-authorised operator observation
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-06
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused Independent Review of membership-refresh recognition and failed predecessor admission
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Review changed source/tests and exact fresh sealed capsule, then return Mason receipt and Morgan scoped Security before issuing the single already-authorised operator instruction. No real provider operation, old instruction replay or binding.
+  next_stage: Scoped Security handover of reviewed membership-refresh composition
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Receive source64e2892 and Review v0.37/5d1a557 with the exact fresh sealed capsule. Provide applicable scoped Security handback to Mason before final issuance; no new routine approval, native operation, old replay or binding.
   approval_required: Supplied Sponsor authority covers bounded implementation/testing/assurance, membership network lookup/normal native maintenance and one operator observation after applicable checks. No new routine readiness approval. No account switch, login repeat, credential export/migration, worker permission change, model work, binding or automatic dispatch.
   blockers: Real refreshed labels remain unobserved/nullable. Unsupported/context-changing or insufficient output stops this attempt with a closed sanitised limitation; no fallback or retry. Native action remains operator-only after handbacks.
 ```
 
-**Current-state authority:** metadata and the final v0.72 post-transition verification/completion view govern current routing. The 2026-11-06 one-shot recognition authority has been exercised and consumed by the generation14 failure. That diagnosis/recommendation has been returned. The latest Sponsor direction now authorises bounded implementation/testing/existing assurance and one fresh operator observation with supported native membership refresh, necessary lookup and normal native authentication maintenance; old-proposal binding remains prohibited. The former observation remains historical and is not rerun by a consumed instruction. The Sponsor now authorises metadata/provider verification and affected controls within the approved Architecture, superseding earlier provider/account holds only for that scope. The completed exact transition remains **e1c9586538d94cc1b50665db46d2ec23** (committed at generation11); historical observation **6f4a625b4e5b4b1bb572870434b10af4** remains the latest successful receipt at generation13. The new recognition attempt **2ea7d019b4e44772aa1c44b53bd30a92** failed with insufficient-labels at current generation **14**, with no new successful receipt or proposal. Transition, qualification and historical observation are preserved; no repeat qualification, login or consumed observation is authorised. Account selection/binding, genuine model work and automatic dispatch remain reserved. CVA v0.33 / Review v0.31 retain their completed structural scope; new-target metadata/control applicability is distinct. Earlier versioned sections, finding states, former holds and next actions are historical as-of receipts. The enrolled snapshot's Implementation Report v0.38 and selected Product/Pack/decisions/eos.json remain frozen; this non-selected Plan carries subsequent owner work without refreshing that authority.
+**Current-state authority:** metadata and the final v0.73 post-transition verification/completion view govern current routing. The 2026-11-06 one-shot recognition authority has been exercised and consumed by the generation14 failure. That diagnosis/recommendation has been returned. The latest Sponsor direction now authorises bounded implementation/testing/existing assurance and one fresh operator observation with supported native membership refresh, necessary lookup and normal native authentication maintenance; old-proposal binding remains prohibited. The former observation remains historical and is not rerun by a consumed instruction. The Sponsor now authorises metadata/provider verification and affected controls within the approved Architecture, superseding earlier provider/account holds only for that scope. The completed exact transition remains **e1c9586538d94cc1b50665db46d2ec23** (committed at generation11); historical observation **6f4a625b4e5b4b1bb572870434b10af4** remains the latest successful receipt at generation13. The new recognition attempt **2ea7d019b4e44772aa1c44b53bd30a92** failed with insufficient-labels at current generation **14**, with no new successful receipt or proposal. Transition, qualification and historical observation are preserved; no repeat qualification, login or consumed observation is authorised. Account selection/binding, genuine model work and automatic dispatch remain reserved. CVA v0.33 / Review v0.31 retain their completed structural scope; new-target metadata/control applicability is distinct. Earlier versioned sections, finding states, former holds and next actions are historical as-of receipts. The enrolled snapshot's Implementation Report v0.38 and selected Product/Pack/decisions/eos.json remain frozen; this non-selected Plan carries subsequent owner work without refreshing that authority.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -793,7 +793,9 @@ Whole-artefact current state and directly affected guide/evidence indexes are re
 
 <a id="post-transition-verification-and-completion-view--2026-11-06-current-v071"></a>
 
-## Post-transition Verification and Completion View — 2026-11-06 (Current v0.72)
+<a id="post-transition-verification-and-completion-view--2026-11-06-current-v072"></a>
+
+## Post-transition Verification and Completion View — 2026-11-06 (Current v0.73)
 
 **Mason / Software Engineer** receives supplied Sponsor authority for post-transition provider verification and readiness for controlled EOS execution, including the reviewed metadata observation on the adopted runtime, necessary supporting implementation/tests and affected EOS-owned controls through existing Security and Independent Review. This supersedes earlier provider/account-observation holds only for verification. Preserve enrolment, provider configuration, credentials and history; no repeat qualification or unchanged assurance without a concrete applicability change. No installation, permission relaxation, credential migration, reset or repeat login. Explicit account selection/binding and genuine model work/automatic dispatch remain held.
 
@@ -957,3 +959,8 @@ At this handback, generation14 ledger08406ea7… and failed observation/consumed
 **118 focused tests passed** (membership, recognition, original identity/revision, context and packaging); a final **11-case membership rerun** covers an additional uncertain-state assertion without inflating the total. Fixed stdio oracles verify true refresh while the original metadata probe still requires false, selected matching, old failure/history preservation, correct new generation/proposal, no automatic retry, stale/wrong actor/receipt/failure refusal, absent/foreign/duplicate labels, exact sanitised refresh/reference/label failures, TTL and CLI/privacy. All account/model/keyring/native target activity is simulated. A private61-record source/ZIP capsule `/private/tmp/eos-membership-recognition-mfjea2a8/` binds actual generation14/failure2ea7d019… and preserved old capsule; its provider-free `--validate` passed under process/network audit prohibition, ledger08406ea7… unchanged and new one-shot marker absent. This is no native result or qualification extension.
 
 **Explicit handover — Sentinel / Independent Reviewer:** establish approved criteria first and review only the changed implementation/tests and exact fresh capsule. Then hand back to Mason for Morgan's applicable scoped Security and final issuance. The Sponsor already approved one new operator run after existing assurance; no new approval loop. Existing qualification/source25 and worker pin remain unchanged; no account selection/switch, login, migration, privileged/model/genuine operation or binding occurred. The single completion view and affected current guide/evidence are reconciled; old diagnosis-before-method holds are historical, not current authority.
+
+
+**Mason receipt / formal Security handover — v0.73:** canonical Review **v0.37 / 5d1a557** is **Proceed with conditions; no new actionable findings** for source64e2892 and the exact fresh capsule. **118 repository tests and14 supplementary reviewer fixture checks** passed independently; the membership rerun is not double-counted. Eight source/test seals,61 ZIP/source records,29 prerequisite bindings, old consumed lineage and gen14 ledger remain matched; the new one-shot marker is absent. Reviewer evidence supplies no native result, label availability, credential immutability, qualification extension or effective-control verification.
+
+**Morgan / Security Engineer receives** that exact composition and latest supplied authority, using completed source/capsule consultation plus this separate Review handback. Give the scoped readiness verdict for one operator-only membership-refresh observation before Mason issues it; do not repeat unchanged tests/qualification or ask another routine Sponsor approval. Any missing/context-changing/unsafe/refused output stops without retry, fallback or binding. All other native/permission/model/automatic-dispatch limits remain. Current owner routing/guide/evidence is reconciled; source and instruction controls are unchanged.

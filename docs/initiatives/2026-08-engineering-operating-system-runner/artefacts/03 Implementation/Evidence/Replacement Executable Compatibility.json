@@ -214,11 +214,11 @@
     "Transition, reset, restore, install, re-enrolment or reconcile"
   ],
   "handover_routing": {
-    "state": "membership-refresh-focused-review",
-    "next_stage": "Focused Independent Review of authorised membership refresh",
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "next_action": "Assess changed source/tests and exact fresh sealed instruction, then return Mason/Morgan handback. No native account operation or old-capsule replay.",
+    "state": "membership-refresh-scoped-security",
+    "next_stage": "Scoped Security of reviewed membership refresh",
+    "next_role": "Security Engineer",
+    "next_profile": "Morgan",
+    "next_action": "Assess exact composition after Review v0.37/5d1a557 and return Mason issuance handback; one operator action already authorised after assurance. No native operation, replay or binding.",
     "approval_required": "Latest Sponsor authority already covers one fresh operator observation after existing assurance, membership lookup/normal maintenance. No routine readiness approval; all binding/model/automatic holds remain.",
     "operator_action_eligible": false,
     "identity_binding_authorised": false,
@@ -1362,5 +1362,5 @@
       "scope": "Retained actual metadata outcome/provenance/preservation and limited confirmation boundary; no authentication/control or dispatch approval"
     }
   },
-  "unaffected_implementation_applicability": "Plan v0.72 implements authorised membership refresh with data-bound failure admission and precise sanitised failures. Existing qualification/conformance and gen14/consumed evidence are unchanged; focused assurance before one operator instruction."
+  "unaffected_implementation_applicability": "Plan v0.73 receives Review v0.37 for membership refresh/failure-bound admission. Formal scoped Security remains before one operator instruction; old qualification/conformance/gen14/consumed evidence and genuine holds are unchanged."
 }
