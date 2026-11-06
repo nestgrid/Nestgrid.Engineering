@@ -79,7 +79,7 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Plan v0.70 receives the consumed generation14 failure, corrects only prospective diagnostic precision and hands that source to focused Independent Review while Mason consolidates Gideon/Morgan recommendation. No new Terminal instruction or recognition-method workaround is prepared. Binding and genuine dispatch held.",
+  "routing_applicability": "Plan v0.71 receives Review v0.36 and CVA v0.37 and returns diagnosis/recommendation at the requested Recommend boundary. The exact gen14 missing dimension/fresh comparison is irrecoverable; only prospective diagnostics are fixed. No method workaround, new instruction or provider operation is prepared. Direction needed before the proposed refresh/exact-failure continuation; binding and genuine dispatch held.",
   "current_eligibility_applicability": "The original current_eligibility object remains the historical pre-qualification investigation. The adopted revision now has a fresh metadata observation6f4a625b... at gen13, unverified/unbound. post_transition_actual_observation is current actual evidence; the predecessor receipt and its eligibility labels remain historical.",
   "current_structural_qualification": {
     "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
@@ -279,8 +279,8 @@
   },
   "recognition_follow_up": {
     "date": "2026-11-06",
-    "plan_version": "0.70",
-    "status": "Actual generation14 insufficient-labels failure received; old instruction consumed; diagnostic-only correction offline tested; recommendation pending consolidation",
+    "plan_version": "0.71",
+    "status": "Generation14 failure diagnosed within retained limits; prospective diagnostic-only fix independently confirmed; supported-method recommendation returned; no new run",
     "scope": "One new same-context private operator recognition observation and unapplied exact proposal only",
     "authority": "Supplied Sponsor 2026-11-06 direction; no binding, login, qualification repeat, model work or automatic dispatch",
     "historical_observation_id": "6f4a625b4e5b4b1bb572870434b10af4",
@@ -402,7 +402,7 @@
       "preservation": "Receipt reports four preservation checks; original capsule seals match. No credential-immutability claim."
     },
     "diagnostic_only_correction": {
-      "status": "Implemented/offline tested; focused Independent Review handover",
+      "status": "Independently confirmed within prospective source/fixture scope",
       "source_sha256": {
         "src/eos/interfaces/cli.py": "98bca6795634678a574fc5ea8c5a70746aa6e2172c0ad11ea5f21b8ca0392e85",
         "src/eos/runtime/adapters/codex_account_recognition.py": "fb5a9b9dca2d5a7560b4e24d463f3ba82de6406d3934ca156e908f00d67dabac",
@@ -431,7 +431,55 @@
       "applies_to_generation14_retrospectively": false,
       "new_method_or_operator_instruction_prepared": false,
       "selected25_unchanged": true,
-      "source_assurance_pending": true
+      "source_assurance_pending": false,
+      "source_commit": "5cc8ded",
+      "independent_review_version": "0.36",
+      "independent_review_commit": "bee00f1"
+    },
+    "supported_method_recommendation": {
+      "status": "Candidate only; not implemented; no operator instruction or authority conferred",
+      "architecture_consultation": "Gideon, fresh activation, version-pinned source and exact failure-bound admission assessed",
+      "security_assessment": {
+        "version": "0.37",
+        "commit": "d119919",
+        "recommendation": "Return diagnosis and candidate; no further native authority"
+      },
+      "method": "accountSession/list(refreshWorkspaceMetadata=true) via unchanged supported app-server adapter",
+      "effects": "Native accounts-membership lookup; possible guarded authentication reload/proactive token renewal; managed session and selected workspace rechecked, no workspace-switch request",
+      "availability_guaranteed": false,
+      "limitation": "Names and email remain optional; changing the flag alone cannot admit generation14 failed state or guarantee recognition",
+      "continuation": "A separate expressly authorised one-shot must bind exact generation14 terminal failure2ea7d019..., historical receipt13 and consumed capsule; success intent15 then observed16. No generic retry/reconcile, marker reset or old binding.",
+      "implemented": false,
+      "new_observation_authorised": false
+    },
+    "source_semantics": {
+      "commit": "4f093f2748667f3b0e6a07e3d4055121cbd3ce64",
+      "cached_session_list": "Selected workspace name/kind are None when refreshWorkspaceMetadata=false; session displayName is always None. Email remains auth-derived optional.",
+      "independent_account_read_source": "workspaceName can come from optional routing discovery/cache; it is not proven absent in the failed run",
+      "field_mapping_defect_evidenced": false,
+      "future_rendering_alternative": "No independently useful native TUI name source established; it uses account-read fields and may fall back to an opaque ID",
+      "primary_urls": [
+        "https://github.com/openai/codex/blob/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server/src/request_processors/account_processor/workspace_switching.rs",
+        "https://github.com/openai/codex/blob/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server/src/request_processors/account_processor/workspace_routing.rs",
+        "https://github.com/openai/codex/blob/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/login/src/auth/manager.rs"
+      ],
+      "retained_tool_excerpts": {
+        "/private/tmp/eos-recognition-primary-excerpts-205pas2c/auth-routing-find-excerpts.json": "8302d022d26d9de171e3a2c11ec3e89f407c098fa38f688296f6c74397283edb",
+        "/private/tmp/eos-recognition-primary-excerpts-205pas2c/tool-source-excerpts.json": "40e419fa8c32ba5dcd2fe2457f27a29121c0c447025e27f68dce1cebcd3db738"
+      },
+      "provenance_limit": "Retained official-source tool excerpts, not raw complete-file bytes; full file SHA hashes are not independently claimed. No native/account/credential operation."
+    },
+    "current_security_assessment": {
+      "version": "0.37",
+      "commit": "d119919",
+      "scope": "Actual recognition refusal and candidate-only recommendation; no native readiness"
+    },
+    "current_source_review": {
+      "version": "0.36",
+      "commit": "bee00f1",
+      "independent_fixture_cases": 26,
+      "new_actionable_findings": 0,
+      "scope": "Prospective diagnostic-only code and retained evidence limits; no new run"
     }
   }
 }

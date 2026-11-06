@@ -89,12 +89,12 @@
     "original_native_evidence_retained": true
   },
   "handover_routing": {
-    "state": "recognition-failure-diagnosis",
-    "next_stage": "Focused diagnostic-only Review and owner recommendation",
-    "next_role": "Independent Reviewer",
-    "next_profile": "Sentinel",
-    "next_action": "Assess prospective closed diagnostic precision/tests only, return Mason recommendation consolidation. Gen14 and consumed capsule preserved; no native operation, old binding or new Terminal request.",
-    "approval_required": "Existing offline diagnosis/correction/consultation authority only. Return specific diagnosis and supported recommendation before another Terminal request; no changed method or fresh operator run issued.",
+    "state": "recognition-recommendation-returned",
+    "next_stage": "Engineering Recommend boundary",
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Return gen14 diagnosis and Gideon/Morgan supported candidate; await direction before alternative implementation or another Terminal request. No run, replay or binding.",
+    "approval_required": "Diagnostic source Review v0.36 and actual Security v0.37 complete their scopes. Proposed native refresh/exact-failure continuation needs direction covering effects and a fresh one-shot after applicable assurance; existing genuine/binding holds remain.",
     "operator_action_eligible": false,
     "identity_binding_authorised": false,
     "genuine_dispatch_enabled": false,
@@ -394,5 +394,5 @@
     "actual_independent_assessment": "v0.33 / 8f33fdf",
     "account_binding_authorised": false
   },
-  "unaffected_implementation_applicability": "Plan v0.70 records actual generation14 label-completeness failure with irrecoverable per-field ambiguity; prospective diagnostic-only fix is separately tested. Prior qualification/conformance and recognition source readiness retain original scopes; consumed instruction is not retry authority."
+  "unaffected_implementation_applicability": "Current Plan v0.71 completes diagnosis/prospective diagnostic fix and returns the supported-method recommendation. Gen14/consumed evidence is preserved; original qualification/conformance scopes unchanged. No new method, native observation, binding or genuine dispatch."
 }
