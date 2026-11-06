@@ -4,6 +4,68 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.37
+status: Membership-refresh implementation and sealed capsule independently assessed; Mason receipt then scoped Security before one operator instruction
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Security Engineer, Solution Architect, Quality Engineer, Project Sponsor
+date: 2026-11-06
+supersedes: v0.36 current assessment and routing only; full former body preserved verbatim below
+review_scope: Frozen 64e2892 eight sealed source/test records and eos-membership-recognition-mfjea2a8 capsule under Plan v0.72
+review_stage: Focused Engineering Review of implemented membership refresh and exact terminal-failure admission
+review_type: Authoritative criteria before code; private judgement before canonical v0.36 and findings
+recommendation: Proceed with conditions; no new actionable finding
+next_review_trigger: Applicable changed implementation or actual new outcome through existing assurance; no unchanged qualification or controls replay
+related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt then scoped Security assessment before operator issuance
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive v0.37 and hand exact source/capsule to Morgan. After applicable Security handback, issue the single already-authorised operator instruction and receive its sanitised outcome. Preserve consumed prior instruction/failure; no binding.
+  approval_required: Latest supplied Sponsor mandate covers bounded implementation/tests/assurance and one operator observation with membership network lookup and normal native authentication maintenance. No new routine readiness approval. No switching, login, export, migration, worker permission change, model work, binding or automatic dispatch.
+  blockers: No new source/capsule blocker established. Scoped Security and actual refreshed-label recognition remain outstanding; nullable labels, maintenance notifications or context drift may safely refuse. Existing wider identity/control/continuation obligations retain their scopes.
+```
+
+## Current focused membership assessment — v0.37
+
+**Proceed with conditions to Mason, then Morgan before the single operator instruction. No new actionable finding.** Subject: **64e2892bdb8198157a5211de23e579ca3115be1b**, dated **2026-11-06, Europe/London**. Fresh Room, Independent Reviewer Role, Sentinel Profile and review workflow were resolved. Approved [Product Brief/scope v0.3](../../../artefacts/01%20Discovery/Product%20Brief.md), [scope](../artefacts/01%20Discovery/Pilot%20Scope.md), [Pack v0.2](../artefacts/02%20Architecture/Architecture%20Pack.md), [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md), [TDR-003](../../../decisions/TDR-003-local-eos-runtime-and-provider-boundary.md) and latest supplied Sponsor authority in [Plan v0.72](../artefacts/03%20Implementation/Implementation%20Plan.md) established criteria before code. Private judgement preceded canonical v0.36/findings; prior-review references embedded in owner inputs were excluded as verdict evidence. No implementation contribution or authenticated performer isolation is claimed.
+
+All **eight** source/test seals in [Native Provider Metadata Observation.json / membership_refresh_follow_up](../artefacts/03%20Implementation/Evidence/Native%20Provider%20Metadata%20Observation.json) match the freeze. The additive probe fixes `accountSession/list(refreshWorkspaceMetadata=true)` with a shared **60-second** metadata deadline; account reads retain `refreshToken=false`. Only the uniquely matched active session and selected workspace ID supply labels from the same fresh before/session/after exchange. Foreign/reordered/duplicate memberships cannot substitute another name. Missing, conflicting or unsafe labels and refresh/reference refusals produce precise closed diagnostics without raw PII; native authentication requests/notifications still fail closed.
+
+Under the existing lease, generic `previous_failure_id` admission requires the exact current generation/profile/runtime, historical successful receipt and unique ordered start/failure pair, plus existing actor, authority, qualification, idle/unbound and pending-operation guards. Real identifiers remain manifest data. No reconciliation, reset or retry loop is introduced. Receipt identity is checked before TTY-only presentation; labels are discarded. Success creates a new unbound receipt and unapplied proposal, never a binding. Failure preserves history; display failure can retain successful observation without returning a proposal.
+
+**Independent verification: 118 selected repository tests and 14 supplementary reviewer tests passed.** The 118 include all eleven final membership cases; these are not counted twice. Supplementary checks cover malformed predecessor histories, wrong actor/profile, historical receipt bindings, selected-label isolation, closed diagnostics and capsule success, refresh/display/preservation failure and consumed-marker refusal. Capsule execution used disposable fixture ports only, including the transitioned-receipt status shape; actual preflight/open_verified were not executed. Tests prohibited network/native CLI and real operator-state/credential access.
+
+Static/read/hash checks match all **61** source/ZIP entries, **29** prerequisite bindings, capsule seals/private permissions, exact manifest profile/runtime/generation **14**, historical receipt **6f4a625b4e5b4b1bb572870434b10af4** and terminal failure **2ea7d019b4e44772aa1c44b53bd30a92**. The fresh marker remains absent. The capsule permits one exclusive private attempt and one recognition call; fixture failure/status outcomes cannot become success. Real ledger hash remains **08406ea77923596dc8301eb1cba688b96d8018592c76487ed8cedd3342c24438**. Frozen selected25 remains **1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333** and the legacy probe retains `false`; historical qualification and worker pin are unchanged.
+
+No real RuntimeService/ProviderProfiles, ledger SQL/write, normal capsule or `--validate`, native CLI/account/credential/keyring operation, operator issuance or binding occurred. Refreshed labels remain unobserved/nullable. This confirms implementation/fixture semantics only; unchanged qualification, effective controls and genuine dispatch were not reassessed or extended.
+
+## Findings and handback — v0.37
+
+Post-judgement continuity preserves **IR-LE-001–014**, severities, statuses, owner dispositions and exact confirmation scopes in the [retained register](#current-findings-register). **IR-PD-001 Medium/Open; genuine handovers 0; both capability flags false.** No new Handbook feedback, remediation, Sponsor decision, publication or commit.
+
+**Mason receives this review, then Morgan performs scoped Security before Mason issues the one already-authorised operator instruction.** Success would journal intent **15** then observation **16** and return a new unapplied proposal for later explicit confirmation/current-receipt checks. Any refusal stops without retry or fallback. The old proposal remains prohibited for binding. v0.36's recommendation-only/new-run hold is historical under the latest explicit authority; no routine approval cycle is added. Parent records the Review separately from Engineering.
+
+Private pre-continuity judgement, fixture harness and former bytes: `/private/tmp/sentinel-membership-review-64e2892/`. Judgement SHA-256: **958ef00c0c3ffd29e303de49474d8d5fc22492ed4a84f2072a777bc95fae88d6**.
+
+## Review history — v0.37
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.37 | 2026-11-06 | Frozen 64e2892 membership-refresh implementation, exact failure admission and fresh capsule; 118 repository and 14 supplementary tests pass; no finding/status/scope change. | Proceed with conditions to Mason receipt, then Morgan scoped Security before one authorised operator instruction. |
+
+## Historical assessment — complete v0.36 and earlier
+
+Only v0.37 above governs current assessment/routing. The full former body follows verbatim as history, including all findings/dispositions and earlier holds/instructions. Former body SHA-256: **2747d00886faaeabc0edb0c385a2db0c67667bad8f951630d7034ed576bbe5aa**.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.36
 status: Prospective diagnostic-only correction independently assessed; finding-free source handback to Mason; new run held
 owner: Independent Reviewer
