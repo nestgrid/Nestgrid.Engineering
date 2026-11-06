@@ -4,6 +4,88 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.35
+status: Additive same-context recognition source and sealed capsule independently assessed; scoped Security handback and operator observation outstanding
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Security Engineer, Solution Architect, Quality Engineer, Project Sponsor
+date: 2026-11-06
+supersedes: v0.34 current assessment and routing; entire former document preserved verbatim below; old opaque proposal prohibited for binding under supplied Sponsor mandate
+review_scope: Frozen b4ca687 additive recognition source/tests, existing-boundary integration and private capsule eos-account-recognition-wozvhmnv; provider-free focused assessment only
+review_stage: Existing Engineering Review under Plan v0.67 before Mason receipt and Morgan scoped Security
+review_type: Approved criteria first; private independent judgement recorded before canonical findings and owner review narrative
+recommendation: Proceed with conditions to Mason receipt then Morgan Security; no new actionable finding; no native readiness or binding approval
+next_review_trigger: Applicable changed implementation or actual new evidence through existing assurance; no unchanged qualification or broad review replay
+related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt followed by scoped Security assessment
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive v0.35, then route the exact source and sealed capsule to Morgan. After applicable Security handback, issue the single supported-context operator instruction for new recognition evidence. Keep old observation immutable and prohibited for binding; return only sanitised new outcome and exact proposal for later explicit confirmation.
+  approval_required: Existing bounded authority and supplied 2026-11-06 mandate cover this source review and one new observation after applicable assurance; no new gate. No login, qualification repeat, consumed instruction replay or binding. Binding needs later explicit confirmation of the new exact proposal and current-receipt checks. Genuine model work and automatic dispatch remain held.
+  blockers: No new source, privacy, state, failure or capsule blocker found within this scope. Scoped Security handback, actual label availability/recognition and new observation remain outstanding. Complete effective controls, production execution and automatic continuation retain existing unmet obligations. IR-PD-001 Medium Open; genuine executable handovers zero; both flags false.
+```
+
+## Current focused recognition assessment — v0.35
+
+**Proceed with conditions to Mason receipt, then Morgan's scoped Security assessment. No new actionable finding.** Frozen owner commit **b4ca687bbc58e8ee03fb203e2f2709a38320f932** supplies additive source assurance for the missing same-context recognition evidence. This is not native qualification, an actual account observation, Sponsor approval or confirmation of unchanged implementation. Review date is **2026-11-06, Europe/London**.
+
+The Independent Reviewer Role, Sentinel Profile and fresh Engineering Room rules were resolved first. Approved [Product Brief v0.3](../../../artefacts/01%20Discovery/Product%20Brief.md), [scope v0.3](../artefacts/01%20Discovery/Pilot%20Scope.md), [Pack v0.2](../artefacts/02%20Architecture/Architecture%20Pack.md), [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md) and [TDR-003](../../../decisions/TDR-003-local-eos-runtime-and-provider-boundary.md), together with the supplied latest Sponsor mandate, established criteria before changed implementation was read: accurate source identity and permissions, sanitised evidence, explicit authority, conservative recovery and separate assurance (FR-04/05/07/08, NFR-01/02, OR-02/04, AC-07/08). The mandate specifically prohibits binding the old opaque proposal or treating an unrelated app/web session as account evidence.
+
+Private current judgement was recorded at **2026-11-06 08:14:49 UTC**, before reading canonical v0.34/findings or detailed Plan review narrative. Supplied owner counts and historical references embedded in normative inputs were context, not verdict evidence; complete blinding or authenticated performer isolation is not claimed. Engineering Context, Engineering Stage and [Plan v0.67's current completion view](../artefacts/03%20Implementation/Implementation%20Plan.md#post-transition-verification-and-completion-view--2026-11-06-current-v067) were subsequently reconciled. No reviewer remediation occurred.
+
+**Exact subject and source boundary:** the seven changed source/test files indexed in [Native Provider Metadata Observation.json / recognition_follow_up](../artefacts/03%20Implementation/Evidence/Native%20Provider%20Metadata%20Observation.json) all match both frozen HEAD and working-file seals: `cli.py`, `private_recognition_display.py`, `codex_account_recognition.py`, `codex_recognition_probe.py`, `provider_recognition.py`, `test_account_recognition.py`, and `test_provider_recognition.py`. Relevant unchanged dependencies were inspected only for integration, admission and receipt semantics. Owner guide/Plan changes and the subsequently supplied private `Operator Next Actions.txt` were checked for consistency; the draft is not runtime input and remains do-not-execute pending Mason/Morgan handback.
+
+- **Same fresh metadata and nullable labels:** opaque references and minimal account/workspace labels derive from the same account-before / selected active-session / account-after response set. Unchanged selection requires stable before/after account data, one active session and exact selected-workspace membership. Recognition uses available account/session email, otherwise the selected session's display name, and the selected workspace's available name. It refuses disagreement between corresponding labels, absent required labels, unsupported types, controls, unsafe Unicode and oversized labels. It does not infer names from hashes, plans, workspace kind, history or another application/session. A new tuple need not equal the historical tuple.
+- **Privacy and presentation:** native response/stderr bodies are not persisted. The probe returns only identity/provenance, with labels kept in a separate transient slot and released only for the matching receipt identity. The existing journal independently allowlists durable fields; errors and capsule receipts use closed codes/limitation categories. Labels are written directly to an explicitly opened, verified `/dev/tty`, including partial-write handling, and never deliberately sent to stdout/stderr, exports, receipts or repository files. No controlling terminal refuses before observation. This protects EOS output paths; terminal recording and actual operator recognition remain operational conditions in the draft instruction.
+- **State and admission:** one provider-operation lease spans exact prior generation/profile/revision/observation checks, existing intent/outcome journalling and current-receipt validation before display. Enrolled current operator, idle work, unchanged authority/configuration/executable and no pending operation/attempt are required. Existing legacy configuration refusal and offline-qualification refusal remain effective; subclassing the frozen probe does not bypass its native/offline guard. The actual capsule additionally requires the exact accepted native-account-free qualification and adopted revision. Success produces intent14 then a fresh observation15, preserving generation13 history. Recognition creates an unapplied proposal/digest and exact confirmation text; it never calls binding, login, qualification, resume or dispatch.
+- **Failure and no replay:** protocol/configuration/authentication changes, shutdown failure, interruption and insufficient/conflicting/unsafe labels refuse without private values in retained evidence. Committed observation success is not undone by a later display/status/preservation failure, and a successful status read cannot convert observation failure into success. Generation checks prevent recognition replay; the capsule's exclusive durable marker is written before preflight and consumes the instruction even after failure. There is one recognition call, no automatic retry/fallback/reconciliation and no re-execution of the old consumed instruction. Proposal text is not supplied confirmation or permission to apply it.
+
+**Independent verification: 42 distinct cases passed**, comprising **20 changed recognition tests**, **12 selected existing boundary/package tests**, and **10 additional reviewer-authored fake cases**. The selected boundaries cover post-startup account/auth guards, closed diagnostics, operation exclusivity, concurrent pause/interrupted receipt handling, offline/legacy admission, old-runtime receipt refusal, executable drift, operator/confirmation checks and package/source fingerprint parity. Additional cases cover current-state change after committed observation but before display, non-zero shutdown, fixed local stdio label limitations, zero terminal write/close failure and a wholly fake capsule's success, observation failure, status failure after success, preservation failure and preflight failure with no replay. Subcases remain within those 42 cases.
+
+The first selected 32-case run passed 31 cases; the reviewer's deliberately narrow process guard stopped the packaging builder. After inspecting that standard-library builder and fingerprint-only program, only that case was rerun with those exact local commands admitted, and passed. This was a reviewer harness restriction, not a product failure. Process launches were restricted to clearly fake temporary metadata helpers, fixed isolated JSON oracles and the inspected packaging/fingerprint commands; network and actual operator/provider-state access were prohibited during these tests. The ten extra cases used fake state exclusively; only AST-extracted driver `main`/`write`/`require` functions were exercised with fake preflight/runtime/status/history ports. The actual capsule driver was neither run normally nor revalidated. Owner **103 focused tests** and later **15 recognition tests** remain owner evidence, not an independently repeated 118-test result. No full unchanged suite was run.
+
+**Capsule and preservation:** `/private/tmp/eos-account-recognition-wozvhmnv/` has private ownership/modes. All **61** manifest source entries match frozen HEAD, working source and the exact ZIP entry set/bytes, with no duplicate or extra ZIP member. The four indexed artifact seals match:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `recognition-manifest.json` | `679c5682dda45a2701394f7e250d1453d6578814f7b0921c8b5438019fed47d6` |
+| `reviewed-runtime.zip` | `efdc059aa0ab860375365a6ccee49dabda7ed598e4322055fabdbba8c9b013a1` |
+| `recognise_once.py` | `2e45e1591d475d4c11f8e10c6ccfe0a8665b0b4558f4e581770ff25382b65d97` |
+| `instruction-validation.json` | `106ad9f6b7e66b245e2b4938bdc2d32cc386f33adbf3fccaad935a2f45d408f1` |
+
+The qualified selected **25** records are unchanged from the parent source, with independently recomputed fingerprint **1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333**. This fingerprint deliberately excludes the additive recognition implementation; historical qualification is not extended to it. Read-only SQLite **mode=ro&immutable=1 SELECTs** corroborate generation **13**, blocked/no question, exact latest observation **6f4a625b4e5b4b1bb572870434b10af4**, runtime **e1c9586538d94cc1b50665db46d2ec23**, no binding/attempts and qualification **4aca6b04050c49968ba830bbeee4d339** with canonical digest **27e91c6af6f9167da14007c069a50dcc64a956e6b9eb3032e1ae14cb66e774d0** and the same selected25 source/scope. No ledger sidecar was present. Ledger SHA-256 remains **541c65ba3bb9b4f486b82a3cea77b20ca9786d85640112141ced22b2eff2ed9b**; the new `observation-started.json` and `observation-receipt.json` remain absent. Retained provider-free validation is assessed as sealed owner evidence only.
+
+**Limits and readiness:** no real RuntimeService/ProviderProfiles operation, native executable/target access, account UI/store, credential/keyring access, provider/network operation, login or qualification occurred in this review. Hashing and immutable SELECTs do not establish credential preservation or actual terminal/provider behaviour. Real nullable label availability, supported-context execution, operator recognition and any later explicit confirmation remain outstanding. Native startup may perform existing authentication maintenance/bootstrap; false refresh flags do not prove no native side effects. Stronger identity authentication, complete managed requirements, effective worker/tool/network/controller controls, production execution and automatic continuation retain their existing unmet scopes. **IR-PD-001 Medium/Open; genuine executable handovers 0; both capability flags false.**
+
+## Current findings and handback — v0.35
+
+After recording the independent judgement, reconciled canonical **v0.34**, the [preserved findings register](#current-findings-register), earlier routing and Plan **v0.67**. **No new finding; all fourteen IR-LE IDs, severities, statuses, owner dispositions and confirmation scopes remain unchanged.** v0.34's synthetic-admission assessment retains its offline scope; historical metadata/qualification confirmations are neither repeated nor broadened.
+
+**The old observation and opaque proposal are immutable history and must not be bound.** Any historical instruction below to present/bind that proposal, or to use unrelated desktop/web labels as evidence, is superseded by the supplied mandate and this current routing. Existing qualification and consumed instructions supply no repeat authority. The next missing evidence is one new same-context operator-run recognition observation, followed only by the new exact proposal's later explicit confirmation and current-receipt checks before any separately authorised binding.
+
+**Mason owns receipt and the next handover to Morgan / Security Engineer** for the exact changed source/capsule and draft instruction. After applicable scoped Security handback, Mason may issue that single operator instruction under supplied authority; this review does not issue or execute it. Absent/conflicting/unrecognisable labels or any failure require a sanitised outcome and stop without retry. No new Sponsor readiness gate, broad review programme or Handbook feedback is introduced. Existing Quality/Security/Platform and reserved-decision obligations retain their scopes.
+
+Private review evidence is `/private/tmp/sentinel-recognition-review-4g50bb1e/` (directory **0700**, files **0600**), including criteria, seals, read-only state checks, test logs and fake-only harnesses. `current-judgement-before-continuity.json` SHA-256 is **6758c65f84e0f443259f7d6f5c1c2d5c49aef8a7b09a818a86a43fb54f9b542c**. These are provider-free review records, not operator account evidence. Only this canonical review is changed; no owner remediation, Sponsor decision, commit or attribution is authored. The parent commits owner/review work separately using **[Review]** for this review.
+
+## Review history — v0.35
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.35 | 2026-11-06 | Frozen b4ca687 additive recognition source/tests and exact private capsule assessed; seven source/test seals, 61 source/ZIP entries, selected25 and read-only generation13 preservation checked. 32 selected repository cases and 10 additional fake cases pass. No new finding or status/disposition change. | Proceed with conditions to Mason then Morgan scoped Security before one new operator observation. Old proposal prohibited for binding; new exact confirmation remains outstanding; genuine model/automatic dispatch held. |
+
+## Historical assessment — complete v0.34 and earlier
+
+Only v0.35 metadata, focused assessment and routing above govern this handback. The entire former v0.34 document follows byte-for-byte, including all earlier assessments, findings, dispositions, headings and history. Historical binding routes and consumed instructions are as-of records, not current authority. Former document SHA-256: **0c80910df94f51b235be83c92d55fddcce917ad94d97126dd9d142ff2be5ebe7**.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.34
 status: Changed synthetic conformance admission independently assessed; offline scope only
 owner: Independent Reviewer
