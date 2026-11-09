@@ -74,6 +74,11 @@ class IntentCapsuleTests(unittest.TestCase):
         with patch('pwd.getpwuid', return_value=SimpleNamespace(pw_dir=str(self.home))), patch.dict(os.environ, clear=True):
             return self.builder.prepare(self.previous, output)
 
+    def execute_args(self, directory=None):
+        index = (directory or self.output) / 'candidate-seals.json'
+        return ['--execute', '--confirm-one-observation', '--expected-seals-sha256',
+                hashlib.sha256(index.read_bytes()).hexdigest()]
+
     def test_default_is_pure_immutable_prepare_only_with_complete_source_bundle(self):
         output=io.StringIO()
         with patch('subprocess.Popen') as launch,patch('socket.socket') as network, \
@@ -90,7 +95,9 @@ class IntentCapsuleTests(unittest.TestCase):
             self.assertEqual(len(bundle.namelist()),len(manifest['repository_source_files']))
             for path,sealed in manifest['repository_source_files'].items():
                 self.assertEqual(hashlib.sha256(bundle.read(str(Path(path).relative_to(self.root/'src')))).hexdigest(),sealed)
-        self.assertIn('NOT ISSUED. DO NOT RUN',(self.output/'Operator Next Actions.txt').read_text())
+        instruction = (self.output/'Operator Next Actions.txt').read_text()
+        self.assertIn('NOT ISSUED. DO NOT RUN', instruction)
+        self.assertIn('--expected-seals-sha256 ' + self.result['seal_index_sha256'], instruction)
 
     def test_unknown_independent_anchor_is_clean_no_marker_no_runtime_no_child(self):
         output=io.StringIO()
@@ -98,7 +105,7 @@ class IntentCapsuleTests(unittest.TestCase):
                 patch('eos.runtime.service.RuntimeService') as runtime,patch('subprocess.Popen') as launch,redirect_stdout(output):
             private.return_value.__enter__.return_value.declaration.side_effect=refusal(
                 'independently-known-native-workspace-id-unavailable')
-            self.assertEqual(self.driver.main(['--execute','--confirm-one-observation']),2)
+            self.assertEqual(self.driver.main(self.execute_args()),2)
             runtime.assert_not_called();launch.assert_not_called()
         result=json.loads(output.getvalue())
         self.assertEqual(result['status'],'pre-observation-limitation')
@@ -108,10 +115,13 @@ class IntentCapsuleTests(unittest.TestCase):
         self.assertFalse((self.output/'observation-receipt.json').exists())
         self.assertEqual(hashlib.sha256((self.state/'state.sqlite3').read_bytes()).hexdigest(),self.before)
 
-    def test_no_execution_without_explicit_one_shot_confirmation(self):
-        with patch('subprocess.Popen') as launch,redirect_stdout(io.StringIO()):
-            self.assertEqual(self.driver.main(['--execute']),2)
-            launch.assert_not_called()
+    def test_no_execution_without_confirmation_and_exact_issued_seal(self):
+        args = self.execute_args()
+        with patch('eos.interfaces.private_intent_ui.PrivateIntentUI') as private, redirect_stdout(io.StringIO()):
+            self.assertEqual(self.driver.main([args[0], *args[2:]]), 2)
+            self.assertEqual(self.driver.main(args[:2]), 2)
+            self.assertEqual(self.driver.main([*args[:-1], '0' * 64]), 2)
+            private.assert_not_called()
         self.assertFalse((self.output/'observation-started.json').exists())
 
     def test_changed_shared_source_or_new_source_invalidates_prepared_binding(self):
@@ -129,7 +139,7 @@ class IntentCapsuleTests(unittest.TestCase):
     def test_consumed_marker_is_never_reset_or_replayed(self):
         marker=self.output/'observation-started.json';marker.write_text('fixture-consumed')
         with patch('subprocess.Popen') as launch,redirect_stdout(io.StringIO()):
-            self.assertEqual(self.driver.main(['--execute','--confirm-one-observation']),2)
+            self.assertEqual(self.driver.main(self.execute_args()),2)
             launch.assert_not_called()
         self.assertEqual(marker.read_text(),'fixture-consumed')
 
@@ -180,7 +190,7 @@ class IntentCapsuleTests(unittest.TestCase):
                 patch('eos.runtime.provider_profiles.ProviderProfiles._observe', side_effect=KeyboardInterrupt), \
                 patch('subprocess.Popen') as launch, redirect_stdout(output):
             private.return_value.__enter__.return_value.declaration.return_value = declaration
-            self.assertEqual(self.driver.main(['--execute', '--confirm-one-observation']), 2)
+            self.assertEqual(self.driver.main(self.execute_args()), 2)
             launch.assert_not_called()
         receipt = json.loads(output.getvalue())
         self.assertTrue(receipt['instruction_consumed'])
@@ -205,7 +215,7 @@ class IntentCapsuleTests(unittest.TestCase):
 
         def run(driver):
             ready.wait()
-            return driver.main(['--execute', '--confirm-one-observation'])
+            return driver.main(self.execute_args(driver.BASE))
 
         def declare():
             return PredeclaredIntent('fixture@example.invalid', 'fixture-workspace', origin=ORIGIN, acknowledged=True)
@@ -223,13 +233,13 @@ class IntentCapsuleTests(unittest.TestCase):
         self.assertEqual(kinds.count('intent-confirmation-required'), 1)
         self.assertNotIn('provider-observation-started', kinds)
 
-    def test_predecessor_loss_at_lease_prevents_claim_and_collection(self):
+    def assert_late_change_refused(self, change):
         original_lock = ProviderProfiles._operation_lock
 
         @contextmanager
         def acquire(profiles):
             with original_lock(profiles):
-                (self.previous / 'observation-started.json').unlink()
+                change()
                 yield
 
         declaration = PredeclaredIntent('fixture@example.invalid', 'fixture-workspace', origin=ORIGIN, acknowledged=True)
@@ -237,10 +247,24 @@ class IntentCapsuleTests(unittest.TestCase):
                 patch.object(ProviderProfiles, '_operation_lock', acquire), \
                 patch.object(ProviderProfiles, '_observe') as collect, redirect_stdout(io.StringIO()):
             private.return_value.__enter__.return_value.declaration.return_value = declaration
-            self.assertEqual(self.driver.main(['--execute', '--confirm-one-observation']), 2)
+            self.assertEqual(self.driver.main(self.execute_args()), 2)
             collect.assert_not_called()
         self.assertFalse((self.output / 'observation-receipt.json').exists())
         self.assertEqual(hashlib.sha256((self.state / 'state.sqlite3').read_bytes()).hexdigest(), self.before)
+
+    def test_predecessor_loss_at_lease_prevents_claim_and_collection(self):
+        self.assert_late_change_refused((self.previous / 'observation-started.json').unlink)
+
+    def test_resealed_archive_at_lease_cannot_replace_issued_index(self):
+        def replace_archive():
+            archive = self.output / 'reviewed-runtime.zip'
+            archive.write_bytes(archive.read_bytes() + b'changed')
+            index = self.output / 'candidate-seals.json'
+            records = json.loads(index.read_text())
+            records['files'][archive.name] = hashlib.sha256(archive.read_bytes()).hexdigest()
+            index.write_text(json.dumps(records))
+
+        self.assert_late_change_refused(replace_archive)
 
     def test_losing_same_packet_invocation_cannot_publish_the_outcome(self):
         loser_ready, winner_collecting, finish = Event(), Event(), Event()
@@ -261,7 +285,7 @@ class IntentCapsuleTests(unittest.TestCase):
 
         def run(loses):
             caller.loses = loses
-            return self.driver.main(['--execute', '--confirm-one-observation'])
+            return self.driver.main(self.execute_args())
 
         def declare():
             return PredeclaredIntent('fixture@example.invalid', 'fixture-workspace', origin=ORIGIN, acknowledged=True)

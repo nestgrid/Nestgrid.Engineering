@@ -124,7 +124,10 @@ def prepare(previous, output):
     seals={'schema_version':1,'status':'prepared-only-not-issued-pending-final-integration-and-assurance',
            'files':{name:sha(output/name) for name in ('intent-manifest.json','reviewed-runtime.zip','recognise_intent_once.py')}}
     (output/'candidate-seals.json').write_text(json.dumps(seals,sort_keys=True,indent=2)+'\n')
-    command='/usr/bin/env -i PATH=/usr/bin:/bin LANG=C LC_ALL=C '+shlex.quote(old['python_executable'])+' -I -S -B '+shlex.quote(str(output/'recognise_intent_once.py'))+' --execute --confirm-one-observation'
+    seal_index_sha256 = sha(output/'candidate-seals.json')
+    command = shlex.join(['/usr/bin/env', '-i', 'PATH=/usr/bin:/bin', 'LANG=C', 'LC_ALL=C', old['python_executable'],
+                         '-I', '-S', '-B', str(output/'recognise_intent_once.py'), '--execute', '--confirm-one-observation',
+                         '--expected-seals-sha256', seal_index_sha256])
     (output/'Operator Next Actions.txt').write_text('DRAFT — PREPARED ONLY; NOT ISSUED. DO NOT RUN.\n'
         'Parent confirms the integrated source seals and routes separate Independent Review and Security before issuance.\n'
         'The following single-run command is for review only; this document grants no execution authority:\n'+command+'\n'
@@ -135,7 +138,8 @@ def prepare(previous, output):
     for path in output.iterdir(): path.chmod(0o600)
     return {'status':'prepared-only-not-issued','capsule':str(output),'source_records':len(sources),
             'generation':work[2],'previous_failure_id':manifest['previous_failure_id'],
-            'qualified_selected25':manifest['qualified_selected25'],'seals':seals['files']}
+            'qualified_selected25':manifest['qualified_selected25'],'seals':seals['files'],
+            'seal_index_sha256':seal_index_sha256}
 
 
 def main(argv=None):

@@ -17,12 +17,16 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
 
 
-def sha(path):
+def read_sealed(path):
     path = Path(path)
     mode = path.lstat()
     if (path != path.resolve(strict=True) or not stat.S_ISREG(mode.st_mode) or mode.st_nlink != 1):
         raise ValueError('unsafe-file')
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return path.read_bytes()
+
+
+def sha(path):
+    return hashlib.sha256(read_sealed(path)).hexdigest()
 
 
 def check_ledger(db, manifest):
@@ -37,11 +41,14 @@ def check_ledger(db, manifest):
         raise ValueError('current-admission-changed')
 
 
-def preflight(db=None):
+def preflight(db=None, *, expected_seals=None):
     mode=BASE.stat()
     if BASE != BASE.resolve(strict=True) or mode.st_uid != os.getuid() or stat.S_IMODE(mode.st_mode)&0o077:
         raise ValueError('private-candidate-directory-required')
-    seals = json.loads((BASE/'candidate-seals.json').read_text())
+    index = read_sealed(BASE/'candidate-seals.json')
+    if expected_seals is not None and hashlib.sha256(index).hexdigest() != expected_seals:
+        raise ValueError('issued-seal-index-changed')
+    seals = json.loads(index)
     for name, expected in seals['files'].items():
         if name not in {'recognise_intent_once.py','intent-manifest.json','reviewed-runtime.zip'} or sha(BASE/name) != expected:
             raise ValueError('candidate-seal-changed')
@@ -83,7 +90,7 @@ def preflight(db=None):
     return manifest
 
 
-def run(manifest):
+def run(manifest, expected_seals):
     sys.path.insert(0,str(BASE/'reviewed-runtime.zip'))
     from eos.core.errors import EOSValidationError
     from eos.runtime.service import RuntimeService
@@ -95,7 +102,7 @@ def run(manifest):
     consumed = False
 
     def check_packet(db=None):
-        if preflight(db) != manifest:
+        if preflight(db, expected_seals=expected_seals) != manifest:
             raise ValueError('sealed-packet-changed')
 
     def record_claim():
@@ -173,18 +180,19 @@ def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--execute',action='store_true')
     parser.add_argument('--confirm-one-observation',action='store_true')
+    parser.add_argument('--expected-seals-sha256', help='Exact seal-index digest from the reviewed issuance record.')
     args=parser.parse_args(argv)
     try:
-        manifest=preflight()
+        if args.execute and (not args.confirm_one_observation or not args.expected_seals_sha256):
+            raise ValueError('explicit-one-shot-confirmation-and-issued-seal-required')
+        manifest=preflight(expected_seals=args.expected_seals_sha256)
         if not args.execute:
             print(json.dumps({'schema_version':1,'status':'prepared-only-not-issued',
                 'source_records':len(manifest['repository_source_files']),
                 'generation':manifest['generation'],'observation_attempted':False,
                 'binding_performed':False,'genuine_dispatch_enabled':False,'control_verification_complete':False}))
             return 0
-        if not args.confirm_one_observation:
-            raise ValueError('explicit-one-shot-confirmation-required')
-        return run(manifest)
+        return run(manifest,args.expected_seals_sha256)
     except (OSError,ValueError,KeyError,sqlite3.Error):
         print(json.dumps({'status':'stopped','reason':'candidate-prerequisite-unavailable-do-not-retry',
                           'observation_attempted':False,'binding_performed':False,
