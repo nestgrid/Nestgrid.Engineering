@@ -1,38 +1,57 @@
 # Architecture Recommendation — Minimal Local EOS Execution
 
-> Current authority: [ADR-010](../../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md) approves Pack v0.2 and bounded Engineering. The dated conformance guidance below interprets that authority without replacing the approved design or authorising native operations. Earlier approval-pending statements describe the prior Architecture checkpoint, now complete; use the Pack and current Engineering records for continuation.
+> [ADR-010](../../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md) approves Pack v0.2 and bounded Engineering. The current recommendation requests a decision only on the initial Pro confirmation policy. The approved Pack and current Engineering Plan govern unaffected work. Earlier Architecture checkpoints and dated method guidance retain their recorded scope.
 
 
 ```yaml
 title: Local EOS Capability Delivery Architecture Recommendation
 eos_version: 1.3.0
-version: 0.6
-status: Approved direction retained; bounded account-confirmation conformance guidance handed to Engineering
+version: 0.7
+status: Recommend — Sponsor decision pending on the confirmation policy for the existing Pro use case
 owner: Solution Architect
 produced_by: Solution Architect
 consumed_by: Project Sponsor, Product Owner, Software Engineer, Independent Reviewer
-date: 2026-11-06
-supersedes: Recommendation v0.5 current routing; approved v0.3 direction and dated conformance history preserved; former consumer strategy remains withdrawn
+date: 2026-11-09
+supersedes: Recommendation v0.6 routing only; prior method and evidence retained at their original scope
 related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003, ADR-001, ADR-003, ADR-007, ADR-008, TDR-002
 related_work_items: IR-PD-001
 related_repositories: engineering
 related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover (current)
 handover_routing:
-  next_stage: Bounded declared-intent confirmation implementation and focused Engineering Review
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Follow the current Engineering Plan for implementation, focused tests, separate Independent Review and Security, then the eligible operator action for the same-observation declared-intent path below. Continue unaffected execution/control work under that Plan. Preserve generation-15 failure and all historical evidence; no replay of generation-13 proposal or consumed instructions.
-  approval_required: Existing ADR-010 and supplied bounded correction authority; no routine Sponsor routing gate. Explicit confirmation of a new exact current proposal is still required before metadata binding. Genuine model work and automatic dispatch remain held; this guidance authorises no native run.
-  blockers: A trusted operator-to-native-workspace mapping is required before observation; no label or opaque EOS hash substitutes for it. The current Engineering Plan and canonical review/Security records own implementation and assurance progress. Both capability flags false; IR-PD-001 Open; genuine executable handovers zero.
+  next_stage: Scoped Sponsor decision on initial Pro account confirmation
+  next_role: Project Sponsor
+  next_action: Decide whether verified native operator selection can serve as the intent anchor for initial Pro onboarding under the proposed safeguards.
+  approval_required: Explicit approval of the changed confirmation policy before implementation of that policy. Native operations, exact binding and genuine dispatch retain separate authority.
+  blockers: Deliberate selected workspace and same-profile completion linkage are not evidenced for the current runtime. Mason continues unaffected work under the current Implementation Plan.
 ```
 
 ## Current Approval and Applicability
 
 [ADR-009](../../../../decisions/ADR-009-approve-local-eos-architecture-execution.md) records Sponsor approval of v0.3 direction and the Python/SQLite exception for Architecture Execute, plus Core/Runtime/Interfaces, CLI-first, provider-neutral execution, Claude Code next and a bounded confirmed SwarmForge reference assessment. Product v0.3 and PDR-003/004 boundaries remain. The resulting [Architecture Pack](Architecture%20Pack.md) and [TDR-003](../../../../decisions/TDR-003-local-eos-runtime-and-provider-boundary.md) carry the detailed design. At that Architecture Execute checkpoint, implementation and consumer work were unauthorised. ADR-010 subsequently supplies bounded Engineering authority; consumer work remains excluded.
 
-The dated guidance is Architecture-owned conformance advice under existing authority, not a new Sponsor approval or independent compatibility confirmation. The subsequent v0.3 recommendation rationale and completed Recommend checkpoint remain historical. Their proposed-language/approval requests do not create a repeat gate. Exact v0.3 is preserved in Git at `9f4c708`; the Pack governs the detailed logical mapping and neutral contract. v0.6 adds bounded account-confirmation guidance and reconciles current routing. The 4 November native-method guidance is an as-of assessment: qualification, the exact ledger transition and post-transition metadata observation have subsequently completed in their recorded scopes. The current Engineering Plan and canonical reviews carry their evidence; their former pending steps below are not current instructions.
+The dated guidance is Architecture-owned conformance advice under existing authority, not a new Sponsor approval or independent compatibility confirmation. The subsequent v0.3 recommendation rationale and completed Recommend checkpoint remain historical. Their proposed-language/approval requests do not create a repeat gate. Exact v0.3 is preserved in Git at `9f4c708`; the Pack governs the detailed logical mapping and neutral contract. v0.6 records the earlier account-confirmation method. The v0.7 recommendation awaits a scoped decision before that policy can change. The 4 November native-method guidance is an as-of assessment: qualification, the exact ledger transition and post-transition metadata observation have subsequently completed in their recorded scopes. The current Engineering Plan and canonical reviews carry their evidence; their former pending steps below are not current instructions.
+
+## Initial Pro Account Confirmation — 2026-11-09 (Recommend)
+
+**Decision requested.** Approve deliberate, recognisable provider-native account and workspace selection as the intent anchor for the initial single-operator ChatGPT Pro use case, subject to the proof below and the stated reliance on operator recognition and local provider metadata. An independently predeclared provider workspace ID remains appropriate when an organisation must enforce a predetermined workspace. Credit preventive enforcement only if the exact build applies the allowlist to initial and resumed or renewed credentials. The account and session checks still apply within that workspace. Pro remains the intended subscription and workspace context.
+
+Product FR-08, OR-01 and AC-08 require accurate operating identity, the existing approved account and effective controls. The Pack keeps the enrolled operator, Role, performer, runtime and provider identity distinct. They do not prescribe a prior UUID. The independently known workspace reference was selected in v0.6 and assessed by CVA v0.39 for the retired packet. It compensated for missing workspace presentation in that metadata-only method. That packet, the historical unbound proposal and the generation-15 failure retain their original evidence and authority limits.
+
+**Evelyn / Product Owner** supports Pro under the existing Product boundary if the operator can make an informed choice and EOS can verify continuity. **Morgan / Security Engineer** requires a protected pre-flow claim, linkage to the same authenticated session, exact proposal confirmation and an identity check tied to the actual execution context. Their consultations inform this recommendation. The Sponsor owns the policy decision.
+
+### Required proof and limits
+
+1. **Establish intent in the actual sign-in.** Start one separately authorised operation under the enrolled operator lease against the exact fresh private profile, assessed executable and protected controller. Record its claim before sign-in. The enrolled operator privately states the intended email and recognisable workspace before the flow. They must recognise the intended account and workspace through that provider-native flow and explicitly choose or affirm the recognisable context there. Silent browser reuse, unclear defaults or a successful login without recognisable workspace context cannot establish informed selection. If the provider visibly confirms the intended context, an additional workspace picker is unnecessary.
+2. **Link native completion to the metadata.** Tie the completion to that operation and private profile. The retained alpha.3.2 release schema offers a browser login identifier and an optional completion identifier. The implementation would have to require an unambiguous match and demonstrate the supported path. A generic login exit code cannot supply that linkage. Before unrelated activity or a context change, check recognisable account evidence privately against the intended account. Require consistent before/after account reads, approved backend/routing, exactly one active session and agreement between the selected workspace, routing reference and unique matching membership. Missing, conflicting or drifting evidence blocks. Optional names may be absent from metadata only when the actual native selection established recognition.
+3. **Confirm the exact expectation and recheck drift.** Retain a protected proposal with opaque references and sanitised evidence linked to the operation, current profile/runtime, principal, snapshot and generation. Require later explicit enrolled-operator confirmation of that exact proposal under the operation lease. The public bind path must be unable to bypass an incomplete, interrupted or stale proposal. At any later separately authorised launch, recheck the bound identity against the authentication context actually used for execution. Changed or uncertain identity stops dependent work and preserves the existing expectation for explicit reconciliation. Private recognition details, native responses and sign-in challenges remain transient. The protected proposal and its confirmation confer no workflow approval, worker permission or proof of independent review.
+
+This would establish an operator-selected, provider-reported identity expectation under the approved local trust model. The residual risk is incorrect operator recognition or provider routing, and the retained account/session metadata can be cached. Cache-only request flags still allow native authentication maintenance. The schema leaves operator-visible selection, fresh server membership and credential continuity across separate processes unproven. Source supports investigating the linked operation. Actual visible selection, completion correlation, keyring isolation and launch-time identity checks require supported-context evidence. If that evidence is unavailable, Pro live onboarding remains held. A separate browser or desktop session, plan type, a single returned membership or hashes alone cannot establish selection.
+
+If the Sponsor instead requires an independently predetermined workspace for the initial pilot, the existing Pro live path remains unavailable unless such a provider-native anchor is demonstrable. Provider-free EOS work continues under the [Implementation Plan](../03%20Implementation/Implementation%20Plan.md) with its existing authority. No native operation, account binding or genuine dispatch follows from this recommendation.
 
 ## Account Confirmation Conformance Guidance — 2026-11-06
+
+*Historical method and evidence for the retired prior-instance packet. This guidance remains evidence for that method and is not the current Pro recommendation.*
 
 **Gideon / Solution Architect owns this method choice; Mason / Software Engineer owns implementation; Morgan / Security Engineer supplied design consultation.** The Sponsor clarified that requiring both human-readable labels was a proposed presentation mechanism, while informed account/workspace selection remains required. The generation-15 receipt reports structural identity checks passed, workspace label unavailable, historical comparison not performed and display not reached. It establishes neither failed authentication nor unchanged historical references. There is no new successful proposal or binding. Generation 13 is historical and must not be reused.
 
