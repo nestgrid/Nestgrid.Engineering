@@ -6,23 +6,22 @@
 ```yaml
 title: Local EOS Capability Delivery Architecture Recommendation
 eos_version: 1.3.0
-version: 0.12
-status: Sponsor approved scoped alpha.3.2 live Pro deferral. Reusable Engineering checkpoint authorised.
+version: 0.13
+status: Disposable checkpoint independently confirmed. Recommend retaining the usable partial increment and pausing the executable pilot.
 owner: Solution Architect
 produced_by: Solution Architect
 consumed_by: Project Sponsor, Product Owner, Software Engineer, Independent Reviewer
 date: 2026-11-09
-supersedes: v0.11 pending Sponsor disposition. Approved v0.8 assurance and prior review evidence retain their scope.
+supersedes: v0.12 Engineering routing after checkpoint confirmation. Approved v0.12 deferral, v0.8 assurance and prior evidence retain their scope.
 related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003, ADR-001, ADR-003, ADR-007, ADR-008, TDR-002
 related_work_items: IR-PD-001
 related_repositories: engineering
 related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover (current)
 handover_routing:
-  next_stage: Reusable provider-free Engineering checkpoint
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Complete the authorised integrated checkpoint on disposable state and route it through focused Independent Review. Return the result to Gideon for delivery disposition with Evelyn.
-  approval_required: The Sponsor approved the scoped deferral and authorised this existing Engineering scope. Alternative integration, changed assurance or expenditure requires its applicable explicit decision.
+  next_stage: Sponsor delivery scope disposition after the disposable checkpoint
+  next_role: Project Sponsor
+  next_action: Decide whether to retain the completed provider-free increment and pause further executable-pilot work at this boundary.
+  approval_required: Sponsor owns the delivery disposition. Alternative integration, changed assurance or expenditure requires its applicable explicit decision.
   blockers: Native workspace and login-method restrictions have source support, with effective configuration still unverified. Confirmed subject enforcement within the allowed workspace is incompatible with the assessed ordinary alpha.3.2 request paths.
 ```
 
@@ -31,6 +30,14 @@ handover_routing:
 [ADR-009](../../../../decisions/ADR-009-approve-local-eos-architecture-execution.md) records Sponsor approval of v0.3 direction and the Python/SQLite exception for Architecture Execute, plus Core/Runtime/Interfaces, CLI-first, provider-neutral execution, Claude Code next and a bounded confirmed SwarmForge reference assessment. Product v0.3 and PDR-003/004 boundaries remain. The resulting [Architecture Pack](Architecture%20Pack.md) and [TDR-003](../../../../decisions/TDR-003-local-eos-runtime-and-provider-boundary.md) carry the detailed design. At that Architecture Execute checkpoint, implementation and consumer work were unauthorised. ADR-010 subsequently supplies bounded Engineering authority; consumer work remains excluded.
 
 The dated guidance is Architecture-owned conformance advice under existing authority, not a new Sponsor approval or independent compatibility confirmation. The subsequent v0.3 recommendation rationale and completed Recommend checkpoint remain historical. Their proposed-language/approval requests do not create a repeat gate. Exact v0.3 is preserved in Git at `9f4c708`; the Pack governs the detailed logical mapping and neutral contract. v0.6 records the earlier account-confirmation method. v0.8 records the supplied Sponsor approval of the v0.7 recommendation. The 4 November native-method guidance is an as-of assessment: qualification, the exact ledger transition and post-transition metadata observation have subsequently completed in their recorded scopes. The current Engineering Plan and canonical reviews carry their evidence; their former pending steps below are not current instructions.
+
+## Consolidated Delivery Disposition — v0.13 Recommend
+
+**Recommended Sponsor decision.** Retain the usable provider-free increment and the assured disposable checkpoint, and pause further executable-pilot work at this boundary. This is a partial delivery disposition. The original executable milestone and its accepted criteria remain open. Any alternative integration, changed assurance or expenditure needs a separately bounded proposal and its applicable explicit decision. [Engineering completion view](../03%20Implementation/Implementation%20Plan.md#single-completion-view)
+
+**Evelyn / Product Owner.** Operators can use the provider-free EOS CLI to inspect effective configuration and its provenance, current ownership, blockers and the next eligible action, backed by durable controller records. Keep the integrated fixture as engineering evidence for output policy, recovery and eligible routing. Fixture transfers supply zero AC-03 credit, and coordination savings remain unverified. Retaining the increment gives EOS usable operator capabilities and a regression baseline while keeping consumer adoption separate under PDR-003/004. Pause further executable work once the scoped assurance is complete. [Approved Product Brief](../../../../artefacts/01%20Discovery/Product%20Brief.md) · [Approved Pilot Scope](../01%20Discovery/Pilot%20Scope.md)
+
+**Gideon / Solution Architect.** The disposable fixture consumes explicit immutable input bytes and retains one bounded Markdown output in the controller ledger. Fresh controller processes verify the output and publish the eligible next owner without a provider. Independent Engineering Review confirmed the evidence-source correction at `d947b9a` and resolved IR-LE-028 in that scope. Native protected filesystem materialisation and launch, effective controls and use-time subject enforcement remain outstanding. The first real-provider task, three genuine handovers and IR-PD-001 remain outstanding. Retain the v0.12 composition-specific deferral and v0.8 assurance. Reopening the assessed path requires the concrete v0.11 evidence. [Engineering Review v0.53](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md)
 
 ## Approved Build-Specific Pro Deferral — v0.12
 
