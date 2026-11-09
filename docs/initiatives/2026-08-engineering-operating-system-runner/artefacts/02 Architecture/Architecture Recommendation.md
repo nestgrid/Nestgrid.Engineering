@@ -6,22 +6,23 @@
 ```yaml
 title: Local EOS Capability Delivery Architecture Recommendation
 eos_version: 1.3.0
-version: 0.11
-status: Focused independent feasibility review received. Recommend deferring live Pro execution on alpha.3.2 for this delivery slice.
+version: 0.12
+status: Sponsor approved scoped alpha.3.2 live Pro deferral. Reusable Engineering checkpoint authorised.
 owner: Solution Architect
 produced_by: Solution Architect
 consumed_by: Project Sponsor, Product Owner, Software Engineer, Independent Reviewer
 date: 2026-11-09
-supersedes: v0.10 review routing and v0.9 feasibility recommendation. Sponsor-approved v0.8 policy and all prior evidence retain their scope.
+supersedes: v0.11 pending Sponsor disposition. Approved v0.8 assurance and prior review evidence retain their scope.
 related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003, ADR-001, ADR-003, ADR-007, ADR-008, TDR-002
 related_work_items: IR-PD-001
 related_repositories: engineering
 related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover (current)
 handover_routing:
-  next_stage: Sponsor disposition of the build-specific Pro delivery deferral
-  next_role: Project Sponsor
-  next_action: Decide whether to defer the first live Pro task on alpha.3.2 for this delivery slice and continue the authorised reusable Engineering checkpoint.
-  approval_required: Sponsor owns disposition. Changed assurance, authentication, dependencies or provider integration require existing decision authority. Native operations, binding and genuine dispatch remain held.
+  next_stage: Reusable provider-free Engineering checkpoint
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Complete the authorised integrated checkpoint on disposable state and route it through focused Independent Review. Return the result to Gideon for delivery disposition with Evelyn.
+  approval_required: The Sponsor approved the scoped deferral and authorised this existing Engineering scope. Alternative integration, changed assurance or expenditure requires its applicable explicit decision.
   blockers: Native workspace and login-method restrictions have source support, with effective configuration still unverified. Confirmed subject enforcement within the allowed workspace is incompatible with the assessed ordinary alpha.3.2 request paths.
 ```
 
@@ -31,7 +32,17 @@ handover_routing:
 
 The dated guidance is Architecture-owned conformance advice under existing authority, not a new Sponsor approval or independent compatibility confirmation. The subsequent v0.3 recommendation rationale and completed Recommend checkpoint remain historical. Their proposed-language/approval requests do not create a repeat gate. Exact v0.3 is preserved in Git at `9f4c708`; the Pack governs the detailed logical mapping and neutral contract. v0.6 records the earlier account-confirmation method. v0.8 records the supplied Sponsor approval of the v0.7 recommendation. The 4 November native-method guidance is an as-of assessment: qualification, the exact ledger transition and post-transition metadata observation have subsequently completed in their recorded scopes. The current Engineering Plan and canonical reviews carry their evidence; their former pending steps below are not current instructions.
 
+## Approved Build-Specific Pro Deferral — v0.12
+
+The Project Sponsor approved v0.11's deferral of live onboarding and execution for the assessed Codex `0.167.0-alpha.3.2` Pro composition in this delivery slice. The v0.8 assurance remains authoritative. The Sponsor declined detective-only subject controls and any bypass. IR-LA-003 remains an unresolved incompatibility for the assessed request paths. This disposition applies to that composition. It supplies no general verdict on other Codex or Pro integrations. Preserve the canonical review and its findings history.
+
+Stop build-specific onboarding, label acquisition, qualification expansion and repeated investigation of the established subject gap. Reopen only with v0.11's concrete preventive evidence for the confirmed subject, workspace and route across initial and repeated requests. A changed build number alone supplies no evidence of that condition. Native operations, account binding, genuine model work and automatic dispatch remain held.
+
+**Handover to Mason / Software Engineer.** Finish the existing reusable protected staging, verified output and sequential dispatcher checkpoint on disposable state, including restart/recovery and eligible next-owner routing. Use focused tests and separate Independent Review. Keep fixture transfers separate from genuine delivery evidence and preserve the durable controller and backup. After assurance, return to Gideon for Evelyn's Product input and one consolidated delivery disposition. The first real-provider task, three genuine handovers and IR-PD-001 remain outstanding. [Engineering completion view](../03%20Implementation/Implementation%20Plan.md#single-completion-view)
+
 ## Reviewed Pro Execution Decision — v0.11 Recommend
+
+*Historical recommendation. The Sponsor disposition and current route are recorded above.*
 
 **Recommended Sponsor disposition.** Defer live Pro onboarding, the first real-provider task and its automatic handover on `0.167.0-alpha.3.2` for this delivery slice. Retain the approved v0.8 assurance and current holds. Continue Mason's reusable protected staging, output handling and dispatcher integration on disposable state. The next delivery checkpoint is a provider-free exercise of that composition. If the live path is still blocked when that work reaches its normal Engineering boundary, bring the delivery scope and remaining live gap back for explicit disposition. The first real-provider task and the three genuine handovers remain outstanding. [Engineering completion view](../03%20Implementation/Implementation%20Plan.md#single-completion-view)
 
