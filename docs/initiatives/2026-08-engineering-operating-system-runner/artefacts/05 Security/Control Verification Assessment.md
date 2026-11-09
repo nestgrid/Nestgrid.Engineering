@@ -3,6 +3,50 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
+version: 0.40
+status: Proceed with conditions for the exact reviewed disposable offline execution composition. Native and live execution remain held.
+owner: Security Engineer
+produced_by: Security Engineer
+consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
+date: 2026-11-09
+supersedes: v0.39 current applicability and routing. Its exact assessment and all earlier records follow as history.
+related_decisions: ADR-010, TDR-003
+related_work_items: IR-LE-029, IR-LE-030, IR-LA-003, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering integrated offline checkpoint reconciliation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive the scoped Security outcome and reconcile the integrated checkpoint with the independent confirmation and remaining native evidence.
+  approval_required: Recommendation v0.15 and ADR-010 cover the assessed offline scope. Native verification and any live progression require separate applicable authority.
+  blockers: Exact-build qualification and profile admission, native containment and effective controls, actual account bracketing and an eligible live workflow remain outstanding.
+```
+
+## Scoped Offline Security Outcome — v0.40
+
+**Proceed with conditions for the disposable offline composition at `acb0480`.** [Plan v0.108](../03%20Implementation/Implementation%20Plan.md#independent-confirmation-and-security-handover--v0108) at `b8e6181` receives [Engineering Review v0.55](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md#current-focused-confirmation--v055) at `d94e5b5`. Sentinel owns the resolution of IR-LE-029 and IR-LE-030 within that scope. Product v0.3, [Pack v0.2](../02%20Architecture/Architecture%20Pack.md), ADR-010, TDR-003 and [Recommendation v0.15](../02%20Architecture/Architecture%20Recommendation.md#approved-single-operator-account-policy-and-offline-resumption--v015) govern. Security assessed only the correction after the prior scoped assessment through `95997b3`.
+
+- **Receipt order and authority.** Verification, transfer and successor revalidation require the ordered account receipts between durable intent and result publication and the matching postcheck digest. Exact replacement confirmation revalidates current sealed authority inside the confirmation transaction. Helper composition and dispatch bind the guard to the current Runtime validator and ledger. [Account guard](../../../../../src/eos/runtime/provider_account_guard.py#L237) · [Staged output admission](../../../../../src/eos/runtime/service.py#L534) · [Runtime composition](../../../../../src/eos/runtime/composition.py#L55)
+- **Disposable evidence.** Morgan ran 25 repository tests and three supplementary probes on an exact export. Reordered receipts before intent refused after reopening, a different validator on the same ledger refused before dispatch, and substantive configuration drift with the same snapshot and generation refused exact confirmation after reopening. A whitespace-only configuration edit left the resolved context equivalent. Sentinel's 25 tests and six probes and Mason's full suite of 549 passes and one native opt-in skip are separate evidence. No further Security blocker was found in the changed offline scope.
+
+### Native evidence requiring separate authority
+
+1. **Exact launch and identity context.** Qualify and admit the exact executable, generated and effective configuration, enrolled operator and dedicated private profile and credential namespace. Establish effective login-method, workspace and provider-route restrictions, a clean environment without alternate credential inputs, and exclusive trusted use of the private namespace. Restriction mismatch cases require disposable account material because native startup can remove stored credentials.
+2. **Effective controls and recovery.** Establish native staging, launch and stopped-process output collection, and test allowed and denied filesystem, controller, credential, tool and network effects with harmless sentinels. Verify interruption and restart without replay or output release from uncertain work. The offline helper relies on trusted sole writers and establishes no native same-UID containment.
+3. **Actual account bracketing.** Establish the current confirmed expectation and fresh owner-consistent observations tied to the same admitted attempt and exact private context, with the postcheck before output acceptance. Transient changes can evade both observations. IR-LA-003 remains the established preventive subject limitation.
+
+**Handback to Mason** for integrated offline checkpoint reconciliation. IR-PD-001 remains Open, both capability flags are false and genuine handovers are zero. This assessment supplies no operator instruction, new authority, actual provider identity attribution, live or release clearance. Verification used only disposable state and simulated account responses. The real controller, backup, provider and credentials were outside the assessment.
+
+## Historical assessment — complete v0.39 and earlier
+
+The complete prior record follows byte-for-byte. Its nested current labels, readiness conditions and routing apply only to their recorded historical scope. The retired v0.39 packet supplies no current operation or binding authority. Prior record SHA-256 `d4a0c9e24d3f1179b95222ea4284cb900f6d8e6b6868dc3b6e3676a8fe41b0a6`.
+
+# Control Verification Assessment — Bounded Continuation
+
+```yaml
+title: EOS Control Verification Assessment
+eos_version: 1.3.0
 version: 0.39
 status: Ready with conditions for one exact operator-only cache-only declared-intent observation; Mason owns receipt and conditional issuance; no binding
 owner: Security Engineer
