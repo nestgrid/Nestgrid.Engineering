@@ -4,6 +4,74 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.43
+status: Revise — three open findings block reliance on the affected sequential continuation path
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Project Sponsor
+date: 2026-11-09
+supersedes: v0.42 current assessment and routing; prior record preserved in full
+review_scope: Provider-free Role Request, grant and sequential continuation at 2e553ba5c430358d81e3008e8a0ca328111f4fb3
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Revise
+next_review_trigger: Separate Mason disposition and a committed correction with focused evidence for IR-LE-019 through IR-LE-021
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering finding disposition and correction
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Disposition the three findings and submit separately committed provider-free corrections for focused confirmation. Continue unaffected authorised work.
+  approval_required: Existing ADR-010 authority applies to bounded provider-free work. Live operations retain their separate authority and prerequisites.
+  blockers: The affected sequential path admits a protected path alias and a conflicting review performer, and can publish an ineligible handover as ready. Plan v0.83 records the separate live dependencies.
+```
+
+## Current focused assessment — v0.43
+
+**Revise.** Sentinel independently assessed Engineering commit `2e553ba5c430358d81e3008e8a0ca328111f4fb3` against the Sponsor's focused mandate, [Implementation Plan v0.83](../artefacts/03%20Implementation/Implementation%20Plan.md#provider-free-sequential-continuation--2026-11-09-v083), Product Brief and Local EOS scope v0.3, approved Architecture Pack v0.2, ADR-010, TDR-003 and the Engineering Stage workflow. The applicable criteria were FR-01/03/04/05/07/08, NFR-01/02 and AC-04/05/07/08. Sentinel had no implementation role in the reviewed change. The current assessment and fixture results were recorded before consulting the canonical review for continuity.
+
+## Current findings register
+
+All three findings block reliance on the affected sequential path. Mason owns disposition and completion evidence.
+
+| ID | Severity / status | Finding and reproducible evidence | Required owner response |
+| --- | --- | --- | --- |
+| IR-LE-019 | High / Open | **A case alias admits writes to a protected predecessor output.** On the case-insensitive fixture volume, complete the first transfer from `output/engineering` and configure the next Role's enrolled write root as `output/Engineering`. Both spellings refer to the same directory. The prepared grant lists `output/engineering/handover.md` as protected, but the lexical overlap check admits the alias. The in-memory fixture invocation overwrote that file. Snapshot revalidation refused only after the effect and recorded `outcome-uncertain`. [Path and grant checks](../../../../src/eos/runtime/sequential_dispatcher.py#L26), [post-invocation revalidation](../../../../src/eos/runtime/service.py#L293). | Resolve path identity or reject ambiguous aliases at preparation and admission. Exercise the supported case-insensitive filesystem with disposable paths and verify refusal before attempt intent or invocation. |
+| IR-LE-020 | High / Open | **An intervening Role bypasses the independent performer check.** Enrol Engineering → Quality → Independent Reviewer → Security. Give Quality a different performer and bind Engineering and Independent Reviewer to the same performer ID. Assign the Reviewer to assess the original Engineering output. The fixture publishes both preceding assignments and prepares and invokes the review with the original Engineering performer and the Engineering handover in its input references. Both transfer checks compare only adjacent performers. [Request eligibility](../../../../src/eos/runtime/sequential_dispatcher.py#L51), [transfer eligibility](../../../../src/eos/runtime/next_assignment.py#L78). | Bind an independent assessment to the work and performer under review, including through intervening Roles. Hold ambiguous review subjects and verify that the conflict refuses before review intent or invocation. |
+| IR-LE-021 | Medium / Open | **Ineligible routes are published as handover-ready.** A configured Project Sponsor target with an empty approval-path list passes preparation and fixture verification. After reopening the ledger, transfer raises `TypeError` because the Sponsor route resolves to awaiting-decision with no executable binding. A separate fixture handover with a non-empty blocker also publishes `handover-ready` and then refuses assignment, leaving status at ready. Neither probe publishes a new owner. [Edge admission](../../../../src/eos/runtime/sequential_dispatcher.py#L50), [Sponsor route](../../../../src/eos/core/configuration.py#L114), [verification publication](../../../../src/eos/runtime/service.py#L435), [transfer route checks](../../../../src/eos/runtime/next_assignment.py#L109). | Hold Sponsor targets through the existing decision boundary and apply deterministic route eligibility before publishing ready. Verify typed refusal or a durable hold for reserved and blocked routes after restart. |
+
+## Verified scope and evidence limits
+
+- **78 selected provider-free tests passed** on Python 3.14.5 from the exact checkout: `test_sequential_dispatcher`, `test_next_assignment`, `test_runtime_state`, `test_context_cli` and `test_invalid_inputs`. The tests cover Request and grant reconstruction from enrolled inputs, digest and generation matching, forged and stale Request refusal, explicit reserved and ambiguous outgoing edge refusal, symlink changes before intent, the ordered three-transfer fixture, pause and uncertain-attempt holds, and selection of the policy receipt committed with verification. The tested legacy admission and transfer cases and shipped operator control refusal passed.
+- A separate disposable ledger passed verification and transfer in two fresh Python processes. The verification and transfer phases used a fail-on-invoke stub. The old snapshot and generation were refused after transfer, and the ledger retained one attempt. Four additional fixture probes produced the findings above.
+- Engineering's 105 focused passes and its package-aware discovery result of 433 passes and one native opt-in skip are separate owner evidence. Sentinel's observations cover source, disposable state and in-memory fixture invocation. They establish no native enforcement, provider or operator identity, live workflow operation, or genuine transfer credit. IR-PD-001 remains Open.
+
+## Disposition and next review
+
+**Mason / Software Engineer** owns the three open findings. Continue unaffected work within ADR-010 and return the corrected source and focused tests for separate confirmation before relying on the affected sequential path. Plan v0.83 records the separate live dependencies: the installed executable differs from the assessed target, and independent workspace-ID mapping, applicable live controls and authorised live workflow composition remain outstanding.
+
+Prior findings retain their recorded dispositions and evidence limits. The v0.42 recovery routing is historical. Plan v0.82 records the replacement enrolment and Plan v0.83 governs current continuation. There is no new Handbook finding.
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.43 | 2026-11-09 | Exact `2e553ba` provider-free continuation. 78 tests passed, with separate fresh-process recovery and four additional fixture probes. Opened IR-LE-019 through IR-LE-021. | Revise and return to Mason. |
+
+## Historical assessment — complete v0.42 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `fe736bfb3ce2dc8a410ba941a632a72a9f40cb60dbf901977475840287941c31`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.42
 status: IR-LE-018 resolved in source and fixtures; Sponsor recovery decision pending
 owner: Independent Reviewer
