@@ -4,6 +4,66 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.40
+status: Revise — two open continuity findings
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Security Engineer, Project Sponsor
+date: 2026-11-09
+supersedes: v0.39 current routing; former assessment preserved in full
+review_scope: Continuity delta from 1bfadff through dd31b46 and the OS-home guard at 8e2e73a
+review_stage: Focused Engineering assurance
+recommendation: Revise — IR-LE-016 and IR-LE-017 require Mason disposition before packet reliance
+next_review_trigger: Separate owner disposition and changed continuity evidence
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering finding disposition and correction
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Disposition both findings and return a separately committed correction for focused confirmation. Carry the recovery hold and reserved decision separately.
+  approval_required: Separate authority for restoration, re-enrolment, material relocation or reissue under the existing workflow
+  blockers: Late prerequisite loss can reach the observer, a competing invocation can publish a false receipt, and the indexed original controller and packet are unavailable per Plan v0.79.
+```
+
+## Current focused assessment — v0.40
+
+**Revise.** Two Medium findings block reliance on the new packet path. Review assessed only the changed continuity source, tests and documents at fixed owner head `8e2e73a3f1b27b20da604747d42b7dfa88513adf` against `1bfadff`, including `dd31b46` and the two-file OS-home guard. Criteria were the approved Product Brief v0.3 (FR-04, NFR-01, OR-03, AC-04), Pack v0.2, TDR-003 and Engineering Stage. Current judgement preceded reading v0.39 for finding continuity.
+
+## Current findings register
+
+| ID | Severity / status | Finding and reproducible evidence |
+| --- | --- | --- |
+| IR-LE-016 | Medium / Open | **Loss of a sealed prerequisite after preflight does not stop the claim.** With the disposable `IntentCapsuleTests` packet, give valid synthetic private intent, then unlink the predecessor's sealed `observation-started.json` at entry to `ProviderProfiles._operation_lock` before taking the real fixture lease. The leased callback compares ledger rows only. With the fixture's admission stub and `_observe` stubbed to raise `KeyboardInterrupt`, the requirement commits and `_observe` is called once. Expected zero claims and zero observer calls. Revalidate the exact packet and required seals at the claim boundary. [Driver](../../../../scripts/declared_intent_driver.py#L98), [transaction](../../../../src/eos/runtime/provider_intent_confirmation.py#L79). |
+| IR-LE-017 | Medium / Open | **A losing invocation can publish a receipt for the winner's claim.** Start two invocations of the same disposable packet and barrier them after both final preflights. Hold the winner in mocked `_observe` after its committed claim. The loser fails the real nonblocking lease, sees the winner's requirement after the manifest cutoff, and publishes `instruction_consumed=true, observation_attempted=false`. Let the winner record synthetic started/failed events and return a fixture failure. Both exit 2. The journal records the attempt, but the false receipt survives and exclusive creation prevents the winner publishing its outcome. Bind receipt publication to the invocation that committed the claim. [Driver](../../../../scripts/declared_intent_driver.py#L113). |
+
+IR-LE-001–015 retain their historical dispositions and scopes below, including the v0.39 resolution of the public binding issue. IR-PD-001 remains Open. No new Handbook finding.
+
+## Evidence, limits and handback
+
+- **69 focused tests passed** on Python 3.14.5 from the fixed export (`test_intent_capsule`, `test_intent_confirmation`, `test_next_assignment`). The two additional reproductions used disposable ledgers, stubbed admission and observers, and blocked child launch. The repository tests support the persistent OS-home path guard, durable single claim before observer intent, replay refusal after interruption or packet loss, and provider-free next-owner status. The schema is unchanged and the 25 selected source records match the base.
+- Owner evidence is separate. The original 158-test focused and adjacent run passed. The wider 186-test run had one missing startup diagnostic at the 0.2-second deadline and remains failed. The baseline and final isolated reruns passed. The OS-home follow-up passed 12 capsule tests. This review supplies source and fixture assurance only, with no live path, provider, keyring or operator evidence and no repeated qualification.
+- [Plan v0.79](../artefacts/03%20Implementation/Implementation%20Plan.md#restart-continuity-assessment--2026-11-09-v079) records the indexed controller and packet loss. Generation 15 is the last checked baseline and later consumption is unknown. The archived notice and generation-10 backup record cannot establish continuity. Mason owns finding disposition and the separate recovery decision route. Keep the old instruction held pending verified continuity and applicable authority.
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.40 | 2026-11-09 | Fixed continuity delta through `8e2e73a`. 69 tests passed and two fixture failures reproduced. Opened IR-LE-016 and IR-LE-017. | Revise and return to Mason. |
+
+## Historical assessment — complete v0.39 and earlier
+
+The prior body follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior body SHA-256 `a7fbc642aa877c970fd606d04b7a21be6451edda6753bf3ae55dc25cc41ed1fd`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.39
 status: IR-LE-015 bounded Runtime and CLI correction independently confirmed; replacement capsule unissued; Mason receipt then scoped Security
 owner: Independent Reviewer
