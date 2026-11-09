@@ -77,7 +77,10 @@ class NextAssignmentTests(unittest.TestCase):
 
     def test_records_target_context_envelope_and_configured_grant_without_dispatch(self):
         self.complete()
-        source = self.export()["attempts"]
+        verified = self.export()
+        source = verified["attempts"]
+        policy = next(e["payload"] for e in verified["events"] if e["kind"] == "policy-checked")
+        self.assertEqual(policy["output_source"], "repository")
         assignment = self.record()
         validate_record("Envelope", assignment["envelope"])
         validate_record("Grant", assignment["grant"])
@@ -100,6 +103,25 @@ class NextAssignmentTests(unittest.TestCase):
         self.assertFalse(assignment["automatic_next_dispatch"])
         self.assertFalse(assignment["genuine_delivery_evidence"])
         self.assertEqual(self.calls, ["attempt-1"])
+
+    def test_legacy_file_backed_policy_receipt_can_transfer_and_reopen(self):
+        self.complete()
+        self.replace_event("policy-checked", lambda policy: policy.pop("output_source"))
+        policy = next(e for e in self.export()["events"] if e["kind"] == "policy-checked")
+        self.replace_event("handover-ready", lambda ready: ready.update(
+            policy_receipt={"sequence": policy["sequence"], "sha256": digest(policy["payload"])}))
+        self.record()
+        self.service.close()
+        self.service = RuntimeService(self.f.root, self.f.state, existing_only=True)
+        self.assertEqual(self.service.status("test")["route"]["next_role"], "Independent Reviewer")
+
+    def test_result_claiming_staged_method_cannot_use_repository_output_at_verification(self):
+        self.complete(lambda result: result["evidence"][0].update(method="staged-fixture"), verify=False)
+        before = self.export()
+        with (patch("eos.runtime.service.read_bytes", side_effect=AssertionError("read repository output")),
+              self.assertRaisesRegex(EOSValidationError, "Staged fixture output receipt")):
+            self.service.verify_and_route("test", "attempt-1", "engineering-review")
+        self.assertEqual(self.export(), before)
 
     def test_replay_refused_with_original_and_current_generation(self):
         self.complete()

@@ -14,12 +14,13 @@ class AssignedOutputPolicy:
 
     check_id = "assigned-output-policy/v1"
     method = "assigned-path-utf8-json-markdown-owner-local-links"
+    staged_method = "assigned-ledger-markdown-owner-no-link-markup"
 
     def __init__(self, root, *, staged_output=None):
         self.root = Path(root).resolve(strict=True)
         self.staged_output = staged_output
         if staged_output is not None:
-            self.method = "assigned-ledger-markdown-owner-no-link-markup"
+            self.method = self.staged_method
 
     def __call__(self, context, result, request):
         if (Path(context["root"]) != self.root or result.get("outcome") != "completed" or not result.get("evidence") or

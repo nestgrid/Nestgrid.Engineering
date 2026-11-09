@@ -64,7 +64,7 @@ class NextAssignment:
         if reviewer in subjects:
             raise EOSValidationError("Independent reviewer performed work under review", "denied")
 
-    def check_result_route(self, context, request, result, edge_id):
+    def check_result_route(self, context, request, result, edge_id, *, output_source=None):
         """Apply the same evidence and route checks before ready and at transfer."""
         attempt_id = request["attempt_id"]
         envelope = request["envelope"]
@@ -95,7 +95,7 @@ class NextAssignment:
                     not any(path.is_relative_to(root) for root in request["grant"]["write_roots"]) or
                     overlaps_protected(path, request["grant"]["protected_paths"])):
                 raise EOSValidationError("Handover evidence is outside assignment scope", "denied")
-            raw = self.service._read_output(request, evidence["path"])
+            raw = self.service._read_output(request, result, evidence["path"], output_source=output_source)
             if hashlib.sha256(raw).hexdigest() != evidence["sha256"]:
                 raise EOSValidationError("Evidence content mismatch", "conflicting-authority")
             if evidence["path"].endswith(".md"):
@@ -128,7 +128,7 @@ class NextAssignment:
 
         return next_route, ref, text
 
-    def _verified(self, initiative, attempt_id, edge_id, context):
+    def _verified(self, initiative, attempt_id, edge_id, context, *, expected_policy_receipt=None):
         row = self.ledger.db.execute("SELECT state,payload FROM attempts WHERE initiative=? AND id=?",
                                      (initiative, attempt_id)).fetchone()
         if row is None or row["state"] != "verified":
@@ -172,28 +172,35 @@ class NextAssignment:
                 not controls <= set(envelope["required_capabilities"]) or
                 any(grant[k] > effective["options"][k] for k in effective["options"])):
             raise EOSValidationError("Source grant/control limits no longer match", "denied")
-        next_route, ref, text = self.check_result_route(context, request, result, edge_id)
-
         handover = self._event(initiative, "handover-ready", attempt_id)
         checks = self._event(initiative, "policy-checked", attempt_id)
+        ready = handover[0][1] if len(handover) == 1 else {}
+        receipt = ready.get("policy_receipt")
+        selected = checks[-1] if checks and ready else None
+        if receipt is not None:
+            matching = [(seq, value) for seq, value in checks
+                        if receipt == {"sequence": seq, "sha256": digest(value)}]
+            selected = matching[0] if len(matching) == 1 else None
+        bound_check = {"sequence": selected[0], "sha256": digest(selected[1])} if selected else None
+        if expected_policy_receipt is not None and bound_check != expected_policy_receipt:
+            raise EOSValidationError("Trusted verification receipt no longer matches", "conflicting-authority")
+        # Select the source from the bound check before reading output bytes.
+        output_source = self.service._policy_output_source(selected[1]) if selected else None
+        next_route, ref, text = self.check_result_route(context, request, result, edge_id, output_source=output_source)
         if len(handover) != 1 or not checks:
             raise EOSValidationError("Trusted handover/policy receipt is missing or ambiguous", "denied")
-        receipt = handover[0][1].get("policy_receipt")
-        if receipt is not None:
-            checks = [(seq, value) for seq, value in checks
-                      if receipt == {"sequence": seq, "sha256": digest(value)}]
-            if len(checks) != 1:
-                raise EOSValidationError("Bound policy receipt changed", "conflicting-authority")
-        sequence, check = checks[-1]
+        if selected is None:
+            raise EOSValidationError("Bound policy receipt changed", "conflicting-authority")
+        sequence, check = selected
         if (check.get("outcome") != "passed" or check.get("request_sha256") != digest(request) or
                 check.get("config_sha256") != context["config_sha256"] or
                 check.get("input_refs") != request["input_refs"] or
                 check.get("output_refs") != [{"path": e["path"], "sha256": e["sha256"]} for e in result["evidence"]] or
-                sequence >= handover[0][0] or handover[0][1].get("edge_id") != edge_id or
-                handover[0][1].get("next_role") != next_route["next_role"] or
-                handover[0][1].get("next_profile") != next_route["next_profile"]):
+                sequence >= handover[0][0] or ready.get("edge_id") != edge_id or
+                ready.get("next_role") != next_route["next_role"] or
+                ready.get("next_profile") != next_route["next_profile"]):
             raise EOSValidationError("Trusted verification receipt no longer matches", "conflicting-authority")
-        return request, result, next_route, ref, text, {"sequence": sequence, "sha256": digest(check)}
+        return request, result, next_route, ref, text, bound_check
 
     def _assignment(self, context, next_id, transition, source_grant, required_capabilities, output_refs):
         route = context["route"]
@@ -279,7 +286,8 @@ class NextAssignment:
         if not work["binding"] or digest(loads(work["binding"])) != transition["binding_sha256"]:
             raise EOSValidationError("Assignment authority binding changed", "conflicting-authority")
         request, result, route, ref, text, check = self._verified(
-            value["initiative_id"], transition["attempt_id"], transition["edge_id"], parent)
+            value["initiative_id"], transition["attempt_id"], transition["edge_id"], parent,
+            expected_policy_receipt=transition["policy_receipt"])
         expected = {**parent, "route": route, "authority_refs": [*parent["authority_refs"], ref],
                     "source_content": {**parent["source_content"], ref["path"]: text},
                     "handover_transition": {**transition, "request_sha256": digest(request),

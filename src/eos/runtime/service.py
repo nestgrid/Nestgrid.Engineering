@@ -302,7 +302,7 @@ class RuntimeService:
             self.ledger.db.execute("UPDATE work SET state='intent-recorded',generation=generation+1 WHERE initiative=?", (initiative,))
             intent = {"attempt_id": ident, "execution_scope": execution_scope}
             if fixture:
-                intent["output_source"] = "staged-fixture-ledger"
+                intent["output_source"] = CodexStagedHandoverFixture.output_source
             self.ledger.event(initiative, "intent-recorded", intent)
         try:
             with self.ledger.transaction():
@@ -455,12 +455,13 @@ class RuntimeService:
             raise EOSValidationError("Result is bound to another edge", "denied")
         assignment = NextAssignment(self)
         assignment.check_result_route(context, payload["request"], result, edge_id)
-        policy_receipt = self._check_output_policy(initiative, payload["request"], context, result)
+        policy_receipt, output_source = self._check_output_policy(initiative, payload["request"], context, result)
         self._snapshot(work["snapshot_id"])
         with self.ledger.transaction():
             if self.ledger.work(initiative)["generation"] != work["generation"]:
                 raise EOSValidationError("Work changed concurrently")
-            route, _, _ = assignment.check_result_route(context, payload["request"], result, edge_id)
+            route, _, _ = assignment.check_result_route(context, payload["request"], result, edge_id,
+                                                        output_source=output_source)
             self.ledger.db.execute("UPDATE attempts SET state='verified' WHERE id=? AND state='result-received'", (attempt_id,))
             self.ledger.db.execute("UPDATE work SET state='handover-ready',generation=generation+1 WHERE initiative=?", (initiative,))
             self.ledger.event(initiative, "handover-ready", {"attempt_id": attempt_id, "edge_id": edge_id,
@@ -471,7 +472,8 @@ class RuntimeService:
 
     def _check_output_policy(self, initiative, request, context, result):
         """Retain trusted check outcomes, including refusal, without changing work state."""
-        staged = self._staged_output(request)
+        staged = self._staged_output(request, result)
+        output_source = "repository" if staged is None else CodexStagedHandoverFixture.output_source
         check = self.policy_check if staged is None else AssignedOutputPolicy(self.root, staged_output=staged)
         outcome, reason = "unavailable", "checker-unavailable"
         check_id, method = "mandatory-output-policy", "trusted-runtime-policy-port"
@@ -494,7 +496,8 @@ class RuntimeService:
         if outcome == "passed":
             try:
                 # A successful checker must refer to the same bytes validated above.
-                if any(hashlib.sha256(self._read_output(request, e["path"])).hexdigest() != e["sha256"]
+                if any(hashlib.sha256(self._read_output(request, result, e["path"],
+                                                       output_source=output_source)).hexdigest() != e["sha256"]
                        for e in result["evidence"]):
                     outcome, reason = "failed", "evidence-changed-during-check"
             except (EOSValidationError, OSError):
@@ -503,15 +506,26 @@ class RuntimeService:
             "check_id": check_id, "method": method, "outcome": outcome, "reason": reason,
             "checked_at": datetime.now(timezone.utc).isoformat(), "request_sha256": digest(request),
             "config_sha256": context["config_sha256"], "input_refs": request["input_refs"],
+            "output_source": output_source,
             "output_refs": [{"path": e["path"], "sha256": e["sha256"]} for e in result["evidence"]]}
         with self.ledger.transaction():
             sequence = self.ledger.event(initiative, "policy-checked", receipt)
         if outcome != "passed":
             raise EOSValidationError("Mandatory policy verification " + outcome,
                                      "denied" if outcome == "failed" else "unavailable")
-        return {"sequence": sequence, "sha256": digest(receipt)}
+        return {"sequence": sequence, "sha256": digest(receipt)}, output_source
 
-    def _staged_output(self, request):
+    @staticmethod
+    def _policy_output_source(check):
+        # Earlier receipts identified staged verification by the built-in method.
+        legacy_source = (CodexStagedHandoverFixture.output_source
+                         if check.get("method") == AssignedOutputPolicy.staged_method else "repository")
+        source = check.get("output_source", legacy_source)
+        if source != legacy_source:
+            raise EOSValidationError("Output source conflicts with the verified policy", "conflicting-authority")
+        return source
+
+    def _staged_output(self, request, result, *, output_source=None):
         initiative, attempt = request["envelope"]["initiative_id"], request["attempt_id"]
         history = NextAssignment(self)
         intents = history._event(initiative, "intent-recorded", attempt)
@@ -519,16 +533,22 @@ class RuntimeService:
         row = self.ledger.db.execute("SELECT payload FROM attempts WHERE id=? AND initiative=?",
                                      (attempt, initiative)).fetchone()
         payload = loads(row["payload"]) if row else {}
-        # Any surviving staged signal requires the complete ledger binding.
-        # A missing record cannot downgrade evidence to repository output.
-        if ("staged_output" not in payload and
+        staged_source = CodexStagedHandoverFixture.output_source
+        # A result can require refusal, but only the complete ledger binding
+        # can establish that its bytes came from the closed fixture.
+        if (output_source != staged_source and
+                not any(e["method"] == CodexStagedHandoverFixture.evidence_method for e in result["evidence"]) and
+                "staged_output" not in payload and
                 not any("output_source" in event for _, event in intents) and
                 not any("staged_result_sha256" in event for _, event in results)):
             return None
+        if output_source == "repository":
+            raise EOSValidationError("Output source conflicts with the verified policy", "conflicting-authority")
         output = payload.get("staged_output")
         if (len(intents) != 1 or len(results) != 1 or results[0][0] <= intents[0][0] or
-                intents[0][1].get("output_source") != "staged-fixture-ledger" or
+                intents[0][1].get("output_source") != staged_source or
                 results[0][1].get("staged_result_sha256") != digest(payload) or
+                payload.get("result") != result or
                 not isinstance(output, dict) or set(output) != {"request_sha256", "path", "text"} or
                 output["request_sha256"] != digest(request) or
                 not isinstance(output["path"], str) or not isinstance(output["text"], str)):
@@ -538,8 +558,8 @@ class RuntimeService:
             raise EOSValidationError("Staged fixture output exceeds its limit", "denied")
         return output["path"], raw
 
-    def _read_output(self, request, path):
-        staged = self._staged_output(request)
+    def _read_output(self, request, result, path, *, output_source=None):
+        staged = self._staged_output(request, result, output_source=output_source)
         if staged is None:
             return read_bytes(self.root, path)
         name, raw = staged

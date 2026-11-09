@@ -105,6 +105,7 @@ class StagedHandoverFixtureTests(unittest.TestCase):
         self.assertFalse(ready["genuine_delivery_evidence"])
         policy = next(event["payload"] for event in self.exported()["events"] if event["kind"] == "policy-checked")
         self.assertEqual(policy["method"], "assigned-ledger-markdown-owner-no-link-markup")
+        self.assertEqual(policy["output_source"], "staged-fixture-ledger")
         self.assertEqual(policy["outcome"], "passed")
         self.restart()
         stale_handover = self.current()
@@ -231,6 +232,69 @@ class StagedHandoverFixtureTests(unittest.TestCase):
                     self.advance()
                 self.assertFalse(any(e["kind"] == "next-assignment" for e in self.exported()["events"]))
                 self.assertEqual(decoy.read_text(encoding="utf-8"), output["text"])
+
+    def lose_staged_provenance(self):
+        saved = self.exported()
+        attempt = saved["attempts"][0]
+        payload = attempt["payload"]
+        output = payload.pop("staged_output")
+        decoy = self.f.root / output["path"]
+        decoy.parent.mkdir()
+        decoy.write_bytes(output["text"].encode("utf-8"))
+        db = self.service.ledger.db
+        for event in saved["events"]:
+            if (event["kind"] in {"intent-recorded", "result-received"} and
+                    event["payload"]["attempt_id"] == attempt["id"]):
+                db.execute("DELETE FROM events WHERE sequence=?", (event["sequence"],))
+        db.execute("UPDATE attempts SET payload=? WHERE id=?", (canonical(payload), attempt["id"]))
+        self.restart()
+
+    def test_transfer_refuses_total_staged_provenance_loss_with_identical_repository_bytes(self):
+        self.start()
+        self.advance(self.compose())
+        self.advance()
+        self.lose_staged_provenance()
+        before = self.exported()
+        with patch("eos.runtime.service.read_bytes", side_effect=AssertionError("read repository output")):
+            with self.assertRaisesRegex(EOSValidationError, "Staged fixture output receipt"):
+                self.advance()
+            self.assertEqual(self.service.status("test")["state"], "blocked")
+        self.assertEqual(self.exported(), before)
+
+    def test_successor_refuses_total_staged_provenance_loss_with_identical_repository_bytes(self):
+        self.start()
+        self.advance(self.compose())
+        self.advance()
+        self.advance()
+        self.lose_staged_provenance()
+        before = self.exported()
+        with patch("eos.runtime.service.read_bytes", side_effect=AssertionError("read repository output")):
+            with self.assertRaisesRegex(EOSValidationError, "Staged fixture output receipt"):
+                self.service.prepare_request("test", **self.current())
+        self.assertEqual(self.exported(), before)
+
+    def test_bound_policy_source_requires_ledger_without_a_result_hint(self):
+        self.start()
+        self.advance(self.compose())
+        self.advance()
+        policy, handover = (next(e for e in self.exported()["events"] if e["kind"] == kind)
+                            for kind in ("policy-checked", "handover-ready"))
+        self.lose_staged_provenance()
+        attempt = self.exported()["attempts"][0]
+        attempt["payload"]["result"]["evidence"][0]["method"] = "file-backed"
+        db = self.service.ledger.db
+        db.execute("UPDATE attempts SET payload=? WHERE id=?", (canonical(attempt["payload"]), attempt["id"]))
+        for legacy in (False, True):
+            with self.subTest(legacy=legacy):
+                if legacy:
+                    policy["payload"].pop("output_source")
+                    handover["payload"]["policy_receipt"]["sha256"] = digest(policy["payload"])
+                    for event in (policy, handover):
+                        db.execute("UPDATE events SET payload=? WHERE sequence=?",
+                                   (canonical(event["payload"]), event["sequence"]))
+                with (patch("eos.runtime.service.read_bytes", side_effect=AssertionError("read repository output")),
+                      self.assertRaisesRegex(EOSValidationError, "Staged fixture output receipt")):
+                    self.advance()
 
     def test_reviewer_cannot_reuse_predecessor_output_scope(self):
         self.review["assignment"]["write_roots"] = ["output"]

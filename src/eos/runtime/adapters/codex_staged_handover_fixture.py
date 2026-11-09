@@ -7,6 +7,8 @@ from eos.core.json_records import digest
 
 class CodexStagedHandoverFixture:
     execution_scope = "synthetic-conformance"
+    output_source = "staged-fixture-ledger"
+    evidence_method = "staged-fixture"
     output_limit = 65_536
 
     def __init__(self, plan, edge):
@@ -57,7 +59,7 @@ Fixture policy SHA-256: {self.plan.policy_sha256}
         evidence = {"schema_version": 1, "artifact_id": "staged-fixture-handover",
                     "producer_id": envelope["performer_id"], "attempt_id": request["attempt_id"],
                     "path": path, "sha256": hashlib.sha256(raw).hexdigest(),
-                    "input_refs": request["input_refs"], "verification": "candidate", "method": "staged-fixture"}
+                    "input_refs": request["input_refs"], "verification": "candidate", "method": self.evidence_method}
         result = {"schema_version": 1, "attempt_id": request["attempt_id"],
                   "outcome": "completed", "evidence": [evidence]}
         return result, {"request_sha256": self.plan.request_sha256, "path": path, "text": text}
