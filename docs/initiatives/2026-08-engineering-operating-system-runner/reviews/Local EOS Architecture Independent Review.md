@@ -4,6 +4,149 @@
 title: Local EOS Architecture Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-architecture
+version: 0.3
+status: Focused live Pro execution feasibility and trust-boundary assessment complete; recommendation returned to Gideon for consolidation and Sponsor disposition
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Solution Architect, Project Sponsor, Security Engineer, Software Engineer, Product Owner
+date: 2026-11-09
+supersedes: v0.2 current notice and routing; v0.2 bytes preserved below as historical
+review_scope: Architecture Recommendation v0.10 "Focused Independent Feasibility Handover" at cbdd5a0bd0fdac75f516d1682b6d0ee6cfad48be; pinned upstream codex 0.167.0-alpha.3.2 at c40729ea5cf8e947481b130c59807273eda2f8e9; retained Plan v0.87-v0.89, v0.98 and Control Verification Assessment v0.39 evidence
+review_stage: Architecture Review
+review_type: Focused source and retained-evidence feasibility review; the completed offline checker review is out of scope
+recommendation: Smallest explicit trust-model and integration change for Sponsor decision (native workspace and login-method restriction from the confirmed binding plus detective subject checks around each run); otherwise build-specific deferral with the reopening condition stated below
+next_review_trigger: Sponsor disposition of v0.9/v0.10, a changed pinned build or authentication contract, or verification evidence for the recommended change
+related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003
+related_repositories: engineering
+handover_routing:
+  next_stage: Architecture consolidation and Sponsor disposition of live Pro execution
+  next_role: Solution Architect
+  next_profile: Gideon
+  next_action: Consolidate this classification and recommendation with v0.9 and Morgan's Security view, disposition IR-LA-003-005, and present one decision to the Project Sponsor. No native operation, sign-in, binding or dispatch follows from this review.
+  approval_required: The Sponsor retains decision authority over any trust-model change or deferral. Existing authority applies to changed assurance, authentication, dependencies and integration. No risk acceptance is made or inferred here.
+  blockers: Live Pro onboarding and execution hold stands. IR-LA-003 High/Open, IR-LA-004 Medium/Open, IR-LA-005 Low/Open. Native operations, binding and genuine dispatch held; IR-PD-001 Medium/Open; genuine handovers zero.
+```
+
+## Current focused feasibility assessment — v0.3
+
+**Classification: the pinned build can preventively enforce the confirmed workspace and login method across initial, reloaded and renewed credentials, but it cannot preventively enforce the confirmed subject within that workspace, and it exposes no per-request identity to EOS. Recommendation: the smallest explicit trust-model and integration change below, for Sponsor decision; if the Sponsor declines it, build-specific deferral with the stated reopening condition.** The Sponsor retains decision authority. This review grants no native, sign-in, binding, dispatch, risk-acceptance or deployment authority.
+
+### Mandate, criteria and independent sequence
+
+Freshly read the Engineering Room, Independent Reviewer Role, Sentinel Profile and Architecture Review workflow (unchanged since `905df12`/`1e866d5`/`0a1db9f`). Criteria were fixed before reading v0.9 reasoning or prior review narrative: Product FR-08 (enforceable boundary, accurate actual operating identity), OR-01 (existing approved account, verified interfaces) and AC-08 (successful actions carry accurate operating identity and scope); Pack v0.2 (trusted harness owns provider authentication; record the actual observed session; unsupported controls fail closed); TDR-003; ADR-010; and the approved v0.8 policy, in particular "credit preventive enforcement only if the exact build applies the allowlist to initial and resumed or renewed credentials" and "recheck the bound identity against the authentication context actually used for execution; changed or uncertain identity stops dependent work".
+
+Inspected the exact public commit `c40729ea5cf8e947481b130c59807273eda2f8e9` ("Release 0.167.0-alpha.3.2") by read-only sparse checkout of `codex-rs/{exec,app-server,app-server-protocol,login,core/src,protocol}`; nothing was built or executed. Retained evidence: Plan v0.87-v0.89 and v0.98, CVA v0.39. The independent assessment was recorded privately before reading Recommendation v0.9 and canonical v0.2. Line references below are to that commit.
+
+### Source trace
+
+| Path | Source-proven behaviour |
+| --- | --- |
+| Exec startup (`exec/src/lib.rs` 661-667, 1029) | Before starting its own in-process app-server, `codex exec` calls `enforce_login_restrictions` unless workload identity is selected. It rejects `ChatgptAuthTokensRefresh` server requests (2218-2223) and forwards only `AuthRecoveryStarted/Completed` turn notifications, which carry no account or subject (1697-1699). |
+| Startup restriction (`login/src/auth/manager.rs` 1397-1500) | Applies only if `forced_login_method` or `forced_chatgpt_workspace_id` is configured. Method mismatch, or a ChatGPT credential whose `chatgpt_account_id` (workspace) is not listed, **logs out**, deleting the profile's stored credentials. No user/subject is compared. |
+| Credential selection (`manager.rs` 1572-1700) | Precedence: `CODEX_API_KEY` env (if API mode allowed), then the in-memory ephemeral store, then `CODEX_ACCESS_TOKEN` env, then the persistent file/keyring store. Workspace checks apply to PAT/agent-identity branches and, for managed ChatGPT credentials, through the filter below. |
+| Managed reload filter (`manager.rs` 1352-1390, 2995-3027) | Every managed load (startup, `reload`, 401 reload, proactive-refresh reload) passes `validate_auth_restrictions`: wrong method or a workspace outside the allowlist yields no credential (unauthenticated), not a silent switch. |
+| 401 recovery (`manager.rs` 2018-2120) | Step 1 reloads from storage only if the stored `account_id` equals the process baseline's; step 2 refreshes. Comparison is workspace-only. |
+| Proactive renewal (`manager.rs` 2603-2618, 3343-3384) | `auth()` refreshes near expiry; `refresh_token_with_reason` first runs the same workspace-only guarded reload; if storage changed it adopts the stored credential and skips refresh; a mismatch is a permanent refresh error. |
+| Refresh write guard (`manager.rs` 1715-1770) | Persisting refreshed tokens requires the stored credential to be the same login with unchanged refresh/access tokens (`compare_and_save`); refresh cannot overwrite a newer login. |
+| Owner tracking (`login/src/auth/change_state.rs` 43-66; `manager.rs` 3036-3095) | Owner = (auth mode, `chatgpt_user_id`, `account_id`, `login_owner_id`). `owner_generation` advances when the cached credential's owner changes **relative to the process's previously cached credential**. The baseline is whatever the process first loaded; EOS's confirmed subject is never an input. |
+| Model client (`core/src/client.rs` 765-772, 746-753, 1204-1250, 1826-1858, 1905-1935, 2538-2540) | Auth and routing are resolved from current auth at each request. WebSocket: an owner change resets turn state and **reconnects with the new credential**. HTTP: `stream_responses_http` aborts on owner change only when `expected_auth_owner` is `Some`; the ordinary Responses path passes `None` (2538-2540), so it continues. Only remote compaction passes the owner (`core/src/compact_remote_v2.rs` 308-309). |
+| App-server notifications (`app-server/src/account_notifications.rs` 30-40; `request_processors/account_processor.rs` 254-262) | `account/updated` carries only `authMode` and `planType` and is published on explicit login/logout flows, suppressed if the owner changed; account reads are owner-consistent within one read. No identity-bearing signal is emitted for a background reload owner change. |
+| Keyring namespace (`login/src/auth/storage.rs` 307-321) | Key is `cli|` + first 16 hex of SHA-256 of the canonical `CODEX_HOME`. A distinct private home isolates the credential from other homes (including the desktop app); any process of the same user using the same home shares it. |
+
+### Concrete wrong-subject scenario
+
+Assumptions (in scope, no hostile actor): one trusted enrolled operator; EOS's dedicated private profile home `H`; the pinned trusted runtime (`a636331e…`, alpha.3.2); an isolated worker that cannot reach `H`, the keyring or the controller; an uncompromised provider. The confirmed binding is subject `A` in workspace `W`, and the private profile is configured with `forced_login_method = chatgpt` and `forced_chatgpt_workspace_id = [W]`. Subject `B` is a different account that the operator legitimately controls and that is also a member of `W`.
+
+1. **Between EOS's final comparison and use.** EOS's launch-time owner-consistent account read reports `A`. Before `codex exec` loads credentials, the operator legitimately reauthenticates `B` in `H` (a native sign-in prompt, or a manual `codex login` with that home). Exec's startup restriction passes (`B ∈ W`), the new process's baseline is `B`, no owner change ever occurs inside it, and every model request runs as `B`. EOS would attribute the run to `A`.
+2. **Within a run.** Exec starts as `A`. The operator reauthenticates `B` in `H` mid-run. At the next proactive renewal or 401 recovery the workspace-only reload adopts `B`; `owner_generation` advances; the WebSocket path reconnects as `B` and the HTTP fallback continues as `B`. No identity reaches EOS during the turn.
+3. **Cross-workspace variant.** If `B ∉ W`, every managed load filters `B` out: startup logs out (destructively) and in-run reloads leave the process unauthenticated, so requests fail. This is preventive, but destroys the profile's stored credential.
+
+### Responsibility boundary
+
+| EOS owns | Provider owns |
+| --- | --- |
+| The confirmed binding (subject and workspace) and its protected record; the dedicated private home and therefore the keyring namespace; launch constraints (sanitised environment without `CODEX_API_KEY`, `OPENAI_API_KEY` or `CODEX_ACCESS_TOKEN`, generated strict configuration including the native method and workspace restriction, no other client of `H` during a run, operation lease); effective-control admission; owner-consistent identity checks before launch and after completion; evidence classification, refusal of output acceptance and stopping dependent work on change or uncertainty. | Credential selection precedence; workspace routing resolution; renewal (proactive refresh, 401 reload and refresh); retries and transport fallback; native sign-in and account switching by any client of the same home; the startup logout side effect. |
+
+Native management independently guarantees, regardless of the WebSocket and HTTP branches: the configured method and workspace allowlist on every managed load; reload only within the process baseline's workspace; refresh never overwriting a newer login; owner-consistent account reads. Each compares against the process's own baseline or configured allowlist, never against EOS's confirmed subject.
+
+### Classification of key limits
+
+| Limit | Classification |
+| --- | --- |
+| Native workspace and method restriction applied to initial, reloaded and renewed managed credentials | **Supported by source; missing evidence** that EOS's generated strict launch effectively loads `forced_login_method` and `forced_chatgpt_workspace_id` (value taken from the confirmed binding) on this build. Preventive only across workspaces. |
+| Native stop on an in-run subject change within the allowed workspace | **Demonstrated incompatibility** in source: ordinary paths reconnect or continue under the new owner; only remote compaction aborts. |
+| Per-request identity of the actual execution context exposed to EOS | **Stronger guarantee than the integration exposes**: no expected-subject precondition, no identity on turn or recovery notifications. |
+| Atomic check-and-use between EOS's comparison and native credential load | **Stronger guarantee than the integration exposes**; EOS's lease cannot cover native storage of the same home. |
+| Private single-client app-server composition | **Insufficient**: it removes other clients of that server, but not same-home storage replacement adopted on reload; `account/updated` lacks identity and is not emitted for background owner changes; the v2 surface is the experimental export (Plan v0.87). It does not close the subject gap. |
+| A Pro personal workspace admitting exactly one member (which would make the workspace allowlist a subject pin) | **Missing evidence**: provider policy, not shown by source or retained metadata. |
+
+### Continuity with v0.9 (read after the above)
+
+v0.9 correctly identifies that use-time subject continuity cannot be enforced before the model request, including on renewal and retry, and that a private app-server turn has no expected-account precondition. It does not credit the native workspace and method restriction, which the pinned source applies to initial, reloaded and renewed managed credentials, and so bundles a preventable workspace dimension with the non-preventable subject dimension in its deferral condition (IR-LA-004). Canonical v0.2's design confirmation is unaffected; no prior finding is reopened. No duplicate finding exists.
+
+### Recommendation
+
+**Smallest explicit trust-model and integration change (Sponsor decision).** For the initial single-operator Pro use case only:
+
+1. Derive `forced_login_method = chatgpt` and `forced_chatgpt_workspace_id = [W]` from the confirmed binding into the generated private profile configuration, so the provider preventively enforces the workspace and method on initial, reloaded and renewed credentials.
+2. Keep `H` dedicated and exclusive to EOS for the duration of a run, under the existing operation lease, with a sanitised environment free of credential variables. The operator rule is explicit: no sign-in or reauthentication against `H` while an EOS run is in progress.
+3. Perform owner-consistent subject checks against the confirmed binding immediately before launch and after completion. Any difference or uncertainty classifies the run identity-uncertain: its output is not accepted, dependent work stops, and the existing expectation is preserved for explicit reconciliation.
+4. Amend the v0.8 recheck requirement explicitly from "the authentication context actually used for execution" to "preventive workspace and method enforcement plus detective subject checks bracketing each run", because the stronger form is not exposed by this build.
+
+**Residual risk:** a run, or part of one, may execute under a different subject of the same workspace between the two checks; this is detected, not prevented, and provider-side usage may already be attributed to that subject. The exposure is limited to a trusted operator's own legitimate action against the dedicated home. Startup logout on a workspace or method mismatch destroys the profile credential and requires re-onboarding.
+
+**Verification before reliance:** (a) account-free structural evidence that the exact build loads both restrictions from EOS's generated strict configuration; (b) offline tests that launch refuses without a matching confirmed binding, that the environment excludes credential variables, and that a pre/post mismatch or uncertainty refuses output acceptance and stops dependent work; (c) one separately authorised supported-context run showing equal owner-consistent checks before and after. Do not test a mismatched allowlist against stored credentials, because startup would delete them.
+
+**If the Sponsor declines this change:** build-specific deferral. Reopen when a pinned build exposes an expected-subject precondition honoured on every model-request path including renewal and retry, or per-request owner attestation available to EOS, or when provider evidence shows the selected Pro workspace admits exactly one member. Delivery consequence: no live Pro task or real-provider handover; the three genuine executable-routed handovers for IR-PD-001/AC-03 stay blocked; provider-free work continues under ADR-010.
+
+## Current Findings Register
+
+| ID | Severity | Current status | Finding / required response |
+| --- | --- | --- | --- |
+| IR-LA-001 | High | Resolved — design confirmed | Unchanged from v0.2 (see historical record below). |
+| IR-LA-002 | Medium | Resolved — design confirmed | Unchanged from v0.2 (see historical record below). |
+| IR-LA-003 | High | Open | On alpha.3.2 the v0.8 requirement to recheck identity against the authentication context actually used for execution cannot be met preventively for the subject within the confirmed workspace: native owner tracking uses the process's own baseline, ordinary request paths continue under a changed owner, and no per-request identity is exposed. Required response: Gideon presents the Sponsor with either the explicit trust-model change above or build-specific deferral; do not claim use-time subject enforcement. |
+| IR-LA-004 | Medium | Open | v0.9 bundles workspace and subject in its deferral condition, although the pinned source applies the native workspace and method restriction to initial, reloaded and renewed managed credentials. Required response: separate the two dimensions in the consolidated decision and treat the workspace restriction as a supported preventive control subject to effective-configuration verification. |
+| IR-LA-005 | Low | Open | Provider-owned startup enforcement logs out on a workspace or method mismatch, deleting the profile's stored credentials. Required response: the operator recovery path and evidence must expect this; no verification may deliberately trigger it against real credentials. |
+
+### Evidence and limits
+
+| Input at `cbdd5a0` | SHA-256 |
+| --- | --- |
+| Architecture Recommendation v0.10 | `c77f93fc4fc34982cb224889cba4a79df9025a8ec8fb6f30025b23e149271683` |
+| Architecture Pack v0.2 | `37f746a93c4d887cb0ec53d1a6c0773c87f6913048f5866b69a734286f7b78dc` |
+| Implementation Plan v0.98 | `3187b32a535374a9d336040a1d891e5de8197aca24244bd3857fe50752feca44` |
+| Control Verification Assessment v0.39 | `d4a0c9e24d3f1179b95222ea4284cb900f6d8e6b6868dc3b6e3676a8fe41b0a6` |
+| Product Brief v0.3 | `e00269f0488aa37133fb6df260152301dbed3cfc729264af312981be97ad9e6c` |
+| TDR-003 | `858dd4d2c0d33c558a9fd33f0c09328470dfaca9d01e8c80331eb6c739fcc81d` |
+| ADR-010 | `7516e08ad6113782965cca7091ad945c5024322fb5cc816c5ee6afda9d82a90b` |
+
+Source behaviour is established by reading the pinned commit; it is not runtime observation. Correspondence between the installed `a636331e…` binary and this commit rests on retained Plan v0.87/v0.89 evidence (package metadata and signature), not on reproduction. Hosted sign-in presentation, effective configuration loading and provider workspace membership policy are outside source evidence. No native operation, sign-in, label acquisition, credential or keyring inspection, private controller access, binding, dispatch, implementation or new authentication mode or dependency occurred. The configured shared Git identity does not authenticate performer separation.
+
+### Lifecycle and Engineering Handbook feedback
+
+Lifecycle: the live hold stands pending Sponsor disposition; Mason's provider-free work is unaffected. Handbook feedback: none new; the provider-update feedback recorded in Engineering Review v0.24 already covers external runtimes the product cannot control.
+
+### Whole-artefact consistency
+
+v0.3 alone governs current metadata, assessment, findings and routing to Gideon. The v0.2 notice, confirmation, register and history below are preserved byte-for-byte as historical; their routing has no current authority. No owner artefact is changed by this review.
+
+## Review History
+
+| Version | Date | Review type | Scope / finding changes | Recommendation |
+| --- | --- | --- | --- | --- |
+| 0.1 | 2026-10-29 | Initial | Pack v0.1 at `32a9604`; IR-LA-001 High/Open and IR-LA-002 Medium/Open; exact record retained below | Revise |
+| 0.2 | 2026-10-29 | Separate confirmation | Owner revision `a3cc206`; both findings resolved at design level; no runtime/acceptance evidence or authority added | Proceed to existing Sponsor Architecture Pack approval |
+| 0.3 | 2026-11-09 | Focused feasibility and trust-boundary review | Recommendation v0.10 at `cbdd5a0`; pinned alpha.3.2 source at `c40729ea` traced for exec startup, credential selection, managed reload filter, 401 recovery, renewal, refresh write guard, owner tracking, model-client HTTP/WebSocket checks, app-server notifications and keyring namespace; criteria fixed and assessment recorded before v0.9 and v0.2. IR-LA-003 High, IR-LA-004 Medium and IR-LA-005 Low opened; IR-LA-001/002 unchanged. No native or credential activity | Smallest explicit trust-model and integration change for Sponsor decision; otherwise build-specific deferral with reopening condition |
+
+## Historical review — v0.2
+
+The following v0.2 metadata, notice, confirmation, register, history and initial record are preserved byte-for-byte as historical evidence. Their current-state labels and routing have no current authority; v0.3 above governs.
+
+```yaml
+title: Local EOS Architecture Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-architecture
 version: 0.2
 status: Design review complete; Pack approved under ADR-010; follow current Engineering review
 owner: Independent Reviewer
