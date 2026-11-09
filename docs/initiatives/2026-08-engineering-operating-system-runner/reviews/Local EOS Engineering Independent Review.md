@@ -4,6 +4,69 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.49
+status: IR-LE-023 and IR-LE-024 resolved for the first-profile preview. IR-LE-025 resolved by withdrawal of filesystem materialisation. Stable protected materialisation and launch remain held.
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Project Sponsor
+date: 2026-11-09
+supersedes: v0.48 current assessment and routing. Prior record preserved in full.
+review_scope: IR-LE-023 and IR-LE-024 at feb2e26 and IR-LE-025 at 0552c84 under Plan v0.92 and v0.93
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Proceed with conditions
+next_review_trigger: Material new evidence for an outstanding dependency under existing authority
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+related_work_items: IR-LE-023, IR-LE-024, IR-LE-025, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt and bounded provider-free preparation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive the scoped confirmations and continue authorised preparation. Keep filesystem materialisation and launch held pending verified stable workspace protection through trusted consumption.
+  approval_required: ADR-010 covers bounded provider-free work. The Pro recommendation awaits its separate Sponsor decision. Native operations, binding and genuine dispatch retain separate authority.
+  blockers: Stable protected materialisation and launch, exact-build qualification and first-profile admission, Pro confirmation policy and evidence, applicable live controls and protected workflow reconciliation remain outstanding.
+```
+
+## Current focused confirmation — v0.49
+
+**Proceed with conditions in the two offline scopes.** Sentinel confirmed only the corrections at `feb2e265a17df5ca15cf1daa1c86e676f2c1baf5` and `0552c8480ee5fafab7e32127e57c2eaeb58bffda`. Plan v0.92 records the correction mandate. Plan v0.93 at `842f41a` records Mason's acceptance, separate owner evidence and handover. The evaluation criteria were protected recovery state, refusal during active provider work and clean explicit-input preparation under approved Product v0.3, Pack v0.2, ADR-010, TDR-003 and Engineering Stage. Prior assurance retains its recorded scope. [Plan v0.92](../artefacts/03%20Implementation/Implementation%20Plan.md#focused-review-handback--2026-11-09-v092), [Plan v0.93](../artefacts/03%20Implementation/Implementation%20Plan.md#preview-and-input-plan-corrections--2026-11-09-v093), [v0.48 finding record](#current-focused-assessment--v048).
+
+## Current findings register
+
+| ID | Severity / status | Independent confirmation and scope |
+| --- | --- | --- |
+| IR-LE-023 | Medium / Resolved for first-profile preview | Preview reads the controller file into a query-only SQLite memory image after checking stopped state. Independent abrupt-writer probes produced a hot rollback journal with spilled database pages and interrupted WAL with WAL and SHM sidecars. Both current and stale generation requests returned exit 2 before opening SQLite. Every database and sidecar byte and directory entry was preserved. The focused suite also refused a sidecar-free WAL-format database and a sidecar arriving during inspection. Clean generation-1 preview succeeded with identical controller bytes and directory entries. [Ledger checks](../../../../src/eos/runtime/ledger.py#L65), [preview tests](../../../../tests/test_provider_initial_profile.py). |
+| IR-LE-024 | Medium / Resolved for first-profile preview | With an exclusive provider-operation lock held before the first provider event or material, the CLI refused without changing files. With the existing lock idle, a competing provider operation could not enter while preview held the shared lease. A clean preview with an absent lock created none. Independent startup interleavings created and acquired the first lock just after the controller's initial state check. Both a held first lock and a first operation that created and removed the lock before the next check caused a conflict before build checks. [Provider lease check](../../../../src/eos/runtime/provider_initial_profile.py#L29), [preview tests](../../../../tests/test_provider_initial_profile.py). |
+| IR-LE-025 | Medium / Resolved by withdrawal of materialisation | The old staging writer was removed. The frozen offline plan contains explicit selected file bytes, per-file seals and Request and compiled policy digests. Independent probes rejected writable opens and directory creation by the reviewed path. Output-parent displacement and intermediate symlink substitution left the detached directories untouched. Replacing the named workspace with a different empty directory after the initial identity check caused revalidation to refuse. The check applies to the named workspace at inspection. Stable namespace protection through actual materialisation and launch remains held. [Offline plan](../../../../src/eos/runtime/adapters/codex_worker_staging.py#L150), [named workspace check](../../../../src/eos/runtime/adapters/codex_worker_staging.py#L81), [staging tests](../../../../tests/test_codex_worker_staging.py). |
+
+## Evidence and handback
+
+Sentinel ran **17 focused preview tests** and **65 staging and adjacent tests** from separate archives of the exact correction commits on Python 3.14.5. The independent probes used disposable fixtures, including synthetic SQLite writers and guarded process and network paths. Plan v0.93 separately records Mason's **152 preview and adjacent passes** and **65 staging passes**. The preview requires SQLite in-memory deserialisation support. Its result represents a point-in-time observation of stopped state. The input-plan result represents the sealed bytes and checked Request and policy for an empty prospective workspace. Stable protected filesystem materialisation, launch consumption, effective controls and output import require their own evidence.
+
+Return to **Mason / Software Engineer** to receive the scoped confirmations and continue bounded provider-free preparation under ADR-010. The separate Pro policy decision, exact-build qualification and first-profile admission, effective controls and protected workflow reconciliation remain prerequisites for dependent progression. Both capability flags are false, IR-PD-001 remains Open and genuine handover credit is zero. No new Engineering Handbook finding.
+
+The current metadata, findings and Mason route agree with Plan v0.93. The Plan remains the owner submission and Mason receives this review for reconciliation. The full v0.48 record, including prior finding history, follows as historical material.
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.49 | 2026-11-09 | Confirmed IR-LE-023 and IR-LE-024 at `feb2e26` in the stopped first-profile preview. Confirmed IR-LE-025 at `0552c84` by withdrawal of materialisation. Retained the stable-namespace and launch hold. | Proceed with conditions and return to Mason. |
+
+## Historical assessment — complete v0.48 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `84bfc448920ef390ae0a7443e2853e944bac15edae0eb3042b1757943830c391`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.48
 status: Focused preview and staging reviews complete. IR-LE-023 through IR-LE-025 are open.
 owner: Independent Reviewer
