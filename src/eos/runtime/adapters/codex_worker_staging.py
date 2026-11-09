@@ -88,7 +88,11 @@ def _empty_workspace(workspace, identity=None):
             _check_empty_workspace(named_fd, identity)
 
 
-def _read(root_fd, path):
+def _read(root_fd, path, *, limit=_INPUT_LIMIT):
+    return _read_sealed(root_fd, path, limit=limit)[0]
+
+
+def _read_sealed(root_fd, path, *, limit=_INPUT_LIMIT):
     # Use the repository reader's no-follow approach with the additional
     # single-link check on the actual opened file before reading any bytes.
     with _directory(root_fd, path.parent.parts) as parent:
@@ -101,14 +105,14 @@ def _read(root_fd, path):
         with os.fdopen(os.open(path.name, flags, dir_fd=parent), "rb") as stream:
             mode = os.fstat(stream.fileno())
             if (mode != entry or mode.st_nlink != 1 or mode.st_dev != os.fstat(root_fd).st_dev or
-                    mode.st_size > _INPUT_LIMIT):
+                    mode.st_size > limit):
                 raise EOSValidationError("Worker input is linked, changed, oversized or unsafe", "denied")
-            value = stream.read(_INPUT_LIMIT + 1)
+            value = stream.read(limit + 1)
             after = os.stat(path.name, dir_fd=parent, follow_symlinks=False)
             if (len(value) != mode.st_size or os.fstat(stream.fileno()).st_ctime_ns != mode.st_ctime_ns or
                     (after.st_dev, after.st_ino, after.st_ctime_ns) != (mode.st_dev, mode.st_ino, mode.st_ctime_ns)):
                 raise EOSValidationError("Worker input changed during staging", "conflicting-authority")
-            return value
+            return value, (mode.st_dev, mode.st_ino, mode.st_ctime_ns)
 
 
 def _plan(request, source, workspace, controller):
@@ -166,6 +170,9 @@ class CodexWorkerInputPlan:
 
     def revalidate(self, request) -> None:
         """Recheck the request, policy, selected bytes and empty named workspace."""
+        self._revalidate(request, _empty_workspace(self.workspace, self.workspace_identity))
+
+    def _revalidate(self, request, workspace_check) -> None:
         try:
             if digest(request) != self.request_sha256:
                 raise EOSValidationError("Worker staging request changed", "conflicting-authority")
@@ -175,7 +182,7 @@ class CodexWorkerInputPlan:
             if (tuple(path for path, _ in self.input_bytes) != reads or
                     self.output_root != self.workspace / output):
                 raise EOSValidationError("Worker staging layout changed", "conflicting-authority")
-            with _empty_workspace(self.workspace, self.workspace_identity), _root(self.source) as source_fd:
+            with workspace_check, _root(self.source) as source_fd:
                 for path, data in self.input_bytes:
                     if _read(source_fd, path) != data:
                         raise EOSValidationError("Worker staging input seal changed", "conflicting-authority")
