@@ -4,6 +4,66 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.55
+status: IR-LE-029 and IR-LE-030 independently resolved in the disposable offline composition.
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Security Engineer, Solution Architect, Project Sponsor
+date: 2026-11-09
+supersedes: v0.54 current assessment and routing. Prior record preserved in full.
+review_scope: IR-LE-029 and IR-LE-030 correction at acb04805c66bea12ec4611c6dde4c7ad9f8caee9 under Plan v0.107 at f2a1170
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Proceed to scoped Security assessment of the offline checkpoint.
+next_review_trigger: Material new evidence for a held dependency under existing authority
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+related_work_items: IR-LE-029, IR-LE-030, IR-LA-003, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering scoped receipt and Security handoff
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive both independent closures, route to Morgan for scoped Security assessment, and consolidate the offline evidence and remaining verification requirements at the integrated checkpoint.
+  approval_required: Recommendation v0.15 and ADR-010 cover bounded offline work. Native and live progression require separate applicable authority.
+  blockers: Scoped Security assessment is pending. The build-specific live deferral and effective-control hold remain in force.
+```
+
+## Current focused confirmation — v0.55
+
+**IR-LE-029 and IR-LE-030 are resolved in the disposable offline composition.** Sentinel refreshed the Engineering Room, Independent Reviewer Role, Sentinel Profile and Engineering Stage. Product v0.3, Pack v0.2, ADR-010 and Recommendation v0.15 require retained account evidence in the correct attempt order, a current exact confirmation for a changed expectation and safe recovery without replay. Plan v0.107 at `f2a1170` routes only the correction at `acb0480`, which follows the retained transcript correction `95997b3`. Sentinel assessed the exact source and behaviour before consulting v0.54 for continuity. [Room](../../../../orchestration/Engineering%20Room.md), [Role](../../../../roles/Independent%20Reviewer.md), [Profile](../../../../profiles/Sentinel.md), [Engineering Stage](../../../../workflows/Engineering%20Stage.md), [Product v0.3](../../../artefacts/01%20Discovery/Product%20Brief.md), [Pack v0.2](../artefacts/02%20Architecture/Architecture%20Pack.md), [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md), [Recommendation v0.15](../artefacts/02%20Architecture/Architecture%20Recommendation.md#approved-single-operator-account-policy-and-offline-resumption--v015), [Plan v0.107](../artefacts/03%20Implementation/Implementation%20Plan.md#offline-account-evidence-corrections--v0107).
+
+## Current findings register
+
+| ID | Severity / status | Independent confirmation |
+| --- | --- | --- |
+| IR-LE-029 | Medium / Resolved in disposable scope | The retained staged result requires the matched postcheck digest and the ordered precheck, postcheck start and postcheck to lie between the unique intent and result publications for that attempt. The same output reader enforces the order during verification, transfer and successor revalidation. Both prior reordering reproductions refused after reopen with every payload and digest unchanged. Additional probes refused the trio before intent and a late trio at handover-ready before transfer. Refusal caused no fallback, ledger mutation or second helper launch. [Receipt order](../../../../src/eos/runtime/provider_account_guard.py#L237), [staged output binding](../../../../src/eos/runtime/service.py#L534), [transfer and successor checks](../../../../src/eos/runtime/next_assignment.py#L259). |
+| IR-LE-030 | Medium / Resolved in disposable scope | Replacement confirmation revalidates the current Runtime snapshot and sealed sources inside the exact proposal transaction. Helper composition and dispatch bind the guard to that Runtime validator and ledger. Changing the pinned approval after proposal with the same snapshot and generation refused confirmation and left the journal identical. After restoration and reopen the original expectation still admitted the helper. A separate intact proposal confirmed once and its replay refused. [Current authority](../../../../src/eos/runtime/provider_account_guard.py#L75), [exact confirmation](../../../../src/eos/runtime/provider_account_guard.py#L286), [helper composition](../../../../src/eos/runtime/composition.py#L55), [dispatch binding](../../../../src/eos/runtime/service.py#L280). |
+
+## Evidence and handback
+
+On Python 3.14.5 the frozen `acb0480` archive passed **25 targeted tests** (13 account guard and 12 integrated helper). **Six independent disposable probes passed**, including four receipt-order refusals, one pinned-approval drift refusal and one ordinary eligible transfer after exact replacement confirmation. The latter reopened the controller at verification, transfer and successor preparation, with one fixed helper launch, one assignment and automatic next dispatch disabled. Mason's 145 focused and adjacent passes remain separate owner evidence. [Repository regressions](../../../../tests/test_helper_handover.py#L248).
+
+**Mason / Software Engineer** receives both closures for handback to **Morgan / Security Engineer** for the scoped Security assessment, then integrated checkpoint reconciliation. Earlier findings and the v0.54 provenance retain their recorded scopes. IR-LA-003 remains the preventive subject limitation of the assessed native composition and IR-PD-001 remains Open. Both capability flags are false and genuine handover credit is zero. The evidence used only disposable state and fixed local helpers with simulated responses. [v0.54 assessment](#current-focused-assessment--v054).
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.55 | 2026-11-09 | Independently confirmed IR-LE-029 and IR-LE-030 at `acb0480` under Plan v0.107 at `f2a1170`. Twenty-five targeted tests and six independent probes passed. | Return to Mason for scoped Morgan Security and integrated checkpoint reconciliation. |
+
+## Historical assessment — complete v0.54 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `087be9b16e7dd77f69b50100de94ea398450a76199f0ae175b3e042b5ce931c4`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.54
 status: IR-LE-029 and IR-LE-030 open in the integrated offline account guard. Scoped working-file and transcript checks passed.
 owner: Independent Reviewer
