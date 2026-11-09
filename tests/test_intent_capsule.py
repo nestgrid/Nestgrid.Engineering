@@ -10,13 +10,14 @@ import subprocess
 import sys
 import unittest
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import redirect_stdout
-from threading import Barrier
+from contextlib import contextmanager, redirect_stdout
+from threading import Barrier, Event, local
 from types import SimpleNamespace
 from unittest.mock import patch
 import zipfile
 
 from eos.core.json_records import canonical
+from eos.runtime.provider_profiles import ProviderProfiles
 from eos.runtime.service import RuntimeService
 from eos.runtime.adapters.codex_runtime_catalog import CodexRuntimeCatalog
 from eos.runtime.adapters.codex_predeclared_intent import ORIGIN, PredeclaredIntent, refusal
@@ -221,6 +222,69 @@ class IntentCapsuleTests(unittest.TestCase):
         kinds = [event['kind'] for event in service.ledger.export('test')['events']]
         self.assertEqual(kinds.count('intent-confirmation-required'), 1)
         self.assertNotIn('provider-observation-started', kinds)
+
+    def test_predecessor_loss_at_lease_prevents_claim_and_collection(self):
+        original_lock = ProviderProfiles._operation_lock
+
+        @contextmanager
+        def acquire(profiles):
+            with original_lock(profiles):
+                (self.previous / 'observation-started.json').unlink()
+                yield
+
+        declaration = PredeclaredIntent('fixture@example.invalid', 'fixture-workspace', origin=ORIGIN, acknowledged=True)
+        with patch('eos.interfaces.private_intent_ui.PrivateIntentUI') as private, \
+                patch.object(ProviderProfiles, '_operation_lock', acquire), \
+                patch.object(ProviderProfiles, '_observe') as collect, redirect_stdout(io.StringIO()):
+            private.return_value.__enter__.return_value.declaration.return_value = declaration
+            self.assertEqual(self.driver.main(['--execute', '--confirm-one-observation']), 2)
+            collect.assert_not_called()
+        self.assertFalse((self.output / 'observation-receipt.json').exists())
+        self.assertEqual(hashlib.sha256((self.state / 'state.sqlite3').read_bytes()).hexdigest(), self.before)
+
+    def test_losing_same_packet_invocation_cannot_publish_the_outcome(self):
+        loser_ready, winner_collecting, finish = Event(), Event(), Event()
+        caller = local()
+
+        def open_controller(*args, **kwargs):
+            if caller.loses:
+                loser_ready.set()
+                self.assertTrue(winner_collecting.wait(5))
+            return RuntimeService(*args, **kwargs)
+
+        def collect(profiles, initiative, profile_id, *, confirm):
+            profiles._advance(initiative, 7, 'provider-observation-started',
+                              {'observation_id': 'fixture-in-flight', 'profile_id': profile_id})
+            winner_collecting.set()
+            self.assertTrue(finish.wait(5))
+            raise KeyboardInterrupt
+
+        def run(loses):
+            caller.loses = loses
+            return self.driver.main(['--execute', '--confirm-one-observation'])
+
+        def declare():
+            return PredeclaredIntent('fixture@example.invalid', 'fixture-workspace', origin=ORIGIN, acknowledged=True)
+
+        receipt = self.output / 'observation-receipt.json'
+        with patch('eos.interfaces.private_intent_ui.PrivateIntentUI') as private, \
+                patch('eos.runtime.service.RuntimeService', side_effect=open_controller), \
+                patch('eos.runtime.provider_intent_confirmation.admit_recognition', return_value={'latest_observation': {}}), \
+                patch.object(ProviderProfiles, '_observe', collect), \
+                patch('builtins.print'), ThreadPoolExecutor(max_workers=2) as workers:
+            private.return_value.__enter__.return_value.declaration.side_effect = declare
+            loser = workers.submit(run, True)
+            try:
+                self.assertTrue(loser_ready.wait(5))
+                winner = workers.submit(run, False)
+                self.assertEqual(loser.result(timeout=5), 2)
+                self.assertFalse(receipt.exists())
+            finally:
+                finish.set()
+            self.assertEqual(winner.result(timeout=5), 2)
+        outcome = json.loads(receipt.read_text())
+        self.assertTrue(outcome['instruction_consumed'])
+        self.assertTrue(outcome['observation_attempted'])
 
     def test_changed_proposal_driver_or_bundle_is_rejected_before_import(self):
         for name in ('recognise_intent_once.py','reviewed-runtime.zip','intent-manifest.json'):

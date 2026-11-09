@@ -62,7 +62,7 @@ def _current(profiles, initiative, profile_id, runtime_revision, generation, obs
 
 def observe_declared_intent(service, initiative, profile_id, *, declaration, expected_generation,
                           runtime_revision, previous_observation_id, previous_failure_id,
-                          display, confirm=False, check_packet=None):
+                          display, confirm=False, check_packet=None, on_claimed=None):
     probe = None
     try:
         if type(declaration) is not PredeclaredIntent:
@@ -91,6 +91,8 @@ def observe_declared_intent(service, initiative, profile_id, *, declaration, exp
                 # This single-use claim commits before the frozen observer records intent or collects.
                 # Presentation failure/interruption can never leave a legacy-bindable receipt.
                 service.ledger.event(initiative, 'intent-confirmation-required', requirement)
+            if on_claimed is not None:
+                on_claimed()
             previous_identity = prior['latest_observation'].get('identity')
             try:
                 result = profiles._observe(initiative, profile_id, confirm=True)

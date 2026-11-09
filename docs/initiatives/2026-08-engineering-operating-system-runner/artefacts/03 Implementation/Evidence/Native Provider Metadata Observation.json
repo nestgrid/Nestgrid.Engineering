@@ -79,7 +79,7 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Plan v0.79 holds the November 6 one-shot. The indexed controller, required private evidence and packet are unavailable after restart. The v0.78 issue and prior scoped reviews retain their historical evidence. Current consumption and recoverability are unresolved.",
+  "routing_applicability": "Plan v0.79 holds the November 6 one-shot. The indexed controller, required private evidence and packet are unavailable after restart. The v0.78 issue and prior scoped reviews retain their historical evidence. Current consumption and recoverability are unresolved. The installed executable hash differs from the assessed target.",
   "current_eligibility_applicability": "Held under Plan v0.79. The generation-15 ledger and one-shot claim history are unavailable at their indexed locations. The security39_owner_receipt describes issuance on November 6, and the recovered notice is for reference.",
   "current_structural_qualification": {
     "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
@@ -90,7 +90,7 @@
     "evidence_index": "Replacement Executable Compatibility.json / operator_observation_result",
     "status": "Exact structural scope accepted/confirmed by CVA v0.33 and Review v0.31; not an account observation or active-profile transition"
   },
-  "last_reconciled_date": "2026-11-06",
+  "last_reconciled_date": "2026-11-09",
   "current_transition_application": {
     "plan_version": "0.60",
     "transition_id": "e1c9586538d94cc1b50665db46d2ec23",

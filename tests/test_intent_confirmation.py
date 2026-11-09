@@ -352,6 +352,19 @@ class IntentConfirmationTests(unittest.TestCase):
         self.assertNotIn('RAW_PRIVATE',str(caught.exception))
         launch.assert_not_called()
 
+    def test_declaration_cli_missing_state_does_not_create_controller(self):
+        missing = self.f.f.base / 'missing-controller'
+        args = ['provider-declare-intent', '--root', str(self.f.f.root), '--initiative', 'test',
+                '--state-dir', str(missing), '--profile-id', self.state['profile_id'],
+                '--runtime-revision', self.state['runtime_revision'], '--expected-generation', str(self.generation),
+                '--previous-observation-id', self.previous['observation_id'],
+                '--previous-failure-id', self.state['latest_failure']['observation_id'], '--confirm']
+        with patch('eos.interfaces.private_intent_ui.PrivateIntentUI') as ui, \
+                redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            self.assertEqual(main(args), 2)
+            ui.assert_not_called()
+        self.assertFalse(missing.exists())
+
     def test_private_ui_inputs_are_hidden_and_acknowledged_before_any_collection(self):
         chunks=[]
         values=iter(('never-export@example.invalid\nworkspace-a\n'+ACKNOWLEDGEMENT+'\n').encode())
