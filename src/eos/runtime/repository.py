@@ -1,6 +1,7 @@
 """Read explicit EOS inputs without following path escapes or credential directories."""
 import hashlib
 import os
+import unicodedata
 from pathlib import Path, PurePosixPath
 from eos.core.errors import EOSValidationError
 from eos.core.metadata import require_section
@@ -13,6 +14,21 @@ def relative_parts(name: str):
     if not name or path.is_absolute() or ".." in path.parts or "\\" in name or any(p in _FORBIDDEN for p in path.parts):
         raise EOSValidationError("Input path is outside permitted EOS content", "denied")
     return path.parts
+
+
+def overlaps_protected(path, protected):
+    # Reject ambiguous spellings even on a case-sensitive filesystem so the
+    # same grant cannot gain access when used on a case-insensitive volume.
+    def folded_parts(value):
+        return tuple(unicodedata.normalize("NFD", part.casefold()) for part in Path(value).parts)
+
+    parts = folded_parts(path)
+    for locked in protected:
+        other = folded_parts(locked)
+        shared = min(len(parts), len(other))
+        if parts[:shared] == other[:shared]:
+            return True
+    return False
 
 
 def read_bytes(root: Path, name: str, limit=1_048_576) -> bytes:

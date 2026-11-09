@@ -7,9 +7,9 @@ from pathlib import Path
 from eos.core.contracts import validate_record
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import canonical, loads, digest
-from eos.core.metadata import current_metadata
 from .context import resolve_context, revalidate_snapshot
 from .ledger import Ledger
+from .next_assignment import NextAssignment
 from .repository import read_bytes
 from .sequential_dispatcher import REQUIRED_CONTROLS, SequentialDispatcher
 
@@ -45,7 +45,6 @@ class RuntimeService:
         if snapshot["root"] != str(self.root):
             raise EOSValidationError("State belongs to another EOS root", "denied")
         if "handover_transition" in snapshot["payload"]:
-            from .next_assignment import NextAssignment
             NextAssignment(self).revalidate(snapshot)
         else:
             revalidate_snapshot(snapshot)
@@ -53,7 +52,6 @@ class RuntimeService:
 
     def record_next_assignment(self, initiative, attempt_id, edge_id, *, snapshot_id, generation):
         """Persist an eligible next owner without creating or dispatching a Request."""
-        from .next_assignment import NextAssignment
         return NextAssignment(self).record(initiative, attempt_id, edge_id,
                                             snapshot_id=snapshot_id, generation=generation)
 
@@ -238,6 +236,8 @@ class RuntimeService:
             raise EOSValidationError("Request does not match the admitted Role assignment", "conflicting-authority")
         if envelope["owner_role"] != route["next_role"] or envelope.get("profile") != route["next_profile"] or envelope["performer_id"] != route["binding"]["performer_id"] or request["adapter_id"] != route["binding"]["adapter_id"]:
             raise EOSValidationError("Performer/owner/adapter mismatch", "conflicting-authority")
+        if route["next_role"] == "Independent Reviewer" and not scoped:
+            NextAssignment(self).require_independence(context, envelope["performer_id"])
         binding = loads(work["binding"])
         grant = request["grant"]
         if binding["uid"] != os.getuid() or grant["principal_binding_id"] != binding["principal_binding_id"] or grant["authority_refs"] != context["authority_refs"]:
@@ -412,47 +412,20 @@ class RuntimeService:
             raise EOSValidationError("Completion evidence is missing", "denied")
         if payload["request"]["envelope"]["edge_id"] != edge_id:
             raise EOSValidationError("Result is bound to another edge", "denied")
-        grant = payload["request"]["grant"]
-        handovers = []
-        for evidence in result["evidence"]:
-            if evidence["input_refs"] != context["authority_refs"] or evidence["producer_id"] != payload["request"]["envelope"]["performer_id"]:
-                raise EOSValidationError("Evidence identity/input mismatch", "denied")
-            path = self.root / evidence["path"]
-            if (evidence["attempt_id"] != attempt_id or
-                    not any(path.is_relative_to(root) for root in grant["write_roots"]) or
-                    any(path.is_relative_to(root) for root in grant["protected_paths"])):
-                raise EOSValidationError("Evidence producer/path is outside assignment", "denied")
-            raw = read_bytes(self.root, evidence["path"])
-            if evidence["path"].endswith(".md"):
-                try:
-                    handovers.append(current_metadata(raw.decode("utf-8")))
-                except (EOSValidationError, UnicodeError):
-                    pass
-            if hashlib.sha256(raw).hexdigest() != evidence["sha256"]:
-                raise EOSValidationError("Evidence content mismatch", "denied")
+        assignment = NextAssignment(self)
+        assignment.check_result_route(context, payload["request"], result, edge_id)
         policy_receipt = self._check_output_policy(initiative, payload["request"], context, result)
         self._snapshot(work["snapshot_id"])
-        edges = [e for e in context["configuration"].get("edges", []) if e["edge_id"] == edge_id and e["source_role"] == context["route"]["next_role"]]
-        if len(edges) != 1:
-            raise EOSValidationError("Unknown or ineligible workflow edge")
-        edge = edges[0]
-        if not any(h.get("owner") == edge["source_role"] and
-                   h["handover_routing"].get("next_role") == edge["target_role"] and
-                   h["handover_routing"].get("next_profile") == edge["target_profile"] and
-                   h["handover_routing"].get("next_stage") == edge["target_stage"] for h in handovers):
-            raise EOSValidationError("Matching owner-produced handover evidence required", "denied")
-        # Model-owned evidence cannot introduce a new approved handover or reserved authority.
-        if edge["required_approval_paths"]:
-            raise EOSValidationError("Reserved gate requires a newly reconciled trusted authority snapshot", "conflicting-authority")
         with self.ledger.transaction():
             if self.ledger.work(initiative)["generation"] != work["generation"]:
                 raise EOSValidationError("Work changed concurrently")
+            route, _, _ = assignment.check_result_route(context, payload["request"], result, edge_id)
             self.ledger.db.execute("UPDATE attempts SET state='verified' WHERE id=? AND state='result-received'", (attempt_id,))
             self.ledger.db.execute("UPDATE work SET state='handover-ready',generation=generation+1 WHERE initiative=?", (initiative,))
             self.ledger.event(initiative, "handover-ready", {"attempt_id": attempt_id, "edge_id": edge_id,
-                                                         "next_role": edge["target_role"], "next_profile": edge["target_profile"],
+                                                         "next_role": route["next_role"], "next_profile": route["next_profile"],
                                                          "policy_receipt": policy_receipt})
-        return {"state": "handover-ready", "next_role": edge["target_role"], "next_profile": edge["target_profile"],
+        return {"state": "handover-ready", "next_role": route["next_role"], "next_profile": route["next_profile"],
                 "automatic_next_dispatch": False, "genuine_delivery_evidence": False}
 
     def _check_output_policy(self, initiative, request, context, result):

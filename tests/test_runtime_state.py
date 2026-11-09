@@ -32,7 +32,8 @@ class RuntimeStateTests(unittest.TestCase):
     def result(self, request, *, handover=True):
         data = HANDOVER.replace("next_role: Software Engineer", "next_role: Independent Reviewer").replace("next_profile: ExampleEngineer", "next_profile: ExampleReviewer").replace("next_stage: Engineering", "next_stage: Engineering Review") if handover else "ordinary output"
         # Fixture owner must be explicit; next owner alone is not a handover.
-        data = data.replace("status: Fixture only", "status: Fixture only\nowner: Software Engineer")
+        data = data.replace("status: Fixture only", "status: Fixture only\nowner: Software Engineer").replace(
+            "Fixture only, no real authority.", "None").replace("None in synthetic test.", "None")
         path = "output/result.md"
         raw = data.encode()
         (self.f.root / path).write_bytes(raw)

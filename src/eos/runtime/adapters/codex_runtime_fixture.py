@@ -40,8 +40,8 @@ handover_routing:
   next_role: Independent Reviewer
   next_profile: ExampleReviewer
   next_action: Synthetic fixture only.
-  approval_required: No real authority or acceptance credit.
-  blockers: Genuine dispatch disabled.
+  approval_required: None
+  blockers: None
 ```
 """
 

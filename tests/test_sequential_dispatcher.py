@@ -66,11 +66,12 @@ class SequentialDispatcherTests(unittest.TestCase):
     def advance(self, adapter=None, **overrides):
         return self.service.advance_sequential("test", adapter or self.adapter, **(self.current() | overrides))
 
-    def complete(self, request):
+    def complete(self, request, *, approval="None", blocker="None"):
         self.calls.append(request)
         edge = next(e for e in self.edges if e["edge_id"] == request["envelope"]["edge_id"])
         envelope = request["envelope"]
-        path = edge["assignment"]["write_roots"][0] + "/handover.md"
+        path = str((self.service.root / request["grant"]["write_roots"][0] / "handover.md").relative_to(
+            self.service.root))
         raw = f"""# Fixture transfer
 
 ```yaml
@@ -80,8 +81,8 @@ handover_routing:
   next_profile: {edge['target_profile']}
   next_stage: {edge['target_stage']}
   next_action: Continue the fixture.
-  approval_required: None
-  blockers: None
+  approval_required: {approval}
+  blockers: {blocker}
 ```
 """.encode()
         (self.f.root / path).write_bytes(raw)
@@ -157,6 +158,84 @@ handover_routing:
         self.advance()
         with self.assertRaisesRegex(EOSValidationError, "overlaps protected"):
             self.advance()
+        self.assertEqual(len(self.calls), 1)
+
+    def test_case_alias_cannot_overwrite_a_predecessor_output(self):
+        self.edges[1]["assignment"]["write_roots"] = ["output/Engineering"]
+        self.start()
+        for _ in range(3):
+            self.advance()
+        original = self.f.root / self.outputs[0] / "handover.md"
+        before = original.read_bytes()
+        with self.assertRaisesRegex(EOSValidationError, "alias spelling|overlaps protected"):
+            self.advance()
+        self.assertEqual(original.read_bytes(), before)
+        self.assertEqual(len(self.service.ledger.export("test")["attempts"]), 1)
+        self.assertEqual(len(self.calls), 1)
+
+    def test_independent_review_of_earlier_performer_refuses_transfer(self):
+        reviewer = self.f.config["bindings"]["Independent Reviewer"]
+        reviewer["performer_id"] = self.f.config["bindings"]["Software Engineer"]["performer_id"]
+        self.edges[0].update(target_role="Quality Engineer", target_profile="Example2")
+        self.edges[1].update(source_role="Quality Engineer", target_role="Independent Reviewer",
+                             target_profile=reviewer["profile"])
+        self.edges[2]["source_role"] = "Independent Reviewer"
+        self.start()
+        for _ in range(4):
+            self.advance()
+        self.close_service()
+        self.open_service()
+        with self.assertRaisesRegex(EOSValidationError, "performed work under review"):
+            self.advance()
+        self.assertEqual(self.service.status("test")["state"], "result-received")
+        self.assertEqual(self.service.status("test")["route"]["next_role"], "Quality Engineer")
+        self.assertEqual(len(self.calls), 2)
+        self.assertEqual(len(self.service.ledger.export("test")["attempts"]), 2)
+
+    def test_detached_review_requires_verified_subject_before_intent(self):
+        route = self.f.root / "docs/handover.md"
+        route.write_text(route.read_text().replace("next_role: Software Engineer", "next_role: Independent Reviewer")
+                         .replace("next_profile: ExampleEngineer", "next_profile: ExampleReviewer"))
+        self.start()
+        with self.assertRaisesRegex(EOSValidationError, "requires a verified subject"):
+            self.advance()
+        self.assertEqual(self.calls, [])
+        self.assertEqual(self.service.ledger.export("test")["attempts"], [])
+
+    def test_sponsor_target_is_held_at_the_decision_boundary(self):
+        self.f.config["bindings"]["Project Sponsor"] = {"profile": "Sponsor", "performer_id": "sponsor",
+                                                        "adapter_id": "codex"}
+        self.edges[0].update(target_role="Project Sponsor", target_profile="Sponsor")
+        self.start()
+        with self.assertRaisesRegex(EOSValidationError, "decision boundary"):
+            self.advance()
+        self.assertEqual(self.calls, [])
+        self.assertEqual(self.service.ledger.export("test")["attempts"], [])
+
+    def test_existing_result_for_sponsor_is_held_after_restart(self):
+        self.f.config["bindings"]["Project Sponsor"] = {"profile": "Sponsor", "performer_id": "sponsor",
+                                                        "adapter_id": "codex"}
+        self.edges[0].update(edge_id="engineering-review", target_role="Project Sponsor", target_profile="Sponsor")
+        self.edges[0].pop("assignment")
+        self.start()
+        self.service.dispatch("test", self.f.request(self.service), self.adapter)
+        self.close_service()
+        self.open_service()
+        with self.assertRaisesRegex(EOSValidationError, "decision boundary"):
+            self.advance()
+        self.assertEqual(self.service.status("test")["state"], "result-received")
+        self.assertEqual(len(self.calls), 1)
+
+    def test_blocked_result_stays_held_before_and_after_restart(self):
+        self.start()
+        self.advance(SimpleNamespace(invoke=lambda request: self.complete(request, blocker="Awaiting assurance")))
+        for _ in range(2):
+            with self.assertRaisesRegex(EOSValidationError, "approval or blocker"):
+                self.advance()
+            self.assertEqual(self.service.status("test")["state"], "result-received")
+            self.assertFalse(any(event["kind"] == "handover-ready" for event in self.service.ledger.export("test")["events"]))
+            self.close_service()
+            self.open_service()
         self.assertEqual(len(self.calls), 1)
 
     def test_symlink_change_after_control_check_stops_before_intent(self):

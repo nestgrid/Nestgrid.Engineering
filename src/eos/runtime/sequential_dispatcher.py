@@ -5,7 +5,7 @@ from eos.core.contracts import validate_record
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import digest, loads
 from .next_assignment import NextAssignment
-from .repository import relative_parts
+from .repository import overlaps_protected, relative_parts
 
 REQUIRED_CONTROLS = ("resource-isolation", "tool-isolation", "controller-protection",
                      "operator-channel", "network-denial", "identity")
@@ -28,8 +28,17 @@ class SequentialDispatcher:
         for name in paths:
             parts = relative_parts(name)
             path = self.root.joinpath(*parts)
-            if not parts or path.resolve() != path or str(path.relative_to(self.root)) != name:
-                raise EOSValidationError("Assignment path must be canonical and symlink-free", "denied")
+            try:
+                if not parts or path.resolve() != path or str(path.relative_to(self.root)) != name:
+                    raise EOSValidationError("Assignment path must be canonical and symlink-free", "denied")
+                cursor = self.root
+                for part in parts:
+                    entry = cursor / part
+                    if entry.exists() and part not in os.listdir(cursor):
+                        raise EOSValidationError("Assignment path uses an alias spelling", "denied")
+                    cursor = entry
+            except (OSError, RuntimeError) as exc:
+                raise EOSValidationError("Assignment path cannot be resolved safely", "denied") from exc
             resolved.append(path)
         return resolved
 
@@ -52,7 +61,11 @@ class SequentialDispatcher:
             raise EOSValidationError("One explicit unreserved outgoing Role assignment is required",
                                      "conflicting-authority")
         edge = edges[0]
+        if edge["target_role"] == "Project Sponsor":
+            raise EOSValidationError("Project Sponsor route requires the existing decision boundary", "denied")
         owner = route["binding"]
+        if route["next_role"] == "Independent Reviewer":
+            NextAssignment(self.service).require_independence(context, owner["performer_id"])
         target = config["bindings"][edge["target_role"]]
         if (target["performer_id"] == owner["performer_id"] or edge["target_role"] == route["next_role"] or
                 target["adapter_id"] != owner["adapter_id"]):
@@ -75,8 +88,7 @@ class SequentialDispatcher:
             if any(not any(path.is_relative_to(root) for root in allowed) for path in selected):
                 raise EOSValidationError("Role assignment exceeds the enrolled path ceiling", "denied")
             paths[key] = selected
-        if any(path.is_relative_to(lock) or lock.is_relative_to(path)
-               for path in paths["write_roots"] for lock in protected):
+        if any(overlaps_protected(path, protected) for path in paths["write_roots"]):
             raise EOSValidationError("Role assignment overlaps protected paths", "denied")
         if any(not set(spec[key]) <= set(ceiling[key]) for key in ("tools", "actions")):
             raise EOSValidationError("Role assignment exceeds the enrolled action or tool ceiling", "denied")

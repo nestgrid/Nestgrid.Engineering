@@ -303,18 +303,20 @@ class NextAssignmentTests(unittest.TestCase):
         self.service.start(self.snapshot)
         self.service.enrol("test", "docs/approval.md", confirm=True)
         self.request = self.f.request(self.service)
-        self.complete()
+        self.complete(verify=False)
         with self.assertRaisesRegex(EOSValidationError, "distinct"):
-            self.record()
+            self.service.verify_and_route("test", "attempt-1", "engineering-review")
+        self.assertEqual(self.service.status("test")["state"], "result-received")
 
     def test_two_routing_outputs_are_ambiguous_even_when_both_match(self):
         def duplicate(result):
             raw = (self.f.root / "output/result.md").read_bytes()
             (self.f.root / "output/second.md").write_bytes(raw)
             result["evidence"].append(result["evidence"][0] | {"artifact_id": "second", "path": "output/second.md"})
-        self.complete(duplicate)
+        self.complete(duplicate, verify=False)
         with self.assertRaisesRegex(EOSValidationError, "Exactly one"):
-            self.record()
+            self.service.verify_and_route("test", "attempt-1", "engineering-review")
+        self.assertEqual(self.service.status("test")["state"], "result-received")
 
     def test_free_text_approval_or_blocker_does_not_create_eligibility(self):
         self.complete()

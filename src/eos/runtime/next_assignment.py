@@ -8,7 +8,7 @@ from eos.core.contracts import validate_record
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import canonical, digest, loads
 from eos.core.metadata import current_metadata, require_section
-from .repository import read_bytes
+from .repository import overlaps_protected, read_bytes
 
 
 class NextAssignment:
@@ -27,6 +27,90 @@ class NextAssignment:
         if len(records) != 1:
             raise EOSValidationError("Assignment receipt is missing or ambiguous", "conflicting-authority")
         return records[0][1]
+
+    def require_independence(self, context, reviewer, contributor=None):
+        # Each contributing non-review performer in the pinned input chain is
+        # in scope. A direct or detached review with no subject is ambiguous.
+        subjects = {contributor} if contributor else set()
+        while "handover_transition" in context:
+            transition = context["handover_transition"]
+            row = self.ledger.db.execute(
+                "SELECT payload FROM attempts WHERE initiative=? AND id=? AND state='verified'",
+                (context["initiative_id"], transition["attempt_id"])).fetchone()
+            if row is None:
+                raise EOSValidationError("Review subject provenance is unavailable", "denied")
+            producer = loads(row["payload"])["request"]["envelope"]
+            if producer["owner_role"] != "Independent Reviewer":
+                subjects.add(producer["performer_id"])
+            context = self.ledger.snapshot(transition["source_snapshot_id"])["payload"]
+        if not subjects:
+            raise EOSValidationError("Independent review requires a verified subject", "denied")
+        if reviewer in subjects:
+            raise EOSValidationError("Independent reviewer performed work under review", "denied")
+
+    def check_result_route(self, context, request, result, edge_id):
+        """Apply the same evidence and route checks before ready and at transfer."""
+        attempt_id = request["attempt_id"]
+        envelope = request["envelope"]
+        edges = [e for e in context["configuration"].get("edges", [])
+                 if e["edge_id"] == edge_id and e["source_role"] == envelope["owner_role"]]
+        if len(edges) != 1 or edges[0]["required_approval_paths"]:
+            raise EOSValidationError("Reserved or ambiguous edge needs trusted reconciliation", "conflicting-authority")
+        edge = edges[0]
+        if edge["target_role"] == "Project Sponsor":
+            raise EOSValidationError("Project Sponsor route requires the existing decision boundary", "denied")
+        target = context["configuration"]["bindings"][edge["target_role"]]
+        if target["adapter_id"] != request["adapter_id"]:
+            raise EOSValidationError("Cross-adapter assignment requires trusted reconciliation", "unsupported-capability")
+        if (edge["target_profile"] != target["profile"] or
+                target["performer_id"] == envelope["performer_id"] or
+                edge["target_role"] == envelope["owner_role"]):
+            raise EOSValidationError("Next owner must have a distinct configured performer", "denied")
+        if edge["target_role"] == "Independent Reviewer":
+            self.require_independence(context, target["performer_id"], envelope["performer_id"])
+
+        handovers = []
+        for evidence in result["evidence"]:
+            path = self.service.root / evidence["path"]
+            if (evidence["attempt_id"] != attempt_id or
+                    evidence["verification"] not in {"candidate", "passed"} or
+                    evidence["producer_id"] != envelope["performer_id"] or
+                    evidence["input_refs"] != context["authority_refs"] or
+                    not any(path.is_relative_to(root) for root in request["grant"]["write_roots"]) or
+                    overlaps_protected(path, request["grant"]["protected_paths"])):
+                raise EOSValidationError("Handover evidence is outside assignment scope", "denied")
+            raw = read_bytes(self.service.root, evidence["path"])
+            if hashlib.sha256(raw).hexdigest() != evidence["sha256"]:
+                raise EOSValidationError("Evidence content mismatch", "conflicting-authority")
+            if evidence["path"].endswith(".md"):
+                try:
+                    text = raw.decode("utf-8")
+                    metadata = current_metadata(text)
+                except (EOSValidationError, UnicodeError) as exc:
+                    raise EOSValidationError("A valid owner handover is required", "denied") from exc
+                handovers.append((evidence, text, metadata))
+        # Do not choose one of several routing artefacts, even if routes agree.
+        if len(handovers) != 1:
+            raise EOSValidationError("Exactly one owner handover is required", "conflicting-authority")
+        evidence, text, metadata = handovers[0]
+        next_route = resolve_route(metadata, context["configuration"])
+        if (metadata.get("owner") != edge["source_role"] or
+                next_route["next_role"] != edge["target_role"] or
+                next_route.get("next_profile") != edge["target_profile"] or
+                next_route["next_stage"] != edge["target_stage"]):
+            raise EOSValidationError("Matching owner-produced handover evidence required", "conflicting-authority")
+        # Free-text approvals/blockers cannot discharge a gate. Support only an
+        # explicit absence here; other scalars require existing reconciliation.
+        if next_route["approval_required"] != "None" or next_route.get("blockers") != "None":
+            raise EOSValidationError("Unresolved approval or blocker representation", "conflicting-authority")
+        section = text.splitlines()[0][2:]
+        require_section(text, section)
+        ref = {"schema_version": 1, "kind": "handover", "path": evidence["path"],
+               "section": section, "sha256": evidence["sha256"], "revision": "snapshot:" + evidence["sha256"]}
+        if ref["path"] in context["source_content"]:
+            raise EOSValidationError("Owner output cannot replace pinned authority", "denied")
+
+        return next_route, ref, text
 
     def _verified(self, initiative, attempt_id, edge_id, context):
         row = self.ledger.db.execute("SELECT state,payload FROM attempts WHERE initiative=? AND id=?",
@@ -72,59 +156,7 @@ class NextAssignment:
                 not controls <= set(envelope["required_capabilities"]) or
                 any(grant[k] > effective["options"][k] for k in effective["options"])):
             raise EOSValidationError("Source grant/control limits no longer match", "denied")
-        edges = [e for e in context["configuration"].get("edges", [])
-                 if e["edge_id"] == edge_id and e["source_role"] == envelope["owner_role"]]
-        if len(edges) != 1 or edges[0]["required_approval_paths"]:
-            raise EOSValidationError("Reserved or ambiguous edge needs trusted reconciliation", "conflicting-authority")
-        edge = edges[0]
-        target = context["configuration"]["bindings"][edge["target_role"]]
-        if target["adapter_id"] != request["adapter_id"]:
-            raise EOSValidationError("Cross-adapter assignment requires trusted reconciliation", "unsupported-capability")
-        if (edge["target_profile"] != target["profile"] or
-                target["performer_id"] == envelope["performer_id"] or
-                edge["target_role"] == envelope["owner_role"]):
-            raise EOSValidationError("Next owner must have a distinct configured performer", "denied")
-
-        handovers = []
-        for evidence in result["evidence"]:
-            path = self.service.root / evidence["path"]
-            if (evidence["attempt_id"] != attempt_id or
-                    evidence["verification"] not in {"candidate", "passed"} or
-                    evidence["producer_id"] != envelope["performer_id"] or
-                    evidence["input_refs"] != context["authority_refs"] or
-                    not any(path.is_relative_to(root) for root in request["grant"]["write_roots"]) or
-                    any(path.is_relative_to(root) for root in request["grant"]["protected_paths"])):
-                raise EOSValidationError("Handover evidence is outside its owner assignment", "denied")
-            raw = read_bytes(self.service.root, evidence["path"])
-            if hashlib.sha256(raw).hexdigest() != evidence["sha256"]:
-                raise EOSValidationError("Verified output changed before assignment", "conflicting-authority")
-            if evidence["path"].endswith(".md"):
-                try:
-                    text = raw.decode("utf-8")
-                    metadata = current_metadata(text)
-                except UnicodeError as exc:
-                    raise EOSValidationError("Handover must be UTF-8", "denied") from exc
-                handovers.append((evidence, text, metadata))
-        # Do not choose one of several routing artefacts, even if routes agree.
-        if len(handovers) != 1:
-            raise EOSValidationError("Exactly one owner handover is required", "conflicting-authority")
-        evidence, text, metadata = handovers[0]
-        next_route = resolve_route(metadata, context["configuration"])
-        if (metadata.get("owner") != edge["source_role"] or
-                next_route["next_role"] != edge["target_role"] or
-                next_route.get("next_profile") != edge["target_profile"] or
-                next_route["next_stage"] != edge["target_stage"]):
-            raise EOSValidationError("Owner handover disagrees with configured edge", "conflicting-authority")
-        # Free-text approvals/blockers cannot discharge a gate. Support only an
-        # explicit absence here; other scalars require existing reconciliation.
-        if next_route["approval_required"] != "None" or next_route.get("blockers") != "None":
-            raise EOSValidationError("Unresolved approval or blocker representation", "conflicting-authority")
-        section = text.splitlines()[0][2:]
-        require_section(text, section)
-        ref = {"schema_version": 1, "kind": "handover", "path": evidence["path"],
-               "section": section, "sha256": evidence["sha256"], "revision": "snapshot:" + evidence["sha256"]}
-        if ref["path"] in context["source_content"]:
-            raise EOSValidationError("Owner output cannot replace pinned authority", "denied")
+        next_route, ref, text = self.check_result_route(context, request, result, edge_id)
 
         handover = self._event(initiative, "handover-ready", attempt_id)
         checks = self._event(initiative, "policy-checked", attempt_id)
@@ -142,8 +174,8 @@ class NextAssignment:
                 check.get("input_refs") != request["input_refs"] or
                 check.get("output_refs") != [{"path": e["path"], "sha256": e["sha256"]} for e in result["evidence"]] or
                 sequence >= handover[0][0] or handover[0][1].get("edge_id") != edge_id or
-                handover[0][1].get("next_role") != edge["target_role"] or
-                handover[0][1].get("next_profile") != edge["target_profile"]):
+                handover[0][1].get("next_role") != next_route["next_role"] or
+                handover[0][1].get("next_profile") != next_route["next_profile"]):
             raise EOSValidationError("Trusted verification receipt no longer matches", "conflicting-authority")
         return request, result, next_route, ref, text, {"sequence": sequence, "sha256": digest(check)}
 

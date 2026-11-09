@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.83
-status: Provider-free Role Request, grant and sequential continuation implemented and tested. Focused Independent Review pending. The enrolled controller remains blocked at generation 1.
+version: 0.84
+status: IR-LE-019 through IR-LE-021 corrected in source and focused tests. Separate confirmation pending. The enrolled controller remains blocked at generation 1.
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-09
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused Engineering Independent Review of provider-free sequential continuation
+  next_stage: Focused Independent Review confirmation of IR-LE-019 through IR-LE-021
   next_role: Independent Reviewer
   next_profile: Sentinel
-  next_action: Review the new Role Request, grant, dispatcher and tests against the approved Pack. Return any findings to Mason for disposition within existing authority.
+  next_action: Confirm the three corrections against Review v0.43 and the approved Pack, then return the outcome to Mason.
   approval_required: No new routine Sponsor gate for provider-free work. Native observation, binding and genuine dispatch retain their separate authority and prerequisites.
   blockers: Installed executable differs from the assessed target. Independent workspace-ID mapping, applicable live controls and authorised live workflow composition remain outstanding. The prior one-shot is retired with use and outcome unknown.
 ```
 
-**Current-state authority:** v0.83 governs current continuation. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The separate independent workspace-ID condition still applies to any later eligible observation. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
+**Current-state authority:** v0.84 governs current continuation. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The separate independent workspace-ID condition still applies to any later eligible observation. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -822,7 +822,7 @@ This table is the current concise completion view; earlier versioned task lists 
 | Execution/control composition for the adopted runtime | Mason with Gideon/Morgan / implementation outstanding; dependency assessed | Add the real-provider executor/operator composition and trusted control admission for the adopted descriptor. Current service accepts only unverified/synthetic scopes; operator registry supplies no executor and the worker pin stays old. Keep qualification-selected source records intact where applicable; no constant-only promotion. |
 | Affected effective controls | Mason / known-build synthetic fixture support implemented, 130 tests passed and Review v0.34 complete; native proof outstanding | New plans bind the code-owned candidate; revalidation rejects unknown/changed/self-asserted candidates before transport. 68 conformance +62 metadata/import regressions pass. Future supported-context controls still need their applicable assurance and observations; production worker pin remains unchanged. |
 | First controlled real-provider task | Mason through normal assurance / not authorised to execute | Verified controls, confirmed identity, minimal production composition and a bounded genuine EOS task with pinned authority/grant and applicable Independent Review/Quality/Security. Sponsor still holds genuine model-driven work. |
-| Authorised automatic handover | Mason / provider-free Request and Role-scoped grant preparation and sequential dispatcher tested through three fixture transfers and controller restarts. Focused Independent Review pending. | Runtime derives each execution grant from the enrolled outgoing edge and protects predecessor outputs. The live composition still needs applicable verified controls and enrolled authority for a genuine work item with eligible edges. Fixture transfers supply zero genuine handovers. |
+| Authorised automatic handover | Mason / provider-free Request and Role-scoped grant preparation and sequential dispatcher tested through three fixture transfers and controller restarts. Review v0.43 findings corrected. Separate confirmation pending. | Runtime derives each execution grant from the enrolled outgoing edge and protects predecessor outputs. The live composition still needs applicable verified controls and enrolled authority for a genuine work item with eligible edges. Fixture transfers supply zero genuine handovers. |
 
 **Completed within this scope:** 77 focused offline tests pass (`test_provider_identity`, `test_provider_revisions`, `test_provider_home`, `test_codex_configuration`), using fixed stand-ins only. Read-only inspection of the accepted exact alpha6 `ClientRequest` contract confirms all fixed request methods; no native qualification or unchanged suite is repeated. Morgan's consultation found no target-specific metadata mismatch requiring a library patch. Qualification fingerprint covers selected **25 records**, not all 56 packaged files; unrelated execution composition can receive separate control assurance, while a change to those selected records requires applicability reconciliation. No library code change is currently evidenced for the observation.
 
@@ -1118,3 +1118,19 @@ The trusted dispatcher advances one durable step per call, using recorded state 
 **Engineering Assurance — Assured with conditions.** All 105 focused tests passed. The in-memory sequence exercised three distinct fixture transfers, controller restart before verification and transfer, narrower Role grants, preserved prior outputs, forged and stale Request refusal, reserved and ambiguous edges, path changes, interrupted attempts and policy receipt binding. The actual controller, backup, enrolment and evidence were not used by these tests. Both capability flags remain false and IR-PD-001 remains Open. This work adds no genuine handover or native control evidence.
 
 **Handover to Sentinel / Independent Reviewer.** Assess the changed source and tests within this scope and return the outcome to Mason for any disposition. Earlier qualification and continuity assurance retain their original applicability. Preserve the native, binding and genuine-dispatch holds.
+
+## Sequential Continuation Review Disposition — 2026-11-09 (v0.84)
+
+Mason accepts IR-LE-019 through IR-LE-021 from [Engineering Independent Review v0.43](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md). The affected path remains held for separate confirmation.
+
+| Finding | Owner correction and evidence |
+| --- | --- |
+| IR-LE-019 | Reject alias spellings when preparing and admitting paths. Compare protected path components with case folding and Unicode normalisation. The two spellings referred to the same directory on the local fixture volume. The alias regression refused before intent or invocation and preserved the predecessor output. |
+| IR-LE-020 | Check the proposed Independent Reviewer against contributing non-review performers in the verified, pinned handover chain. Hold detached review without verified subject provenance. The intervening-Role case retained the result and refused transfer before the conflicting reviewer could receive or invoke an assignment. |
+| IR-LE-021 | Apply the same output, approval, blocker and route checks before ready and at transfer. Sponsor targets remain at the existing decision boundary. A blocked result and a previously recorded Sponsor result both remain held after restart without a new owner or invocation. |
+
+**Engineering Assurance — Assured with conditions for the corrected provider-free scope.** All 124 focused tests passed. The shared synthetic conformance fixture explicitly records no pending fixture approvals or blockers. Its scope and result flags still exclude genuine dispatch and delivery credit. The earlier 25 qualification source records match their seal. The private controller, backup and evidence were preserved. Both capability flags remain false and IR-PD-001 remains Open.
+
+The package-aware full suite at the initial implementation ran 434 tests with 433 passes and one native opt-in skip. The previous invocation misloaded the qualification test module and reproduced the same 12 subtest failures at the pre-change baseline. The CI and guide correction is committed separately at `4a502e5`.
+
+**Handover to Sentinel / Independent Reviewer.** Confirm the three corrections and return the scoped outcome to Mason. Preserve the prior review findings and their original evidence. No native, identity-binding or genuine-dispatch authority changes.

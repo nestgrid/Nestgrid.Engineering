@@ -61,7 +61,8 @@ class RuntimeExecutionTests(unittest.TestCase):
         self.policy.write_text("\n".join(json.dumps(k) + "=" + _toml(v) for k,v in cfg.items()))
 
     def prepare(self, mode="complete"):
-        handover = HANDOVER.replace("status: Fixture only", "status: Fixture only\nowner: Software Engineer")
+        handover = HANDOVER.replace("status: Fixture only", "status: Fixture only\nowner: Software Engineer").replace(
+            "Fixture only, no real authority.", "None").replace("None in synthetic test.", "None")
         handover = handover.replace("next_role: Software Engineer", "next_role: Independent Reviewer").replace(
             "next_profile: ExampleEngineer", "next_profile: ExampleReviewer").replace("next_stage: Engineering", "next_stage: Engineering Review")
         if mode == "bad-link": handover += "\n[missing](missing.md)\n"
