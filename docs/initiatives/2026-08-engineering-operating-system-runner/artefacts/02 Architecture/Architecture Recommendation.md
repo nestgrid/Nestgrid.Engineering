@@ -1,37 +1,46 @@
 # Architecture Recommendation — Minimal Local EOS Execution
 
-> [ADR-010](../../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md) approves Pack v0.2 and bounded Engineering. The current recommendation requests a decision only on the initial Pro confirmation policy. The approved Pack and current Engineering Plan govern unaffected work. Earlier Architecture checkpoints and dated method guidance retain their recorded scope.
+> [ADR-010](../../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md) approves Pack v0.2 and bounded Engineering. The Sponsor approved the scoped initial Pro confirmation policy in v0.8. The approved Pack and current Engineering Plan govern unaffected work. Earlier Architecture checkpoints and dated method guidance retain their recorded scope.
 
 
 ```yaml
 title: Local EOS Capability Delivery Architecture Recommendation
 eos_version: 1.3.0
-version: 0.7
-status: Recommend — Sponsor decision pending on the confirmation policy for the existing Pro use case
+version: 0.8
+status: Scoped Pro confirmation policy approved for bounded implementation and tests. Native feasibility and operations remain held.
 owner: Solution Architect
 produced_by: Solution Architect
 consumed_by: Project Sponsor, Product Owner, Software Engineer, Independent Reviewer
 date: 2026-11-09
-supersedes: Recommendation v0.6 routing only; prior method and evidence retained at their original scope
+supersedes: Recommendation v0.7 pending decision and routing. Prior methods and evidence retain their original scope.
 related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003, ADR-001, ADR-003, ADR-007, ADR-008, TDR-002
 related_work_items: IR-PD-001
 related_repositories: engineering
 related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover (current)
 handover_routing:
-  next_stage: Scoped Sponsor decision on initial Pro account confirmation
-  next_role: Project Sponsor
-  next_action: Decide whether verified native operator selection can serve as the intent anchor for initial Pro onboarding under the proposed safeguards.
-  approval_required: Explicit approval of the changed confirmation policy before implementation of that policy. Native operations, exact binding and genuine dispatch retain separate authority.
-  blockers: Deliberate selected workspace and same-profile completion linkage are not evidenced for the current runtime. Mason continues unaffected work under the current Implementation Plan.
+  next_stage: Bounded Engineering implementation and native feasibility preparation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Implement the smallest reusable evidence checks and prepare the minimum supported-context verification. Continue unaffected production integration under the existing Plan.
+  approval_required: Sponsor approval covers the scoped policy and bounded implementation and testing. Native operations, binding, genuine work and automatic dispatch require separate applicable authority.
+  blockers: Recognisable selection, same-profile completion linkage and identity continuity into actual execution require evidence. First-profile qualification and stable protected staging and launch remain open.
 ```
 
 ## Current Approval and Applicability
 
 [ADR-009](../../../../decisions/ADR-009-approve-local-eos-architecture-execution.md) records Sponsor approval of v0.3 direction and the Python/SQLite exception for Architecture Execute, plus Core/Runtime/Interfaces, CLI-first, provider-neutral execution, Claude Code next and a bounded confirmed SwarmForge reference assessment. Product v0.3 and PDR-003/004 boundaries remain. The resulting [Architecture Pack](Architecture%20Pack.md) and [TDR-003](../../../../decisions/TDR-003-local-eos-runtime-and-provider-boundary.md) carry the detailed design. At that Architecture Execute checkpoint, implementation and consumer work were unauthorised. ADR-010 subsequently supplies bounded Engineering authority; consumer work remains excluded.
 
-The dated guidance is Architecture-owned conformance advice under existing authority, not a new Sponsor approval or independent compatibility confirmation. The subsequent v0.3 recommendation rationale and completed Recommend checkpoint remain historical. Their proposed-language/approval requests do not create a repeat gate. Exact v0.3 is preserved in Git at `9f4c708`; the Pack governs the detailed logical mapping and neutral contract. v0.6 records the earlier account-confirmation method. The v0.7 recommendation awaits a scoped decision before that policy can change. The 4 November native-method guidance is an as-of assessment: qualification, the exact ledger transition and post-transition metadata observation have subsequently completed in their recorded scopes. The current Engineering Plan and canonical reviews carry their evidence; their former pending steps below are not current instructions.
+The dated guidance is Architecture-owned conformance advice under existing authority, not a new Sponsor approval or independent compatibility confirmation. The subsequent v0.3 recommendation rationale and completed Recommend checkpoint remain historical. Their proposed-language/approval requests do not create a repeat gate. Exact v0.3 is preserved in Git at `9f4c708`; the Pack governs the detailed logical mapping and neutral contract. v0.6 records the earlier account-confirmation method. v0.8 records the supplied Sponsor approval of the v0.7 recommendation. The 4 November native-method guidance is an as-of assessment: qualification, the exact ledger transition and post-transition metadata observation have subsequently completed in their recorded scopes. The current Engineering Plan and canonical reviews carry their evidence; their former pending steps below are not current instructions.
+
+## Scoped Sponsor Approval and Engineering Handover — 2026-11-09 (v0.8)
+
+The Project Sponsor approved the v0.7 safeguards for the initial single-operator ChatGPT Pro use case. Deliberate, recognisable selection in the provider's native sign-in flow may establish operator intent without an independently preknown workspace UUID. The Sponsor accepts the stated reliance on operator recognition and provider-reported metadata under the existing local trust model. Ambiguous selection, missing completion linkage and uncertain identity continuity remain refusal conditions. Organisation-enforced predetermined-workspace policies retain their existing requirements.
+
+Mason owns bounded implementation, focused tests and separate assurance. First establish the smallest supported-context method for recognisable selection, correlation of completion to the same private profile and resulting references, and the tie to the actual execution authentication context. Static schema support, login exit status and fixture tests retain their own scope. If a required link cannot be shown, report the precise limitation and one recommended decision. The policy and implementation approval confers no native operation, binding, genuine model or automatic dispatch authority. Continue unaffected integration in the [Implementation Plan](../03%20Implementation/Implementation%20Plan.md). Protected filesystem staging and launch remain deliverables.
 
 ## Initial Pro Account Confirmation — 2026-11-09 (Recommend)
+
+*Recommendation as presented at v0.7. The supplied Sponsor decision and current handover are recorded above.*
 
 **Decision requested.** Approve deliberate, recognisable provider-native account and workspace selection as the intent anchor for the initial single-operator ChatGPT Pro use case, subject to the proof below and the stated reliance on operator recognition and local provider metadata. An independently predeclared provider workspace ID remains appropriate when an organisation must enforce a predetermined workspace. Credit preventive enforcement only if the exact build applies the allowlist to initial and resumed or renewed credentials. The account and session checks still apply within that workspace. Pro remains the intended subscription and workspace context.
 
