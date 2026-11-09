@@ -1,6 +1,18 @@
 # Local EOS CLI
 
-The optional local application supplies provider-free context/configuration, durable snapshots/status, operator controls and supervised fixed-helper execution. **Genuine dispatch and complete-control verification remain false.** The November 6 operator instruction is retired with use and outcome unknown. The provider-free replacement controller is enrolled and verified at blocked generation 1. The November 9 recovery assessment in the [Implementation Plan](../initiatives/2026-08-engineering-operating-system-runner/artefacts/03%20Implementation/Implementation%20Plan.md#restart-continuity-assessment--2026-11-09-v079) governs continuation.
+The Sponsor retained the provider-free CLI and independently assured disposable checkpoint as **partial delivery**. The executable milestone is **paused and incomplete**, with Product acceptance and release approval outstanding. **Genuine dispatch and complete-control verification remain false.** [Approved disposition](../initiatives/2026-08-engineering-operating-system-runner/artefacts/02%20Architecture/Architecture%20Recommendation.md#approved-partial-delivery-and-executable-pause--v014)
+
+## What operators can use now
+
+Use the provider-free CLI to inspect effective configuration and its provenance, authority references, the recorded owner, blockers and next action. The neutral sample below exercises snapshots and status on disposable state. For the enrolled controller, inspect its existing status and preserve the private ledger, stopped backup and retained evidence. Its last verified state is blocked at generation 1. The November 6 instruction is retired with use and outcome unknown. [Implementation Plan](../initiatives/2026-08-engineering-operating-system-runner/artefacts/03%20Implementation/Implementation%20Plan.md#retained-checkpoint-and-approved-pause--v0104)
+
+## Retained evidence and conditions for resuming
+
+The independently assured fixture staged explicit sealed inputs in memory, verified ledger-held output and recorded an eligible next-owner assignment across fresh processes. The fixture earns zero genuine handover credit. Native protected filesystem staging, launch and output import, effective controls, verified use-time identity and eligible live workflow authority remain incomplete or unverified. The first real-provider task, three genuine handovers and IR-PD-001 remain outstanding. [Independent Review v0.53](../initiatives/2026-08-engineering-operating-system-runner/reviews/Local%20EOS%20Engineering%20Independent%20Review.md#current-focused-confirmation--v053)
+
+The assessed Codex `0.167.0-alpha.3.2` composition remains deferred and the approved v0.8 assurance applies. Native operations, binding, genuine model work and automatic dispatch remain held. Resuming executable work requires its applicable explicit decision. Reopening this composition also requires evidence of preventive enforcement of the confirmed subject, workspace and route before the first model request and through renewal, reconnect and retry. Applicable review, effective controls and eligible enrolled workflow authority are required before live progression. Alternative integration, changed assurance or expenditure requires its applicable explicit decision. Historical commands and examples below supply no current instruction to enrol, qualify, observe, bind, reset or execute. [Resume conditions](../initiatives/2026-08-engineering-operating-system-runner/artefacts/02%20Architecture/Architecture%20Recommendation.md#approved-partial-delivery-and-executable-pause--v014)
+
+### Historical offline runtime evidence
 
 The [offline runtime revision foundation](../initiatives/2026-08-engineering-operating-system-runner/artefacts/03%20Implementation/Implementation%20Plan.md#offline-runtime-revision-implementation-and-engineering-assurance--2026-11-04-current-v043) implements descriptors, qualification orchestration, revision admission/cutoffs, private stopped-state backups, preview confirmation and status/recovery. Canonical Review v0.26 confirms the bounded offline implementation with conditions and resolves IR-LE-013 in that scope; no native qualification follows. The **native collector is not composed**: provider-qualify returns unsupported before intent or launch. Offline proof cannot authorise a native probe, actual enrolled-instance transition or genuine execution. The concrete collector/verifier runs and validates sealed fixed non-provider helpers in tests; Review v0.29 independently confirms the corrected offline scope and resolves IR-LE-014 there. Security v0.30 received that offline scope. [Plan v0.51](../initiatives/2026-08-engineering-operating-system-runner/artefacts/03%20Implementation/Implementation%20Plan.md#native-qualification-feasibility-and-engineering-route--2026-11-04-current-v051) now records a source-supported native method, actual static vendor-identity checks with explicit certificate limits, and Architecture/Security conformance. The bounded native policy is implemented as an explicit trusted composition under Plan v0.52, with non-provider tests; canonical Review v0.30 and Security v0.32 supply scoped source assurance. Plan v0.58 receives Security v0.33 and Review v0.31 confirmation of the actual four-check structural observation; existing source and actual-evidence assurance are complete. Default CLI collection remains unavailable; active-profile adoption, account/managed configuration and worker controls remain outside this result. The v0.55 instruction is consumed; Plan v0.64 receives completed actual assessments; no repeat instruction is current, with default CLI collection still unavailable.
 
@@ -37,7 +49,7 @@ The shipped composition refuses execution because applicable effective controls 
 
 ## Resolve the EOS repository
 
-The root `eos.json` selects only EOS-owned inputs, references ADR-010 and follows the current Engineering Report handover rather than replaying the completed Architecture readiness instruction. From the EOS checkout:
+The root `eos.json` selects only EOS-owned inputs, references ADR-010 and retains its sealed Engineering Report authority reference. Current delivery and continuation scope are recorded in the Plan and approved Recommendation above. From the EOS checkout:
 
 ```sh
 state_dir=$(mktemp -d)
@@ -50,7 +62,7 @@ The configured performer ID is an explicit local binding label, not proof of a h
 
 The temporary state in the examples is for disposable inspection or fixtures. For enrolled work, use the CLI's persistent default `~/.local/state/eos/<checkout-key>/` or a persistent `XDG_STATE_HOME/eos` under the enrolled OS user's home. `status` requires an existing ledger. Keep the controller and its backups private, outside Git and outside worker write grants. Use the existing stopped-state backup process for the compatible ledger and required evidence, excluding credentials. `provider-backup` is a ledger-only checkpoint with a narrower purpose. A provider home move needs its own path and storage assessment.
 
-Prepare pending declared-intent handovers below the controller's private `operator-handovers/` directory. Keep the exact predecessor evidence there with the reviewed packet and retain the controller's other required evidence. Preparation and inspection use the existing ledger and seals. Before operator action, compare the exact packet path, command and seals against the authoritative issuance record in the Plan. The reviewed command supplies the issued `--expected-seals-sha256` value. Collection requires a durable one-shot claim in the controller ledger before provider intent. The issued index and sealed inputs are rechecked under the operation lease, and the invocation that commits the claim owns the receipt. A competing draft, absent packet receipt or interrupted publication cannot release that claim. Retain the ledger and operation evidence together for recovery. A copied or older backup requires a separate continuity assessment and authority before use.
+The following is the storage convention for a separately authorised handover. There is no current operator instruction for the paused pilot. A declared-intent packet, when authorised, belongs below the controller's private `operator-handovers/` directory. Keep the exact predecessor evidence there with the reviewed packet and retain the controller's other required evidence. Preparation and inspection use the existing ledger and seals. Before operator action, compare the exact packet path, command and seals against the authoritative issuance record in the Plan. The reviewed command supplies the issued `--expected-seals-sha256` value. Collection requires a durable one-shot claim in the controller ledger before provider intent. The issued index and sealed inputs are rechecked under the operation lease, and the invocation that commits the claim owns the receipt. A competing draft, absent packet receipt or interrupted publication cannot release that claim. Retain the ledger and operation evidence together for recovery. A copied or older backup requires a separate continuity assessment and authority before use.
 
 ## Build and verify
 
@@ -71,6 +83,8 @@ The first slice is working; automatic next-participant dispatch, live policy enf
 
 ## Safe control-fixture preparation — standalone historical scope
 
+*Historical scope and command reference. The current executable pause applies.*
+
 `python3 scripts/check-eos-controls.py` prepares the bounded macOS framework-CPython fixture. It pins the observed bundled Codex helper and performs a read-only assessment of fixed Python imports and active Mach-O dependencies using the selected isolated interpreter and system `otool`. Preparation runs no Codex helper, model or filesystem probe; unknown dependencies, changed fingerprints or unsupported runtime facilities fail closed. Nothing is installed or updated. That historical filesystem-only fixture remains pinned to `0.166.0-alpha.5.1`; it does not qualify the current alpha6 target or authorise replaying its consumed instruction.
 
 Private inspection commands/output are retained under `controller/startup-assessment/`, including unsuccessful or timed-out assessment. The private `plan.json` records the runtime inventory/hashes, fixed command/profile, clean environment and unique run ID. Only enumerated runtime images and the standard library are readable; site-packages are denied. The profile retains root deny, input read-only, output writes only, outside/controller denials, network false and managed requirements. `-I -S -B`, null stdin and closed inherited descriptors limit startup dependencies. The filesystem helper omits unsupported `--strict-config`; genuine provider clean/strict configuration requirements remain unchanged and unverified.
@@ -83,6 +97,8 @@ Even a filesystem pass leaves effective full configuration, network, alternate t
 
 
 ## Standalone execution-control checkpoint — historical scope
+
+*Historical scope and command reference. The current executable pause applies.*
 
 The separate `scripts/check-eos-execution.py` prepares one consolidated synthetic checkpoint for the remaining execution path. It uses no real model service or credentials. Default preparation inventories the fixed Python/packaged EOS CLI and native handler/shell startup, stages a private source archive and creates a disposable EOS controller with a synthetic pending choice. It opens no listener and runs no Codex process or worker:
 
@@ -98,6 +114,8 @@ Preserve the whole private fixture directory, including `plan.json`, `observatio
 
 
 ## Native checkpoint through the shared runtime
+
+*Historical scope and command reference. The current executable pause applies.*
 
 The new `scripts/check-eos-runtime.py` prepares a clean EOS-owned conformance case for the actual Runtime admission, adapter, supervisor, event/result, policy-receipt and handover-preparation path:
 
@@ -126,6 +144,8 @@ The returned JSON and whole new fixture are retained. Security v0.20 completed t
 
 
 ## Protected provider identity foundation
+
+*Historical scope and command reference. The current executable pause applies.*
 
 The following commands use an enrolled, current, idle repository initiative and its private controller. They do not enable dispatch. `provider-prepare` requires the assessed executable; preparation/status launch no provider:
 
@@ -198,7 +218,7 @@ The declared-intent path uses exact current failure/profile/runtime/generation a
 Private no-echo declaration and necessary account/native-reference presentation use only `/dev/tty`; a missing optional workspace name is honestly displayed as unavailable and can pass with the exact intent anchor. Missing/conflicting references/email, ambiguous selection, mismatch, unsafe/conflicting presentation and drift refuse. A successful fresh receipt produces a protected opaque-only proposal with closed operator-asserted provenance/equality and matched/different/not-available historical comparison, separately from name availability. Gen15 remains not-performed; its historical tuple is never an expected intent baseline. Later `provider-confirm-intent` requires exact proposal digest and current observation/principal/profile/runtime/generation, revalidates protected evidence and uses the existing enrolled bind implementation. The public Runtime binding boundary now enforces this requirement for both API and CLI: a durable opaque-only intent-origin requirement is committed before observer intent/collection, so failed/interrupted display or proposal publication cannot leave a generically bindable receipt. Later generic observations on that profile do not waive the requirement. Exact confirmation additionally checks the marker digest/order and calls the frozen internal bind under its existing lease. The prior Review v0.39 and CVA v0.39 retain their bounded assessment of the November 6 source and packet. The current recovery hold applies.
 
 
-The integrated **e84a5f6** next-assignment slice persists and revalidates one unreserved same-adapter owner transfer. Provider-free status identifies the recorded next owner and remaining grant and control prerequisites after restart. Production Request, verified controls and sequential dispatch are subsequent work.
+The earlier **e84a5f6** next-assignment slice persisted and revalidated one unreserved same-adapter owner transfer. The later assured disposable checkpoint is recorded above. Live control verification, executable workflow authority and genuine sequential dispatch remain outstanding.
 
 
-**Retired instruction.** The recovered notice preserves the historical command and the retirement cover. A missing marker leaves consumption uncertain. Recover and verify the enrolled ledger, protected state and one-shot history before any approved restoration or reissue. The separate requirement for independently known email and native workspace ID still applies to any later eligible observation.
+**Retired instruction.** The recovered notice preserves the historical command and the retirement cover. A missing marker leaves consumption uncertain. Recover and verify the enrolled ledger, protected state and one-shot history before any approved restoration or reissue. The independently known email and native workspace ID belonged to the retired declared-intent method. The approved v0.8 Pro assurance and composition-specific deferral govern the current boundary.
