@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.106
-status: Integrated offline execution submitted for focused Independent Review and Security. Live execution remains held.
+version: 0.107
+status: Offline execution corrections submitted for focused confirmation and Security. Live execution remains held.
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-09
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused Independent Review of offline execution integration
+  next_stage: Focused Independent Review confirmation of offline account evidence corrections
   next_role: Independent Reviewer
   next_profile: Sentinel
-  next_action: Review the frozen offline composition, then hand back for scoped Security and the integrated checkpoint. Keep live holds.
+  next_action: Confirm IR-LE-029 and IR-LE-030 at acb0480, then hand back for scoped Security and the integrated checkpoint. Keep live holds.
   approval_required: Recommendation v0.15 authorises this offline scope. Native operations, login, binding, installation and genuine dispatch remain held.
   blockers: Preventive confirmed-subject enforcement at model request time, protected collection, exact-build qualification and admission, protected staging and launch, effective controls and executable workflow edges remain outstanding.
 ```
 
-**Current-state authority:** v0.106 governs the offline assurance handover. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation remains held. Architecture Recommendation v0.12 records the Sponsor-approved deferral for the assessed alpha.3.2 composition in this delivery slice. The v0.8 intent and protection requirements retain their scope. Recommendation v0.15 supplies the revised initial single-operator subject policy and resumes only bounded offline implementation. The partial delivery and assured disposable checkpoint remain retained. The original executable milestone is incomplete. The assessed ordinary execution paths can continue under a different subject within the allowed workspace. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
+**Current-state authority:** v0.107 governs the offline assurance handover. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation remains held. Architecture Recommendation v0.12 records the Sponsor-approved deferral for the assessed alpha.3.2 composition in this delivery slice. The v0.8 intent and protection requirements retain their scope. Recommendation v0.15 supplies the revised initial single-operator subject policy and resumes only bounded offline implementation. The partial delivery and assured disposable checkpoint remain retained. The original executable milestone is incomplete. The assessed ordinary execution paths can continue under a different subject within the allowed workspace. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -1309,3 +1309,9 @@ Mason submits working-file materialisation, supervised local launch and output c
 The normal enrolled Request and dispatcher supply durable launch intent. Trusted simulated account observations bracket each run. Account mismatch, unavailable evidence or interrupted publication withholds output and dependent routing. An exact enrolled-operator proposal confirms a changed subject in the same workspace and route for future work only. Stale and replayed confirmations refuse. The approved account match receipt and scoped output are bound to the protected result and checked again on recovery. Two disposable fixture handovers passed after controller restarts. The shipped registry remains held.
 
 The integrated and adjacent suite passed 142 tests, including working-file, account, output, interruption and verification cases. The evidence covers only the offline scope. Sentinel assesses the exact changes, then Morgan assesses the applicable Security boundary and verification requirements. Native invocation, account binding and dispatch remain held. The durable controller and backup remain outside this exercise, and genuine handover credit is zero.
+
+## Offline Account Evidence Corrections — v0.107
+
+Mason receives Engineering Review v0.54 (`a89705a`). The exact correction at `acb0480` binds the ordered before and after account receipts to the interval between durable launch intent and result publication. Recovery, verification and successor preparation refuse receipts moved beyond that interval even when their payload digests still match. Replacement confirmation now revalidates the current sealed authority sources before committing, so an unchanged generation and exact proposal cannot carry a changed approval. The prior transcript correction at `95997b3` parses the retained descriptor-checked bytes.
+
+All 145 focused and adjacent tests passed, including new disposable regressions for late receipts on recovery and after transfer, and pinned approval drift before exact confirmation. Sentinel receives the two changes for confirmation. Morgan then assesses the affected control boundary. Native operations and both capability flags remain held.
