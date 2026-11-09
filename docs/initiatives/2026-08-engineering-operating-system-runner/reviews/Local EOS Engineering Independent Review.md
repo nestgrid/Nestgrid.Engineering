@@ -4,6 +4,66 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.44
+status: IR-LE-019 and IR-LE-020 resolved in the provider-free scope. IR-LE-021 remains open for persisted readiness status.
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Project Sponsor
+date: 2026-11-09
+supersedes: v0.43 current assessment and routing; prior record preserved in full
+review_scope: Focused confirmation of IR-LE-019 through IR-LE-021 at 2e67dee4d394f65ef28bfaf244324a3b0bdd626c
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Proceed with conditions
+next_review_trigger: Mason disposition and separate evidence for readiness status on reopening previously published ineligible handovers
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt and residual finding disposition
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive the two scoped closures and disposition the residual IR-LE-021 status gap. Continue authorised provider-free work.
+  approval_required: ADR-010 covers bounded provider-free work. Live operations retain their separate authority and prerequisites.
+  blockers: Status can label a previously published ineligible handover as ready. Plan v0.84 records the separate live dependencies.
+```
+
+## Current focused confirmation — v0.44
+
+**Proceed with conditions.** Sentinel independently assessed the correction at `2e67dee4d394f65ef28bfaf244324a3b0bdd626c` under [Implementation Plan v0.84](../artefacts/03%20Implementation/Implementation%20Plan.md#sequential-continuation-review-disposition--2026-11-09-v084), Product v0.3, approved Pack v0.2, ADR-010, TDR-003 and the Engineering Stage workflow. The assessment covers the three findings and the directly affected provider-free admission, verification, transfer and restart paths. Mason's acceptance and correction evidence are recorded in Plan v0.84. Sentinel formed and recorded the current assessment before consulting v0.43 for continuity.
+
+## Current findings register
+
+| ID | Severity / status | Independent confirmation and remaining action |
+| --- | --- | --- |
+| IR-LE-019 | High / Resolved | The two case spellings referred to the same directory on the disposable fixture volume. Both preparation and advance refused the alias. The predecessor file bytes and complete exported ledger were identical before and after refusal, with one prior attempt and one fixture invocation. A composed/decomposed Unicode overlap also matched the protection check. [Path admission](../../../../src/eos/runtime/sequential_dispatcher.py#L26), [protected overlap](../../../../src/eos/runtime/repository.py#L19). |
+| IR-LE-020 | High / Resolved | The conflicting earlier Engineering performer was refused at the proposed transfer from Quality after ledger reopen. The result and current owner were retained. Detached review refused before intent, and a distinct performer completed the positive fixture chain. Review admission checks the verified, pinned chain's non-review contributors, with the direct contributor included at transfer. This confirms the configured performer check. [Subject check](../../../../src/eos/runtime/next_assignment.py#L31), [review admission](../../../../src/eos/runtime/sequential_dispatcher.py#L64). |
+| IR-LE-021 | Medium / Open, narrowed | The shared route and evidence guard prevents new ineligible ready publication and rechecks at transfer. A new sequential Sponsor target refused before intent, and blocked or Sponsor results at `result-received` stayed held on reopen. The residual is observable with two disposable ledgers written by exact `2e553ba`, one with a Sponsor target and one with a declared blocker already published as `handover-ready`. Reopen each on `2e67dee` and attempt transfer. Both return typed refusals and retain the original generation and owner, with one attempt and zero transfers. Status still reports `handover-ready` and describes the handover as eligible. Mason owns disposition of how recovered ineligible records are surfaced or reconciled while retaining their evidence and replay guard. [Status](../../../../src/eos/runtime/service.py#L89), [verification](../../../../src/eos/runtime/service.py#L401), [transfer](../../../../src/eos/runtime/next_assignment.py#L207). |
+
+## Evidence and handback
+
+- **84 selected provider-free tests passed** on Python 3.14.5 from the exact checkout. The selected modules were `test_sequential_dispatcher`, `test_next_assignment`, `test_runtime_state`, `test_context_cli` and `test_invalid_inputs`. These cover the distinct positive chain, alias and symlink refusal, performer conflict and detached review, pre-ready eligibility, receipt binding, replay and default refusal. The independent case-alias probe and both cross-version reopen probes used disposable state. Plan v0.84 records Engineering's separate 124-test result.
+- The 25 selected repository source records match the prior seal `1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333`. Confirmation is limited to repository source and provider-free fixtures. The Plan v0.84 live holds apply, both capability flags are false, IR-PD-001 is Open and genuine handover credit is zero.
+- **Mason / Software Engineer** receives the two closures and the remaining IR-LE-021 disposition. Continue bounded provider-free work. Treat recovered ineligible readiness as requiring reconciliation before relying on status. The next focused review is triggered by separate evidence for that residual. Earlier findings and evidence retain their historical applicability.
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.44 | 2026-11-09 | Exact `2e67dee`. 84 provider-free tests passed. Confirmed IR-LE-019 and IR-LE-020. Narrowed IR-LE-021 to misleading readiness for already persisted ineligible handovers. | Proceed with conditions and return to Mason. |
+
+## Historical assessment — complete v0.43 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `b8168d4c6d7361266626158844d7a2bbd3ffa7549f14d602f74c33c059ff069e`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.43
 status: Revise — three open findings block reliance on the affected sequential continuation path
 owner: Independent Reviewer
