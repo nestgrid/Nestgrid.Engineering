@@ -4,6 +4,65 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.53
+status: IR-LE-028 independently resolved for the disposable staged handover checkpoint.
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Solution Architect, Project Sponsor
+date: 2026-11-09
+supersedes: v0.52 current assessment and routing. Prior record preserved in full.
+review_scope: IR-LE-028 correction at d947b9a9b901125e9e37f8075ad25b144fc83255 under Plan v0.102 at f36d9e1
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Proceed with the disposable checkpoint handback for consolidated delivery disposition.
+next_review_trigger: Material new evidence for a held dependency under existing authority
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+related_work_items: IR-LE-025, IR-LE-028, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering scoped receipt and Architecture delivery handback
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive the independent IR-LE-028 closure and hand back to Gideon for Evelyn's Product input and consolidated delivery disposition.
+  approval_required: ADR-010 and Recommendation v0.12 cover the disposable checkpoint. Existing native and delivery holds apply.
+  blockers: Protected native staging and launch, effective controls and the approved build-specific Pro deferral remain in force.
+```
+
+## Current focused confirmation — v0.53
+
+**IR-LE-028 is resolved in the disposable checkpoint.** Sentinel refreshed the Engineering Room, Independent Reviewer Role and Sentinel Profile, Engineering Stage and applicable criteria. Product v0.3 AC-04/06/07 and Pack v0.2 require recoverable transfer, verified evidence and independent confirmation. Product AC-03/08, ADR-010 and Recommendation v0.12 bound the evidence to disposable fixtures and reserve genuine credit and actual control verification. Plan v0.102 at `f36d9e1` submits only the source-binding correction at `d947b9a`. Sentinel assessed the exact correction before consulting v0.52 for continuity. [Room](../../../../orchestration/Engineering%20Room.md), [Role](../../../../roles/Independent%20Reviewer.md), [Profile](../../../../profiles/Sentinel.md), [Engineering Stage](../../../../workflows/Engineering%20Stage.md), [Product v0.3](../../../artefacts/01%20Discovery/Product%20Brief.md), [Pack v0.2](../artefacts/02%20Architecture/Architecture%20Pack.md), [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md), [Recommendation v0.12](../artefacts/02%20Architecture/Architecture%20Recommendation.md#approved-build-specific-pro-deferral--v012), [Plan v0.102](../artefacts/03%20Implementation/Implementation%20Plan.md#staged-output-provenance-correction--v0102).
+
+## Current findings register
+
+| ID | Severity / status | Independent confirmation |
+| --- | --- | --- |
+| IR-LE-028 | Medium / Resolved in disposable scope | The trusted policy receipt records the actual output source and verification rechecks it before publishing handover-ready. Transfer derives the expected source from that receipt before reading output. Successor revalidation requires the receipt bound into its published transition. A staged result method can require refusal. Authenticating staged output requires the retained payload, Request and Result binding, and ordered intent and result receipts. Both v0.52 reproductions refused after reopening with byte-identical repository decoys, before any repository output read and with no further ledger mutation. This held at both boundaries with the result's staged-method hint removed. [Verification](../../../../src/eos/runtime/service.py#L442), [policy source and staged binding](../../../../src/eos/runtime/service.py#L519), [transfer source selection](../../../../src/eos/runtime/next_assignment.py#L175), [successor receipt](../../../../src/eos/runtime/next_assignment.py#L281). |
+
+## Evidence and handback
+
+The frozen `d947b9a` archive passed **69 repository tests** on Python 3.14.5 (13 integrated, 9 staging, 18 sequential, 29 next-assignment). **10 independent disposable probes passed**. Two repeated the exact source-loss cases, two removed the result hint as well, and three exercised a contradictory policy source, a replaced receipt after successor publication and loss between policy verification and its commit boundary. The remaining three confirmed intact current and legacy file-backed recovery and legacy staged recovery. Process and network entry points were guarded. [Staged regressions](../../../../tests/test_staged_handover_fixture.py#L252), [file-backed regressions](../../../../tests/test_next_assignment.py#L107).
+
+**Proceed with the disposable checkpoint handback.** Return to **Mason / Software Engineer** for receipt, then **Gideon / Solution Architect** for Evelyn's Product input and consolidated delivery disposition. Earlier closures retain their recorded scope, including IR-LE-025's resolution by withdrawal and the continuing protected native materialisation and launch hold. No new finding. The durable controller and backup were untouched. The native and genuine-dispatch holds remain in force, both capability flags are false, IR-PD-001 stays Open and genuine handover credit is zero. [v0.52 finding](#current-focused-assessment--v052), [v0.49 confirmation](#current-focused-confirmation--v049).
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.53 | 2026-11-09 | Confirmed IR-LE-028 at `d947b9a` under Plan v0.102 at `f36d9e1`. Sixty-nine tests and ten independent disposable probes passed. | Proceed with the disposable checkpoint handback to Mason, then Gideon. |
+
+## Historical assessment — complete v0.52 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `3e0fc6a09100598f4c18400d8ce21c1bf8ac56a3023b9d1ef7b333cab231abf4`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.52
 status: IR-LE-028 open. Disposable checkpoint assurance held for incomplete output provenance.
 owner: Independent Reviewer
