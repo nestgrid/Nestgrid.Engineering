@@ -52,7 +52,8 @@ class ProviderInitialProfile:
                 if self._lock_stamp(path) != before:
                     raise EOSValidationError('Provider operation lock changed', 'conflicting-authority')
 
-    def prepare(self, initiative, descriptor_id, *, snapshot_id, generation, principal_binding_id):
+    def prepare(self, initiative, descriptor_id, *, snapshot_id, generation, principal_binding_id,
+                include_structural_methods=False):
         with self._idle_operation():
             work, context, actor = self.profiles._actor(initiative, mutate=True)
             if (type(generation) is not int or work['generation'] != generation or
@@ -77,6 +78,8 @@ class ProviderInitialProfile:
                 raise EOSValidationError('Unrecorded provider material requires trusted inspection', 'denied')
 
             inputs = CodexInitialQualification.prepare(descriptor_id)
+            if include_structural_methods:
+                inputs['structural_methods'] = CodexInitialQualification.structural_methods(inputs)
             self.profiles.service._snapshot(snapshot_id)
             configuration = identity_configuration(self.ledger.directory)
             preparation = {

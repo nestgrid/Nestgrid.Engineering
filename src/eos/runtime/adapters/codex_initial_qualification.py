@@ -1,10 +1,11 @@
-"""Release inputs for first-profile qualification. No invocation policy."""
+"""Public inputs and fixed check candidates for first-profile qualification."""
 from importlib.resources import files
 from pathlib import Path
 import stat
 
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import loads
+from .codex_native_qualification_policy import CodexNativeQualificationPolicy
 from .codex_qualification_files import sha
 from .codex_runtime_catalog import CodexRuntimeCatalog
 
@@ -56,6 +57,23 @@ class CodexInitialQualification:
             seals[str(path)] = seal
         return {'descriptor': target, 'executable': str(executable),
                 'sealed_public_inputs': seals, 'schema_requirements': cls.requirements()}
+
+    @staticmethod
+    def structural_methods(inputs):
+        """Describe checks for already verified preview inputs without admitting collection."""
+        reference = CodexNativeQualificationPolicy()
+        if inputs['executable'] != reference.executable:
+            raise EOSValidationError('Structural candidate executable location differs', 'unsupported-capability')
+        # Reuse the assessed commands and criteria without adding alpha.3.2
+        # to the collector's policy or borrowing the alpha.6 package seals.
+        methods = reference.methods(CodexRuntimeCatalog().get(reference.TARGET))
+        provenance = methods['vendor-provenance']
+        tool = provenance['argv'][0]
+        seals = {**inputs['sealed_public_inputs'], tool: provenance['seals'][tool]}
+        for method in methods.values():
+            method['seals'] = seals.copy()
+        methods['version']['criterion']['stdout'] = 'codex-cli ' + inputs['descriptor']['version'] + '\n'
+        return methods
 
     @staticmethod
     def _check_metadata(path, seal):

@@ -4,6 +4,7 @@ import fcntl
 import io
 import json
 import os
+from pathlib import Path
 import platform
 import shutil
 import sqlite3
@@ -16,10 +17,12 @@ from eos.core.json_records import canonical, digest, loads
 from eos.interfaces.cli import main
 from eos.runtime.adapters.codex_identity_configuration import identity_configuration
 from eos.runtime.adapters.codex_initial_qualification import CodexInitialQualification
+from eos.runtime.adapters.codex_native_qualification_collector import CodexNativeQualificationCollector
 from eos.runtime.adapters.codex_native_qualification_policy import CodexNativeQualificationPolicy
 from eos.runtime.adapters.codex_provider_profile import CodexProviderProfile
 from eos.runtime.adapters.codex_qualification_files import sha
 from eos.runtime.adapters.codex_runtime_catalog import CodexRuntimeCatalog
+from eos.runtime.provider_initial_profile import ProviderInitialProfile
 from eos.runtime.provider_profiles import ProviderProfiles
 from eos.runtime.service import RuntimeService
 from tests.support import Fixture
@@ -65,8 +68,9 @@ class ProviderInitialProfileTests(unittest.TestCase):
         self.inputs = {'snapshot_id': self.snapshot, 'generation': 1, 'principal_binding_id': self.binding_id}
 
     def prepare(self, descriptor_id=None, **changes):
-        return RuntimeService.provider_prepare_initial_preview(self.fixture.root, self.fixture.state, 'test',
-            descriptor_id or self.descriptor['descriptor_id'], **(self.inputs | changes))
+        with closing(RuntimeService(self.fixture.root, self.fixture.state, read_only=True)) as service:
+            return ProviderInitialProfile(service).prepare(
+                'test', descriptor_id or self.descriptor['descriptor_id'], **(self.inputs | changes))
 
     def assert_refused(self, code, message=None, **changes):
         before = self.ledger.export('test')
@@ -139,6 +143,75 @@ class ProviderInitialProfileTests(unittest.TestCase):
         self.assertEqual(self.ledger.export('test'), before)
         self.assertEqual(self.ledger.path.read_bytes(), database)
         self.assertEqual(list(self.ledger.directory.iterdir()), [self.ledger.path])
+
+    def test_structural_methods_are_sealed_in_the_read_only_preview(self):
+        before = self.controller_bytes(self.fixture.state)
+        plain = self.prepare()
+        tool = '/usr/bin/codesign'
+        tool_bytes = b'disposable public tool bytes'
+        read = Path.read_bytes
+
+        def read_bytes(path):
+            return tool_bytes if path == Path(tool) else read(path)
+
+        with (patch.object(Path, 'read_bytes', read_bytes),
+              patch.object(CodexNativeQualificationPolicy, 'EXECUTABLE', str(self.executable))):
+            result = self.prepare(include_structural_methods=True)
+        preparation = result['preparation']
+        self.assertEqual(result['preparation_sha256'], digest(preparation))
+        methods = preparation['structural_methods']
+        self.assertEqual({key: value for key, value in preparation.items() if key != 'structural_methods'},
+                         plain['preparation'])
+        self.assertEqual({key: value for key, value in result.items()
+                          if key not in {'preparation', 'preparation_sha256'}},
+                         {key: value for key, value in plain.items() if key not in {'preparation', 'preparation_sha256'}})
+        executable = str(self.executable)
+        self.assertEqual({name: method['argv'] for name, method in methods.items()}, {
+            'vendor-provenance': [tool, '--verify', '--strict', '--all-architectures', '--verbose=4',
+                                  '--test-requirement', CodexNativeQualificationPolicy.IDENTITY, executable],
+            'version': [executable, '--version'],
+            'public-schema': [executable, 'app-server', 'generate-json-schema', '--experimental'],
+            'configuration-loader': [executable, 'sandbox', '--permission-profile',
+                                     ':eos-native-qualification-deny', '--', '/usr/bin/false'],
+        })
+        for method in methods.values():
+            self.assertEqual(method['seals'], {**preparation['sealed_public_inputs'], tool: sha(tool_bytes)})
+        self.assertEqual(methods['version']['criterion']['stdout'], 'codex-cli 0.167.0-alpha.3.2\n')
+        self.assertEqual(methods['configuration-loader']['criterion'], {
+            'exit_code': 1, 'stdout': '', 'stderr': CodexNativeQualificationPolicy.REJECTION,
+            'meaning': 'unmanaged-reserved-profile-rejection-only',
+        })
+        self.assertEqual(self.controller_bytes(self.fixture.state), before)
+
+    def test_structural_methods_require_fresh_preview_inputs(self):
+        with patch.object(CodexInitialQualification, 'structural_methods',
+                          side_effect=AssertionError('built methods before validating preview inputs')):
+            self.assert_refused('conflicting-authority', include_structural_methods=True, generation=0)
+            (self.package / 'codex-package.json').write_bytes(b'drift')
+            self.assert_refused('conflicting-authority', 'metadata seal', include_structural_methods=True)
+
+    def test_structural_preview_refuses_missing_verification_tool(self):
+        before = self.controller_bytes(self.fixture.state)
+        read = Path.read_bytes
+
+        def read_bytes(path):
+            if path == Path('/usr/bin/codesign'):
+                raise FileNotFoundError(path)
+            return read(path)
+
+        with (patch.object(Path, 'read_bytes', read_bytes),
+              patch.object(CodexNativeQualificationPolicy, 'EXECUTABLE', str(self.executable))):
+            self.assert_refused('unsupported-capability', 'verification tool unavailable',
+                                include_structural_methods=True)
+        self.assertEqual(self.controller_bytes(self.fixture.state), before)
+
+    def test_existing_collector_refuses_first_profile_target_before_staging(self):
+        target = self.prepare()['preparation']['descriptor']
+        collector = CodexNativeQualificationCollector()
+        directory = self.fixture.base / 'structural-collection'
+        with self.assertRaisesRegex(EOSValidationError, 'Native structural target is not assessed'):
+            collector.collect(target, directory, {}, revalidate=lambda: self.fail('entered collection'))
+        self.assertFalse(directory.exists())
 
     def test_refuses_hot_rollback_and_interrupted_wal_without_recovery(self):
         for mode, expected_generation, sidecars in (
