@@ -4,6 +4,66 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.51
+status: IR-LE-026 and IR-LE-027 independently resolved in the offline Pro checker. Live progression remains held.
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Solution Architect, Project Sponsor
+date: 2026-11-09
+supersedes: v0.50 current assessment and routing. Prior record preserved in full.
+review_scope: IR-LE-026 and IR-LE-027 corrections at 4488da621dc47a7cfcf14eb740fe8e7bc8e2dc83 under Plan v0.97 at b506d9e
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Proceed with conditions in the confirmed offline scope.
+next_review_trigger: Material new evidence for a held dependency under existing authority
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+related_work_items: IR-LE-026, IR-LE-027, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering scoped receipt
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive and reconcile the two offline closures in the Engineering Plan. Continue authorised provider-free work. Retain the dependent live decision with Gideon under Architecture Recommendation v0.9.
+  approval_required: Recommendation v0.8 remains the approved Pro policy. Recommendation v0.9 is pending Sponsor disposition. Native operations, account binding, genuine work and dispatch retain separate authority.
+  blockers: Protected collection and use-time identity enforcement, exact-build structural qualification and first-profile admission, protected staging and launch, applicable live controls and workflow reconciliation.
+```
+
+## Current focused confirmation — v0.51
+
+**IR-LE-026 and IR-LE-027 are resolved in the offline Pro checker.** Sentinel refreshed the Engineering Room, Independent Reviewer Role and Profile, Engineering Stage, approved Product v0.3, Pack v0.2 and ADR-010. The criteria were typed and sanitised refusal of ambiguous selection evidence, deliberate private recognition, and support for optional provider labels and the initial Pro use case without an independently preknown workspace UUID. The preserved v0.8 decision governs those criteria. Plan v0.97 limits this confirmation to the two corrections. Sentinel recorded the assessment of exact source and fixture behaviour before consulting v0.50 for continuity. [Engineering Room](../../../../orchestration/Engineering%20Room.md), [Independent Reviewer](../../../../roles/Independent%20Reviewer.md), [Sentinel](../../../../profiles/Sentinel.md), [Engineering Stage](../../../../workflows/Engineering%20Stage.md), [Product v0.3](../../../artefacts/01%20Discovery/Product%20Brief.md), [Pack v0.2](../artefacts/02%20Architecture/Architecture%20Pack.md), [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md), [Recommendation v0.8](../artefacts/02%20Architecture/Architecture%20Recommendation.md#scoped-sponsor-approval-and-engineering-handover--2026-11-09-v08), [Plan v0.97](../artefacts/03%20Implementation/Implementation%20Plan.md#pro-evidence-corrections--2026-11-09-v097).
+
+## Current findings register
+
+| ID | Severity / status | Independent confirmation |
+| --- | --- | --- |
+| IR-LE-026 | Medium / Resolved in offline scope | The Pro checker validates all session rows before extraction. It requires unique typed session IDs, Boolean activity and unique typed membership references within each session. Fixtures refused missing or null session IDs, non-Boolean activity and unidentified memberships in either order. Independent probes returned identical, unchained `denied` diagnostics with no raw values. The added tests also cover duplicate references and valid ordering with a membership reference shared across separate sessions. [Row validation](../../../../src/eos/runtime/adapters/codex_pro_login_evidence.py#L33), [selection tests](../../../../tests/test_codex_pro_login_evidence.py#L207). |
+| IR-LE-027 | Medium / Resolved in offline scope | A positive private recognition value and deliberate acknowledgement are required. Explicit unavailability and conflicting or unsafe supplied workspace labels are refused. The tests cover missing recognition and zero, one or two agreeing optional labels. Independent probes refused unavailable recognition, an unavailable declaration and contradictory labels with sanitised diagnostics. A synthetic non-Enterprise Pro case with both metadata labels absent succeeded in both session orders using a recognisable private label and no preknown workspace UUID. Its result exposed only opaque identity references and bounded status. [Private recognition](../../../../src/eos/runtime/adapters/codex_pro_login_evidence.py#L77), [metadata label checks](../../../../src/eos/runtime/adapters/codex_pro_login_evidence.py#L117), [recognition tests](../../../../tests/test_codex_pro_login_evidence.py#L95). |
+
+## Evidence and handback
+
+On Python 3.14.5, **8 newly added repository tests and 12 independent probes** passed from a disposable archive of `4488da621dc47a7cfcf14eb740fe8e7bc8e2dc83`. The probes covered ten typed refusals, including a mismatched login completion, and two positive non-Enterprise cases. Success kept execution credential continuity `not-established` and both capability flags false. Private fixture values were absent from the returned evidence and formatted refusals. Mason's 38 focused passes remain separate owner evidence. Earlier tests and preview assurance were carried forward from their recorded scope. No persistent controller or backup, native process, credential or account service was used. [Correction handover](../artefacts/03%20Implementation/Implementation%20Plan.md#pro-evidence-corrections--2026-11-09-v097), [v0.50 assessment](#current-focused-assessment--v050).
+
+**Proceed with conditions in the confirmed offline scope.** Return to **Mason / Software Engineer** for scoped receipt and Plan reconciliation. The replacement generation-1 hold and controller evidence retain their recorded scope. Hosted recognition, protected collection and use-time identity enforcement remain unverified. Recommendation v0.9 recommends deferring live Pro onboarding and the first real-provider task pending use-time enforcement, with Sponsor disposition separate. Native operations, account binding, genuine work and dispatch remain held. IR-PD-001 remains Open and genuine handover credit is zero. No new Engineering Handbook finding. [Recommendation v0.9](../artefacts/02%20Architecture/Architecture%20Recommendation.md#live-pro-execution-feasibility--2026-11-09-v09-recommend), [Plan v0.97](../artefacts/03%20Implementation/Implementation%20Plan.md#pro-evidence-corrections--2026-11-09-v097).
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.51 | 2026-11-09 | Confirmed IR-LE-026 and IR-LE-027 at `4488da6` under Plan v0.97 at `b506d9e`. Eight added tests and twelve independent probes passed. | Proceed with conditions in the offline scope and return to Mason. |
+
+## Historical assessment — complete v0.50 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `1d6810c44cd52c183dacf2824ba2af870dd7a446188f9cae685d4dcba496d835`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.50
 status: IR-LE-026 and IR-LE-027 open in the offline Pro checker. Exact alpha.3.2 draft preview accepted within read-only preparation scope. Live progression held.
 owner: Independent Reviewer
