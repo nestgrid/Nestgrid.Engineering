@@ -3,23 +3,22 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.79
-status: Recorded operator state and packet unavailable after restart. Continuation held pending a verified recovery point or Sponsor decision. Persistence correction in focused assurance.
+version: 0.80
+status: Persistence correction independently confirmed within source and fixtures. Recorded operator state and packet unavailable. Sponsor recovery decision pending.
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-09
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused Independent Review of the persistence correction, then recovery decision
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Review the changed persistence admission, controller-backed one-shot and provider-free next-owner status using the focused fixture evidence. Return to Mason for scoped Security and the recovery decision.
-  approval_required: Restoration, re-enrolment or a material path change requires a separately recorded decision. The previous one-shot remains held.
-  blockers: Original generation-15 controller, required private evidence and packet are unavailable at their indexed locations. Post-issuance one-shot history is unresolved. The installed native executable also differs from the recorded qualified target.
+  next_stage: Sponsor recovery decision
+  next_role: Project Sponsor
+  next_action: Consider authorising one fresh provider-free enrolment for the existing initiative at /Users/knight/.local/state/eos/906e5722ba524e50 and retire the prior one-shot with post-issuance use unresolved. Mason retains recovery ownership.
+  approval_required: Sponsor decision before a new enrolment or any material restoration or relocation. The November 6 instruction remains held.
+  blockers: Generation-15 controller, original manifest and one-shot history are unavailable at their indexed locations. The only indexed backup was generation 10 and is also unavailable. The installed native executable differs from the assessed target.
 ```
 
-**Current-state authority:** v0.79 governs recovery and supersedes the v0.78 operator route. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. Generation 15 is the latest recorded checked baseline. Post-issuance use is unknown because the live ledger and packet are unavailable. The separate independent workspace-ID condition still applies to any later eligible observation. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
+**Current-state authority:** v0.80 governs recovery and supersedes the v0.78 operator route. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. Generation 15 is the latest recorded checked baseline. Post-issuance use is unknown because the live ledger and packet are unavailable. The separate independent workspace-ID condition still applies to any later eligible observation. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -1053,6 +1052,8 @@ Core continuity: manifest **1369ac76380711058c245663cde04a1d8050f76a640c99ae1c91
 
 The checkout preserves `1bfadff`, the reviewed source at `2a73e75`, the canonical Review and CVA, and their sanitised indexes and seals. The private recovery copy at `/Users/knight/Projects/nestgrid/Operator Next Actions.txt` contains the byte-exact issued notice under a hold cover. Its notice hash matches `2e0376952f8a1a8d7a269bdc8b99eaf761cf1ae1487e44f361e9740e743d7504`. The cover records the missing prerequisites. Use it as a reference.
 
+The exact driver, 66-file runtime ZIP and seal index are reproducible. In-memory verification of source `2a73e75` and the recorded seal index matched all three original hashes. The original manifest and its required private prerequisites were unavailable. Reproducible packaging bytes do not establish a current enrolled controller or one-shot history. No replacement packet was published.
+
 The targeted check found none of 14 EOS private roots indexed in the native metadata, executable compatibility and offline revision evidence. The enrolled `eos-operator-instance-qd9118hz`, its ledger/profile/qualification and transition evidence, the consumed predecessor `eos-membership-recognition-mfjea2a8`, and the issued `eos-declared-intent-ir-le-015-20261106` are absent from their indexed paths. The one-shot marker and any outcome at that issued packet path are therefore unavailable. Consumption after issuance is unknown. Four indexed fixture/control roots were also absent. Disposable fixtures can be regenerated from checked-in sources. Their historical native outputs cannot be recreated from source. The check covers indexed locations and the conventional EOS state root. Wider disk and credential status are outside that evidence.
 
 The executable at the recorded ChatGPT bundle path is present and hashes to `a636331ed87605efc4cf84028ac2884a75363f9d10ead63cffb57ea0016d486e`. The assessed target seal is `508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44`. This read-only mismatch is a separate blocker to reissue. Native qualification applies to the assessed bytes. The current executable was not invoked.
@@ -1067,7 +1068,7 @@ The executable at the recorded ChatGPT bundle path is present and hashes to `a63
 
 The focused and adjacent regression run passed 158 tests. In the wider 186-test run, the existing startup-timeout diagnostic test errored on a missing `diagnostic` field. It passed on the baseline and on the final isolated rerun. This test has a 0.2-second helper startup deadline. The wider run is recorded as failed, with the isolated follow-up passing. The selected25 fingerprint and local Markdown links matched.
 
-### Review v0.40 owner disposition
+### Review v0.40 owner disposition (as assessed)
 
 Mason accepts IR-LE-016 and IR-LE-017. The final packet preflight now rechecks the required files, exact location, seals and current ledger inside the operation lease and claim transaction. Loss of the predecessor marker before the lease refuses before any claim or collection. The caller that commits the claim owns the receipt. A competing caller reports a refusal without publishing an outcome for the shared packet. The direct declared-intent CLI also requires an existing controller. These changes preserve the one-shot ledger claim even when packet files are lost.
 
@@ -1075,6 +1076,12 @@ The corrected scope passed 111 fixture tests, including predecessor removal at t
 
 Morgan also reproduced a late archive replacement paired with a rewritten local seal index. The future execution command now requires the exact seal-index digest from the trusted issuance record. The driver checks it before loading the runtime and again under the lease before the claim. The late archive and index substitution fixture verifies that the original issued digest prevents a claim.
 
-### Review v0.41 owner disposition
+### Review v0.41 owner disposition (as assessed)
 
 Sentinel confirmed IR-LE-016 and IR-LE-017 at `b29a702`. Mason accepts IR-LE-018. The driver reports `instruction_consumed` as unknown when this invocation has not confirmed ownership of a claim, including when a competing claim arrives during private input. It reports local ownership separately. Sixteen final packet fixture tests passed, including a competing claim during private input with the winning receipt retained. Independent confirmation of this reporting change is pending.
+
+### Focused assurance receipt and Sponsor decision (current v0.80)
+
+Mason receives Review v0.42 at `8c3cf62`. IR-LE-016, IR-LE-017 and IR-LE-018 are resolved within the reviewed source and fixture scope. Review v0.41 passed 18 focused tests on late evidence, receipt ownership and missing state. Review v0.42 passed both changed fixture tests and an independent private-input contention probe at `d2ae0be`. The final owner packet suite passed 16 tests. Earlier owner runs of 158 and 111 applicable tests and the wider startup-timeout failure retain their recorded scopes. Morgan confirmed the changed path, claim and seal behaviour in scoped consultation. Exact issuance still depends on the Plan's trusted record and recovery still requires positive evidence that the live claim history was preserved. The earlier CVA remains evidence for its original packet only. Source and fixtures supply no verification of worker write denial on a future real storage path.
+
+**Next decision.** Mason recommends that the Sponsor authorise one fresh provider-free enrolment for this same initiative at `/Users/knight/.local/state/eos/906e5722ba524e50/` and retire the missing November 6 instruction with its use unresolved. This is a new controller identity. Keep the verified repository history and the exact recovered notice available. A separately located stopped copy can be inspected read-only against the recorded seals and post-issuance evidence. A recovery copy alone cannot clear the executable mismatch. The independent workspace-ID prerequisite and the separate native authority remain in force. IR-PD-001 remains Open and both capability flags remain false.

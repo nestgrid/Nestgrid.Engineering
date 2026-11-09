@@ -134,7 +134,7 @@ PYTHONPATH=src python3 -m eos provider-prepare --root . --initiative INITIATIVE 
 PYTHONPATH=src python3 -m eos provider-status --root . --initiative INITIATIVE --state-dir "$state_dir" --json
 ```
 
-The commands below record the bootstrap and preparation form for a separately authorised new instance. For the current EOS initiative, the recovery hold in Plan v0.79 applies before creating any instance or profile. An authorised local operator uses the selected current snapshot and existing decision for bootstrap. Worker enrolment is prohibited. Use the intended persistent private `state_dir`:
+The commands below record the bootstrap and preparation form for a separately authorised new instance. For the current EOS initiative, the recovery hold in Plan v0.80 applies before creating any instance or profile. An authorised local operator uses the selected current snapshot and existing decision for bootstrap. Worker enrolment is prohibited. Use the intended persistent private `state_dir`:
 
 ```sh
 PYTHONPATH=src python3 -m eos enrol --root . --initiative 2026-08-engineering-operating-system-runner --state-dir "$state_dir" --approval-path docs/decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md --confirm-bootstrap --json
