@@ -3,22 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.80
-status: Persistence correction independently confirmed within source and fixtures. Recorded operator state and packet unavailable. Sponsor recovery decision pending.
+version: 0.81
+status: Sponsor approved one provider-free replacement controller. Local operator bootstrap confirmation pending. Previous controller unavailable and November 6 instruction retired with use unknown.
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-09
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Sponsor recovery decision
-  next_role: Project Sponsor
-  next_action: Consider authorising one fresh provider-free enrolment for the existing initiative at /Users/knight/.local/state/eos/906e5722ba524e50 and retire the prior one-shot with post-issuance use unresolved. Mason retains recovery ownership.
-  approval_required: Sponsor decision before a new enrolment or any material restoration or relocation. The November 6 instruction remains held.
-  blockers: Generation-15 controller, original manifest and one-shot history are unavailable at their indexed locations. The only indexed backup was generation 10 and is also unavailable. The installed native executable differs from the assessed target.
+  next_stage: Local operator confirmation for one provider-free controller bootstrap
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: The authorised OS user runs the single durable bootstrap instruction and confirms the exact destination and authority locally. Mason receives the private receipt and verifies the new identity, backup, fresh-process status and next owner.
+  approval_required: Sponsor authority is recorded for one fresh provider-free controller at the specified path. The approved Pack requires explicit local operator confirmation for enrolment. Native work requires its separate authority and prerequisites.
+  blockers: Live bootstrap is pending local confirmation. The installed executable differs from the assessed target and independent workspace-ID mapping remains unresolved. The prior one-shot is retired with use and outcome unknown.
 ```
 
-**Current-state authority:** v0.80 governs recovery and supersedes the v0.78 operator route. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. Generation 15 is the latest recorded checked baseline. Post-issuance use is unknown because the live ledger and packet are unavailable. The separate independent workspace-ID condition still applies to any later eligible observation. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
+**Current-state authority:** v0.81 records the approved replacement bootstrap and supersedes the prior recovery decision route. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. Generation 15 is the latest recorded checked baseline. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The separate independent workspace-ID condition still applies to any later eligible observation. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -816,8 +817,8 @@ This table is the current concise completion view; earlier versioned task lists 
 
 | Remaining outcome | Owner / status | Evidence or genuine dependency |
 | --- | --- | --- |
-| Post-transition metadata applicability and observation | Mason with Morgan/Sentinel / complete within metadata scope | 77 applicable tests pass, unchanged metadata method matches retained alpha6 request contract. Observation 6f4a625b… at generation13, separate observation/status exits0, is assessed by Security v0.35 and Review v0.33; exact provenance/preservation are corroborated within disclosed limits. No new observation, thread, turn, model request, account switch or login. |
-| Account recognition and expectation binding | Mason / held for verified recovery point or Sponsor decision | Generation-15 controller, predecessor and exact packet missing at recorded paths. Post-issuance consumption is unknown. The recovered notice is a reference copy. Native continuation and the separate workspace-ID prerequisite remain held. |
+| Post-transition metadata applicability and observation | Mason with Morgan/Sentinel / historical scoped evidence for the previous controller | Generation-13 observation and prior assurance retain their original scope. The changed executable and fresh controller require their own applicability evidence before any separately authorised native action. |
+| Account recognition and expectation binding | Mason / provider-free replacement approved. Local bootstrap confirmation pending | The generation-15 instance and prior one-shot remain historical and unavailable. The old instruction is retired with use and outcome unknown. A fresh binding and generation will come from the new controller receipt. Native applicability and independent workspace-ID mapping remain separate prerequisites. |
 | Execution/control composition for the adopted runtime | Mason with Gideon/Morgan / implementation outstanding; dependency assessed | Add the real-provider executor/operator composition and trusted control admission for the adopted descriptor. Current service accepts only unverified/synthetic scopes; operator registry supplies no executor and the worker pin stays old. Keep qualification-selected source records intact where applicable; no constant-only promotion. |
 | Affected effective controls | Mason / known-build synthetic fixture support implemented, 130 tests passed and Review v0.34 complete; native proof outstanding | New plans bind the code-owned candidate; revalidation rejects unknown/changed/self-asserted candidates before transport. 68 conformance +62 metadata/import regressions pass. Future supported-context controls still need their applicable assurance and observations; production worker pin remains unchanged. |
 | First controlled real-provider task | Mason through normal assurance / not authorised to execute | Verified controls, confirmed identity, minimal production composition and a bounded genuine EOS task with pinned authority/grant and applicable Independent Review/Quality/Security. Sponsor still holds genuine model-driven work. |
@@ -1080,8 +1081,20 @@ Morgan also reproduced a late archive replacement paired with a rewritten local 
 
 Sentinel confirmed IR-LE-016 and IR-LE-017 at `b29a702`. Mason accepts IR-LE-018. The driver reports `instruction_consumed` as unknown when this invocation has not confirmed ownership of a claim, including when a competing claim arrives during private input. It reports local ownership separately. Sixteen final packet fixture tests passed, including a competing claim during private input with the winning receipt retained. Independent confirmation of this reporting change is pending.
 
-### Focused assurance receipt and Sponsor decision (current v0.80)
+### Focused assurance receipt and Sponsor decision (historical v0.80)
 
 Mason receives Review v0.42 at `8c3cf62`. IR-LE-016, IR-LE-017 and IR-LE-018 are resolved within the reviewed source and fixture scope. Review v0.41 passed 18 focused tests on late evidence, receipt ownership and missing state. Review v0.42 passed both changed fixture tests and an independent private-input contention probe at `d2ae0be`. The final owner packet suite passed 16 tests. Earlier owner runs of 158 and 111 applicable tests and the wider startup-timeout failure retain their recorded scopes. Morgan confirmed the changed path, claim and seal behaviour in scoped consultation. Exact issuance still depends on the Plan's trusted record and recovery still requires positive evidence that the live claim history was preserved. The earlier CVA remains evidence for its original packet only. Source and fixtures supply no verification of worker write denial on a future real storage path.
 
 **Next decision.** Mason recommends that the Sponsor authorise one fresh provider-free enrolment for this same initiative at `/Users/knight/.local/state/eos/906e5722ba524e50/` and retire the missing November 6 instruction with its use unresolved. This is a new controller identity. Keep the verified repository history and the exact recovered notice available. A separately located stopped copy can be inspected read-only against the recorded seals and post-issuance evidence. A recovery copy alone cannot clear the executable mismatch. The independent workspace-ID prerequisite and the separate native authority remain in force. IR-PD-001 remains Open and both capability flags remain false.
+
+## Sponsor Approval and Local Bootstrap Handover — 2026-11-09 (v0.81)
+
+The Sponsor approves one fresh provider-free controller initialisation and enrolment for the existing EOS initiative at `/Users/knight/.local/state/eos/906e5722ba524e50/`. The approved scope covers setup, enrolment and provider-free validation. The destination was absent at preparation. The operator instruction reserves the directory exclusively and stops if it already exists. This creates a separate controller identity. The previous generation-15 instance is unavailable and its November 6 instruction is retired with use and outcome unknown. If its material reappears, preserve it for reconciliation.
+
+The existing supported `context`, `start`, `enrol --confirm-bootstrap` and `status` sequence uses the checkout's selected ADR-010 decision, approved Pack and frozen Implementation Report. Read-only resolution of those inputs produced snapshot `af0b4ba33ee705230c7c9b0dc98032ce6f274b2460b2309153aaa9e900c2623c` and recorded next owner Software Engineer / Mason. This content digest can equal the old snapshot because the selected authority bytes are identical. The new principal binding UUID comes from the local bootstrap. The frozen routing source supplies the recorded role and profile. Its historical native action supplies no current authority. This Plan governs the current action.
+
+The approved Pack requires the authorised OS user to perform explicit local confirmation. The durable provider-free instruction is `/Users/knight/Projects/nestgrid/.eos-operator-bootstrap-906e5722ba524e50/Bootstrap EOS Controller.py`. It presents the destination, authority and expected owner before confirmation. It then verifies blocked generation 1 and Mason from a fresh CLI process, checks the three new ledger events and retains a verified stopped ledger copy under `backups/`. It retains the local receipt and instruction under `evidence/` and establishes the private `operator-handovers/` directory. This uses the documented stopped compatible ledger copy. The `provider-backup` operation requires a provider profile and is outside this bootstrap.
+
+Live setup remains pending until the operator confirms. The actual binding ID, generation and backup hash are pending the receipt. The changed executable, independently known workspace ID, applicable control evidence and production Request, grant and sequential dispatcher remain separate work on the route to controlled execution. Provider operations and genuine dispatch remain held. Preserve the earlier independent assurance within its scope.
+
+Provider-free status now requires an existing controller and ledger, using the existing-only Runtime opening mode. This keeps a status check from creating a placeholder at the reserved destination. The 67 focused context CLI, runtime state and next-assignment tests passed. Disposable bootstrap verification covered declined confirmation, blocked generation 1 in a fresh process, owner and enrolment provenance, a byte-identical SQLite backup and refusal of a repeated bootstrap. These are fixture results. The live read-only preflight matched the selected snapshot and the approved destination remained absent at issuance.

@@ -82,7 +82,7 @@ def main(argv=None):
             from hashlib import sha256
             root_key = sha256(str(args.root.resolve()).encode()).hexdigest()[:16]
             state = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local" / "state")) / "eos" / root_key
-        service = RuntimeService(args.root, state, existing_only=args.command == 'provider-declare-intent')
+        service = RuntimeService(args.root, state, existing_only=args.command in {'status', 'provider-declare-intent'})
         if args.command == "context":
             value = service.context(args.config, args.initiative)
         elif args.command == "start":

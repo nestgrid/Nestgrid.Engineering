@@ -327,6 +327,14 @@ handover_routing:
         self.assertEqual(restarted.status("test")["generation"], 0)
         self.assertEqual(restarted.export("test")["attempts"], [])
 
+    def test_status_leaves_missing_controller_and_missing_ledger_absent(self):
+        state = self.fixture.state
+        self.assertEqual(self.cli("status").returncode, 2)
+        self.assertFalse(state.exists())
+        state.mkdir(mode=0o700)
+        self.assertEqual(self.cli("status").returncode, 2)
+        self.assertEqual(list(state.iterdir()), [])
+
     def test_cli_context_start_status_pause_resume_and_export_survive_restart(self):
         context = self.cli_ok("context")
         started = self.cli_ok("start", "--snapshot", context["snapshot_id"])
