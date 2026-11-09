@@ -4,6 +4,70 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.46
+status: IR-LE-022 open in the offline staged worker configuration.
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Project Sponsor
+date: 2026-11-09
+supersedes: v0.45 current assessment and routing; prior record preserved in full
+review_scope: Plan v0.87 staged Codex worker configuration at 4392cd7611caeefa8b523c20d19a7e2881ec4160
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Revise
+next_review_trigger: Mason disposition and separate committed correction with provider-free regression evidence for IR-LE-022
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+related_work_items: IR-LE-022, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering finding disposition and correction
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Disposition IR-LE-022 and return a separately committed provider-free correction with read and write refusal evidence. Continue unaffected authorised preparation.
+  approval_required: ADR-010 covers bounded provider-free work. Native observation, binding and genuine dispatch retain their separate authority and prerequisites.
+  blockers: The staged policy accepts mixed-case reserved path components. Exact-build admission, independent workspace mapping, applicable live controls and protected workflow reconciliation remain outstanding.
+```
+
+## Current focused assessment — v0.46
+
+**Revise.** Sentinel assessed exact commit `4392cd7611caeefa8b523c20d19a7e2881ec4160` and Plan v0.87. Approved Product v0.3, Pack v0.2, ADR-010, TDR-003 and the Engineering Stage workflow require explicit Role paths, denial of protected resources, clean configuration, fail-closed dispatch and evidence limited to the behaviour exercised. The current assessment was recorded before consulting the canonical review for continuity. [Plan v0.87](../artefacts/03%20Implementation/Implementation%20Plan.md#current-build-integration--2026-11-09-v087), [approved Pack](../artefacts/02%20Architecture/Architecture%20Pack.md), [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md), [TDR-003](../../../decisions/TDR-003-local-eos-runtime-and-provider-boundary.md), [Engineering Stage](../../../../workflows/Engineering%20Stage.md).
+
+## Current findings register
+
+| ID | Severity / status | Finding and evidence | Required owner response |
+| --- | --- | --- | --- |
+| IR-LE-022 | Medium / Open | **The staged compiler admits case variants of reserved path components.** The shared relative-path check excludes exact lower-case names. On the case-insensitive fixture volume, a disposable scoped configuration prepared a Request with an absent `output/.GIT` write target and a `docs/.CoDeX` read directory created with that spelling. Both entries reached the generated TOML with the requested modes. A harmless alias check confirmed that case variants can address the same filesystem entries. The compiler refused lower-case `.git` and accepted mixed-case forms of the other excluded names in direct grant probes. This leaves a gap in the candidate policy for excluding Git internals and ambient configuration or credential directories. The shipped dispatch path still refused before intent. [Reserved names](../../../../src/eos/runtime/repository.py#L9), [staged path translation](../../../../src/eos/runtime/adapters/codex_worker_configuration.py#L58). | Mason owns disposition and completion evidence. Reject reserved components regardless of spelling before emitting staged read or write permissions. Provide disposable regressions through the scoped Request and compiler boundary for an absent mixed-case write target and an existing mixed-case read directory. Return the correction for separate confirmation before relying on the candidate as containment evidence. |
+| IR-LE-019, IR-LE-020, IR-LE-021 | Resolved in v0.45 scope | The prior findings concern protected predecessor output, reviewer independence and recovered handover status. IR-LE-022 concerns reserved namespaces in the new worker policy. The v0.45 closures retain their original scope. [v0.45 confirmation](#current-focused-confirmation--v045). | |
+
+## Evidence and authority limits
+
+- **55 focused provider-free tests passed** on Python 3.14.5 across `test_codex_worker_configuration`, `test_codex_adapter` and `test_codex_configuration`, with process launch and socket creation guarded. The tests cover separate directories, staged symlink rejection, protected and cross-mode overlap, narrow mapped permissions and fixed arguments. A separate fixture probe refused a group-accessible workspace. This establishes the compiler's checks and emitted rules. Clean allowlisted staging, output import and effective enforcement remain outstanding. [Worker configuration tests](../../../../tests/test_codex_worker_configuration.py).
+- The candidate uses the built-in `openai` provider and keyring template. The fixture transport validator refused the candidate, and the fixture binding requires the local scripted provider. The fixed argument builder serialises the candidate policy for an offline check. The shipped operator registry supplies no execution port. In the disposable reproduction, execution admission refused before intent, attempts stayed at zero, and `genuine_dispatch_enabled` and `control_verification_complete` both returned `false`. Review activity was limited to repository inspection and disposable fixtures. [Identity template](../../../../src/eos/runtime/adapters/codex_identity_configuration.py#L5), [fixture binding](../../../../src/eos/runtime/adapters/codex_synthetic_binding.py#L88), [operator registry](../../../../src/eos/runtime/composition.py#L10), [dispatch guard](../../../../src/eos/runtime/service.py#L270).
+- Plan v0.87 records Mason's separate **95 focused passes** and the draft `operator-recovery-guide-review` exercise on a disposable copy of the EOS authority inputs. This is offline preparation evidence. The Plan records the enrolled configuration as inspect-only with zero edges and the replacement controller held at generation 1. Exact-build admission and startup reads, independent workspace mapping, identity confirmation, verified tool and permission controls, and protected reconciliation under explicit authority for the exact workflow grant remain prerequisites. Genuine handover credit is zero and IR-PD-001 remains Open. [Plan v0.87](../artefacts/03%20Implementation/Implementation%20Plan.md#current-build-integration--2026-11-09-v087).
+
+## Handback
+
+Return to **Mason / Software Engineer** for IR-LE-022 disposition and separate provider-free correction evidence. Unaffected authorised preparation can continue within ADR-010. This recommendation is confined to focused Engineering assurance. Existing gate owners retain their authority over native observation, binding and genuine dispatch.
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.46 | 2026-11-09 | Exact `4392cd7` and Plan v0.87. 55 independent provider-free tests passed. Disposable Request and TOML probes opened IR-LE-022. Retained v0.45 scope and the live holds. | Revise and return to Mason. |
+
+## Historical assessment — complete v0.45 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `4de4d422988b85b2f85fb563cc84304705b6d0a6d858cddbb965b90bbaf6f444`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.45
 status: Residual IR-LE-021 resolved in the provider-free recovered-status scope.
 owner: Independent Reviewer
