@@ -52,6 +52,24 @@ def compose_staged_handover_fixture(service, initiative, workspace, *, snapshot_
     return fixture
 
 
+def compose_helper_handover(service, initiative, workspace, *, outputs, stdout, account, snapshot_id, generation):
+    """Connect the disposable helper and simulated account evidence to the dispatcher."""
+    from .adapters.codex_helper_handover import CodexHelperHandover
+
+    request = service.prepare_request(initiative, snapshot_id=snapshot_id, generation=generation)
+    context = service._snapshot(snapshot_id)
+    edge, = (edge for edge in context["configuration"]["edges"]
+             if edge["edge_id"] == request["envelope"]["edge_id"])
+    fixture = CodexHelperHandover(workspace, edge, outputs=outputs, stdout=stdout, account=account,
+                                  snapshot_id=snapshot_id)
+    if (account.ledger is not service.ledger or fixture.plan.source != service.root or
+            fixture.plan.controller != service.ledger.directory):
+        raise EOSValidationError("Helper workspace is outside this controller", "denied")
+    fixture.check(request, context)
+    service.control_check = fixture.check
+    return fixture
+
+
 def identity_provider(adapter_id, controller):
     if adapter_id != "codex":
         raise EOSValidationError("Identity adapter is unsupported", "unsupported-capability")

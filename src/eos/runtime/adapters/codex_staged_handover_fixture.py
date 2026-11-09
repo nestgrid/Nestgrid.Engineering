@@ -16,6 +16,11 @@ class CodexStagedHandoverFixture:
         self.target = (edge["target_role"], edge["target_profile"], edge["target_stage"])
 
     def check(self, request, context):
+        self._check_edge(request, context)
+        self.plan.revalidate(request)
+        return True
+
+    def _check_edge(self, request, context):
         envelope = request["envelope"]
         targets = [(edge["target_role"], edge["target_profile"], edge["target_stage"])
                    for edge in context["configuration"].get("edges", [])
@@ -23,7 +28,6 @@ class CodexStagedHandoverFixture:
                    and not edge["required_approval_paths"]]
         if request["output_schema_id"] != "eos-result-v1" or targets != [self.target]:
             raise EOSValidationError("Staged fixture requires its exact enrolled handover edge and schema", "denied")
-        self.plan.revalidate(request)
         return True
 
     def _render(self, owner):

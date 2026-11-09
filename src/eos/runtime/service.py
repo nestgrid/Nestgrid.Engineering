@@ -7,6 +7,7 @@ from pathlib import Path
 from eos.core.contracts import validate_record
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import canonical, loads, digest
+from .adapters.codex_helper_handover import CodexHelperHandover
 from .adapters.codex_staged_handover_fixture import CodexStagedHandoverFixture
 from .assigned_output_policy import AssignedOutputPolicy
 from .context import resolve_context, revalidate_snapshot
@@ -271,11 +272,13 @@ class RuntimeService:
         if not set(REQUIRED_CONTROLS) <= set(envelope["required_capabilities"]):
             raise EOSValidationError("Required control capability omitted", "denied")
         checker = getattr(self.control_check, "__self__", None)
-        fixture = type(adapter) is CodexStagedHandoverFixture
+        fixture = type(adapter) in (CodexStagedHandoverFixture, CodexHelperHandover)
         if isinstance(adapter, CodexStagedHandoverFixture) or isinstance(checker, CodexStagedHandoverFixture):
             if (not fixture or self.control_check != adapter.check or
                     adapter.plan.source != self.root or adapter.plan.controller != self.ledger.directory):
                 raise EOSValidationError("Staged fixture and its controller check must match", "denied")
+        if type(adapter) is CodexHelperHandover and adapter.account.ledger is not self.ledger:
+            raise EOSValidationError("Helper account guard belongs to another controller", "denied")
         control_scope = getattr(checker, "execution_scope", "unverified")
         execution_scope = getattr(adapter, "execution_scope", "unverified")
         if control_scope != execution_scope or execution_scope not in {"unverified", "synthetic-conformance"}:
@@ -303,6 +306,8 @@ class RuntimeService:
             intent = {"attempt_id": ident, "execution_scope": execution_scope}
             if fixture:
                 intent["output_source"] = CodexStagedHandoverFixture.output_source
+            if type(adapter) is CodexHelperHandover:
+                intent["account_policy"] = CodexHelperHandover.account_policy
             self.ledger.event(initiative, "intent-recorded", intent)
         try:
             with self.ledger.transaction():
@@ -332,7 +337,7 @@ class RuntimeService:
             state = "outcome-uncertain" if result["outcome"] == "unknown" else "result-received"
             payload = {"request": request, "result": result}
             receipt = {"attempt_id": ident, "outcome": result["outcome"]}
-            if fixture:
+            if fixture and staged_output is not None:
                 payload["staged_output"] = staged_output
                 receipt["staged_result_sha256"] = digest(payload)
             self.ledger.db.execute("UPDATE attempts SET state=?,payload=? WHERE id=?", (state, canonical(payload), ident))
@@ -545,11 +550,20 @@ class RuntimeService:
         if output_source == "repository":
             raise EOSValidationError("Output source conflicts with the verified policy", "conflicting-authority")
         output = payload.get("staged_output")
+        fields = {"request_sha256", "path", "text"}
+        account_policy = intents[0][1].get("account_policy") if len(intents) == 1 else None
+        if account_policy is not None:
+            from .provider_account_guard import ProviderAccountGuard
+            account_receipt = ProviderAccountGuard(self.ledger, None).require_after(initiative, attempt)
+            if (account_policy != CodexHelperHandover.account_policy or not isinstance(output, dict) or
+                    output.get("account_check") != digest(account_receipt)):
+                raise EOSValidationError("Staged output lacks required account evidence", "conflicting-authority")
+            fields.add("account_check")
         if (len(intents) != 1 or len(results) != 1 or results[0][0] <= intents[0][0] or
                 intents[0][1].get("output_source") != staged_source or
                 results[0][1].get("staged_result_sha256") != digest(payload) or
                 payload.get("result") != result or
-                not isinstance(output, dict) or set(output) != {"request_sha256", "path", "text"} or
+                not isinstance(output, dict) or set(output) != fields or
                 output["request_sha256"] != digest(request) or
                 not isinstance(output["path"], str) or not isinstance(output["text"], str)):
             raise EOSValidationError("Staged fixture output receipt changed or is missing", "conflicting-authority")
