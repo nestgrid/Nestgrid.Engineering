@@ -6,24 +6,23 @@
 ```yaml
 title: Local EOS Capability Delivery Architecture Recommendation
 eos_version: 1.3.0
-version: 0.10
-status: Sponsor retains the live hold and requests independent feasibility review before disposition of v0.9.
+version: 0.11
+status: Focused independent feasibility review received. Recommend deferring live Pro execution on alpha.3.2 for this delivery slice.
 owner: Solution Architect
 produced_by: Solution Architect
 consumed_by: Project Sponsor, Product Owner, Software Engineer, Independent Reviewer
 date: 2026-11-09
-supersedes: Recommendation v0.9 decision routing pending focused independent assessment. The supplied Pro policy approval and prior evidence retain their original scope.
+supersedes: v0.10 review routing and v0.9 feasibility recommendation. Sponsor-approved v0.8 policy and all prior evidence retain their scope.
 related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003, ADR-001, ADR-003, ADR-007, ADR-008, TDR-002
 related_work_items: IR-PD-001
 related_repositories: engineering
 related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover (current)
 handover_routing:
-  next_stage: Focused independent Architecture feasibility and trust-boundary assessment
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Review the pinned native authentication path and approved trust boundary. Return the independent classification and recommendation to Gideon before Sponsor disposition.
-  approval_required: Sponsor authorises source and retained-evidence assessment only. Existing authority applies to changed assurance, authentication, dependencies and integration.
-  blockers: The Sponsor retains the live Pro onboarding and execution hold. Native operations, binding and genuine dispatch remain held.
+  next_stage: Sponsor disposition of the build-specific Pro delivery deferral
+  next_role: Project Sponsor
+  next_action: Decide whether to defer the first live Pro task on alpha.3.2 for this delivery slice and continue the authorised reusable Engineering checkpoint.
+  approval_required: Sponsor owns disposition. Changed assurance, authentication, dependencies or provider integration require existing decision authority. Native operations, binding and genuine dispatch remain held.
+  blockers: Native workspace and login-method restrictions have source support, with effective configuration still unverified. Confirmed subject enforcement within the allowed workspace is incompatible with the assessed ordinary alpha.3.2 request paths.
 ```
 
 ## Current Approval and Applicability
@@ -32,7 +31,21 @@ handover_routing:
 
 The dated guidance is Architecture-owned conformance advice under existing authority, not a new Sponsor approval or independent compatibility confirmation. The subsequent v0.3 recommendation rationale and completed Recommend checkpoint remain historical. Their proposed-language/approval requests do not create a repeat gate. Exact v0.3 is preserved in Git at `9f4c708`; the Pack governs the detailed logical mapping and neutral contract. v0.6 records the earlier account-confirmation method. v0.8 records the supplied Sponsor approval of the v0.7 recommendation. The 4 November native-method guidance is an as-of assessment: qualification, the exact ledger transition and post-transition metadata observation have subsequently completed in their recorded scopes. The current Engineering Plan and canonical reviews carry their evidence; their former pending steps below are not current instructions.
 
+## Reviewed Pro Execution Decision — v0.11 Recommend
+
+**Recommended Sponsor disposition.** Defer live Pro onboarding, the first real-provider task and its automatic handover on `0.167.0-alpha.3.2` for this delivery slice. Retain the approved v0.8 assurance and current holds. Continue Mason's reusable protected staging, output handling and dispatcher integration on disposable state. The next delivery checkpoint is a provider-free exercise of that composition. If the live path is still blocked when that work reaches its normal Engineering boundary, bring the delivery scope and remaining live gap back for explicit disposition. The first real-provider task and the three genuine handovers remain outstanding. [Engineering completion view](../03%20Implementation/Implementation%20Plan.md#single-completion-view)
+
+**Independent evidence.** The separate Claude/Sentinel [Architecture Review v0.3](../../reviews/Local%20EOS%20Architecture%20Independent%20Review.md#current-focused-feasibility-assessment--v03) at `8905464` traces the exact upstream release. The native login method and workspace allowlist constrain initial and reloaded managed credentials, including the managed renewal path. This credits source support. The EOS launch's effective configuration on the installed build remains unverified. The restriction is on workspace and method. If ordinary reauthentication replaces confirmed subject A with subject B in the same allowed workspace, a new standalone process can start with B as its baseline. An already running private app-server can adopt B on the workspace-only guarded reload. Ordinary HTTP passes no expected native owner, and WebSocket ownership handling can reconnect with the current credential. That is a source-demonstrated subject-enforcement incompatibility for the assessed composition, with no live wrong-account incident observed. A hostile operator, worker or compromised provider is unnecessary to the scenario. [Managed restrictions and reload](https://github.com/openai/codex/blob/c40729ea5cf8e947481b130c59807273eda2f8e9/codex-rs/login/src/auth/manager.rs#L2703-L2735) · [Model request paths](https://github.com/openai/codex/blob/c40729ea5cf8e947481b130c59807273eda2f8e9/codex-rs/core/src/client.rs#L2392-L2452)
+
+EOS owns the protected binding, exact private profile, approved launch constraints, effective control admission and sanitised attribution evidence. The trusted runtime owns credential selection and renewal, workspace routing and request retries. EOS's lease excludes competing EOS operations. It does not govern independent native operations against the same keyring namespace. The pinned integration supplies no enforced link from EOS's confirmed subject to every initial and repeated model request. Native UI recognition and effective controls remain separate evidence gaps.
+
+**Owner response to IR-LA-003 through IR-LA-005.** Accept IR-LA-003 as the live blocker. Sentinel's proposed preventive workspace restriction plus pre/post subject checks would change v0.8 assurance. A wrong-subject request can already have been sent before the postcheck, and A → B → A could leave both checks equal. Gideon and Morgan recommend retaining the approved assurance. For IR-LA-004, credit native workspace and method restrictions in their assessed scope and require effective-configuration evidence before reliance. For IR-LA-005, carry forward the native startup logout hazard. Any later approved verification must avoid deliberately presenting mismatched restrictions to real credentials, and any proposed recovery must account for possible credential removal. This owner response leaves the canonical finding register and Sponsor disposition with their existing owners.
+
+**Reopening condition.** Reassess a specific supported build or composition when exact source or an official contract establishes a preventive link to the confirmed subject, workspace and route before the first model request and through renewal, reconnect and retry. The linked context must either remain bound throughout or refuse before submission on mismatch or uncertainty. Show the condition in the exact effective configuration and obtain independent and Security assessment before requesting separately authorised supported-context verification. Post-run attestation or equal metadata checks cannot supply preventive evidence. Hosted selection and same-profile completion still need their applicable proof. This recommendation issues no operator instruction and confers no new authority.
+
 ## Focused Independent Feasibility Handover — v0.10
+
+*Historical mandate. The independent assessment is complete and the current owner recommendation is above.*
 
 The Sponsor retains the live Pro onboarding and execution hold and directs one source-based Independent Review before deciding v0.9. Assess the exact `0.167.0-alpha.3.2` release at `c40729ea5cf8e947481b130c59807273eda2f8e9` under the approved v0.8 policy, Product FR-08/OR-01/AC-08, Pack v0.2 and ADR-010. Separate this review from the completed offline Engineering review. Mason retains reusable provider-free staging, output handling and dispatcher work. Build-specific onboarding expansion is held while this decision is unresolved.
 
