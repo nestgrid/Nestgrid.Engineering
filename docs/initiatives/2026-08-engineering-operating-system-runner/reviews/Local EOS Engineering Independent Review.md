@@ -4,6 +4,80 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.50
+status: IR-LE-026 and IR-LE-027 open in the offline Pro checker. Exact alpha.3.2 draft preview accepted within read-only preparation scope. Live progression held.
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Solution Architect, Project Sponsor
+date: 2026-11-09
+supersedes: v0.49 current assessment and routing. Prior record preserved in full.
+review_scope: Pro offline evidence at bbdab5f, exact alpha.3.2 preparation at d7b6892 and optional CLI wiring at fb331cf under Plan v0.96 at 2cff5ea
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Revise Pro evidence checks. Proceed with conditions for read-only draft preview only.
+next_review_trigger: Mason disposition and separately committed correction evidence for IR-LE-026 and IR-LE-027
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+related_work_items: IR-LE-026, IR-LE-027, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering scoped receipt and finding disposition
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive the two scoped outcomes, disposition IR-LE-026 and IR-LE-027, and return separate disposable correction evidence. Carry the actual-use identity limitation to Gideon under Plan v0.96.
+  approval_required: Architecture Recommendation v0.8 and ADR-010 cover bounded preparation and tests. Native operations, account binding, genuine work and dispatch retain separate authority.
+  blockers: Pro evidence findings, protected collection and actual-use credential continuity, exact-build structural qualification and first-profile admission, protected staging and launch, applicable live controls and workflow reconciliation.
+```
+
+## Current focused assessment — v0.50
+
+**Revise the offline Pro checker before relying on its acceptance. Proceed with conditions for the exact alpha.3.2 preview as draft preparation.** Sentinel established the mandate and evaluation criteria before inspecting implementation, then recorded the current assessment from exact source and behaviour before consulting v0.49 and earlier findings. Product v0.3 FR-08, NFR-02, OR-01/04/05 and AC-07/08 require accurate identity, independent assessment and sanitised evidence within verified controls. AC-03 reserves credit for genuine eligible transfers. Pack v0.2 and ADR-010 bound the work and require refusal of unsupported controls. Recommendation v0.8 governs deliberate private recognition, linked browser completion, consistent account and workspace metadata and continuity into actual use. Plan v0.96 limits this increment to the offline check and read-only preparation. [Engineering Room](../../../../orchestration/Engineering%20Room.md), [Independent Reviewer](../../../../roles/Independent%20Reviewer.md), [Sentinel](../../../../profiles/Sentinel.md), [Engineering Stage](../../../../workflows/Engineering%20Stage.md), [Product v0.3](../../../artefacts/01%20Discovery/Product%20Brief.md), [Pack v0.2](../artefacts/02%20Architecture/Architecture%20Pack.md), [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md), [Recommendation v0.8](../artefacts/02%20Architecture/Architecture%20Recommendation.md#scoped-sponsor-approval-and-engineering-handover--2026-11-09-v08), [Plan v0.96](../artefacts/03%20Implementation/Implementation%20Plan.md#pro-evidence-and-current-build-preparation--2026-11-09-v096).
+
+## Current findings register
+
+| ID | Severity / status | Finding and independent evidence | Required owner response |
+| --- | --- | --- | --- |
+| IR-LE-026 | Medium / Open | **Malformed selection evidence can escape the bounded refusal path.** A valid active session plus an inactive row lacking `sessionId` passes the shared selector's `.get()` check. The Pro check then raises raw `KeyError('sessionId')` if the malformed row precedes the active row, and accepts the same input when the row follows it. A secondary row with string `isActive: "true"` and a membership row without an account reference also passed separate probes. A duplicate matching membership was correctly refused. This makes handling of incomplete or ambiguous selection evidence depend on row order or incidental typing. The raw error exposed the field name in the fixture. [Pro extraction](../../../../src/eos/runtime/adapters/codex_pro_login_evidence.py#L73), [shared selection](../../../../src/eos/runtime/adapters/codex_account_identity.py#L35). | Mason owns disposition. Require typed, sanitised, order-independent refusal when the supplied session or membership evidence cannot establish unambiguous selection. Cover missing keys on both sides of the active row, non-Boolean activity and unidentified membership in disposable regression evidence. |
+| IR-LE-027 | Medium / Open | **Explicitly unavailable workspace recognition passes.** Replacing the private intended workspace with `unavailable` while retaining the fixed acknowledgement returned the same successful identity result. Separate stable inputs with different supplied account and selected-membership workspace labels also succeeded. The checker treats all safe nonblank declarations as recognisable and leaves contradictory presentation unaddressed. Recommendation v0.8 allows absent optional provider names when the actual native selection supplies recognition. It requires refusal for ambiguous selection or conflicting evidence. [Recognition check](../../../../src/eos/runtime/adapters/codex_pro_login_evidence.py#L44), [approved proof requirements](../artefacts/02%20Architecture/Architecture%20Recommendation.md#required-proof-and-limits). | Mason owns disposition. Refuse explicit unavailability in the private recognition statement and define how conflicting supplied recognition evidence is refused or reconciled. Preserve the valid case with absent optional names and deliberately recognised native context. A predetermined workspace UUID remains outside this initial Pro policy. |
+
+## Pro login evidence — `bbdab5f97118970aa1dddccaf6f19a2d084d7e3e`
+
+The offline check requires a separate recognition record, exact claimed connection/profile labels, a browser start and a matching successful completion, then a supplied account–sessions–account sequence. It refused different markers without relabelling, reordered start/completion, missing email, routing drift and a provider error containing private text. The focused tests cover missing, duplicate and mismatched completion, unsupported routing, conflicting emails and duplicate active or matching membership. With optional labels absent and a positive recognition statement, the synthetic case returned opaque profile-scoped digests. The normal result, wrapper representation and formatted refusals excluded synthetic raw emails, names, references, tokens and sign-in URLs. No proposal or binding is produced. [Offline check](../../../../src/eos/runtime/adapters/codex_pro_login_evidence.py#L31), [fixture tests](../../../../tests/test_codex_pro_login_evidence.py).
+
+The `same-connection-login-and-metadata` scope describes consistency under the caller's supplied labels. Relabelling the same payloads and recognition to a fresh marker and different profile succeeded. Reusing one account response for both reads or swapping the equal, same-kind reads also succeeded. The function checks input order and equality. Actual acquisition order, distinct RPC responses, freshness, complete observation of intervening authentication changes, private operator provenance and profile binding depend on a protected collector. The offline output establishes neither live sign-in nor Pro entitlement and marks execution credential continuity `not-established`. The future driver, proposal confirmation and actual-use guard are held dependencies outside this review. No finding is raised for their absence in this increment. [Caller contract](../../../../src/eos/runtime/adapters/codex_pro_login_evidence.py#L31), [output limits](../../../../src/eos/runtime/adapters/codex_pro_login_evidence.py#L84).
+
+## Exact alpha.3.2 preparation and CLI — `d7b6892b49bf19eb585b67f2d0891545450e8e05` and `fb331cf208fe7fc6247ce466fedc8f323e0dc45e`
+
+The opt-in preview adds four draft definitions to the preparation digest. They cover static Apple signer and content verification, exact version output, public schema generation with 15 selected document seals in the preparation, and a fixed reserved-profile rejection criterion. Code-owned descriptor and package inputs are checked before draft construction. Synthetic executable, package, plist and tool bytes exercised the positive path. The CLI refused alpha.6, a suffixed alpha.3.2 descriptor and a filesystem path offered as the descriptor before draft construction. Tests covered stale authority, substituted or aliased public bytes and a missing verification tool. The helper itself assumes preverified inputs. A direct call with the fixed executable path and a substituted version and seal dictionary described those values. The CLI exposes no such arguments. [Fixed inputs and draft](../../../../src/eos/runtime/adapters/codex_initial_qualification.py#L46), [CLI wiring](../../../../src/eos/interfaces/cli.py#L93), [preview tests](../../../../tests/test_provider_initial_profile.py).
+
+With and without the option, the disposable controller retained identical bytes and entries. The default omitted the draft. A missing controller refused without creating its directory. The optional result retained `first-profile-qualification-required` and `native_eligible: false`. The existing native collector and verifier each refused the alpha.3.2 target under the unchanged alpha.6 policy before staging or verification file reads. The 15 hashes are source expectations. This review establishes draft shape and refusal on fixtures. Installed-build signer, version output, generated schema, loader behaviour and absence of proxy or child effects during a native invocation remain unobserved. [Preview result](../../../../src/eos/runtime/provider_initial_profile.py#L80), [fixed native policy](../../../../src/eos/runtime/adapters/codex_native_qualification_policy.py#L38), [collector gate](../../../../src/eos/runtime/adapters/codex_qualification_collector.py#L35), [verifier gate](../../../../src/eos/runtime/adapters/codex_qualification_verifier.py#L113).
+
+## Evidence, continuity and handback
+
+On Python 3.14.5, Sentinel ran **13 Pro tests** at `bbdab5f`, **4 structural tests** at `d7b6892` and **21 preview tests** at `fb331cf`, all passing, plus the two independent probe groups above. Each tested source came from its own Git archive. SQLite enrolment and recovery fixtures were disposable. Process and network effects and live host input reads were guarded in the preview runs. The review used no persistent EOS state, live enrolment or backup, native executable, credentials, provider account call, account binding, genuine task or dispatch. The handover's wider test counts remain Mason's owner evidence.
+
+The continuity check found no duplicate for IR-LE-026 or IR-LE-027. IR-LE-023 and IR-LE-024 retain their v0.49 preview dispositions. IR-LE-025 retains its v0.49 disposition by withdrawal, with protected materialisation and launch still held. Historical staging and other unchanged assurance scopes were carried forward from the record. [v0.49 confirmation](#current-focused-confirmation--v049).
+
+Return to **Mason / Software Engineer** for scoped receipt and owner disposition of both findings. Refer the actual-use identity dependency to **Gideon / Solution Architect** through the Plan v0.96 route. Retain the replacement generation-1 hold, separate native and binding authority, both capability flags at `false`, IR-PD-001 Open and zero genuine handover credit. No downstream Quality handover follows from this focused assessment. No new Engineering Handbook finding. [Plan v0.96](../artefacts/03%20Implementation/Implementation%20Plan.md#pro-evidence-and-current-build-preparation--2026-11-09-v096).
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.50 | 2026-11-09 | Reviewed `bbdab5f`, `d7b6892` and `fb331cf` under Plan v0.96 at `2cff5ea`. Opened IR-LE-026 and IR-LE-027. Confirmed the optional preview as read-only draft preparation and retained the live holds. | Revise Pro evidence. Proceed with conditions for the draft preview only. Return to Mason. |
+
+## Historical assessment — complete v0.49 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `0b766b0492df1ed5fefca3d44d28e346a5e19ab0951e17ac7e14082b6d8cd11e`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.49
 status: IR-LE-023 and IR-LE-024 resolved for the first-profile preview. IR-LE-025 resolved by withdrawal of filesystem materialisation. Stable protected materialisation and launch remain held.
 owner: Independent Reviewer
