@@ -179,6 +179,12 @@ class CodexAdapter:
         except (ValueError, TypeError, OSError, RuntimeError) as exc:
             raise EOSValidationError("Invalid trusted adapter file") from exc
 
+    def worker_configuration(self, request, *, source, workspace, controller):
+        """Plan the production worker profile without starting a process."""
+        from .codex_worker_configuration import worker_configuration
+        self._request(request)
+        return worker_configuration(request, source=source, workspace=workspace, controller=controller)
+
     def build_argv(self, request: dict, policy_file: str | Path) -> list[str]:
         """Build fixed arguments only; never accept flags from a request.
 
