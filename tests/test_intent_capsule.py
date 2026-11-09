@@ -3,18 +3,22 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import redirect_stdout
+from threading import Barrier
 from unittest.mock import patch
 import zipfile
 
 from eos.core.json_records import canonical
 from eos.runtime.service import RuntimeService
 from eos.runtime.adapters.codex_runtime_catalog import CodexRuntimeCatalog
-from eos.runtime.adapters.codex_predeclared_intent import refusal
+from eos.runtime.adapters.codex_predeclared_intent import ORIGIN, PredeclaredIntent, refusal
 from tests.support import Fixture
 
 
@@ -28,7 +32,10 @@ def module(path,name):
 class IntentCapsuleTests(unittest.TestCase):
     def setUp(self):
         self.f=Fixture();self.addCleanup(self.f.close)
-        self.root=self.f.root.resolve();self.state=self.f.state.resolve()
+        self.root = self.f.root.resolve()
+        self.home = self.f.base.resolve() / 'operator-home'
+        self.state = self.home / '.local/state/eos/fixture-instance'
+        self.handovers = self.state / 'operator-handovers'
         self.repo=Path(__file__).resolve().parents[1]
         shutil.copytree(self.repo/'src',self.root/'src',ignore=shutil.ignore_patterns('__pycache__'))
         service=RuntimeService(self.root,self.state)
@@ -40,7 +47,9 @@ class IntentCapsuleTests(unittest.TestCase):
         service.ledger.db.execute("UPDATE work SET generation=7,state='blocked'")
         service.close()
         self.before=hashlib.sha256((self.state/'state.sqlite3').read_bytes()).hexdigest()
-        previous=self.f.base/'previous';previous.mkdir()
+        self.handovers.mkdir(mode=0o700)
+        previous = self.previous = self.handovers / 'previous'
+        previous.mkdir(mode=0o700)
         old={'repository':str(self.root),'state_directory':str(self.state),'initiative_id':'test',
              'generation':6,'adapter_source_sha256':CodexRuntimeCatalog.source_sha256(),
              'expected_files':{str(self.state/'state.sqlite3'):self.before},'python_executable':sys.executable}
@@ -52,12 +61,16 @@ class IntentCapsuleTests(unittest.TestCase):
                    'runtime_revision':'fixture-runtime','latest_observation':{'observation_id':'fixture-history'}}}
         (previous/'observation-receipt.json').write_text(json.dumps(receipt))
         self.builder=module(self.repo/'scripts/prepare-declared-intent.py','intent_builder_test')
-        self.output=self.f.base/'candidate'
-        self.result=self.builder.prepare(previous,self.output)
+        self.output = self.handovers / 'candidate'
+        self.result = self.prepare(self.output)
         self.output=Path(self.result['capsule'])
         self.driver=module(self.repo/'scripts/declared_intent_driver.py','intent_driver_test')
         self.driver.BASE=self.output
         self.path_before=list(sys.path);self.addCleanup(lambda:sys.path.__setitem__(slice(None),self.path_before))
+
+    def prepare(self, output):
+        with patch.object(Path, 'home', return_value=self.home), patch.dict(os.environ, clear=True):
+            return self.builder.prepare(self.previous, output)
 
     def test_default_is_pure_immutable_prepare_only_with_complete_source_bundle(self):
         output=io.StringIO()
@@ -117,6 +130,91 @@ class IntentCapsuleTests(unittest.TestCase):
             self.assertEqual(self.driver.main(['--execute','--confirm-one-observation']),2)
             launch.assert_not_called()
         self.assertEqual(marker.read_text(),'fixture-consumed')
+
+    def test_controller_and_packet_survive_restart_and_disposable_cleanup(self):
+        disposable = self.f.base / 'disposable'
+        disposable.mkdir()
+        (disposable / 'scratch').write_text('fixture only')
+        shutil.rmtree(disposable)
+        run = subprocess.run([sys.executable, '-I', '-S', '-B', str(self.output / 'recognise_intent_once.py')],
+                             capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(run.stdout)['generation'], 7)
+        self.assertTrue((self.output / 'Operator Next Actions.txt').is_file())
+        self.assertEqual(hashlib.sha256((self.state / 'state.sqlite3').read_bytes()).hexdigest(), self.before)
+
+    def test_refuses_temporary_output_and_relocated_packet(self):
+        with self.assertRaisesRegex(ValueError, 'persistent controller'):
+            self.prepare(self.f.base / 'disposable-packet')
+        relocated = self.handovers / 'relocated'
+        shutil.copytree(self.output, relocated)
+        with patch.object(self.driver, 'BASE', relocated), self.assertRaisesRegex(ValueError, 'location-changed'):
+            self.driver.preflight()
+
+    def test_missing_ledger_or_predecessor_stops_without_recreating_state(self):
+        marker = self.previous / 'observation-started.json'
+        marker.unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.driver.preflight()
+        with self.assertRaises(FileNotFoundError):
+            self.prepare(self.handovers / 'replacement')
+        ledger = self.state / 'state.sqlite3'
+        ledger.unlink()
+        with self.assertRaises(FileNotFoundError):
+            RuntimeService(self.root, self.state, existing_only=True)
+        self.assertFalse(ledger.exists())
+
+    def test_interruption_claim_blocks_replay_even_when_packet_is_lost(self):
+        duplicate = self.handovers / 'duplicate-draft'
+        self.prepare(duplicate)
+        declaration = PredeclaredIntent('fixture@example.invalid', 'fixture-workspace', origin=ORIGIN, acknowledged=True)
+        output = io.StringIO()
+        with patch('eos.interfaces.private_intent_ui.PrivateIntentUI') as private, \
+                patch('eos.runtime.provider_intent_confirmation.admit_recognition', return_value={'latest_observation': {}}), \
+                patch('eos.runtime.provider_profiles.ProviderProfiles._observe', side_effect=KeyboardInterrupt), \
+                patch('subprocess.Popen') as launch, redirect_stdout(output):
+            private.return_value.__enter__.return_value.declaration.return_value = declaration
+            self.assertEqual(self.driver.main(['--execute', '--confirm-one-observation']), 2)
+            launch.assert_not_called()
+        receipt = json.loads(output.getvalue())
+        self.assertTrue(receipt['instruction_consumed'])
+        self.assertFalse(receipt['observation_attempted'])
+        shutil.rmtree(self.output)
+        with patch.object(self.driver, 'BASE', duplicate), self.assertRaisesRegex(ValueError, 'prerequisite-changed'):
+            self.driver.preflight()
+        with self.assertRaisesRegex(ValueError, 'terminal failure changed'):
+            self.prepare(self.handovers / 'replacement')
+        service = RuntimeService(self.root, self.state, existing_only=True)
+        self.addCleanup(service.close)
+        self.assertEqual(service.ledger.work('test')['generation'], 7)
+        events = service.ledger.export('test')['events']
+        self.assertEqual([event['kind'] for event in events].count('intent-confirmation-required'), 1)
+
+    def test_competing_drafts_share_one_controller_claim(self):
+        duplicate = self.handovers / 'competing-draft'
+        self.prepare(duplicate)
+        other = module(self.repo / 'scripts/declared_intent_driver.py', 'competing_intent_driver_test')
+        other.BASE = duplicate
+        ready = Barrier(2, timeout=5)
+
+        def run(driver):
+            ready.wait()
+            return driver.main(['--execute', '--confirm-one-observation'])
+
+        def declare():
+            return PredeclaredIntent('fixture@example.invalid', 'fixture-workspace', origin=ORIGIN, acknowledged=True)
+
+        with patch('eos.interfaces.private_intent_ui.PrivateIntentUI') as private, \
+                patch('eos.runtime.provider_intent_confirmation.admit_recognition', return_value={'latest_observation': {}}), \
+                patch('eos.runtime.provider_profiles.ProviderProfiles._observe', side_effect=KeyboardInterrupt) as collect, \
+                patch('builtins.print'), ThreadPoolExecutor(max_workers=2) as workers:
+            private.return_value.__enter__.return_value.declaration.side_effect = declare
+            self.assertEqual(list(workers.map(run, (self.driver, other))), [2, 2])
+            collect.assert_called_once()
+        service = RuntimeService(self.root, self.state, existing_only=True)
+        self.addCleanup(service.close)
+        kinds = [event['kind'] for event in service.ledger.export('test')['events']]
+        self.assertEqual(kinds.count('intent-confirmation-required'), 1)
+        self.assertNotIn('provider-observation-started', kinds)
 
     def test_changed_proposal_driver_or_bundle_is_rejected_before_import(self):
         for name in ('recognise_intent_once.py','reviewed-runtime.zip','intent-manifest.json'):

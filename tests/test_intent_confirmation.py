@@ -290,6 +290,10 @@ class IntentConfirmationTests(unittest.TestCase):
         with patch('eos.runtime.provider_profiles.ProviderProfiles._observe',side_effect=KeyboardInterrupt()):
             with self.assertRaises(KeyboardInterrupt): self.observe()
         self.assertTrue(any(e['kind']=='intent-confirmation-required' for e in self.f.service.export('test')['events']))
+        with patch('eos.runtime.provider_profiles.ProviderProfiles._observe') as collect:
+            with self.assertRaisesRegex(EOSValidationError, 'observation-predecessor-already-claimed'):
+                self.observe()
+            collect.assert_not_called()
         state=self.f.observe(self.state)  # Fixed local oracle only, ordinary metadata path.
         self.assert_central_binding_refused(state['latest_observation']['observation_id'],restart=True)
         self.generic_cli_bind(state['latest_observation']['observation_id'])

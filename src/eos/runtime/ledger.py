@@ -9,11 +9,12 @@ from eos.core.json_records import canonical, loads, digest
 
 
 class Ledger:
-    def __init__(self, directory: Path):
+    def __init__(self, directory: Path, *, existing_only=False):
         self.directory = Path(os.path.abspath(directory))
         if self.directory.is_symlink():
             raise EOSValidationError("State directory cannot be a symlink", "denied")
-        self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if not existing_only:
+            self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.directory = self.directory.resolve(strict=True)
         mode = self.directory.stat()
         if mode.st_uid != os.getuid() or stat.S_IMODE(mode.st_mode) & 0o077:
@@ -21,17 +22,19 @@ class Ledger:
         self.path = self.directory / "state.sqlite3"
         if self.path.is_symlink():
             raise EOSValidationError("Ledger cannot be a symlink", "denied")
-        fd = os.open(self.path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+        flags = os.O_RDWR | os.O_NOFOLLOW
+        fd = os.open(self.path, flags if existing_only else flags | os.O_CREAT, 0o600)
         os.close(fd)
         if self.path.stat().st_uid != os.getuid() or stat.S_IMODE(self.path.stat().st_mode) & 0o077:
             raise EOSValidationError("Ledger must be private", "denied")
-        self.db = sqlite3.connect(self.path, timeout=5, isolation_level=None)
+        database = self.path.as_uri() + "?mode=rw" if existing_only else self.path
+        self.db = sqlite3.connect(database, uri=existing_only, timeout=5, isolation_level=None)
         try:
             self.db.row_factory = sqlite3.Row
             self.db.execute("PRAGMA foreign_keys=ON")
             self.db.execute("PRAGMA synchronous=FULL")
             version = self.db.execute("PRAGMA user_version").fetchone()[0]
-            if version not in (0, 1):
+            if version not in (0, 1) or existing_only and version != 1:
                 self.db.close()
                 raise EOSValidationError("Unsupported state schema; stop and restore a compatible backup")
             if version == 0:

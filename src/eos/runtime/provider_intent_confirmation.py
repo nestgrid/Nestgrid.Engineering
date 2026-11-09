@@ -62,7 +62,7 @@ def _current(profiles, initiative, profile_id, runtime_revision, generation, obs
 
 def observe_declared_intent(service, initiative, profile_id, *, declaration, expected_generation,
                           runtime_revision, previous_observation_id, previous_failure_id,
-                          display, confirm=False):
+                          display, confirm=False, check_packet=None):
     probe = None
     try:
         if type(declaration) is not PredeclaredIntent:
@@ -77,12 +77,18 @@ def observe_declared_intent(service, initiative, profile_id, *, declaration, exp
         profiles = ProviderProfiles(service, probe=probe)
         with profiles._operation_lock():
             with service.ledger.transaction():
+                if check_packet is not None:
+                    check_packet(service.ledger.db)
+                requirements = service.ledger.db.execute(
+                    "SELECT payload FROM events WHERE initiative=? AND kind='intent-confirmation-required'", (initiative,))
+                if any(loads(row[0])['previous_failure_id'] == previous_failure_id for row in requirements):
+                    raise refusal('observation-predecessor-already-claimed')
                 prior = admit_recognition(profiles, initiative, profile_id, expected_generation,
                                           runtime_revision, previous_observation_id, previous_failure_id)
                 work, _, actor = profiles._actor(initiative, mutate=True)
                 requirement = _requirement(initiative, profile_id, runtime_revision, work['snapshot_id'],
                     actor['principal_binding_id'], expected_generation, previous_observation_id, previous_failure_id)
-                # Durable before the frozen observer records intent or collects.
+                # This single-use claim commits before the frozen observer records intent or collects.
                 # Presentation failure/interruption can never leave a legacy-bindable receipt.
                 service.ledger.event(initiative, 'intent-confirmation-required', requirement)
             previous_identity = prior['latest_observation'].get('identity')

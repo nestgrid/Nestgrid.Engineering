@@ -17,6 +17,7 @@ def refusal(reason):
         'membership-references-unavailable-or-ambiguous', 'account-email-unavailable', 'account-email-conflict',
         'intended-account-email-mismatch', 'intended-workspace-reference-mismatch', 'workspace-presentation-unsafe',
         'workspace-presentation-conflict', 'explicit-private-observation-required', 'exact-terminal-failure-required',
+        'observation-predecessor-already-claimed',
         'metadata-collection-unavailable', 'fresh-receipt-unavailable', 'private-display-incomplete-no-proposal'}
     if reason not in allowed:
         reason = 'metadata-collection-unavailable'

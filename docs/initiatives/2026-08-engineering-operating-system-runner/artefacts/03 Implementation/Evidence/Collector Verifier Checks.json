@@ -396,5 +396,5 @@
     "actual_independent_assessment": "v0.33 / 8f33fdf",
     "account_binding_authorised": false
   },
-  "unaffected_implementation_applicability": "Plan v0.78 receives formal CVA v0.39/47155bd Ready with conditions after Review v0.39/36eec88. All read-only technical prerequisites match for unchanged source2a73e75/core66 packet. Only the administrative instruction notice is CONDITIONALLY ISSUED: run ONLY if the operator already independently knows intended native workspace ID plus email; otherwise DO NOT RUN, exact gap trusted intended-workspace-to-native-ID mapping. Knowledge is not evidenced by us. No execution/marker/new observation/proposal/binding; no refresh/retry/login/switch/qualification. Gen15, selected25/current authority and both false capability flags preserved; later exact new-proposal confirmation and genuine/automatic holds remain."
+  "unaffected_implementation_applicability": "Plan v0.79 holds the November 6 one-shot. The indexed controller, required private evidence and packet are unavailable after restart. The v0.78 issue and prior scoped reviews retain their historical evidence. Current consumption and recoverability are unresolved."
 }

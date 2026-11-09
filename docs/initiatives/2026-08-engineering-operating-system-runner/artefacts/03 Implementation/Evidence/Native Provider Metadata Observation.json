@@ -79,8 +79,8 @@
     "current_verdict": "Not Ready: changed executable seal",
     "binding_or_native_instruction": false
   },
-  "routing_applicability": "Plan v0.78 receives formal CVA v0.39/47155bd Ready with conditions after Review v0.39/36eec88. All read-only technical prerequisites match for unchanged source2a73e75/core66 packet. Only the administrative instruction notice is CONDITIONALLY ISSUED: run ONLY if the operator already independently knows intended native workspace ID plus email; otherwise DO NOT RUN, exact gap trusted intended-workspace-to-native-ID mapping. Knowledge is not evidenced by us. No execution/marker/new observation/proposal/binding; no refresh/retry/login/switch/qualification. Gen15, selected25/current authority and both false capability flags preserved; later exact new-proposal confirmation and genuine/automatic holds remain.",
-  "current_eligibility_applicability": "Historical predecessor/v0.75/v0.76/v0.77 records retain their as-of scopes/seals and earlier unissued/pending flags. Current security39_owner_receipt carries formal CVA readiness and administrative conditional issuance only, not executed observation or binding. Independent prior knowledge is not evidenced: without trusted intended-workspace-to-native-ID mapping plus email DO NOT RUN. Gen13 remains historical; gen15 remains workspace-label/comparison not-performed.",
+  "routing_applicability": "Plan v0.79 holds the November 6 one-shot. The indexed controller, required private evidence and packet are unavailable after restart. The v0.78 issue and prior scoped reviews retain their historical evidence. Current consumption and recoverability are unresolved.",
+  "current_eligibility_applicability": "Held under Plan v0.79. The generation-15 ledger and one-shot claim history are unavailable at their indexed locations. The security39_owner_receipt describes issuance on November 6, and the recovered notice is for reference.",
   "current_structural_qualification": {
     "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
     "observed_version": "0.166.0-alpha.6",

@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shlex
 import sqlite3
+import stat
 import zipfile
 
 
@@ -22,10 +23,17 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def private_directory(path):
+    mode = path.lstat()
+    if (path != path.resolve(strict=True) or not stat.S_ISDIR(mode.st_mode) or
+            mode.st_uid != os.getuid() or stat.S_IMODE(mode.st_mode) != 0o700):
+        raise ValueError('private canonical operator directory required')
+
+
 def prepare(previous, output):
-    previous=Path(previous).resolve(strict=True)
-    output=Path(output)
-    output=output.parent.resolve(strict=True)/output.name
+    previous = Path(previous).absolute()
+    output = Path(output).absolute()
+    private_directory(previous)
     old=json.loads((previous/'recognition-manifest.json').read_text())
     receipt=json.loads((previous/'observation-receipt.json').read_text())
     marker=json.loads((previous/'observation-started.json').read_text())
@@ -35,7 +43,23 @@ def prepare(previous, output):
             receipt['generation'] != old['generation']+1):
         raise ValueError('preserved terminal failure required')
     root=Path(old['repository']).resolve(strict=True)
-    ledger=Path(old['state_directory'])/'state.sqlite3'
+    state = Path(old['state_directory'])
+    home = Path.home().resolve(strict=True)
+    state_root = (Path(os.environ.get('XDG_STATE_HOME', home / '.local' / 'state')) / 'eos').resolve()
+    handovers = state / 'operator-handovers'
+    if (not state_root.is_relative_to(home) or state.parent != state_root or state.is_relative_to(root) or
+            previous.parent != handovers or output.parent != handovers):
+        raise ValueError('persistent controller handover directory required')
+    private_directory(state)
+    private_directory(handovers)
+    # Mutable prerequisites are controller-owned. The other sealed inputs
+    # are checkout files and installed runtime dependencies.
+    allowed_roots = (state, root, Path('/Applications'), Path('/Library'), Path('/System'), Path('/usr'), Path('/opt'))
+    if any(not any(Path(path).is_relative_to(base) for base in allowed_roots) for path in old['expected_files']):
+        raise ValueError('external handover prerequisite must be retained under the controller')
+    ledger=state/'state.sqlite3'
+    if str(ledger) not in old['expected_files']:
+        raise ValueError('predecessor ledger seal required')
     if any(Path(str(ledger)+s).exists() for s in ('-journal','-wal','-shm')):
         raise ValueError('stopped immutable ledger required')
     db=sqlite3.connect(ledger.as_uri()+'?mode=ro&immutable=1',uri=True)
@@ -76,7 +100,8 @@ def prepare(previous, output):
     expected={path:sha(path) for path in old['expected_files']}
     expected.update({str(p):sha(p) for p in previous.iterdir() if p.is_file()})
     manifest={'schema_version':1,'scope':'prepared-only-one-cache-only-declared-intent-observation',
-        'repository':str(root),'state_directory':old['state_directory'],'initiative_id':old['initiative_id'],
+        'repository':str(root),'state_directory':old['state_directory'],'packet_directory':str(output),
+        'initiative_id':old['initiative_id'],
         'uid':os.getuid(),'generation':work[2],'snapshot_id':work[0],
         'principal_binding_sha256':digest(json.loads(work[3])),'history_sha256':digest(events),
         'event_cutoff':events[-1][0],'profile_id':receipt['provider_status']['profile_id'],
@@ -101,6 +126,7 @@ def prepare(previous, output):
         'The following single-run command is for review only; this document grants no execution authority:\n'+command+'\n'
         'Private input precedes all native calls; unknown independent workspace ID is a clean pre-observation limitation.\n'
         'Never record/trace/tee/redirect the private terminal. No refresh, name lookup, retry, marker reset, switch, login or binding.\n'
+        'The controller ledger records the one-shot claim before collection. Keep the ledger, packet and predecessor evidence together.\n'
         'Later exact new-proposal confirmation remains separate; genuine work and automatic dispatch held.\n')
     for path in output.iterdir(): path.chmod(0o600)
     return {'status':'prepared-only-not-issued','capsule':str(output),'source_records':len(sources),

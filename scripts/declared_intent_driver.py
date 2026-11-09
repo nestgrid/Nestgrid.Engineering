@@ -25,6 +25,18 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def check_ledger(db, manifest):
+    work = db.execute('SELECT snapshot_id,state,generation,binding,question FROM work WHERE initiative=?',
+                      (manifest['initiative_id'],)).fetchone()
+    events = [tuple(row) for row in db.execute(
+        'SELECT sequence,kind,payload FROM events WHERE initiative=? ORDER BY sequence',
+        (manifest['initiative_id'],))]
+    if (work is None or work[0] != manifest['snapshot_id'] or tuple(work)[1:3] != ('blocked', manifest['generation']) or
+            work[4] is not None or digest(json.loads(work[3])) != manifest['principal_binding_sha256'] or
+            digest(events) != manifest['history_sha256'] or db.execute('SELECT count(*) FROM attempts').fetchone()[0] != 0):
+        raise ValueError('current-admission-changed')
+
+
 def preflight():
     mode=BASE.stat()
     if BASE != BASE.resolve(strict=True) or mode.st_uid != os.getuid() or stat.S_IMODE(mode.st_mode)&0o077:
@@ -38,6 +50,16 @@ def preflight():
     manifest = json.loads((BASE/'intent-manifest.json').read_text())
     if os.getuid() != manifest['uid']:
         raise ValueError('operator-changed')
+    state = Path(manifest['state_directory'])
+    if BASE != Path(manifest['packet_directory']) or BASE.parent != state / 'operator-handovers':
+        raise ValueError('packet-location-changed')
+    for directory in (state, BASE.parent):
+        mode = directory.lstat()
+        if (directory != directory.resolve(strict=True) or not stat.S_ISDIR(mode.st_mode) or
+                mode.st_uid != os.getuid() or stat.S_IMODE(mode.st_mode) != 0o700):
+            raise ValueError('private-controller-handover-required')
+    if any(os.path.lexists(BASE/name) for name in ('observation-started.json', 'observation-receipt.json')):
+        raise ValueError('instruction-consumed-do-not-retry')
     for path, expected in {**manifest['expected_files'], **manifest['repository_source_files']}.items():
         if sha(path) != expected:
             raise ValueError('sealed-prerequisite-changed')
@@ -45,24 +67,16 @@ def preflight():
                        if p.is_file() and p.suffix in {'.py','.json'}}
     if current_sources != set(manifest['repository_source_files']):
         raise ValueError('source-inventory-changed')
-    ledger = Path(manifest['state_directory'])/'state.sqlite3'
+    ledger = state/'state.sqlite3'
+    if str(ledger) not in manifest['expected_files']:
+        raise ValueError('ledger-seal-required')
     if any(Path(str(ledger)+suffix).exists() for suffix in ('-journal','-wal','-shm')):
         raise ValueError('ledger-sidecar-present')
     db = sqlite3.connect(ledger.as_uri()+'?mode=ro&immutable=1',uri=True)
     try:
-        work = db.execute('SELECT snapshot_id,state,generation,binding,question FROM work WHERE initiative=?',
-                          (manifest['initiative_id'],)).fetchone()
-        events = list(db.execute('SELECT sequence,kind,payload FROM events WHERE initiative=? ORDER BY sequence',
-                                 (manifest['initiative_id'],)))
-        if (work is None or work[0] != manifest['snapshot_id'] or work[1:3] != ('blocked',manifest['generation']) or
-                work[4] is not None or digest(json.loads(work[3])) != manifest['principal_binding_sha256'] or
-                digest(events) != manifest['history_sha256'] or
-                db.execute('SELECT count(*) FROM attempts').fetchone()[0] != 0):
-            raise ValueError('current-admission-changed')
+        check_ledger(db, manifest)
     finally:
         db.close()
-    if (BASE/'observation-started.json').exists():
-        raise ValueError('instruction-consumed-do-not-retry')
     return manifest
 
 
@@ -75,25 +89,19 @@ def run(manifest):
     from eos.runtime.adapters.codex_predeclared_intent import refusal
     service = None
     declaration = None
-    consumed = False
     try:
         with PrivateIntentUI() as private:
             # Unknown/untrusted/blank intent is a clean pre-observation limitation.
-            # It creates neither a journal intent nor the durable one-shot marker.
+            # The ledger is untouched until private intent and preflight pass.
             declaration = private.declaration()
             declaration.validate()
             preflight()  # Recheck exact state/source after private input, before consuming.
-            fd = os.open(BASE/'observation-started.json',os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
-            consumed = True
-            with os.fdopen(fd,'w') as stream:
-                json.dump({'manifest_sha256':sha(BASE/'intent-manifest.json'),
-                           'scope':'one-cache-only-declared-intent-observation','maximum_observation_calls':1},stream)
-                stream.flush();os.fsync(stream.fileno())
-            service = RuntimeService(Path(manifest['repository']),Path(manifest['state_directory']))
+            service = RuntimeService(Path(manifest['repository']),Path(manifest['state_directory']),existing_only=True)
             result = observe_declared_intent(service,manifest['initiative_id'],manifest['profile_id'],
                 declaration=declaration,expected_generation=manifest['generation'],
                 runtime_revision=manifest['runtime_revision'],previous_observation_id=manifest['previous_observation_id'],
-                previous_failure_id=manifest['previous_failure_id'],display=private,confirm=True)
+                previous_failure_id=manifest['previous_failure_id'],display=private,confirm=True,
+                check_packet=lambda db: check_ledger(db, manifest))
             result.update(instruction_consumed=True,observation_attempted=True)
             if not preserved(service,manifest):
                 raise ValueError('preservation-failed')
@@ -102,11 +110,13 @@ def run(manifest):
             print(json.dumps(result,sort_keys=True))
             return 0
     except (EOSValidationError,OSError,ValueError,UnicodeError,KeyboardInterrupt) as exc:
-        attempted = False
+        attempted = consumed = False
         if service is not None:
-            attempted = service.ledger.db.execute(
-                "SELECT 1 FROM events WHERE initiative=? AND sequence>? AND kind='provider-observation-started'",
-                (manifest['initiative_id'],manifest['event_cutoff'])).fetchone() is not None
+            kinds = {row[0] for row in service.ledger.db.execute(
+                'SELECT kind FROM events WHERE initiative=? AND sequence>?',
+                (manifest['initiative_id'], manifest['event_cutoff']))}
+            attempted = 'provider-observation-started' in kinds
+            consumed = 'intent-confirmation-required' in kinds
         result = {'schema_version':1,'status':'blocked' if consumed else 'pre-observation-limitation',
                   'reason':refusal(exc.intent_reason).intent_reason if hasattr(exc,'intent_reason') else 'private-intent-or-current-prerequisite-unavailable',
                   'instruction_consumed':consumed,'observation_attempted':attempted,

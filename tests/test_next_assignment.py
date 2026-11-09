@@ -381,7 +381,10 @@ class NextAssignmentTests(unittest.TestCase):
         assignment = self.record()
         self.service.close()
         self.service = RuntimeService(self.f.root, self.f.state)
-        self.assertEqual(self.service.status("test")["snapshot_id"], assignment["snapshot_id"])
+        restarted = self.service.status("test")
+        self.assertEqual(restarted["snapshot_id"], assignment["snapshot_id"])
+        self.assertEqual(restarted["next_action"],
+                         "Next owner recorded. Establish the next execution grant and verified controls before dispatch.")
         self.assertEqual(self.service.pause("test")["state"], "paused")
         status = self.service.resume("test")
         self.assertEqual(status["state"], "blocked")

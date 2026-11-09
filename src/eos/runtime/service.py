@@ -14,12 +14,12 @@ from .repository import read_bytes
 
 
 class RuntimeService:
-    def __init__(self, root: Path, state_dir: Path, *, control_check=None, policy_check=None):
+    def __init__(self, root: Path, state_dir: Path, *, control_check=None, policy_check=None, existing_only=False):
         self.root = Path(root).resolve(strict=True)
         state = Path(state_dir).resolve()
         if state.is_relative_to(self.root):
             raise EOSValidationError("Controller state must be outside the EOS worker root", "denied")
-        self.ledger = Ledger(Path(state_dir))
+        self.ledger = Ledger(Path(state_dir), existing_only=existing_only)
         # Trusted composition/test ports, never populated from repository/model/CLI JSON.
         # The shipped composition has no verified effective control evidence yet.
         self.control_check = control_check
@@ -73,6 +73,9 @@ class RuntimeService:
         work = self.ledger.work(initiative)
         context = self._snapshot(work["snapshot_id"])
         question = loads(work["question"]) if work["question"] else None
+        blocked_action = "Resolve pending authority/control conditions; no genuine dispatch is enabled."
+        if work["state"] == "blocked" and "handover_transition" in context:
+            blocked_action = "Next owner recorded. Establish the next execution grant and verified controls before dispatch."
         return {"schema_version": 1, "initiative_id": initiative, "snapshot_id": work["snapshot_id"],
                 "state": work["state"], "generation": work["generation"], "route": context["route"],
                 "enrolled": work["binding"] is not None, "question": question,
@@ -81,7 +84,7 @@ class RuntimeService:
                                 "outcome-uncertain": "Reconcile actual effects; do not retry the attempt.",
                                 "awaiting-decision": "Inspect the pending question and its authority before answering.",
                                 "result-received": "Verify evidence and policy before any handover.",
-                                "handover-ready": "Inspect the recorded eligible handover; automatic dispatch remains disabled."}.get(work["state"], "Resolve pending authority/control conditions; no genuine dispatch is enabled.") }
+                                "handover-ready": "Inspect the recorded eligible handover; automatic dispatch remains disabled."}.get(work["state"], blocked_action) }
 
     def enrol(self, initiative, approval_path, *, confirm=False, decision_right=None):
         work = self.ledger.work(initiative)
