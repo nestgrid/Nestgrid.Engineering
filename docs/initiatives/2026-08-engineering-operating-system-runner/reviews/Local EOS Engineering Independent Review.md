@@ -4,6 +4,61 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.41
+status: IR-LE-016 and IR-LE-017 resolved in fixtures; IR-LE-018 open
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Security Engineer, Project Sponsor
+date: 2026-11-09
+supersedes: v0.40 current assessment and routing; prior body preserved in full
+review_scope: Exact corrections 65e481c and b29a702 for packet admission, receipt ownership and direct CLI existing-only guard
+review_stage: Focused Engineering confirmation
+recommendation: Revise consumption reporting before relying on packet output; Mason may carry the separate recovery decision
+next_review_trigger: Separate owner disposition and focused evidence for IR-LE-018
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering disposition and separate recovery decision
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive both scoped confirmations, disposition IR-LE-018 and carry the separate recovery decision under the existing hold.
+  approval_required: Existing reserved authority for recovery actions and any later issuance
+  blockers: Early losing invocation can misreport consumption. The original controller and packet are unavailable per Plan v0.79, and the recorded executable seal differs.
+```
+
+## Current focused assessment — v0.41
+
+**IR-LE-016 and IR-LE-017 resolved in the reviewed source and fixtures. IR-LE-018 is Low/Open.** Scope is the correction at `65e481c` and issued-seal extension at fixed head `b29a702ef47c383671fddf7a1b285260e7ac9158`. Product FR-04, NFR-01, OR-03 and AC-04, Pack v0.2 and TDR-003 govern durable intent, accurate recovery status and fail-closed admission. Mason's acceptance and Morgan's seal-index case are recorded in [Plan v0.79](../artefacts/03%20Implementation/Implementation%20Plan.md#review-v040-owner-disposition).
+
+| ID | Severity / status | Independent assessment |
+| --- | --- | --- |
+| IR-LE-016 | Medium / Resolved | Full packet preflight now runs under the lease and claim transaction using the active ledger connection. Removing the predecessor marker there yields no claim or observer call. Replacing the ZIP and its matching local index reached the stub observer on `65e481c`. At `b29a702`, the trusted issuance digest pins the same index bytes that are parsed. The original digest rejects the substitution both before runtime load and under the lease, with no claim or collection. The preparer emits the digest in a draft command. Issuance authority stays with the external record. |
+| IR-LE-017 | Medium / Resolved | The local callback follows the durable commit under the lease. In same-packet contention, a losing invocation with the controller open reports unknown consumption and publishes no receipt. Only the claimant publishes the outcome. |
+| IR-LE-018 | Low / Open | **A loser still in private input reports the packet unconsumed.** Use two invocations of the same disposable packet with the same issued digest. Pause the first in private declaration after initial preflight. Let the second commit its claim and wait in the stub observer. Return valid intent to the first. Its post-input preflight rejects the changed ledger before the controller opens, then exits 2 with `status=pre-observation-limitation` and `instruction_consumed=false`, despite one durable claim. It publishes no receipt. Report unknown packet consumption when that preflight cannot establish it. [Driver](../../../../scripts/declared_intent_driver.py#L118). |
+
+**18 focused tests passed** on Python 3.14.5 from the final export, plus targeted disposable probes for seal substitution, both contention schedules and an existing directory without a ledger. The direct `provider-declare-intent` CLI refuses missing state or ledger before private input and creates neither. Owner evidence is separate, with 111 fixture tests on the correction, the final stderr-capture case rerun, and 15 capsule tests on the seal extension. Prior findings outside this scope retain their dispositions.
+
+Mason owns IR-LE-018 and the separate recovery decision. The old instruction remains held. Post-issuance consumption remains unknown. The owner-recorded executable seal mismatch (`a636331e…` versus `508388df…`) independently blocks old reissue. This assessment used source and fixtures only. Live recovery, protected-path proof and qualification remain outside its scope.
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.41 | 2026-11-09 | Confirmed IR-LE-016/017 through `b29a702`, including the issued seal and existing-only CLI guard. Opened IR-LE-018. | Revise packet reporting and return to Mason for separate recovery routing. |
+
+## Historical assessment — complete v0.40 and earlier
+
+The prior body follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior body SHA-256 `87c05334a5227a79d064d8dfa5519e6d1eeb18fae99b9f209ceed5eeaedf5933`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.40
 status: Revise — two open continuity findings
 owner: Independent Reviewer
