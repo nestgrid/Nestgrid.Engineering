@@ -11,7 +11,8 @@ _FORBIDDEN = {".git", ".codex", ".aws", ".ssh", ".claude"}
 
 def relative_parts(name: str):
     path = PurePosixPath(name)
-    if not name or path.is_absolute() or ".." in path.parts or "\\" in name or any(p in _FORBIDDEN for p in path.parts):
+    if (not name or path.is_absolute() or ".." in path.parts or "\\" in name or
+            any(part.casefold() in _FORBIDDEN for part in path.parts)):
         raise EOSValidationError("Input path is outside permitted EOS content", "denied")
     return path.parts
 

@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.87
-status: Exact-build source delta assessed and first worker policy compiled offline. Focused review pending. Live progression remains blocked at generation 1.
+version: 0.88
+status: Exact-build source delta assessed. Staged policy reserved-path correction tested and awaiting confirmation. Live progression remains blocked at generation 1.
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-09
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused Engineering review of the candidate worker policy
+  next_stage: Focused Independent Review confirmation of IR-LE-022
   next_role: Independent Reviewer
   next_profile: Sentinel
-  next_action: Review the offline staged worker policy, draft edge exercise and dispatch refusal. Return to Mason within the current holds.
+  next_action: Confirm the mixed-case reserved-path correction and return to Mason within the current holds.
   approval_required: No new routine Sponsor gate for provider-free work. Native observation, binding and genuine dispatch retain their separate authority and prerequisites.
   blockers: The installed alpha.3.2 build needs an exact initial-admission method. Workspace intent, applicable live controls and protected workflow reconciliation are required before live work. The prior one-shot is retired with use and outcome unknown.
 ```
 
-**Current-state authority:** v0.87 governs current continuation. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The separate independent workspace-ID condition still applies to any later eligible observation. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
+**Current-state authority:** v0.88 governs current continuation. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The separate independent workspace-ID condition still applies to any later eligible observation. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -819,7 +819,7 @@ This table is the current concise completion view; earlier versioned task lists 
 | --- | --- | --- |
 | Exact executable and initial profile | Mason with Gideon/Morgan / static alpha.3.2 package and source delta identified. Generation-1 instance has no profile | Finish exact-build structural method and initial admission against the existing principal. Then separately authorise account-free qualification before preparing a first profile. Previous qualification and observation stay historical. |
 | Account recognition and expectation binding | Mason with Morgan / documented Enterprise admin UUID lookup identified. Actual workspace and identity unverified | Privately obtain independent intended email and Enterprise Workspace ID if that is the intended workspace. Otherwise obtain a provider-confirmed mapping or ask the Sponsor to select an already authorised mappable workspace. First observation needs exact current admission and durable proposal protection. Later binding requires separate confirmation. |
-| Execution/control composition | Mason with Gideon/Morgan / staged grant-to-policy compiler tested offline. Focused review pending | Reuse the adapter and supervisor. Complete clean allowlisted staging, output import and trusted control admission for the exact target before wiring a production executor. The shipped registry supplies no production execution port. |
+| Execution/control composition | Mason with Gideon/Morgan / staged grant-to-policy compiler tested offline. IR-LE-022 corrected and awaiting independent confirmation | Reuse the adapter and supervisor. Complete clean allowlisted staging, output import and trusted control admission for the exact target before wiring a production executor. The shipped registry supplies no production execution port. |
 | Affected effective controls | Mason / known-build synthetic fixture support implemented, 130 tests passed and Review v0.34 complete; native proof outstanding | New plans bind the code-owned candidate; revalidation rejects unknown/changed/self-asserted candidates before transport. 68 conformance +62 metadata/import regressions pass. Future supported-context controls still need their applicable assurance and observations; production worker pin remains unchanged. |
 | First controlled real-provider task | Mason / draft operator-guide recovery amendment, one prospective Mason to Sentinel edge exercised offline | Requires reviewed initial-profile/recovery evidence, exact admitted configuration, workspace confirmation, applicable controls and explicit authority for the bounded command/output grant. The sealed live workflow is inspect-only with zero edges. |
 | Authorised automatic handover | Mason / provider-free Request and Role-scoped grant preparation and sequential dispatcher tested through three fixture transfers and controller restarts. IR-LE-019 through IR-LE-021 independently resolved in Review v0.45. | Runtime derives each execution grant from the enrolled outgoing edge and protects predecessor outputs. The live composition still needs applicable verified controls and enrolled authority for a genuine work item with eligible edges. Fixture transfers supply zero genuine handovers. |
@@ -1162,3 +1162,19 @@ The [vendor release commit](https://github.com/openai/codex/commit/c40729ea5cf8e
 **Engineering Assurance — Assured with conditions for offline preparation.** The adapter translates explicit disjoint Role paths into a separate worker workspace, denies the original checkout and controller, carries forward protected paths, and uses the built-in provider and keyring template. The generated policy flows into the existing fixed argv builder. It cannot enable the shipped executor. All 95 focused tests passed. Real staging, target-specific startup reads, output import, effective tool/permission checks, identity and live admission are outstanding. Prior provider-free assurance and the 25 selected qualification records remain applicable to their existing scopes. Both flags remain false and IR-PD-001 remains Open.
 
 **Handover to Sentinel / Independent Reviewer.** Assess the changed worker policy and its offline checks. Mason retains the remaining live dependencies in the completion view. This handover confers no native, binding or dispatch authority.
+
+## Current Loader Trace and Reserved-Path Disposition — 2026-11-09 (v0.88)
+
+Mason accepts IR-LE-022 from [Review v0.46](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md). The shared EOS-relative path validation now refuses reserved components case-insensitively before issuing a scoped Request or compiling any positive worker permission. The regressions exercise an absent `output/.GIT` write path and existing `docs/.CoDeX` read path at both boundaries. All 118 focused tests passed. The full suite on the preceding worker-policy commit ran 449 tests with 448 passes and one native opt-in skip. Both capability flags remain false.
+
+**Current release trace.** All 902 local references in the 15 selected public schema documents resolved. The exact current export supplies three changed file seals.
+
+| Document | Bytes | SHA-256 |
+| --- | ---: | --- |
+| ClientRequest.json | 320118 | `2d629aaaceea335d7e58ab19ce5908c8dd75ca3f3a6161a5f015bf59aadd3295` |
+| ServerNotification.json | 218864 | `df09d283cc8fa8d52eb2499091bb69d082a40a7d45dce9441533cb4036ec0b74` |
+| v1/InitializeParams.json | 2669 | `c608ff6bdd94e661423dca9b44cd1dcea7eac610f74e1310284c61eab64280bc` |
+
+The [current sandbox loader](https://github.com/openai/codex/blob/c40729ea5cf8e947481b130c59807273eda2f8e9/codex-rs/cli/src/debug_sandbox.rs) selects Ignore when the explicit profile is supplied without managed loading. The [cloud bootstrap branch](https://github.com/openai/codex/blob/c40729ea5cf8e947481b130c59807273eda2f8e9/codex-rs/cli/src/debug_sandbox/cloud_config.rs) returns an empty loader before bootstrap authentication in that mode. The reserved invalid profile becomes an explicit configuration override. [Profile resolution](https://github.com/openai/codex/blob/c40729ea5cf8e947481b130c59807273eda2f8e9/codex-rs/core/src/config/permissions.rs) rejects it before network-proxy startup or child execution. A future reviewed structural invocation must distinguish that exact rejection from an earlier failure and use a private credential-free home outside its sibling scratch directory. This is support in the release source. The installed version output, signature verification, actual loaded schema and stopping behaviour remain unobserved. The old alpha.6 qualification and source seals retain their original scope.
+
+**Handover to Sentinel / Independent Reviewer.** Confirm the narrow path correction at the scoped Request and policy boundaries. Return to Mason for the current-build initial-profile and control admission dependencies. The draft edge and no-dispatch bounds retain their prior scope.

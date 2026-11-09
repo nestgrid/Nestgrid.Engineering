@@ -108,6 +108,25 @@ class CodexWorkerConfigurationTests(unittest.TestCase):
         with self.assertRaisesRegex(EOSValidationError, "read/write"):
             self.plan(self.change_grant(read_roots=[str(self.source / "output/Engineering")]))
 
+    def test_reserved_aliases_refuse_in_scoped_request_and_worker_policy(self):
+        (self.source / "docs/.CoDeX").mkdir()
+        for field, relative in (("write_roots", "output/.GIT"), ("read_roots", "docs/.CoDeX")):
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(EOSValidationError, "outside permitted EOS content"):
+                    self.plan(self.change_grant(**{field: [str(self.source / relative)]}))
+                config = deepcopy(self.f.config)
+                config["edges"][0]["assignment"][field] = [relative]
+                (self.source / "draft.json").write_text(json.dumps(config))
+                service = RuntimeService(self.source, self.source.parent / ("alias-" + field))
+                self.addCleanup(service.close)
+                snapshot = service.context("draft.json", "test")["snapshot_id"]
+                service.start(snapshot)
+                service.enrol("test", "docs/approval.md", confirm=True)
+                with self.assertRaisesRegex(EOSValidationError, "outside permitted EOS content"):
+                    service.prepare_request("test", snapshot_id=snapshot, generation=1)
+                self.assertEqual(service.ledger.export("test")["attempts"], [])
+        self.assertFalse((self.source / "output/.GIT").exists())
+
     def test_draft_values_cannot_change_shared_configuration(self):
         config = self.plan()
         config["shell_environment_policy"]["set"]["LANG"] = "changed"
