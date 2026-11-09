@@ -4,6 +4,66 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.47
+status: IR-LE-022 resolved in the provider-free scoped Request and worker-policy boundaries.
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Project Sponsor
+date: 2026-11-09
+supersedes: v0.46 current assessment and routing; prior record preserved in full
+review_scope: Residual IR-LE-022 at e2e8de71c261eb354d51c656c101d1cae12f1088 under Plan v0.88
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Proceed with conditions
+next_review_trigger: Material new evidence for a remaining live dependency under existing authority
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+related_work_items: IR-LE-022, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt and remaining live dependencies
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive the scoped IR-LE-022 closure and continue bounded preparation for the exact-build initial profile and control admission recorded in Plan v0.88.
+  approval_required: ADR-010 covers bounded provider-free work. Native observation, binding and genuine dispatch retain their separate authority and prerequisites.
+  blockers: Exact-build initial admission, independent workspace mapping, applicable live controls and protected workflow reconciliation remain outstanding. The prior one-shot is retired with use and outcome unknown.
+```
+
+## Current focused confirmation — v0.47
+
+**IR-LE-022 is Medium / Resolved in the provider-free scope.** Sentinel assessed only the reserved-path correction at `e2e8de71c261eb354d51c656c101d1cae12f1088` against Plan v0.88, approved Product v0.3, Pack v0.2, ADR-010, TDR-003 and the Engineering Stage workflow. The criterion was refusal of reserved path components before scoped Request preparation or worker-policy permission emission, regardless of case spelling. Mason's acceptance, correction and 118 focused passes are separate owner evidence. Sentinel recorded the independent assessment before checking the prior review for continuity. [Plan v0.88](../artefacts/03%20Implementation/Implementation%20Plan.md#current-loader-trace-and-reserved-path-disposition--2026-11-09-v088).
+
+## Current findings register
+
+| ID | Severity / status | Independent confirmation and scope |
+| --- | --- | --- |
+| IR-LE-022 | Medium / Resolved | Independent probes on disposable fixtures reproduced admission of the absent `output/.GIT` write target and existing `docs/.CoDeX` read directory at `4392cd7`. At `e2e8de7`, both returned a typed `denied` at scoped Request preparation and again at direct worker-policy compilation with a valid grant digest. Request refusal preserved the full exported fixture state and zero attempts. The workspace stayed empty and the write target stayed absent. The shared `casefold()` check refused mixed-case forms of all five reserved names, and a valid policy retained its mapped read and write permissions. [Shared path check](../../../../src/eos/runtime/repository.py#L12), [targeted regression](../../../../tests/test_codex_worker_configuration.py#L111). |
+| IR-LE-019, IR-LE-020, IR-LE-021 | Resolved in v0.45 scope | Prior dispatcher assurance retains its recorded scope. This confirmation covers only the affected path validation. [v0.45 confirmation](#current-focused-confirmation--v045). |
+
+## Evidence and handback
+
+**56 focused provider-free tests passed** on Python 3.14.5 across `test_codex_worker_configuration`, `test_codex_adapter` and `test_codex_configuration`. The tests and independent before-and-after probes used disposable fixtures with process launch and socket creation guarded. For a valid scoped Request, the shipped operator path refused before intent. The fixture retained its generation, zero attempts and both capability flags at `false`. This evidence covers offline validation and refusal. [Default refusal regression](../../../../tests/test_codex_worker_configuration.py#L83).
+
+**Proceed with conditions.** Return to **Mason / Software Engineer** for the existing Plan v0.88 dependencies. Exact-build initial admission, independent workspace mapping, effective controls and protected workflow reconciliation still govern progression. Native observation, binding and genuine dispatch remain held. Plan v0.88 records the replacement controller held at generation 1 and an inspect-only workflow with zero edges. IR-PD-001 stays Open and genuine handover credit is zero. [Plan v0.88](../artefacts/03%20Implementation/Implementation%20Plan.md#current-loader-trace-and-reserved-path-disposition--2026-11-09-v088).
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.47 | 2026-11-09 | Exact `e2e8de7`. 56 focused tests and disposable before-and-after probes confirmed IR-LE-022 closure at both offline boundaries and default refusal. Retained prior dispatcher assurance and live holds. | Proceed with conditions and return to Mason. |
+
+## Historical assessment — complete v0.46 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `d69aab77fdf71ba255e3d9cc1aaa656e165ef35080ef23d417a7172e3026c944`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.46
 status: IR-LE-022 open in the offline staged worker configuration.
 owner: Independent Reviewer
