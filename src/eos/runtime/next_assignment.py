@@ -8,7 +8,7 @@ from eos.core.contracts import validate_record
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import canonical, digest, loads
 from eos.core.metadata import current_metadata, require_section
-from .repository import overlaps_protected, read_bytes
+from .repository import overlaps_protected
 
 
 class NextAssignment:
@@ -95,7 +95,7 @@ class NextAssignment:
                     not any(path.is_relative_to(root) for root in request["grant"]["write_roots"]) or
                     overlaps_protected(path, request["grant"]["protected_paths"])):
                 raise EOSValidationError("Handover evidence is outside assignment scope", "denied")
-            raw = read_bytes(self.service.root, evidence["path"])
+            raw = self.service._read_output(request, evidence["path"])
             if hashlib.sha256(raw).hexdigest() != evidence["sha256"]:
                 raise EOSValidationError("Evidence content mismatch", "conflicting-authority")
             if evidence["path"].endswith(".md"):

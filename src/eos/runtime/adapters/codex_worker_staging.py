@@ -169,9 +169,12 @@ class CodexWorkerInputPlan:
         try:
             if digest(request) != self.request_sha256:
                 raise EOSValidationError("Worker staging request changed", "conflicting-authority")
-            config, _, _ = _plan(request, self.source, self.workspace, self.controller)
+            config, reads, output = _plan(request, self.source, self.workspace, self.controller)
             if digest(config) != self.policy_sha256:
                 raise EOSValidationError("Worker staging policy changed", "conflicting-authority")
+            if (tuple(path for path, _ in self.input_bytes) != reads or
+                    self.output_root != self.workspace / output):
+                raise EOSValidationError("Worker staging layout changed", "conflicting-authority")
             with _empty_workspace(self.workspace, self.workspace_identity), _root(self.source) as source_fd:
                 for path, data in self.input_bytes:
                     if _read(source_fd, path) != data:

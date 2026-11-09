@@ -36,6 +36,22 @@ def compose_synthetic_codex(service, binding):
         schema_files={binding.request["output_schema_id"]: binding.schema_file}, execution=execution)
 
 
+def compose_staged_handover_fixture(service, initiative, workspace, *, snapshot_id, generation):
+    """Prepare the closed fixture through the current enrolled assignment."""
+    from .adapters.codex_staged_handover_fixture import CodexStagedHandoverFixture
+    from .adapters.codex_worker_staging import prepare_worker_inputs
+
+    request = service.prepare_request(initiative, snapshot_id=snapshot_id, generation=generation)
+    context = service._snapshot(snapshot_id)
+    edge, = (edge for edge in context["configuration"]["edges"]
+             if edge["edge_id"] == request["envelope"]["edge_id"])
+    plan = prepare_worker_inputs(request, source=service.root, workspace=workspace,
+                                 controller=service.ledger.directory)
+    fixture = CodexStagedHandoverFixture(plan, edge)
+    service.control_check = fixture.check
+    return fixture
+
+
 def identity_provider(adapter_id, controller):
     if adapter_id != "codex":
         raise EOSValidationError("Identity adapter is unsupported", "unsupported-capability")

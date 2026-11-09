@@ -15,8 +15,11 @@ class AssignedOutputPolicy:
     check_id = "assigned-output-policy/v1"
     method = "assigned-path-utf8-json-markdown-owner-local-links"
 
-    def __init__(self, root):
+    def __init__(self, root, *, staged_output=None):
         self.root = Path(root).resolve(strict=True)
+        self.staged_output = staged_output
+        if staged_output is not None:
+            self.method = "assigned-ledger-markdown-owner-no-link-markup"
 
     def __call__(self, context, result, request):
         if (Path(context["root"]) != self.root or result.get("outcome") != "completed" or not result.get("evidence") or
@@ -28,7 +31,15 @@ class AssignedOutputPolicy:
                 path = evidence["path"]
                 if not any((self.root / path).is_relative_to(Path(out)) for out in writes):
                     return False
-                text = read_bytes(self.root, path).decode("utf-8")
+                if self.staged_output is None:
+                    text = read_bytes(self.root, path).decode("utf-8")
+                else:
+                    name, raw = self.staged_output
+                    if path != name or not path.endswith(".md"):
+                        return False
+                    text = raw.decode("utf-8")
+                    if any(char in text for char in "[]<>"):
+                        return False
                 if path.endswith(".json"):
                     if not isinstance(loads(text), (dict, list)):
                         return False
