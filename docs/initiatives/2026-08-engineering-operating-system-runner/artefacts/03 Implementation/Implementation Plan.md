@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.105
-status: Sponsor authorised bounded offline execution integration under revised single-operator account policy. Live execution remains held.
+version: 0.106
+status: Integrated offline execution submitted for focused Independent Review and Security. Live execution remains held.
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-09
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Bounded offline execution integration
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Complete protected working files, supervised local launch, verified output, account checks, recovery and sequential routing. Submit the integrated disposable evidence for focused assurance.
+  next_stage: Focused Independent Review of offline execution integration
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Review the frozen offline composition, then hand back for scoped Security and the integrated checkpoint. Keep live holds.
   approval_required: Recommendation v0.15 authorises this offline scope. Native operations, login, binding, installation and genuine dispatch remain held.
   blockers: Preventive confirmed-subject enforcement at model request time, protected collection, exact-build qualification and admission, protected staging and launch, effective controls and executable workflow edges remain outstanding.
 ```
 
-**Current-state authority:** v0.105 governs resumed offline implementation and testing. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation remains held. Architecture Recommendation v0.12 records the Sponsor-approved deferral for the assessed alpha.3.2 composition in this delivery slice. The v0.8 intent and protection requirements retain their scope. Recommendation v0.15 supplies the revised initial single-operator subject policy and resumes only bounded offline implementation. The partial delivery and assured disposable checkpoint remain retained. The original executable milestone is incomplete. The assessed ordinary execution paths can continue under a different subject within the allowed workspace. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
+**Current-state authority:** v0.106 governs the offline assurance handover. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation remains held. Architecture Recommendation v0.12 records the Sponsor-approved deferral for the assessed alpha.3.2 composition in this delivery slice. The v0.8 intent and protection requirements retain their scope. Recommendation v0.15 supplies the revised initial single-operator subject policy and resumes only bounded offline implementation. The partial delivery and assured disposable checkpoint remain retained. The original executable milestone is incomplete. The assessed ordinary execution paths can continue under a different subject within the allowed workspace. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -1301,3 +1301,11 @@ Before any executable continuation, obtain the applicable explicit decision for 
 Mason receives [Recommendation v0.15](../02%20Architecture/Architecture%20Recommendation.md#approved-single-operator-account-policy-and-offline-resumption--v015). Reuse the sealed input plan, shared process supervisor and protocol adapter, retained output policy and durable dispatcher. Exercise the integrated path with a fixed disposable local helper and simulated provider responses. Protect explicit input and output paths, credential and controller boundaries. Withhold all candidate output when either required account observation fails. Test wrong or missing evidence, interruption and replay, stale or reused confirmation, workspace and route restrictions, output drift and eligible next-owner transfer. Preserve prior work and its test limitations.
 
 The initial single-operator guarantee is evidence at the two observation points. A change between checks can evade detection, and model work could already have used a different subject before the final check. This changes the approved assurance for that scope. The preventive limitation and the live deferral remain recorded. Route the frozen changes through focused Independent Review and Security, then consolidate exact native verification needs at the checkpoint. Both capability flags remain false and fixture transfers earn zero genuine credit.
+
+## Integrated Offline Execution Assurance Handover — v0.106
+
+Mason submits working-file materialisation, supervised local launch and output collection at `2094b17`, the protected account guard at `cf84830` and integrated durable dispatch at `b68317b`. The only executable in this composition is a fixed, code-owned Python helper in a fresh disposable namespace. Explicit input bytes and scoped output files are checked against sealed paths and content. The trusted helper is the sole writer during launch and spawns no children. This exercises file operations and supervision without proving native containment of untrusted same-UID code.
+
+The normal enrolled Request and dispatcher supply durable launch intent. Trusted simulated account observations bracket each run. Account mismatch, unavailable evidence or interrupted publication withholds output and dependent routing. An exact enrolled-operator proposal confirms a changed subject in the same workspace and route for future work only. Stale and replayed confirmations refuse. The approved account match receipt and scoped output are bound to the protected result and checked again on recovery. Two disposable fixture handovers passed after controller restarts. The shipped registry remains held.
+
+The integrated and adjacent suite passed 142 tests, including working-file, account, output, interruption and verification cases. The evidence covers only the offline scope. Sentinel assesses the exact changes, then Morgan assesses the applicable Security boundary and verification requirements. Native invocation, account binding and dispatch remain held. The durable controller and backup remain outside this exercise, and genuine handover credit is zero.
