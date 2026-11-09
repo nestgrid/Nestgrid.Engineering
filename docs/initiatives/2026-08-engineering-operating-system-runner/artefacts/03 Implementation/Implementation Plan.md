@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.100
-status: Sponsor approved the build-specific Pro deferral and the integrated provider-free checkpoint.
+version: 0.101
+status: Integrated disposable checkpoint submitted for focused Independent Review.
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-09
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Reusable provider-free staging, output and dispatcher integration
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Complete and independently review the integrated disposable checkpoint. Demonstrate protected inputs, verified output, restart/recovery and eligible next-owner routing. Return evidence to Gideon and Evelyn for consolidated delivery disposition.
+  next_stage: Focused Independent Review of the disposable integration checkpoint
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Assess the changed provider-free composition and its focused fixture evidence. Return to Mason for disposition and then Gideon for Product consultation and delivery disposition.
   approval_required: ADR-010 and the scoped Sponsor decision in Recommendation v0.12 cover this checkpoint. Alternative integration, changed assurance or expenditure requires its applicable explicit decision.
   blockers: Preventive confirmed-subject enforcement at model request time, protected collection, exact-build qualification and admission, protected staging and launch, effective controls and executable workflow edges remain outstanding.
 ```
 
-**Current-state authority:** v0.100 governs current continuation. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation remains held. Architecture Recommendation v0.12 records the Sponsor-approved deferral for the assessed alpha.3.2 composition in this delivery slice. The v0.8 assurance remains authoritative. The assessed ordinary execution paths can continue under a different subject within the allowed workspace. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
+**Current-state authority:** v0.101 governs current continuation. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation remains held. Architecture Recommendation v0.12 records the Sponsor-approved deferral for the assessed alpha.3.2 composition in this delivery slice. The v0.8 assurance remains authoritative. The assessed ordinary execution paths can continue under a different subject within the allowed workspace. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -1264,3 +1264,9 @@ Gideon, with Morgan's Security consultation, records the single dependent decisi
 Mason receives the approved scoped deferral and bounded handover in [Recommendation v0.12](../02%20Architecture/Architecture%20Recommendation.md#approved-build-specific-pro-deferral--v012). The approved checkpoint is one EOS-owned integrated path with explicit sealed inputs, trusted output validation and durable eligible routing. Reopen a disposable controller after recorded effects and before owner transfer. Include adverse evidence and interrupted/replayed work refusal. Keep native path and launch evidence distinct from what the fixture can establish. This work carries zero genuine transfer credit and preserves the durable controller, backup and all native/application holds.
 
 Sentinel independently assesses only the changed composition and focused evidence. Then Gideon receives the Engineering handback and Evelyn's Product input, with one consolidated recommendation at the delivery boundary. The original milestone, first real-provider task, three genuine handovers and IR-PD-001 remain outstanding.
+
+## Integrated Checkpoint Assurance Handover — v0.101
+
+Mason submits `1a89316` for focused Independent Review. The enrolled fixture Request and policy seal explicit input bytes in memory. A closed in-process fixture consumes those inputs and produces a scoped Markdown handover. The disposable controller stores its output with the attempt and receipt, checks the same retained bytes against the mandatory output policy and revalidates the verified route on transfer. Reopen the controller between result receipt, verification and next-owner assignment. Stale generations, uncertain effects, missing or changed staged receipts, mismatched output and protected predecessor paths cannot advance the fixture. The exercised path uses no worker filesystem writer or provider port. Protected native filesystem materialisation, launch and live controls remain outstanding.
+
+The integrated and adjacent suite passed 37 focused tests in Engineering. Sentinel assesses only the changed source, restart/evidence boundaries and effect limits. The exact test entry point is `PYTHONPATH=src python3 -m unittest tests.test_staged_handover_fixture`. Both capability flags remain false. The checkpoint supplies zero genuine handovers, and IR-PD-001 remains open.
