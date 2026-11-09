@@ -1,6 +1,7 @@
 """Offline, transactional owner transfer. This module never invokes a provider."""
 import hashlib
 import os
+from pathlib import Path
 
 from eos.core.configuration import resolve_route
 from eos.core.contracts import validate_record
@@ -20,6 +21,12 @@ class NextAssignment:
             "SELECT sequence,payload FROM events WHERE initiative=? AND kind=? ORDER BY sequence",
             (initiative, kind))]
         return [(seq, value) for seq, value in rows if value.get("attempt_id") == attempt_id]
+
+    def receipt(self, initiative, attempt_id):
+        records = self._event(initiative, "next-assignment", attempt_id)
+        if len(records) != 1:
+            raise EOSValidationError("Assignment receipt is missing or ambiguous", "conflicting-authority")
+        return records[0][1]
 
     def _verified(self, initiative, attempt_id, edge_id, context):
         row = self.ledger.db.execute("SELECT state,payload FROM attempts WHERE initiative=? AND id=?",
@@ -50,8 +57,12 @@ class NextAssignment:
         for key in ("read_roots", "write_roots", "tools", "actions"):
             allowed = effective["permissions"][key]
             if key.endswith("roots"):
-                allowed = [str((self.service.root / p).resolve()) for p in allowed]
-            if not set(grant[key]) <= set(allowed):
+                allowed = [(self.service.root / p).resolve() for p in allowed]
+                within_ceiling = all(any(Path(path).is_relative_to(root) for root in allowed)
+                                     for path in grant[key])
+            else:
+                within_ceiling = set(grant[key]) <= set(allowed)
+            if not within_ceiling:
                 raise EOSValidationError("Source grant exceeds pinned permissions", "denied")
         protected = {str((self.service.root / p).resolve())
                      for p in effective["permissions"]["protected_paths"]} | {str(self.ledger.directory)}
@@ -119,6 +130,12 @@ class NextAssignment:
         checks = self._event(initiative, "policy-checked", attempt_id)
         if len(handover) != 1 or not checks:
             raise EOSValidationError("Trusted handover/policy receipt is missing or ambiguous", "denied")
+        receipt = handover[0][1].get("policy_receipt")
+        if receipt is not None:
+            checks = [(seq, value) for seq, value in checks
+                      if receipt == {"sequence": seq, "sha256": digest(value)}]
+            if len(checks) != 1:
+                raise EOSValidationError("Bound policy receipt changed", "conflicting-authority")
         sequence, check = checks[-1]
         if (check.get("outcome") != "passed" or check.get("request_sha256") != digest(request) or
                 check.get("config_sha256") != context["config_sha256"] or
@@ -219,9 +236,9 @@ class NextAssignment:
                     "source_content": {**parent["source_content"], ref["path"]: text},
                     "handover_transition": {**transition, "request_sha256": digest(request),
                                            "result_sha256": digest(result), "policy_receipt": check}}
-        records = self._event(value["initiative_id"], "next-assignment", transition["attempt_id"])
+        receipt = self.receipt(value["initiative_id"], transition["attempt_id"])
         assignment = self._assignment(expected, snapshot["id"], transition, request["grant"],
                                       request["envelope"]["required_capabilities"], result["evidence"])
-        if digest(expected) != digest(value) or len(records) != 1 or records[0][1] != assignment:
+        if digest(expected) != digest(value) or receipt != assignment:
             raise EOSValidationError("Assignment snapshot/provenance changed", "conflicting-authority")
         return value

@@ -83,7 +83,7 @@ def resolve_configuration(config: dict, initiative_id: str) -> dict:
     edge_ids = set()
     for edge in edges:
         object_fields(edge, {"edge_id", "source_role", "target_role", "target_profile", "target_stage",
-                             "required_approval_paths"}, label="edge")
+                             "required_approval_paths"}, {"assignment"}, "edge")
         for key in ("edge_id", "source_role", "target_role", "target_profile", "target_stage"):
             string(edge[key], key)
         strings(edge["required_approval_paths"], "required_approval_paths")
@@ -94,6 +94,18 @@ def resolve_configuration(config: dict, initiative_id: str) -> dict:
         decision_paths = {s["path"] for s in sources if s["kind"] == "decision"}
         if not set(edge["required_approval_paths"]) <= decision_paths:
             raise EOSValidationError("Edge requires an unreferenced decision source")
+        if "assignment" in edge:
+            assignment = edge["assignment"]
+            object_fields(assignment, {"objective", "output_schema_id", "read_roots", "write_roots",
+                                       "tools", "actions"}, label="Role assignment")
+            for key in ("objective", "output_schema_id"):
+                string(assignment[key], key)
+            for key in ("read_roots", "write_roots", "tools", "actions"):
+                strings(assignment[key], key)
+            if (not set(assignment["actions"]) <= _ACTIONS or not assignment["write_roots"] or
+                    "write-assigned-output" not in assignment["actions"] or
+                    ("run-local-check" in assignment["actions"]) != bool(assignment["tools"])):
+                raise EOSValidationError("Role assignment requires explicit handover outputs and consistent tool rights")
         edge_ids.add(edge["edge_id"])
     effective = {"options": options, "permissions": permissions, "provenance": provenance}
     return {**config, "effective": effective, "config_sha256": digest(config)}

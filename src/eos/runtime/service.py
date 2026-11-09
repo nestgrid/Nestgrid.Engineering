@@ -11,6 +11,7 @@ from eos.core.metadata import current_metadata
 from .context import resolve_context, revalidate_snapshot
 from .ledger import Ledger
 from .repository import read_bytes
+from .sequential_dispatcher import REQUIRED_CONTROLS, SequentialDispatcher
 
 
 class RuntimeService:
@@ -55,6 +56,24 @@ class RuntimeService:
         from .next_assignment import NextAssignment
         return NextAssignment(self).record(initiative, attempt_id, edge_id,
                                             snapshot_id=snapshot_id, generation=generation)
+
+    def prepare_request(self, initiative, *, snapshot_id, generation):
+        """Inspect the current enrolled Role assignment without recording an attempt."""
+        dispatcher = SequentialDispatcher(self)
+        with self.ledger.transaction():
+            work = self.ledger.work(initiative)
+            dispatcher.require_current(work, snapshot_id, generation)
+            return dispatcher.request(initiative, work, self._snapshot(snapshot_id))
+
+    def advance_sequential(self, initiative, adapter, *, snapshot_id, generation):
+        """Trusted composition entry point. Advance one step without provider fallback."""
+        return SequentialDispatcher(self).advance(initiative, adapter, snapshot_id=snapshot_id, generation=generation)
+
+    def _current_verified(self, initiative, context):
+        latest = self.ledger.db.execute(
+            "SELECT id FROM attempts WHERE initiative=? AND state='verified' ORDER BY rowid DESC LIMIT 1",
+            (initiative,)).fetchone()
+        return latest is not None and latest["id"] != context.get("handover_transition", {}).get("attempt_id")
 
     def start(self, snapshot_id, initiative=None):
         context = self._snapshot(snapshot_id)
@@ -114,9 +133,8 @@ class RuntimeService:
     def pause(self, initiative):
         with self.ledger.transaction():
             work = self.ledger.work(initiative)
-            completed = self.ledger.db.execute("SELECT 1 FROM attempts WHERE initiative=? AND state='verified'", (initiative,)).fetchone()
-            assigned = "handover_transition" in self.ledger.snapshot(work["snapshot_id"])["payload"]
-            if (completed and not assigned) or work["state"] == "handover-ready":
+            context = self.ledger.snapshot(work["snapshot_id"])["payload"]
+            if self._current_verified(initiative, context) or work["state"] == "handover-ready":
                 self.ledger.event(initiative, "pause-retained-completion", {"state": "handover-ready"})
                 return {"state": "handover-ready", "genuine_dispatch_enabled": False}
             self.ledger.db.execute("UPDATE work SET state='paused', generation=generation+1 WHERE initiative=?", (initiative,))
@@ -130,8 +148,7 @@ class RuntimeService:
             active = self.ledger.db.execute("SELECT id FROM attempts WHERE initiative=? AND state IN ('intent-recorded','dispatched','result-received','outcome-uncertain')", (initiative,)).fetchall()
             states = [r["state"] for r in self.ledger.db.execute("SELECT state FROM attempts WHERE initiative=? AND state IN ('intent-recorded','dispatched','result-received','outcome-uncertain')", (initiative,))]
             uncertain = any(x in {"intent-recorded", "dispatched", "outcome-uncertain"} for x in states)
-            completed = self.ledger.db.execute("SELECT 1 FROM attempts WHERE initiative=? AND state='verified'", (initiative,)).fetchone()
-            completed = completed and "handover_transition" not in context
+            completed = self._current_verified(initiative, context)
             state = "handover-ready" if completed or work["state"] == "handover-ready" else ("outcome-uncertain" if uncertain else ("result-received" if "result-received" in states else ("awaiting-decision" if work["question"] else "blocked")))
             for row in active:
                 self.ledger.db.execute("UPDATE attempts SET state='outcome-uncertain' WHERE id=? AND state IN ('intent-recorded','dispatched')", (row["id"],))
@@ -211,9 +228,14 @@ class RuntimeService:
             raise EOSValidationError("Work is not eligible for dispatch", "denied")
         if envelope["initiative_id"] != initiative or envelope["config_sha256"] != context["config_sha256"] or envelope["authority_refs"] != context["authority_refs"] or request["input_refs"] != context["authority_refs"]:
             raise EOSValidationError("Request authority does not match enrolled context", "conflicting-authority")
-        if self.ledger.db.execute("SELECT 1 FROM attempts WHERE initiative=? AND state='verified'", (initiative,)).fetchone():
+        if self._current_verified(initiative, context):
             raise EOSValidationError("Completed work requires an explicitly authorised new assignment", "denied")
         route = context["route"]
+        scoped = "handover_transition" in context or any(
+            edge["source_role"] == route["next_role"] and "assignment" in edge
+            for edge in context["configuration"].get("edges", []))
+        if scoped and request != SequentialDispatcher(self).request(initiative, work, context):
+            raise EOSValidationError("Request does not match the admitted Role assignment", "conflicting-authority")
         if envelope["owner_role"] != route["next_role"] or envelope.get("profile") != route["next_profile"] or envelope["performer_id"] != route["binding"]["performer_id"] or request["adapter_id"] != route["binding"]["adapter_id"]:
             raise EOSValidationError("Performer/owner/adapter mismatch", "conflicting-authority")
         binding = loads(work["binding"])
@@ -221,20 +243,20 @@ class RuntimeService:
         if binding["uid"] != os.getuid() or grant["principal_binding_id"] != binding["principal_binding_id"] or grant["authority_refs"] != context["authority_refs"]:
             raise EOSValidationError("Grant principal/authority binding mismatch", "denied")
         permissions = context["configuration"]["effective"]["permissions"]
-        for key in ("read_roots", "write_roots", "tools", "actions"):
-            allowed = permissions[key]
-            if key.endswith("roots"):
-                allowed = [str((self.root / p).resolve()) for p in allowed]
-            if not set(grant[key]) <= set(allowed):
-                raise EOSValidationError("Grant exceeds effective permissions", "denied")
+        if not scoped:
+            for key in ("read_roots", "write_roots", "tools", "actions"):
+                allowed = permissions[key]
+                if key.endswith("roots"):
+                    allowed = [str((self.root / p).resolve()) for p in allowed]
+                if not set(grant[key]) <= set(allowed):
+                    raise EOSValidationError("Grant exceeds effective permissions", "denied")
         protected = {str((self.root / p).resolve()) for p in permissions["protected_paths"]} | {str(self.ledger.directory)}
         if not protected <= set(grant["protected_paths"]):
             raise EOSValidationError("Grant omits controller/protected paths", "denied")
         for key in ("deadline_seconds", "cancel_grace_seconds", "pre_dispatch_retry_limit"):
             if grant[key] > context["configuration"]["effective"]["options"][key]:
                 raise EOSValidationError("Grant widens execution limits", "denied")
-        required = {"resource-isolation", "tool-isolation", "controller-protection", "operator-channel", "network-denial", "identity"}
-        if not required <= set(envelope["required_capabilities"]):
+        if not set(REQUIRED_CONTROLS) <= set(envelope["required_capabilities"]):
             raise EOSValidationError("Required control capability omitted", "denied")
         control_scope = getattr(getattr(self.control_check, "__self__", None), "execution_scope", "unverified")
         execution_scope = getattr(adapter, "execution_scope", "unverified")
@@ -252,6 +274,12 @@ class RuntimeService:
             current = self.ledger.work(initiative)
             if current["generation"] != work["generation"] or current["state"] == "paused":
                 raise EOSValidationError("Dispatch invalidated by concurrent change")
+            if scoped and request != SequentialDispatcher(self).request(initiative, current, context):
+                raise EOSValidationError("Role assignment changed before dispatch", "conflicting-authority")
+            if self.ledger.db.execute("SELECT 1 FROM attempts WHERE id=? OR (initiative=? AND state IN "
+                    "('intent-recorded','dispatched','result-received','outcome-uncertain'))",
+                    (ident, initiative)).fetchone():
+                raise EOSValidationError("An existing attempt must be reconciled before dispatch", "denied")
             self.ledger.db.execute("INSERT INTO attempts VALUES(?,?,?,?)", (ident, initiative, "intent-recorded", canonical(request)))
             self.ledger.db.execute("UPDATE work SET state='intent-recorded',generation=generation+1 WHERE initiative=?", (initiative,))
             self.ledger.event(initiative, "intent-recorded", {"attempt_id": ident, "execution_scope": execution_scope})
@@ -370,8 +398,10 @@ class RuntimeService:
             for record in records:
                 self.ledger.event(initiative, "execution-event", record)
 
-    def verify_and_route(self, initiative, attempt_id, edge_id):
+    def verify_and_route(self, initiative, attempt_id, edge_id, *, expected_generation=None):
         work = self.ledger.work(initiative)
+        if expected_generation is not None and work["generation"] != expected_generation:
+            raise EOSValidationError("Verification invalidated by concurrent change", "conflicting-authority")
         context = self._snapshot(work["snapshot_id"])
         row = self.ledger.db.execute("SELECT * FROM attempts WHERE id=? AND initiative=?", (attempt_id, initiative)).fetchone()
         if not row or row["state"] != "result-received" or work["state"] != "result-received":
@@ -382,12 +412,15 @@ class RuntimeService:
             raise EOSValidationError("Completion evidence is missing", "denied")
         if payload["request"]["envelope"]["edge_id"] != edge_id:
             raise EOSValidationError("Result is bound to another edge", "denied")
-        permitted = payload["request"]["grant"]["write_roots"]
+        grant = payload["request"]["grant"]
         handovers = []
         for evidence in result["evidence"]:
             if evidence["input_refs"] != context["authority_refs"] or evidence["producer_id"] != payload["request"]["envelope"]["performer_id"]:
                 raise EOSValidationError("Evidence identity/input mismatch", "denied")
-            if evidence["attempt_id"] != attempt_id or not any((self.root / evidence["path"]).is_relative_to(Path(r)) for r in permitted):
+            path = self.root / evidence["path"]
+            if (evidence["attempt_id"] != attempt_id or
+                    not any(path.is_relative_to(root) for root in grant["write_roots"]) or
+                    any(path.is_relative_to(root) for root in grant["protected_paths"])):
                 raise EOSValidationError("Evidence producer/path is outside assignment", "denied")
             raw = read_bytes(self.root, evidence["path"])
             if evidence["path"].endswith(".md"):
@@ -397,7 +430,7 @@ class RuntimeService:
                     pass
             if hashlib.sha256(raw).hexdigest() != evidence["sha256"]:
                 raise EOSValidationError("Evidence content mismatch", "denied")
-        self._check_output_policy(initiative, payload["request"], context, result)
+        policy_receipt = self._check_output_policy(initiative, payload["request"], context, result)
         self._snapshot(work["snapshot_id"])
         edges = [e for e in context["configuration"].get("edges", []) if e["edge_id"] == edge_id and e["source_role"] == context["route"]["next_role"]]
         if len(edges) != 1:
@@ -417,7 +450,8 @@ class RuntimeService:
             self.ledger.db.execute("UPDATE attempts SET state='verified' WHERE id=? AND state='result-received'", (attempt_id,))
             self.ledger.db.execute("UPDATE work SET state='handover-ready',generation=generation+1 WHERE initiative=?", (initiative,))
             self.ledger.event(initiative, "handover-ready", {"attempt_id": attempt_id, "edge_id": edge_id,
-                                                         "next_role": edge["target_role"], "next_profile": edge["target_profile"]})
+                                                         "next_role": edge["target_role"], "next_profile": edge["target_profile"],
+                                                         "policy_receipt": policy_receipt})
         return {"state": "handover-ready", "next_role": edge["target_role"], "next_profile": edge["target_profile"],
                 "automatic_next_dispatch": False, "genuine_delivery_evidence": False}
 
@@ -456,10 +490,11 @@ class RuntimeService:
             "config_sha256": context["config_sha256"], "input_refs": request["input_refs"],
             "output_refs": [{"path": e["path"], "sha256": e["sha256"]} for e in result["evidence"]]}
         with self.ledger.transaction():
-            self.ledger.event(initiative, "policy-checked", receipt)
+            sequence = self.ledger.event(initiative, "policy-checked", receipt)
         if outcome != "passed":
             raise EOSValidationError("Mandatory policy verification " + outcome,
                                      "denied" if outcome == "failed" else "unavailable")
+        return {"sequence": sequence, "sha256": digest(receipt)}
 
     def export(self, initiative):
         self._snapshot(self.ledger.work(initiative)["snapshot_id"])

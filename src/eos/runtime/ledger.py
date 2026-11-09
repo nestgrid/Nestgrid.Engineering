@@ -69,8 +69,9 @@ class Ledger:
             raise
 
     def event(self, initiative, kind, payload):
-        self.db.execute("INSERT INTO events(initiative,kind,payload) VALUES (?,?,?)",
-                        (initiative, kind, canonical(payload)))
+        cursor = self.db.execute("INSERT INTO events(initiative,kind,payload) VALUES (?,?,?)",
+                                 (initiative, kind, canonical(payload)))
+        return cursor.lastrowid
 
     def save_snapshot(self, root, config_path, payload):
         ident = digest(payload)
