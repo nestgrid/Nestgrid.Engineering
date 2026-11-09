@@ -6,22 +6,23 @@
 ```yaml
 title: Local EOS Capability Delivery Architecture Recommendation
 eos_version: 1.3.0
-version: 0.14
-status: Sponsor approved partial provider-free delivery. Executable milestone paused and incomplete.
+version: 0.15
+status: Sponsor approved revised single-operator account assurance and bounded offline Engineering. Live execution remains held.
 owner: Solution Architect
 produced_by: Solution Architect
 consumed_by: Project Sponsor, Product Owner, Software Engineer, Independent Reviewer
 date: 2026-11-09
-supersedes: v0.13 pending delivery scope disposition. Approved v0.12 deferral, v0.8 assurance and prior evidence retain their scope.
+supersedes: v0.14 implementation pause and v0.8 use-time subject guarantee for the initial single-operator scope. Prior evidence and the live deferral retain their scope.
 related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003, ADR-001, ADR-003, ADR-007, ADR-008, TDR-002
 related_work_items: IR-PD-001
 related_repositories: engineering
 related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover (current)
 handover_routing:
-  next_stage: Paused at approved partial delivery boundary
-  next_role: Project Sponsor
-  next_action: Retain the checkpoint. A separately bounded proposal and applicable explicit decision are required for executable continuation.
-  approval_required: Partial delivery and the pause are approved. Subsequent executable scope, alternative integration, changed assurance or expenditure requires its applicable explicit decision.
+  next_stage: Bounded offline execution integration
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Complete protected working files, launch, output collection, account checks, recovery and sequential transfer on disposable state, then route focused Engineering, Independent Review and Security assurance.
+  approval_required: Sponsor authorised this bounded offline scope and revised account policy. Native operations, login, binding, installation and genuine dispatch require separate applicable authority.
   blockers: Native workspace and login-method restrictions have source support, with effective configuration still unverified. Confirmed subject enforcement within the allowed workspace is incompatible with the assessed ordinary alpha.3.2 request paths.
 ```
 
@@ -31,7 +32,19 @@ handover_routing:
 
 The dated guidance is Architecture-owned conformance advice under existing authority, not a new Sponsor approval or independent compatibility confirmation. The subsequent v0.3 recommendation rationale and completed Recommend checkpoint remain historical. Their proposed-language/approval requests do not create a repeat gate. Exact v0.3 is preserved in Git at `9f4c708`; the Pack governs the detailed logical mapping and neutral contract. v0.6 records the earlier account-confirmation method. v0.8 records the supplied Sponsor approval of the v0.7 recommendation. The 4 November native-method guidance is an as-of assessment: qualification, the exact ledger transition and post-transition metadata observation have subsequently completed in their recorded scopes. The current Engineering Plan and canonical reviews carry their evidence; their former pending steps below are not current instructions.
 
+## Approved Single-Operator Account Policy and Offline Resumption — v0.15
+
+The Sponsor authorised bounded Engineering and offline tests after the retained partial delivery. Live Pro execution remains deferred and both capability flags remain false. This decision changes the initial single-operator subject guarantee in v0.8. The existing confirmation of intent, applicable workspace and login-method restrictions, private credential boundary and governance constraints continue.
+
+Compare fresh account evidence with the confirmed account immediately before launch and again after the run, before output is accepted or dependent routing becomes eligible. A mismatch or unavailable evidence holds execution or output and stops dependent handovers. Retain uncertain work for reconciliation. Changing the expected account requires a fresh, exact explicit confirmation by the enrolled operator before future work uses it. Stale or replayed confirmation cannot change the expectation. A new expectation cannot approve an earlier withheld result. Workspace, provider route and credential protection remain independent requirements.
+
+These checks bound what EOS can establish at the two observation points. A change between observations may evade prevention and detection, including a change that reverses before the final check. A run may already have used a different account before EOS detects a mismatch. The Sponsor deliberately accepted this change of guarantee for the initial single-operator scope. The source-demonstrated preventive subject limitation in IR-LA-003 remains. This decision supplies no native verification, login, binding, installation, account change on a real profile or model invocation authority.
+
+**Handover to Mason / Software Engineer.** Reuse the existing execution path and implement the remaining protected file staging, launcher and output collection, account-change handling, recovery and sequential handover. Exercise real local helper processes and simulated provider responses on disposable state, with failure, interruption, account drift and stale confirmation. Preserve durable enrolment and evidence. Continue the focused Engineering, Independent Review and Security handovers, then return one integrated checkpoint separating offline evidence from native checks that require authority. [Implementation Plan](../03%20Implementation/Implementation%20Plan.md#single-completion-view)
+
 ## Approved Partial Delivery and Executable Pause — v0.14
+
+*Historical implementation pause. The retained partial delivery stands, and v0.15 governs bounded offline resumption.*
 
 The Project Sponsor approved retaining the implemented provider-free increment and independently assured disposable checkpoint and paused further executable-pilot implementation at that boundary. This is partial delivery. EOS continues, with the executable milestone incomplete and Product acceptance and release approval outstanding. The original Product criteria, first real-provider task, three genuine handovers and IR-PD-001 remain open.
 
