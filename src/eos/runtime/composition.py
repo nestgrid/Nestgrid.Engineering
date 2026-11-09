@@ -62,7 +62,8 @@ def compose_helper_handover(service, initiative, workspace, *, outputs, stdout, 
              if edge["edge_id"] == request["envelope"]["edge_id"])
     fixture = CodexHelperHandover(workspace, edge, outputs=outputs, stdout=stdout, account=account,
                                   snapshot_id=snapshot_id)
-    if (account.ledger is not service.ledger or fixture.plan.source != service.root or
+    if (account.ledger is not service.ledger or account.revalidate != service._snapshot or
+            fixture.plan.source != service.root or
             fixture.plan.controller != service.ledger.directory):
         raise EOSValidationError("Helper workspace is outside this controller", "denied")
     fixture.check(request, context)

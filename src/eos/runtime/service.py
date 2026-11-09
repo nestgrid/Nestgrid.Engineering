@@ -277,7 +277,8 @@ class RuntimeService:
             if (not fixture or self.control_check != adapter.check or
                     adapter.plan.source != self.root or adapter.plan.controller != self.ledger.directory):
                 raise EOSValidationError("Staged fixture and its controller check must match", "denied")
-        if type(adapter) is CodexHelperHandover and adapter.account.ledger is not self.ledger:
+        if type(adapter) is CodexHelperHandover and (
+                adapter.account.ledger is not self.ledger or adapter.account.revalidate != self._snapshot):
             raise EOSValidationError("Helper account guard belongs to another controller", "denied")
         control_scope = getattr(checker, "execution_scope", "unverified")
         execution_scope = getattr(adapter, "execution_scope", "unverified")
@@ -553,10 +554,7 @@ class RuntimeService:
         fields = {"request_sha256", "path", "text"}
         account_policy = intents[0][1].get("account_policy") if len(intents) == 1 else None
         if account_policy is not None:
-            from .provider_account_guard import ProviderAccountGuard
-            account_receipt = ProviderAccountGuard(self.ledger, None).require_after(initiative, attempt)
-            if (account_policy != CodexHelperHandover.account_policy or not isinstance(output, dict) or
-                    output.get("account_check") != digest(account_receipt)):
+            if account_policy != CodexHelperHandover.account_policy:
                 raise EOSValidationError("Staged output lacks required account evidence", "conflicting-authority")
             fields.add("account_check")
         if (len(intents) != 1 or len(results) != 1 or results[0][0] <= intents[0][0] or
@@ -567,6 +565,12 @@ class RuntimeService:
                 output["request_sha256"] != digest(request) or
                 not isinstance(output["path"], str) or not isinstance(output["text"], str)):
             raise EOSValidationError("Staged fixture output receipt changed or is missing", "conflicting-authority")
+        if account_policy is not None:
+            from .provider_account_guard import ProviderAccountGuard
+            guard = ProviderAccountGuard(self.ledger, None, revalidate=self._snapshot)
+            account_receipt = guard.require_after(initiative, attempt, publication=(intents[0][0], results[0][0]))
+            if output["account_check"] != digest(account_receipt):
+                raise EOSValidationError("Staged output lacks required account evidence", "conflicting-authority")
         raw = output["text"].encode("utf-8")
         if len(raw) > CodexStagedHandoverFixture.output_limit:
             raise EOSValidationError("Staged fixture output exceeds its limit", "denied")

@@ -102,6 +102,9 @@ class HelperHandoverTests(unittest.TestCase):
     def advance(self, adapter=None):
         return self.service.advance_sequential("test", adapter, **self.current())
 
+    def account_guard(self, observe):
+        return ProviderAccountGuard(self.service.ledger, observe, revalidate=self.service._snapshot)
+
     def invoke(self, responses, *, failed=False, corrupt=False):
         request = self.service.prepare_request("test", **self.current())
         attempt = request["attempt_id"]
@@ -124,7 +127,7 @@ class HelperHandoverTests(unittest.TestCase):
         stdout = b"".join((json.dumps(event) + "\n").encode() for event in events)
         with prepare_working_files(request, source=self.service.root,
                                    controller=self.service.ledger.directory) as workspace:
-            account = ProviderAccountGuard(self.service.ledger, responses)
+            account = self.account_guard(responses)
             adapter = compose_helper_handover(self.service, "test", workspace, account=account,
                 stdout=stdout, outputs={path: b"mismatched bytes" if corrupt else text}, **self.current())
             return self.advance(adapter)
@@ -223,7 +226,7 @@ class HelperHandoverTests(unittest.TestCase):
 
     def test_stale_account_confirmation_is_refused_before_future_work(self):
         self.record_observation("replacement", OTHER_ACCOUNT)
-        account = ProviderAccountGuard(self.service.ledger, lambda *_: OTHER_ACCOUNT)
+        account = self.account_guard(lambda *_: OTHER_ACCOUNT)
         prior = self.current()
         proposal = account.propose_replacement("test", observation_id="replacement", **prior)
         self.service.pause("test")
@@ -234,9 +237,48 @@ class HelperHandoverTests(unittest.TestCase):
         with self.assertRaisesRegex(EOSValidationError, "differs from the confirmed"):
             self.invoke(lambda *_: OTHER_ACCOUNT)
 
+    def move_account_receipts_after_publication(self):
+        # Keep all event payloads and their digests valid while corrupting the sequence.
+        with self.service.ledger.transaction():
+            self.service.ledger.db.execute(
+                "UPDATE events SET sequence=sequence+10000 "
+                "WHERE kind IN ('account-guard-before', 'account-guard-after-started', 'account-guard-after')"
+            )
+
+    def test_recovery_refuses_account_receipts_after_result_publication(self):
+        self.invoke(lambda *_: ACCOUNT)
+        self.move_account_receipts_after_publication()
+        self.restart()
+        with self.assertRaisesRegex(EOSValidationError, "publication order"):
+            self.advance()
+        self.assertFalse(any(event["kind"] == "next-assignment" for event in self.journal()["events"]))
+
+    def test_published_transfer_cannot_carry_late_account_receipts_to_successor(self):
+        self.invoke(lambda *_: ACCOUNT)
+        self.advance()
+        self.assertEqual(self.advance()["envelope"]["owner_role"], "Independent Reviewer")
+        self.move_account_receipts_after_publication()
+        self.restart()
+        with self.assertRaisesRegex(EOSValidationError, "publication order"):
+            self.service.prepare_request("test", **self.current())
+
+    def test_account_replacement_refuses_drift_in_the_pinned_approval(self):
+        self.record_observation("replacement", OTHER_ACCOUNT)
+        guard = self.account_guard(lambda *_: OTHER_ACCOUNT)
+        authority = self.current()
+        proposal = guard.propose_replacement("test", observation_id="replacement", **authority)
+        approval = self.fixture.root / "docs/approval.md"
+        approval.write_bytes(approval.read_bytes() + b"\nChanged.\n")
+        self.assertEqual(self.current(), authority)
+        with self.assertRaisesRegex(EOSValidationError, "Context changed"):
+            guard.confirm_replacement("test", observation_id="replacement", confirm=True,
+                                      proposal_sha256=proposal["proposal_sha256"], **authority)
+        self.assertFalse(any(event["kind"] == "account-guard-replacement-confirmed"
+                             for event in self.journal()["events"]))
+
     def test_exact_replacement_confirmation_releases_future_work(self):
         self.record_observation("replacement", OTHER_ACCOUNT)
-        guard = ProviderAccountGuard(self.service.ledger, lambda *_: OTHER_ACCOUNT)
+        guard = self.account_guard(lambda *_: OTHER_ACCOUNT)
         authority = self.current()
         proposal = guard.propose_replacement("test", observation_id="replacement", **authority)
         guard.confirm_replacement("test", observation_id="replacement", confirm=True,

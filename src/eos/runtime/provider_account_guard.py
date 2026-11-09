@@ -57,11 +57,13 @@ class ProviderAccountGuard:
     Each call must collect a new ProviderIdentity or return None. Call guard
     methods outside an existing transaction. The caller owns dispatch and
     output transitions and must require the retained postcheck for that attempt.
+    The controller supplies its current source and sealed snapshot validator.
     """
 
-    def __init__(self, ledger, observe):
+    def __init__(self, ledger, observe, *, revalidate):
         self.ledger = ledger
         self.observe = observe
+        self.revalidate = revalidate
 
     def _events(self, initiative, *kinds):
         placeholders = ','.join('?' for _ in kinds)
@@ -77,7 +79,7 @@ class ProviderAccountGuard:
             raise EOSValidationError('Account check authority is stale', 'conflicting-authority')
         enrolled = self._events(initiative, 'enrolled')
         binding = enrolled[0][2] if len(enrolled) == 1 else {}
-        context = self.ledger.snapshot(snapshot_id)['payload']
+        context = self.revalidate(snapshot_id)
         if (not work['binding'] or not binding or not _same_record(_record(work['binding']), binding) or
                 type(binding.get('uid')) is not int or binding['uid'] != os.getuid() or
                 binding.get('scope') != initiative or context.get('initiative_id') != initiative or
@@ -232,10 +234,14 @@ class ProviderAccountGuard:
             raise
         return result
 
-    def require_after(self, initiative, attempt_id):
+    def require_after(self, initiative, attempt_id, *, publication=None):
         """Read the durable matched postcheck before accepting output or handover."""
         records = self._attempt_events(initiative, attempt_id)
         if tuple(kind for _, kind, _ in records) == _ATTEMPT_EVENTS:
+            if publication is not None:
+                intent_sequence, result_sequence = publication
+                if not intent_sequence < records[0][0] < records[2][0] < result_sequence:
+                    raise EOSValidationError('Account postcheck is outside the attempt publication order', 'denied')
             link = {'attempt_id': attempt_id, 'before_sha256': digest(records[0][2])}
             result = records[2][2]
             generation = result.get('generation')

@@ -37,7 +37,10 @@ class ProviderAccountGuardTests(unittest.TestCase):
                                  'verification': 'unverified'}
         self.ledger.event('test', 'provider-identity-bound', self.original_binding)
         self.observe = Mock(return_value=self.original)
-        self.guard = ProviderAccountGuard(self.ledger, self.observe)
+        self.guard = ProviderAccountGuard(self.ledger, self.observe, revalidate=self.snapshot_payload)
+
+    def snapshot_payload(self, snapshot_id):
+        return self.ledger.snapshot(snapshot_id)['payload']
 
     def current(self):
         work = self.ledger.work('test')
@@ -54,7 +57,7 @@ class ProviderAccountGuardTests(unittest.TestCase):
     def reopen(self):
         self.ledger.close()
         self.ledger = Ledger(self.root / 'state', existing_only=True)
-        self.guard = ProviderAccountGuard(self.ledger, self.observe)
+        self.guard = ProviderAccountGuard(self.ledger, self.observe, revalidate=self.snapshot_payload)
 
     def before(self, attempt_id='attempt:one', **changes):
         return self.guard.before('test', attempt_id=attempt_id, **(self.current() | changes))
