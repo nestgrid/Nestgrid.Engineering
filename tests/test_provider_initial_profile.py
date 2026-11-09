@@ -1,9 +1,12 @@
 """First-profile preparation on disposable controllers, with no process or network."""
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import closing, redirect_stderr, redirect_stdout
+import fcntl
 import io
 import json
 import os
 import platform
+import shutil
+import sqlite3
 import sys
 import unittest
 from unittest.mock import patch
@@ -17,6 +20,7 @@ from eos.runtime.adapters.codex_native_qualification_policy import CodexNativeQu
 from eos.runtime.adapters.codex_provider_profile import CodexProviderProfile
 from eos.runtime.adapters.codex_qualification_files import sha
 from eos.runtime.adapters.codex_runtime_catalog import CodexRuntimeCatalog
+from eos.runtime.provider_profiles import ProviderProfiles
 from eos.runtime.service import RuntimeService
 from tests.support import Fixture
 
@@ -60,9 +64,9 @@ class ProviderInitialProfileTests(unittest.TestCase):
         self.binding_id = self.enrolment['principal_binding_id']
         self.inputs = {'snapshot_id': self.snapshot, 'generation': 1, 'principal_binding_id': self.binding_id}
 
-    def prepare(self, **changes):
-        return self.service.provider_prepare_initial_preview('test', self.descriptor['descriptor_id'],
-                                                            **(self.inputs | changes))
+    def prepare(self, descriptor_id=None, **changes):
+        return RuntimeService.provider_prepare_initial_preview(self.fixture.root, self.fixture.state, 'test',
+            descriptor_id or self.descriptor['descriptor_id'], **(self.inputs | changes))
 
     def assert_refused(self, code, message=None, **changes):
         before = self.ledger.export('test')
@@ -73,19 +77,47 @@ class ProviderInitialProfileTests(unittest.TestCase):
             self.assertIn(message, str(failure.exception))
         self.assertEqual(self.ledger.export('test'), before)
 
-    def command(self, command, *args):
+    def command(self, command, *args, state=None):
         output = io.StringIO()
         with redirect_stdout(output), redirect_stderr(output):
             status = main([command, '--root', str(self.fixture.root), '--initiative', 'test',
-                           '--state-dir', str(self.fixture.state), '--json', *args])
+                           '--state-dir', str(state or self.fixture.state), '--json', *args])
         return status, json.loads(output.getvalue())
+
+    def preview_command(self, *, state=None, generation=1):
+        return self.command('provider-prepare-initial-preview',
+            '--descriptor-id', self.descriptor['descriptor_id'], '--snapshot', self.snapshot,
+            '--expected-generation', str(generation), '--principal-binding-id', self.binding_id, state=state)
+
+    @staticmethod
+    def controller_bytes(directory):
+        return {path.name: path.read_bytes() for path in directory.iterdir()}
+
+    def interrupted_state(self, mode):
+        writer = self.fixture.base / ('writer-' + mode)
+        writer.mkdir(mode=0o700)
+        database = writer / self.ledger.path.name
+        shutil.copy2(self.ledger.path, database)
+        interrupted = self.fixture.base / ('interrupted-' + mode)
+        with closing(sqlite3.connect(database, isolation_level=None)) as db:
+            self.assertEqual(db.execute('PRAGMA journal_mode=' + mode).fetchone()[0], mode)
+            db.execute('PRAGMA cache_size=4')
+            if mode == 'wal':
+                db.execute('PRAGMA wal_autocheckpoint=0')
+                db.execute("UPDATE work SET generation=2 WHERE initiative='test'")
+            db.execute('BEGIN IMMEDIATE')
+            db.execute("UPDATE work SET generation=3 WHERE initiative='test'")
+            for _ in range(12):
+                db.execute("INSERT INTO events(initiative,kind,payload) VALUES ('test','spill',?)", ('x' * 32768,))
+            # Copy the actual dirty database and SQLite sidecars before closing
+            # the writer. No process owns a lock on the copied recovery image.
+            shutil.copytree(writer, interrupted)
+        return interrupted
 
     def test_operator_prepares_exact_inputs_without_mutation(self):
         before = self.ledger.export('test')
         database = self.ledger.path.read_bytes()
-        status, result = self.command('provider-prepare-initial-preview',
-            '--descriptor-id', self.descriptor['descriptor_id'], '--snapshot', self.snapshot,
-            '--expected-generation', '1', '--principal-binding-id', self.binding_id)
+        status, result = self.preview_command()
         self.assertEqual(status, 0)
         self.assertEqual(result, self.prepare())
         self.assertEqual(result['state'], 'first-profile-qualification-required')
@@ -108,6 +140,128 @@ class ProviderInitialProfileTests(unittest.TestCase):
         self.assertEqual(self.ledger.path.read_bytes(), database)
         self.assertEqual(list(self.ledger.directory.iterdir()), [self.ledger.path])
 
+    def test_refuses_hot_rollback_and_interrupted_wal_without_recovery(self):
+        for mode, expected_generation, sidecars in (
+                ('delete', 1, {'-journal'}), ('wal', 2, {'-wal', '-shm'})):
+            with self.subTest(mode=mode):
+                state = self.interrupted_state(mode)
+                before = self.controller_bytes(state)
+                database = self.ledger.path.name
+                self.assertEqual(set(before), {database, *(database + suffix for suffix in sidecars)})
+                if mode == 'delete':
+                    self.assertEqual(before[database + '-journal'][:8], bytes.fromhex('d9d505f920a163d7'))
+                    self.assertNotEqual(before[database], self.ledger.path.read_bytes())
+
+                for generation in (expected_generation, 0):
+                    with patch('eos.runtime.ledger.sqlite3.connect', side_effect=AssertionError('opened SQLite')):
+                        status, refusal = self.preview_command(state=state, generation=generation)
+                    self.assertEqual(status, 2)
+                    self.assertEqual(refusal['error'], 'unavailable')
+                    self.assertIn('recovery sidecars', refusal['message'])
+                    self.assertEqual(self.controller_bytes(state), before)
+
+                # A separate writable copy proves that these are real
+                # recoverable artifacts, not empty sidecar sentinels.
+                control = self.fixture.base / ('recovery-control-' + mode)
+                shutil.copytree(state, control)
+                with closing(RuntimeService(self.fixture.root, control, existing_only=True)) as service:
+                    self.assertEqual(service.ledger.work('test')['generation'], expected_generation)
+                recovered = self.controller_bytes(control)
+                self.assertEqual(set(recovered), {database})
+                self.assertNotEqual(recovered[database], before[database])
+
+    def test_refuses_wal_format_even_without_sidecars(self):
+        with closing(sqlite3.connect(self.ledger.path)) as db:
+            self.assertEqual(db.execute('PRAGMA journal_mode=wal').fetchone()[0], 'wal')
+        before = self.controller_bytes(self.fixture.state)
+        self.assertEqual(set(before), {self.ledger.path.name})
+        with patch('eos.runtime.ledger.sqlite3.connect', side_effect=AssertionError('opened SQLite')):
+            status, refusal = self.preview_command()
+        self.assertEqual(status, 2)
+        self.assertIn('rollback-format', refusal['message'])
+        self.assertEqual(self.controller_bytes(self.fixture.state), before)
+
+    def test_refuses_active_provider_operation_before_events_or_material(self):
+        with ProviderProfiles(self.service)._operation_lock():
+            before = self.controller_bytes(self.fixture.state)
+            self.assertEqual(set(before), {self.ledger.path.name, 'provider-operation.lock'})
+            self.assertFalse(any(event['kind'].startswith('provider-')
+                                 for event in self.ledger.export('test')['events']))
+            with patch.object(CodexInitialQualification, 'prepare', side_effect=AssertionError('checked build')):
+                status, refusal = self.preview_command()
+            self.assertEqual(status, 2)
+            self.assertEqual(refusal['error'], 'denied')
+            self.assertIn('provider operation is active', refusal['message'])
+            self.assertEqual(self.controller_bytes(self.fixture.state), before)
+
+    def test_existing_idle_lock_is_held_read_only_through_preview(self):
+        with ProviderProfiles(self.service)._operation_lock():
+            pass
+        lock = self.ledger.directory / 'provider-operation.lock'
+        original = CodexInitialQualification.prepare
+        before = self.controller_bytes(self.fixture.state)
+
+        def check_shared_lease(descriptor):
+            with lock.open('rb') as contender, self.assertRaises(BlockingIOError):
+                fcntl.flock(contender.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return original(descriptor)
+
+        with patch.object(CodexInitialQualification, 'prepare', side_effect=check_shared_lease):
+            self.assertEqual(self.preview_command()[0], 0)
+        self.assertEqual(self.controller_bytes(self.fixture.state), before)
+
+    def test_refuses_lock_created_or_modified_during_preview(self):
+        lock = self.ledger.directory / 'provider-operation.lock'
+        original = CodexInitialQualification.prepare
+
+        def change_lock(descriptor):
+            result = original(descriptor)
+            if lock.exists():
+                lock.write_bytes(b'changed by contender')
+            else:
+                with ProviderProfiles(self.service)._operation_lock():
+                    pass
+                lock.unlink()  # A transient first operation still changes the directory.
+            return result
+
+        with patch.object(CodexInitialQualification, 'prepare', side_effect=change_lock):
+            self.assert_refused('conflicting-authority', 'Controller changed')
+            self.assertFalse(lock.exists())
+            with ProviderProfiles(self.service)._operation_lock():
+                pass
+            self.assert_refused('conflicting-authority', 'Provider operation lock changed')
+            self.assertEqual(lock.read_bytes(), b'changed by contender')
+
+    def test_refuses_committed_work_change_during_preview(self):
+        original = CodexInitialQualification.prepare
+
+        def pause_work(descriptor):
+            result = original(descriptor)
+            self.service.pause('test')
+            return result
+
+        with patch.object(CodexInitialQualification, 'prepare', side_effect=pause_work):
+            with self.assertRaisesRegex(EOSValidationError, 'Controller changed'):
+                self.prepare()
+        self.assertEqual(self.ledger.work('test')['generation'], 2)
+        self.assertEqual(self.ledger.work('test')['state'], 'paused')
+
+    def test_refuses_sidecar_that_appears_during_preview(self):
+        original = CodexInitialQualification.prepare
+        sidecar = self.ledger.path.with_name(self.ledger.path.name + '-wal')
+        before = self.controller_bytes(self.fixture.state)
+
+        def add_sidecar(descriptor):
+            result = original(descriptor)
+            sidecar.write_bytes(b'appeared during preview')
+            return result
+
+        with patch.object(CodexInitialQualification, 'prepare', side_effect=add_sidecar):
+            status, refusal = self.preview_command()
+        self.assertEqual(status, 2)
+        self.assertIn('recovery sidecars', refusal['message'])
+        self.assertEqual(self.controller_bytes(self.fixture.state), {**before, sidecar.name: b'appeared during preview'})
+
     def test_current_schema_updates_only_the_three_changed_documents(self):
         base = CodexNativeQualificationPolicy().requirements
         current = self.prepare()['preparation']['schema_requirements']
@@ -122,7 +276,8 @@ class ProviderInitialProfileTests(unittest.TestCase):
                         {'principal_binding_id': 'different-operator'}):
             with self.subTest(changes=changes):
                 self.assert_refused('conflicting-authority', **changes)
-        with patch('eos.runtime.provider_profiles.os.getuid', return_value=os.getuid() + 1):
+        with patch('eos.runtime.provider_profiles.os', wraps=os) as provider_os:
+            provider_os.getuid.return_value = os.getuid() + 1
             self.assert_refused('denied', 'Enrolled current operator')
 
     def test_requires_the_unique_exact_enrolment_event(self):
@@ -192,7 +347,7 @@ class ProviderInitialProfileTests(unittest.TestCase):
     def test_unknown_target_and_existing_application_paths_stay_closed(self):
         before = self.ledger.export('test')
         with self.assertRaisesRegex(EOSValidationError, 'not assessed for preparation'):
-            self.service.provider_prepare_initial_preview('test', 'unassessed', **self.inputs)
+            self.prepare(descriptor_id='unassessed')
         self.prepare()
         with self.assertRaisesRegex(EOSValidationError, 'Only the assessed provider executable'):
             self.service.provider_prepare('test', self.executable)

@@ -9,17 +9,21 @@ from eos.core.json_records import canonical, loads, digest
 
 
 class Ledger:
-    def __init__(self, directory: Path, *, existing_only=False):
+    def __init__(self, directory: Path, *, existing_only=False, read_only=False):
         self.directory = Path(os.path.abspath(directory))
         if self.directory.is_symlink():
             raise EOSValidationError("State directory cannot be a symlink", "denied")
-        if not existing_only:
+        if not (existing_only or read_only):
             self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.directory = self.directory.resolve(strict=True)
         mode = self.directory.stat()
         if mode.st_uid != os.getuid() or stat.S_IMODE(mode.st_mode) & 0o077:
             raise EOSValidationError("State directory must be private to its local owner", "denied")
         self.path = self.directory / "state.sqlite3"
+        self._read_state = None
+        if read_only:
+            self._open_stopped_read()
+            return
         if self.path.is_symlink():
             raise EOSValidationError("Ledger cannot be a symlink", "denied")
         flags = os.O_RDWR | os.O_NOFOLLOW
@@ -54,6 +58,68 @@ class Ledger:
             if isinstance(exc, sqlite3.Error):
                 raise EOSValidationError("Controller database unavailable or invalid", "unavailable") from exc
             raise
+
+    @staticmethod
+    def file_stamp(metadata):
+        return (metadata.st_dev, metadata.st_ino, metadata.st_mode, metadata.st_uid, metadata.st_nlink,
+                metadata.st_size, metadata.st_mtime_ns, metadata.st_ctime_ns)
+
+    def _stopped_state(self):
+        directory = self.directory.lstat()
+        if (not stat.S_ISDIR(directory.st_mode) or self.directory != self.directory.resolve(strict=True) or
+                directory.st_uid != os.getuid() or directory.st_mode & 0o077):
+            raise EOSValidationError("Read-only controller directory changed or is unsafe", "denied")
+        if any(path.name.casefold().startswith(self.path.name + '-') for path in self.directory.iterdir()):
+            raise EOSValidationError("Controller has SQLite recovery sidecars", "unavailable")
+        database = self.path.lstat()
+        if (not stat.S_ISREG(database.st_mode) or database.st_nlink != 1 or
+                database.st_uid != os.getuid() or database.st_mode & 0o077):
+            raise EOSValidationError("Read-only controller database is unsafe", "denied")
+        directory_stamp = self.file_stamp(directory)
+        if directory_stamp != self.file_stamp(self.directory.lstat()):
+            raise EOSValidationError("Controller directory changed during read-only inspection", "conflicting-authority")
+        return directory_stamp, self.file_stamp(database)
+
+    def _require_stopped_state(self):
+        if self._read_state is None or self._read_state != self._stopped_state():
+            raise EOSValidationError("Controller changed during read-only inspection", "conflicting-authority")
+
+    def _open_stopped_read(self):
+        # SQLite sees only a memory image, so it cannot recover, checkpoint or
+        # create sidecars at the controller even if disk state changes mid-read.
+        self._read_state = self._stopped_state()
+        with os.fdopen(os.open(self.path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), 'rb') as source:
+            if self.file_stamp(os.fstat(source.fileno())) != self._read_state[1]:
+                raise EOSValidationError("Controller database changed before read-only inspection", "conflicting-authority")
+            image = source.read()
+        self._require_stopped_state()
+        # SQLite header bytes 18 and 19 are the write and read format versions.
+        if len(image) < 100 or image[:16] != b'SQLite format 3\x00' or image[18:20] != b'\x01\x01':
+            raise EOSValidationError("Read-only inspection requires a rollback-format SQLite database", "unavailable")
+        if not hasattr(sqlite3.Connection, 'deserialize'):
+            raise EOSValidationError("SQLite memory image inspection is unavailable", "unsupported-capability")
+        self.db = sqlite3.connect(':memory:', isolation_level=None)
+        try:
+            self.db.deserialize(image)
+            self.db.row_factory = sqlite3.Row
+            self.db.execute("PRAGMA temp_store=MEMORY")
+            self.db.execute("PRAGMA query_only=ON")
+            if self.db.execute("PRAGMA user_version").fetchone()[0] != 1:
+                raise EOSValidationError("Unsupported state schema; stop and restore a compatible backup")
+        except BaseException as exc:
+            self.db.close()
+            if isinstance(exc, sqlite3.Error):
+                raise EOSValidationError("Controller database unavailable or invalid", "unavailable") from exc
+            raise
+
+    @contextmanager
+    def stable_read(self):
+        self._require_stopped_state()
+        try:
+            yield
+            self._require_stopped_state()
+        except sqlite3.Error as exc:
+            raise EOSValidationError("Controller database unavailable or invalid", "unavailable") from exc
 
     def close(self):
         self.db.close()

@@ -15,12 +15,13 @@ from .sequential_dispatcher import REQUIRED_CONTROLS, SequentialDispatcher
 
 
 class RuntimeService:
-    def __init__(self, root: Path, state_dir: Path, *, control_check=None, policy_check=None, existing_only=False):
+    def __init__(self, root: Path, state_dir: Path, *, control_check=None, policy_check=None, existing_only=False,
+                 read_only=False):
         self.root = Path(root).resolve(strict=True)
         state = Path(state_dir).resolve()
         if state.is_relative_to(self.root):
             raise EOSValidationError("Controller state must be outside the EOS worker root", "denied")
-        self.ledger = Ledger(Path(state_dir), existing_only=existing_only)
+        self.ledger = Ledger(Path(state_dir), existing_only=existing_only, read_only=read_only)
         # Trusted composition/test ports, never populated from repository/model/CLI JSON.
         # The shipped composition has no verified effective control evidence yet.
         self.control_check = control_check
@@ -330,10 +331,16 @@ class RuntimeService:
         from .provider_profiles import ProviderProfiles
         return ProviderProfiles(self).prepare(initiative, executable)
 
-    def provider_prepare_initial_preview(self, initiative, descriptor_id, *, snapshot_id, generation, principal_binding_id):
+    @classmethod
+    def provider_prepare_initial_preview(cls, root, state_dir, initiative, descriptor_id, *, snapshot_id,
+                                         generation, principal_binding_id):
         from .provider_initial_profile import ProviderInitialProfile
-        return ProviderInitialProfile(self).prepare(initiative, descriptor_id, snapshot_id=snapshot_id,
-            generation=generation, principal_binding_id=principal_binding_id)
+        service = cls(root, state_dir, read_only=True)
+        try:
+            return ProviderInitialProfile(service).prepare(initiative, descriptor_id, snapshot_id=snapshot_id,
+                generation=generation, principal_binding_id=principal_binding_id)
+        finally:
+            service.close()
 
     def provider_status(self, initiative):
         from .provider_profiles import ProviderProfiles

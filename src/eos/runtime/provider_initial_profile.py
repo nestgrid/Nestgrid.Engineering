@@ -1,4 +1,8 @@
 """Bind a first-profile qualification target to protected idle work."""
+from contextlib import ExitStack, contextmanager
+import os
+import stat
+
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import canonical, digest
 from .adapters.codex_identity_configuration import identity_configuration
@@ -12,8 +16,44 @@ class ProviderInitialProfile:
         self.profiles = ProviderProfiles(service)
         self.ledger = service.ledger
 
+    def _lock_stamp(self, path):
+        try:
+            metadata = path.lstat()
+        except FileNotFoundError:
+            return None
+        if (not stat.S_ISREG(metadata.st_mode) or metadata.st_uid != os.getuid() or
+                metadata.st_mode & 0o077 or metadata.st_nlink != 1):
+            raise EOSValidationError('Provider operation lock is unsafe', 'denied')
+        return self.ledger.file_stamp(metadata)
+
+    @contextmanager
+    def _idle_operation(self):
+        try:
+            import fcntl
+        except ImportError as exc:
+            raise EOSValidationError('Provider operations require the supported local lock facility',
+                                     'unsupported-capability') from exc
+        path = self.ledger.directory / 'provider-operation.lock'
+        before = self._lock_stamp(path)
+        with ExitStack() as stack:
+            if before is not None:
+                fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+                stack.callback(os.close, fd)
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                except BlockingIOError as exc:
+                    raise EOSValidationError('Another provider operation is active', 'denied') from exc
+                if self.ledger.file_stamp(os.fstat(fd)) != before or self._lock_stamp(path) != before:
+                    raise EOSValidationError('Provider operation lock changed', 'conflicting-authority')
+            # An absent lock stays absent. Directory revalidation also catches
+            # transient creation and removal before the preview can succeed.
+            with self.ledger.stable_read():
+                yield
+                if self._lock_stamp(path) != before:
+                    raise EOSValidationError('Provider operation lock changed', 'conflicting-authority')
+
     def prepare(self, initiative, descriptor_id, *, snapshot_id, generation, principal_binding_id):
-        with self.ledger.transaction():
+        with self._idle_operation():
             work, context, actor = self.profiles._actor(initiative, mutate=True)
             if (type(generation) is not int or work['generation'] != generation or
                     work['snapshot_id'] != snapshot_id or actor['principal_binding_id'] != principal_binding_id):

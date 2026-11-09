@@ -87,9 +87,13 @@ def main(argv=None):
             from hashlib import sha256
             root_key = sha256(str(args.root.resolve()).encode()).hexdigest()[:16]
             state = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local" / "state")) / "eos" / root_key
-        service = RuntimeService(args.root, state,
-            existing_only=args.command in {'status', 'provider-declare-intent', 'provider-prepare-initial-preview'})
-        if args.command == "context":
+        if args.command != 'provider-prepare-initial-preview':
+            service = RuntimeService(args.root, state, existing_only=args.command in {'status', 'provider-declare-intent'})
+        if args.command == 'provider-prepare-initial-preview':
+            value = RuntimeService.provider_prepare_initial_preview(args.root, state, args.initiative,
+                args.descriptor_id, snapshot_id=args.snapshot, generation=args.expected_generation,
+                principal_binding_id=args.principal_binding_id)
+        elif args.command == "context":
             value = service.context(args.config, args.initiative)
         elif args.command == "start":
             value = service.start(args.snapshot, args.initiative)
@@ -103,9 +107,6 @@ def main(argv=None):
             value = service.execute(args.initiative, loads(read_bytes(args.root, args.request).decode("utf-8")))
         elif args.command == "provider-prepare":
             value = service.provider_prepare(args.initiative, args.codex)
-        elif args.command == 'provider-prepare-initial-preview':
-            value = service.provider_prepare_initial_preview(args.initiative, args.descriptor_id, snapshot_id=args.snapshot,
-                generation=args.expected_generation, principal_binding_id=args.principal_binding_id)
         elif args.command == "provider-status":
             value = service.provider_status(args.initiative)
         elif args.command == "provider-update":
