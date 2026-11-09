@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import pwd
 import shlex
 import sqlite3
 import stat
@@ -44,8 +45,11 @@ def prepare(previous, output):
         raise ValueError('preserved terminal failure required')
     root=Path(old['repository']).resolve(strict=True)
     state = Path(old['state_directory'])
-    home = Path.home().resolve(strict=True)
-    state_root = (Path(os.environ.get('XDG_STATE_HOME', home / '.local' / 'state')) / 'eos').resolve()
+    home = Path(pwd.getpwuid(os.getuid()).pw_dir).resolve(strict=True)
+    state_home = Path(os.environ.get('XDG_STATE_HOME', home / '.local' / 'state'))
+    if not state_home.is_absolute():
+        raise ValueError('absolute persistent state home required')
+    state_root = (state_home / 'eos').resolve()
     handovers = state / 'operator-handovers'
     if (not state_root.is_relative_to(home) or state.parent != state_root or state.is_relative_to(root) or
             previous.parent != handovers or output.parent != handovers):

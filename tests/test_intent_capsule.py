@@ -12,6 +12,7 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import redirect_stdout
 from threading import Barrier
+from types import SimpleNamespace
 from unittest.mock import patch
 import zipfile
 
@@ -69,7 +70,7 @@ class IntentCapsuleTests(unittest.TestCase):
         self.path_before=list(sys.path);self.addCleanup(lambda:sys.path.__setitem__(slice(None),self.path_before))
 
     def prepare(self, output):
-        with patch.object(Path, 'home', return_value=self.home), patch.dict(os.environ, clear=True):
+        with patch('pwd.getpwuid', return_value=SimpleNamespace(pw_dir=str(self.home))), patch.dict(os.environ, clear=True):
             return self.builder.prepare(self.previous, output)
 
     def test_default_is_pure_immutable_prepare_only_with_complete_source_bundle(self):
@@ -149,6 +150,11 @@ class IntentCapsuleTests(unittest.TestCase):
         shutil.copytree(self.output, relocated)
         with patch.object(self.driver, 'BASE', relocated), self.assertRaisesRegex(ValueError, 'location-changed'):
             self.driver.preflight()
+
+    def test_environment_cannot_define_a_temporary_operator_home(self):
+        with patch.dict(os.environ, {'HOME': str(self.home), 'XDG_STATE_HOME': str(self.home / '.local/state')}):
+            with self.assertRaisesRegex(ValueError, 'persistent controller'):
+                self.builder.prepare(self.previous, self.handovers / 'bad-home')
 
     def test_missing_ledger_or_predecessor_stops_without_recreating_state(self):
         marker = self.previous / 'observation-started.json'
