@@ -4,6 +4,53 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.42
+status: IR-LE-018 resolved in source and fixtures; Sponsor recovery decision pending
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Project Sponsor
+date: 2026-11-09
+supersedes: v0.41 current assessment and routing; prior body preserved in full
+review_scope: IR-LE-018 reporting correction at d2ae0be only
+recommendation: Proceed to Mason for the reserved Sponsor recovery decision
+next_review_trigger: Changed evidence relevant to an approved recovery route
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt and Sponsor recovery decision
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Present the Plan v0.79 recovery decision to the Sponsor and retain the hold pending recorded authority.
+  approval_required: Separate Sponsor recovery decision under the existing workflow
+  blockers: Original controller and packet unavailable at indexed paths, post-issuance consumption unknown and recorded executable seal differs.
+```
+
+## Current focused confirmation — v0.42
+
+**IR-LE-018 is Low/Resolved.** Review assessed only `d2ae0beb3cee20a8c688db229ba5973ef321c42a` against Product FR-04, NFR-01 and AC-04 and the approved Pack's recovery rules. Mason's separate acceptance is recorded in [Plan v0.79](../artefacts/03%20Implementation/Implementation%20Plan.md#review-v041-owner-disposition). IR-LE-016 and IR-LE-017 retain their v0.41 closure and scope.
+
+Both changed fixture tests passed. In a separate timed fixture, the winner committed its claim and waited in the stub observer before publishing a receipt. The invocation still in private input then exited 2 with `status=blocked`, `instruction_consumed=null` and `claim_ownership_confirmed=false`. It opened no controller and wrote no receipt. The journal contained one claim and only the winner published the receipt with both fields true. The separate owner run passed 16 capsule tests. Evidence is limited to source and disposable fixtures.
+
+**Mason / Software Engineer:** receive the closure and present the reserved recovery decision in Plan v0.79 to the Sponsor. The recovery hold remains in effect pending that decision.
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.42 | 2026-11-09 | Confirmed IR-LE-018 Low/Resolved at `d2ae0be` with two changed tests and an independent contention probe. | Mason to Sponsor recovery decision. |
+
+## Historical assessment — complete v0.41 and earlier
+
+The prior body follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior body SHA-256 `43dbff5080b923b55ffb284b18c676c110bd81ca24db7d2c43fe3dd6614e2752`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.41
 status: IR-LE-016 and IR-LE-017 resolved in fixtures; IR-LE-018 open
 owner: Independent Reviewer
