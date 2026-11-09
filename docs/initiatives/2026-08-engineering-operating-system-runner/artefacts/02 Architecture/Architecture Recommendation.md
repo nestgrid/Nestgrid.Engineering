@@ -6,22 +6,22 @@
 ```yaml
 title: Local EOS Capability Delivery Architecture Recommendation
 eos_version: 1.3.0
-version: 0.13
-status: Disposable checkpoint independently confirmed. Recommend retaining the usable partial increment and pausing the executable pilot.
+version: 0.14
+status: Sponsor approved partial provider-free delivery. Executable milestone paused and incomplete.
 owner: Solution Architect
 produced_by: Solution Architect
 consumed_by: Project Sponsor, Product Owner, Software Engineer, Independent Reviewer
 date: 2026-11-09
-supersedes: v0.12 Engineering routing after checkpoint confirmation. Approved v0.12 deferral, v0.8 assurance and prior evidence retain their scope.
+supersedes: v0.13 pending delivery scope disposition. Approved v0.12 deferral, v0.8 assurance and prior evidence retain their scope.
 related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003, ADR-001, ADR-003, ADR-007, ADR-008, TDR-002
 related_work_items: IR-PD-001
 related_repositories: engineering
 related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover (current)
 handover_routing:
-  next_stage: Sponsor delivery scope disposition after the disposable checkpoint
+  next_stage: Paused at approved partial delivery boundary
   next_role: Project Sponsor
-  next_action: Decide whether to retain the completed provider-free increment and pause further executable-pilot work at this boundary.
-  approval_required: Sponsor owns the delivery disposition. Alternative integration, changed assurance or expenditure requires its applicable explicit decision.
+  next_action: Retain the checkpoint. A separately bounded proposal and applicable explicit decision are required for executable continuation.
+  approval_required: Partial delivery and the pause are approved. Subsequent executable scope, alternative integration, changed assurance or expenditure requires its applicable explicit decision.
   blockers: Native workspace and login-method restrictions have source support, with effective configuration still unverified. Confirmed subject enforcement within the allowed workspace is incompatible with the assessed ordinary alpha.3.2 request paths.
 ```
 
@@ -31,7 +31,19 @@ handover_routing:
 
 The dated guidance is Architecture-owned conformance advice under existing authority, not a new Sponsor approval or independent compatibility confirmation. The subsequent v0.3 recommendation rationale and completed Recommend checkpoint remain historical. Their proposed-language/approval requests do not create a repeat gate. Exact v0.3 is preserved in Git at `9f4c708`; the Pack governs the detailed logical mapping and neutral contract. v0.6 records the earlier account-confirmation method. v0.8 records the supplied Sponsor approval of the v0.7 recommendation. The 4 November native-method guidance is an as-of assessment: qualification, the exact ledger transition and post-transition metadata observation have subsequently completed in their recorded scopes. The current Engineering Plan and canonical reviews carry their evidence; their former pending steps below are not current instructions.
 
+## Approved Partial Delivery and Executable Pause — v0.14
+
+The Project Sponsor approved retaining the implemented provider-free increment and independently assured disposable checkpoint and paused further executable-pilot implementation at that boundary. This is partial delivery. EOS continues, with the executable milestone incomplete and Product acceptance and release approval outstanding. The original Product criteria, first real-provider task, three genuine handovers and IR-PD-001 remain open.
+
+- **Available now.** The existing provider-free CLI inspects effective configuration, authority and its provenance, recorded owner, blockers and next action. Preserve the existing private controller, backup and operation evidence. [Operator guidance](../../../../guides/Local%20EOS%20CLI.md)
+- **Retained fixture evidence.** The closed disposable checkpoint stages explicit sealed input bytes in memory, verifies ledger-held output, recovers across fresh processes and records one eligible next-owner assignment without replaying uncertain work. Sentinel confirmed IR-LE-028 in that scope. Fixture transfers earn zero genuine delivery credit. The Plan records the focused results, first startup-test error and subsequent passing results. [Engineering Review v0.53](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md) · [Engineering completion view](../03%20Implementation/Implementation%20Plan.md#single-completion-view)
+- **Outstanding.** Native protected filesystem staging, launch and output import, effective controls, executable workflow authority and verified use-time identity are incomplete or unverified. IR-LA-003 remains an unresolved incompatibility for the assessed composition. The v0.12 build-specific deferral and v0.8 assurance remain in force. Native operations, binding, genuine model work and automatic dispatch remain held.
+
+No executable continuation is authorised by this disposition. Build-specific onboarding, qualification expansion and additional fixture development are paused. Reconsider the assessed composition only on the evidence specified in v0.11, covering the confirmed subject, workspace and route before the first model request and through renewal, reconnect and retry. A version change alone supplies no such evidence. Subsequent executable scope, alternative integration, changed assurance or expenditure requires its applicable explicit decision. Any authorised native verification and live progression still depend on applicable review, verified effective controls and an eligible enrolled workflow.
+
 ## Consolidated Delivery Disposition — v0.13 Recommend
+
+*Historical recommendation. The Sponsor approved the partial delivery and pause in v0.14.*
 
 **Recommended Sponsor decision.** Retain the usable provider-free increment and the assured disposable checkpoint, and pause further executable-pilot work at this boundary. This is a partial delivery disposition. The original executable milestone and its accepted criteria remain open. Any alternative integration, changed assurance or expenditure needs a separately bounded proposal and its applicable explicit decision. [Engineering completion view](../03%20Implementation/Implementation%20Plan.md#single-completion-view)
 
@@ -40,6 +52,8 @@ The dated guidance is Architecture-owned conformance advice under existing autho
 **Gideon / Solution Architect.** The disposable fixture consumes explicit immutable input bytes and retains one bounded Markdown output in the controller ledger. Fresh controller processes verify the output and publish the eligible next owner without a provider. Independent Engineering Review confirmed the evidence-source correction at `d947b9a` and resolved IR-LE-028 in that scope. Native protected filesystem materialisation and launch, effective controls and use-time subject enforcement remain outstanding. The first real-provider task, three genuine handovers and IR-PD-001 remain outstanding. Retain the v0.12 composition-specific deferral and v0.8 assurance. Reopening the assessed path requires the concrete v0.11 evidence. [Engineering Review v0.53](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md)
 
 ## Approved Build-Specific Pro Deferral — v0.12
+
+*The deferral remains in force. The Engineering handover below is historical and completed at the retained checkpoint.*
 
 The Project Sponsor approved v0.11's deferral of live onboarding and execution for the assessed Codex `0.167.0-alpha.3.2` Pro composition in this delivery slice. The v0.8 assurance remains authoritative. The Sponsor declined detective-only subject controls and any bypass. IR-LA-003 remains an unresolved incompatibility for the assessed request paths. This disposition applies to that composition. It supplies no general verdict on other Codex or Pro integrations. Preserve the canonical review and its findings history.
 
