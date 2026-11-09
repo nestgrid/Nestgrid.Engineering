@@ -110,7 +110,9 @@ class IntentCapsuleTests(unittest.TestCase):
         result=json.loads(output.getvalue())
         self.assertEqual(result['status'],'pre-observation-limitation')
         self.assertEqual(result['reason'],'independently-known-native-workspace-id-unavailable')
-        self.assertFalse(result['observation_attempted']);self.assertFalse(result['instruction_consumed'])
+        self.assertFalse(result['observation_attempted'])
+        self.assertFalse(result['claim_ownership_confirmed'])
+        self.assertIsNone(result['instruction_consumed'])
         self.assertFalse((self.output/'observation-started.json').exists())
         self.assertFalse((self.output/'observation-receipt.json').exists())
         self.assertEqual(hashlib.sha256((self.state/'state.sqlite3').read_bytes()).hexdigest(),self.before)
@@ -309,6 +311,32 @@ class IntentCapsuleTests(unittest.TestCase):
         outcome = json.loads(receipt.read_text())
         self.assertTrue(outcome['instruction_consumed'])
         self.assertTrue(outcome['observation_attempted'])
+
+    def test_competing_claim_during_private_input_does_not_report_unused(self):
+        args = self.execute_args()
+        other_started = False
+
+        def declare():
+            nonlocal other_started
+            if not other_started:
+                other_started = True
+                self.assertEqual(self.driver.main(args), 2)
+            return PredeclaredIntent('fixture@example.invalid', 'fixture-workspace', origin=ORIGIN, acknowledged=True)
+
+        output = io.StringIO()
+        with patch('eos.interfaces.private_intent_ui.PrivateIntentUI') as private, \
+                patch('eos.runtime.provider_intent_confirmation.admit_recognition', return_value={'latest_observation': {}}), \
+                patch.object(ProviderProfiles, '_observe', side_effect=KeyboardInterrupt) as collect, \
+                redirect_stdout(output):
+            private.return_value.__enter__.return_value.declaration.side_effect = declare
+            self.assertEqual(self.driver.main(args), 2)
+            collect.assert_called_once()
+        winner, loser = map(json.loads, output.getvalue().splitlines())
+        self.assertTrue(winner['claim_ownership_confirmed'])
+        self.assertEqual(loser['status'], 'blocked')
+        self.assertIsNone(loser['instruction_consumed'])
+        self.assertFalse(loser['claim_ownership_confirmed'])
+        self.assertEqual(json.loads((self.output / 'observation-receipt.json').read_text()), winner)
 
     def test_changed_proposal_driver_or_bundle_is_rejected_before_import(self):
         for name in ('recognise_intent_once.py','reviewed-runtime.zip','intent-manifest.json'):

@@ -99,6 +99,7 @@ def run(manifest, expected_seals):
     from eos.runtime.adapters.codex_predeclared_intent import refusal
     service = None
     declaration = None
+    intent_validated = False
     consumed = False
 
     def check_packet(db=None):
@@ -115,6 +116,7 @@ def run(manifest, expected_seals):
             # The ledger is untouched until private intent and preflight pass.
             declaration = private.declaration()
             declaration.validate()
+            intent_validated = True
             check_packet()
             service = RuntimeService(Path(manifest['repository']),Path(manifest['state_directory']),existing_only=True)
             result = observe_declared_intent(service,manifest['initiative_id'],manifest['profile_id'],
@@ -122,7 +124,7 @@ def run(manifest, expected_seals):
                 runtime_revision=manifest['runtime_revision'],previous_observation_id=manifest['previous_observation_id'],
                 previous_failure_id=manifest['previous_failure_id'],display=private,confirm=True,
                 check_packet=check_packet,on_claimed=record_claim)
-            result.update(instruction_consumed=True,observation_attempted=True)
+            result.update(instruction_consumed=True,claim_ownership_confirmed=True,observation_attempted=True)
             if not preserved(service,manifest):
                 raise ValueError('preservation-failed')
             result['configuration_and_history_preserved']=True
@@ -135,10 +137,10 @@ def run(manifest, expected_seals):
             attempted = service.ledger.db.execute(
                 "SELECT 1 FROM events WHERE initiative=? AND sequence>? AND kind='provider-observation-started'",
                 (manifest['initiative_id'],manifest['event_cutoff'])).fetchone() is not None
-        result = {'schema_version':1,'status':'blocked' if service is not None else 'pre-observation-limitation',
+        result = {'schema_version':1,'status':'blocked' if intent_validated else 'pre-observation-limitation',
                   'reason':refusal(exc.intent_reason).intent_reason if hasattr(exc,'intent_reason') else 'private-intent-or-current-prerequisite-unavailable',
-                  # With a controller open, an unacknowledged claim may belong to a competing caller.
-                  'instruction_consumed':None if service is not None and not consumed else consumed,
+                  # Another invocation can claim while this caller is still reading private input.
+                  'instruction_consumed':True if consumed else None,'claim_ownership_confirmed':consumed,
                   'observation_attempted':attempted,
                   'binding_performed':False,'genuine_dispatch_enabled':False,'control_verification_complete':False}
         if service is not None:

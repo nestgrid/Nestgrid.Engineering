@@ -1074,3 +1074,7 @@ Mason accepts IR-LE-016 and IR-LE-017. The final packet preflight now rechecks t
 The corrected scope passed 111 fixture tests, including predecessor removal at the lease, competing invocations of the same packet, direct CLI missing-state refusal, and provider-free next-owner status. The durable-path guard uses the enrolled OS home and refuses a temporary home supplied through environment settings. Morgan confirmed that the packet's own seals check integrity. The approved issuance record remains the authority for its exact path, command and seals. Formal independent confirmation of both corrections is pending.
 
 Morgan also reproduced a late archive replacement paired with a rewritten local seal index. The future execution command now requires the exact seal-index digest from the trusted issuance record. The driver checks it before loading the runtime and again under the lease before the claim. The late archive and index substitution fixture verifies that the original issued digest prevents a claim.
+
+### Review v0.41 owner disposition
+
+Sentinel confirmed IR-LE-016 and IR-LE-017 at `b29a702`. Mason accepts IR-LE-018. The driver reports `instruction_consumed` as unknown when this invocation has not confirmed ownership of a claim, including when a competing claim arrives during private input. It reports local ownership separately. Sixteen final packet fixture tests passed, including a competing claim during private input with the winning receipt retained. Independent confirmation of this reporting change is pending.
