@@ -4,6 +4,71 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.52
+status: IR-LE-028 open. Disposable checkpoint assurance held for incomplete output provenance.
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Solution Architect, Project Sponsor
+date: 2026-11-09
+supersedes: v0.51 current assessment and routing. Prior record preserved in full.
+review_scope: Disposable staged output and sequential integration at 1a89316c9f353cddb5b449b6de32f9a48e47a869 under Plan v0.101 at 35f0fe2
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Revise the disposable checkpoint before relying on verified transfer or successor request preparation.
+next_review_trigger: Mason disposition and separately committed disposable correction evidence for IR-LE-028
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+related_work_items: IR-LE-025, IR-LE-028, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering scoped receipt and finding disposition
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Disposition IR-LE-028 and return separately committed correction evidence for focused independent confirmation. Then hand back to Gideon for Evelyn's Product input and consolidated delivery disposition.
+  approval_required: ADR-010 and Recommendation v0.12 cover the disposable checkpoint. Existing native and delivery holds apply.
+  blockers: IR-LE-028 blocks reliance on the disposable checkpoint. Protected native staging and launch, effective controls and the approved build-specific Pro deferral remain in force.
+```
+
+## Current focused assessment — v0.52
+
+**Revise the disposable checkpoint.** Sentinel refreshed the Engineering Room, Independent Reviewer Role and Sentinel Profile, and Engineering Stage. Before inspecting code, the review set criteria from Product v0.3 AC-03/04/06/07/08, Pack v0.2, ADR-010, Sponsor-approved Recommendation v0.12 and Plan v0.101 at `35f0fe2`. The checkpoint must seal explicit inputs, authenticate retained output and refuse missing or changed evidence, enforce mandatory policy and enrolled routing, and recover without duplicate effects or predecessor overwrite. The approval confines this evidence to disposable state and gives fixture transfers zero genuine credit. Sentinel recorded the assessment of exact source and behaviour before consulting previous Engineering reviews. [Room](../../../../orchestration/Engineering%20Room.md), [Role](../../../../roles/Independent%20Reviewer.md), [Profile](../../../../profiles/Sentinel.md), [Engineering Stage](../../../../workflows/Engineering%20Stage.md), [Product v0.3](../../../artefacts/01%20Discovery/Product%20Brief.md), [Pack v0.2](../artefacts/02%20Architecture/Architecture%20Pack.md), [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md), [Recommendation v0.12](../artefacts/02%20Architecture/Architecture%20Recommendation.md#approved-build-specific-pro-deferral--v012), [Plan v0.101](../artefacts/03%20Implementation/Implementation%20Plan.md#integrated-checkpoint-assurance-handover--v0101).
+
+## Current findings register
+
+| ID | Severity / status | Finding and independent evidence | Required owner response |
+| --- | --- | --- | --- |
+| IR-LE-028 | Medium / Open, blocks checkpoint assurance | **Complete loss of staged-output provenance permits repository substitution.** If the staged payload member and both receipt signals are absent, `_staged_output` selects the repository fallback. The verified handover binds the policy receipt and evidence hash, but revalidation does not require the staged policy receipt to agree with the selected source. In two separate disposable runs, the reviewer preserved the verified Request, Result and bound staged-policy receipt, deleted that attempt's intent and result events and removed its `staged_output` member. After reopening, a repository file containing the exact expected bytes let the first run publish the next assignment and the second run prepare a successor Request from an already published assignment. Removing the file in the second run made revalidation refuse. A single missing result receipt and a changed payload with a recomputed evidence hash both refused while another staged signal survived. The reproduced failure requires incomplete ledger evidence and matching repository bytes. It establishes a loss-of-provenance recovery defect within the fixture. [Source selection](../../../../src/eos/runtime/service.py#L514), [route evidence read](../../../../src/eos/runtime/next_assignment.py#L95), [policy receipt validation](../../../../src/eos/runtime/next_assignment.py#L175), [successor revalidation](../../../../src/eos/runtime/next_assignment.py#L274). | Mason owns disposition. Require a positive, consistent output-source binding across result verification, verified transfer and successor revalidation. Demonstrate refusal when all staged indicators are lost even with a byte-identical repository file, while preserving valid repository-backed evidence and normal fixture recovery. Return separately committed disposable evidence to Sentinel. |
+
+## Frozen source and disposable evidence
+
+- The exact enrolled Request and compiled worker policy reuse the existing input-plan and sequential admission paths. The plan rechecks selected file bytes, ordered layout, output root and workspace identity. The closed fixture renders a Markdown handover from the enrolled target and selected-input and policy seals. Its output name identifies evidence in the controller ledger. Late workspace displacement left the detached workspace, repository output tree and protected documents untouched. The shipped registry rejects the fixture identifier, and the ordinary CLI refused the exact prepared Request with unverified controls before creating an attempt. [Plan revalidation](../../../../src/eos/runtime/adapters/codex_worker_staging.py#L167), [closed fixture](../../../../src/eos/runtime/adapters/codex_staged_handover_fixture.py#L47), [trusted composition and registry](../../../../src/eos/runtime/composition.py#L10), [dispatch admission and receipt](../../../../src/eos/runtime/service.py#L270).
+- With intact provenance, the mandatory policy and route checks consume the same retained bytes across restarts and ignore conflicting repository bytes. Owner, edge, profile, stage, approval and blocker rules apply before transfer. The focused suite retained the seeded policy failure. Independent probes refused a route blocker and a case alias of the protected predecessor output root. Two disposable owner transfers survived reopening at both verification and publication boundaries. Post-intent input drift became uncertain and refused replay. Interrupted publication rolled back, then published once at the current generation. Stale replay refused. Both transfers reported zero genuine credit and automatic next dispatch disabled. [Mandatory policy](../../../../src/eos/runtime/service.py#L472), [enrolled Request and protected paths](../../../../src/eos/runtime/sequential_dispatcher.py#L45), [atomic transfer](../../../../src/eos/runtime/next_assignment.py#L223), [integrated tests](../../../../tests/test_staged_handover_fixture.py).
+- On Python 3.14.5, the exact Git archive of `1a89316` passed **64 repository tests** in four modules (10 integrated, 9 staging, 18 sequential, 27 next-assignment). **12 separate disposable probes** produced **10 expected outcomes and 2 reproductions of IR-LE-028**. The independent probes trapped process and network entry points. Mason's 37 focused passes remain separate owner evidence.
+
+## Continuity and handback
+
+IR-LE-025 retains its v0.49 resolution by withdrawal of filesystem materialisation. Protected native materialisation and launch remain held. IR-LE-026 and IR-LE-027 retain their v0.51 offline resolutions. IR-LE-028 concerns the new ledger evidence-source selection. Earlier review dispositions retain their recorded scopes. No earlier review was repeated. No new Engineering Handbook finding. [v0.49 confirmation](#current-focused-confirmation--v049), [v0.51 confirmation](#current-focused-confirmation--v051).
+
+**Mason / Software Engineer** receives the finding for disposition and separate correction evidence. **Gideon / Solution Architect** receives the Engineering handback for Evelyn's Product input and consolidated delivery disposition under Recommendation v0.12 and Plan v0.101. The durable controller and stopped backup were left untouched. The scoped build-specific deferral and native, account-binding, genuine work and dispatch holds remain in force. This review establishes disposable fixture behaviour only. `control_verification_complete=false` and `genuine_dispatch_enabled=false`. IR-PD-001 stays Open. The first real-provider task and three genuine handovers remain outstanding, with zero genuine handover credit.
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.52 | 2026-11-09 | Independently assessed staged output and sequential integration at `1a89316` under Plan v0.101 at `35f0fe2`. Sixty-four tests passed. Twelve independent probes confirmed ten expected outcomes and reproduced IR-LE-028 twice. | Revise the disposable checkpoint. Return to Mason, then Gideon through the existing handback. |
+
+## Historical assessment — complete v0.51 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `50d51691f53c20bc738f1f4d49da76fdba2f8f99bfe7ec6089d6f9fac3d1351d`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.51
 status: IR-LE-026 and IR-LE-027 independently resolved in the offline Pro checker. Live progression remains held.
 owner: Independent Reviewer
