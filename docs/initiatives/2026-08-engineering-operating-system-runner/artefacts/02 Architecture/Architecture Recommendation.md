@@ -6,24 +6,23 @@
 ```yaml
 title: Local EOS Capability Delivery Architecture Recommendation
 eos_version: 1.3.0
-version: 0.8
-status: Scoped Pro confirmation policy approved for bounded implementation and tests. Native feasibility and operations remain held.
+version: 0.9
+status: Recommend deferring live Pro onboarding and the first real-provider task on alpha.3.2 until use-time identity can be enforced.
 owner: Solution Architect
 produced_by: Solution Architect
 consumed_by: Project Sponsor, Product Owner, Software Engineer, Independent Reviewer
 date: 2026-11-09
-supersedes: Recommendation v0.7 pending decision and routing. Prior methods and evidence retain their original scope.
+supersedes: Recommendation v0.8 routing for the dependent Pro live path. The supplied Pro policy approval and prior evidence retain their original scope.
 related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003, ADR-001, ADR-003, ADR-007, ADR-008, TDR-002
 related_work_items: IR-PD-001
 related_repositories: engineering
 related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover (current)
 handover_routing:
-  next_stage: Bounded Engineering implementation and native feasibility preparation
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Implement the smallest reusable evidence checks and prepare the minimum supported-context verification. Continue unaffected production integration under the existing Plan.
-  approval_required: Sponsor approval covers the scoped policy and bounded implementation and testing. Native operations, binding, genuine work and automatic dispatch require separate applicable authority.
-  blockers: Recognisable selection, same-profile completion linkage and identity continuity into actual execution require evidence. First-profile qualification and stable protected staging and launch remain open.
+  next_stage: Scoped Sponsor disposition of the live Pro execution blocker
+  next_role: Project Sponsor
+  next_action: Decide whether to defer the first real-provider task on alpha.3.2 until a supported execution-side identity guard is evidenced. Mason continues unaffected work under the current Implementation Plan.
+  approval_required: The existing Pro policy and bounded Engineering approval stand. Any later native verification, binding, genuine work or dispatch requires its separate applicable authority.
+  blockers: The reviewed alpha.3.2 execution interfaces supply no established way to enforce the confirmed account and workspace at model request time. Hosted recognition and live completion linkage also remain unobserved.
 ```
 
 ## Current Approval and Applicability
@@ -31,6 +30,16 @@ handover_routing:
 [ADR-009](../../../../decisions/ADR-009-approve-local-eos-architecture-execution.md) records Sponsor approval of v0.3 direction and the Python/SQLite exception for Architecture Execute, plus Core/Runtime/Interfaces, CLI-first, provider-neutral execution, Claude Code next and a bounded confirmed SwarmForge reference assessment. Product v0.3 and PDR-003/004 boundaries remain. The resulting [Architecture Pack](Architecture%20Pack.md) and [TDR-003](../../../../decisions/TDR-003-local-eos-runtime-and-provider-boundary.md) carry the detailed design. At that Architecture Execute checkpoint, implementation and consumer work were unauthorised. ADR-010 subsequently supplies bounded Engineering authority; consumer work remains excluded.
 
 The dated guidance is Architecture-owned conformance advice under existing authority, not a new Sponsor approval or independent compatibility confirmation. The subsequent v0.3 recommendation rationale and completed Recommend checkpoint remain historical. Their proposed-language/approval requests do not create a repeat gate. Exact v0.3 is preserved in Git at `9f4c708`; the Pack governs the detailed logical mapping and neutral contract. v0.6 records the earlier account-confirmation method. v0.8 records the supplied Sponsor approval of the v0.7 recommendation. The 4 November native-method guidance is an as-of assessment: qualification, the exact ledger transition and post-transition metadata observation have subsequently completed in their recorded scopes. The current Engineering Plan and canonical reviews carry their evidence; their former pending steps below are not current instructions.
+
+## Live Pro Execution Feasibility — 2026-11-09 (v0.9 Recommend)
+
+**Decision requested.** Defer live Pro onboarding and the first real-provider task on `0.167.0-alpha.3.2` until the exact execution path can enforce the confirmed account, selected workspace and provider routing before a model request, including after authentication renewal or retry. Retain the approved Pro use case, the v0.8 policy and the existing predetermined-workspace policy. Continue provider-free integration under ADR-010. Deferral leaves the first genuine task and automatic handover outstanding.
+
+**Gideon / Solution Architect and Morgan / Security Engineer.** The pinned browser flow returns a login ID and emits it on completion. One private connection can correlate the operation to subsequent account and session reads. The source cannot show what the hosted sign-in screen presents. A successful completion and stable metadata would establish the observed selection scope only. The standalone `codex exec` path opens a separate in-process app-server. Sharing the private profile leaves the identity used by that new process unproven. A private app-server turn on the same connection removes the process boundary, but its public turn request has no expected-account/workspace precondition. The model client resolves current authentication and routing at use. Comparing metadata before or after a turn therefore leaves a gap before the model request, including on renewal and retry. Morgan concurs that this fails the present continuity requirement. [Pinned browser flow](https://github.com/openai/codex/blob/c40729ea5cf8e947481b130c59807273eda2f8e9/codex-rs/app-server/src/request_processors/account_processor.rs#L648-L722) · [Exec startup](https://github.com/openai/codex/blob/c40729ea5cf8e947481b130c59807273eda2f8e9/codex-rs/exec/src/lib.rs#L993-L1017) · [Public turn contract](https://github.com/openai/codex/blob/c40729ea5cf8e947481b130c59807273eda2f8e9/codex-rs/app-server-protocol/src/protocol/v2/turn.rs#L156-L297) · [Model client](https://github.com/openai/codex/blob/c40729ea5cf8e947481b130c59807273eda2f8e9/codex-rs/core/src/client.rs#L1140-L1201)
+
+**Minimum later supported-context verification.** Account-free qualification can progress independently once the exact collector, verifier and protected first-qualification claim are ready and separately authorised. It qualifies structure only. Before requesting a sign-in, establish a supported use-time identity condition for the exact execution path and independently review the proposed verification. Then, under separate one-shot native authority, use one enrolled, exact-profile private connection and one browser operation. Have the operator privately recognise and affirm the intended account and workspace in that flow. Require a unique successful matching completion, then stable account–sessions–account metadata from the same connection. Stop on ambiguity, mismatch, drift or missing completion. The operation permits native browser sign-in, local callback and provider-native authentication maintenance within the assessed profile. Keep private recognition data, callback material and raw responses out of shared evidence. Verify that controlled mismatch or uncertainty prevents any model request, including on renewal or retry, before relying on that guard. Binding and any later genuine execution retain their separate authority. A login-only run could answer the presentation question but would leave the execution blocker in place, so no operator run is requested here.
+
+Mason retains the [current Engineering completion view](../03%20Implementation/Implementation%20Plan.md#single-completion-view). Protected filesystem staging through trusted launch, output import, current-target controls and enrolled executable workflow edges remain outstanding.
 
 ## Scoped Sponsor Approval and Engineering Handover — 2026-11-09 (v0.8)
 
