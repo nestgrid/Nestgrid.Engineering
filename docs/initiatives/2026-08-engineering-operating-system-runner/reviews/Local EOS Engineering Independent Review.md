@@ -4,6 +4,66 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.45
+status: Residual IR-LE-021 resolved in the provider-free recovered-status scope.
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Project Sponsor
+date: 2026-11-09
+supersedes: v0.44 current assessment and routing; prior record preserved in full
+review_scope: Residual IR-LE-021 recovered readiness at 73da52d0820bdbd11ba248744aafa25d02b1a633
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Proceed with conditions
+next_review_trigger: Material new evidence for a remaining live dependency under existing authority
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt and remaining live dependencies
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive the scoped IR-LE-021 closure and continue with the remaining live dependencies recorded in Plan v0.85 under existing authority.
+  approval_required: ADR-010 covers bounded provider-free work. Native observation, binding and genuine dispatch retain their separate authority and prerequisites.
+  blockers: The installed executable differs from the assessed target. Independent workspace-ID mapping, applicable live controls and authorised live workflow composition remain outstanding.
+```
+
+## Current focused confirmation — v0.45
+
+**IR-LE-021 is Medium / Resolved.** Sentinel assessed only the recovered-readiness correction at `73da52d0820bdbd11ba248744aafa25d02b1a633` under [Implementation Plan v0.85](../artefacts/03%20Implementation/Implementation%20Plan.md#recovered-handover-status--2026-11-09-v085), approved Product v0.3, Pack v0.2, ADR-010 and TDR-003. The applicable criteria were accurate current status, preserved ownership and evidence, and restart without duplicate work or gate bypass. Mason's acceptance and correction evidence are in Plan v0.85. The current assessment preceded the continuity check of v0.44.
+
+## Current findings register
+
+| ID | Severity / status | Confirmation and scope |
+| --- | --- | --- |
+| IR-LE-019 | High / Resolved | Closure and evidence retained at [v0.44](#current-focused-confirmation--v044). |
+| IR-LE-020 | High / Resolved | Closure and evidence retained at [v0.44](#current-focused-confirmation--v044). |
+| IR-LE-021 | Medium / Resolved | Status revalidates the persisted ready receipt against verified evidence and route checks. On two disposable ledgers written by exact `2e553ba`, the previously published Sponsor target and declared blocker both report `blocked` and direct the operator to reconcile evidence and authority. Repeated transfer calls return typed refusals with zero fixture invocations or assignments after reopen. An eligible ready record written by the same prior commit still reports `handover-ready`. All three retain the original owner, snapshot, generation and single attempt, with identical full exports and SQLite file hashes. [Readiness validation](../../../../src/eos/runtime/next_assignment.py#L31), [status projection](../../../../src/eos/runtime/service.py#L89), [transfer entry](../../../../src/eos/runtime/sequential_dispatcher.py#L132). |
+
+## Evidence and handback
+
+Four selected repository tests passed on Python 3.14.5, covering the two recovered holds, positive ready through the fixture sequence, and pause/resume at a verified boundary. The three cross-version probes used separate Python processes and disposable ledgers. Plan v0.85 records Engineering's separate 126-test result. This confirmation is limited to the provider-free recovered-status and transfer-refusal behaviour. Both capability flags are false, IR-PD-001 is Open and genuine handover credit is zero.
+
+**Proceed with conditions.** Return to **Mason / Software Engineer** for the remaining Plan v0.85 dependencies. The executable mismatch, independent workspace-ID mapping, applicable live controls and authorised live workflow composition govern dependent live progression.
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.45 | 2026-11-09 | Exact `73da52d`. Four focused tests and three cross-version probes passed. Resolved residual IR-LE-021 and retained the prior closures. | Proceed with conditions and return to Mason. |
+
+## Historical assessment — complete v0.44 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `d2c7eacdbe6ac0302bcb7df789b1cb98097d9a5f3923ba72ccf1a5267386011a`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.44
 status: IR-LE-019 and IR-LE-020 resolved in the provider-free scope. IR-LE-021 remains open for persisted readiness status.
 owner: Independent Reviewer
