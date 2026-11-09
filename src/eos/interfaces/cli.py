@@ -13,13 +13,14 @@ def parser():
     result.add_argument("--version", action="version", version="EOS local CLI 0.1.0")
     commands = result.add_subparsers(dest="command", required=True)
     for name in ("context", "start", "status", "pause", "resume", "enrol", "decision", "export", "execute",
-                 "provider-prepare", "provider-status", "provider-observe", "provider-recognise", "provider-bind", "provider-update",
+                 "provider-prepare", "provider-prepare-initial-preview", "provider-status", "provider-observe", "provider-recognise", "provider-bind", "provider-update",
                  "provider-qualify", "provider-backup", "provider-transition-preview", "provider-transition",
                  "provider-declare-intent", "provider-confirm-intent"):
         command = commands.add_parser(name)
         command.add_argument("--root", required=True, type=Path)
         command.add_argument("--initiative", required=True)
-        command.add_argument("--state-dir", type=Path, help="Private controller directory outside EOS inputs; default is local user state.")
+        command.add_argument("--state-dir", type=Path, required=name == 'provider-prepare-initial-preview',
+                             help="Private controller directory outside EOS inputs; default is local user state.")
         command.add_argument("--json", action="store_true")
         if name == "context":
             command.add_argument("--config", default="eos.json")
@@ -27,6 +28,10 @@ def parser():
             command.add_argument("--request", required=True, help="EOS-relative request JSON; verification claims are not accepted.")
         if name == "provider-prepare":
             command.add_argument("--codex", required=True, type=Path, help="Exact assessed Codex executable; preparation performs no account operation.")
+        if name == 'provider-prepare-initial-preview':
+            command.add_argument('--snapshot', required=True)
+            command.add_argument('--expected-generation', required=True, type=int)
+            command.add_argument('--principal-binding-id', required=True)
         if name in {"provider-observe", "provider-bind", "provider-update"}:
             command.add_argument("--profile-id", required=True)
             command.add_argument("--confirm", action="store_true", help="Explicit enrolled-operator action; never enables execution.")
@@ -53,7 +58,7 @@ def parser():
             command.add_argument('--profile-id', required=True)
         if name in {'provider-qualify', 'provider-backup', 'provider-transition'}:
             command.add_argument('--confirm', action='store_true', help='Exact enrolled-operator action; native/application hold remains until separately authorised.')
-        if name in {'provider-qualify', 'provider-transition-preview'}:
+        if name in {'provider-qualify', 'provider-transition-preview', 'provider-prepare-initial-preview'}:
             command.add_argument('--descriptor-id', required=True, help='Code-owned exact build descriptor; cannot confer qualification.')
         if name == 'provider-transition-preview':
             command.add_argument('--qualification-id', required=True)
@@ -82,7 +87,8 @@ def main(argv=None):
             from hashlib import sha256
             root_key = sha256(str(args.root.resolve()).encode()).hexdigest()[:16]
             state = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local" / "state")) / "eos" / root_key
-        service = RuntimeService(args.root, state, existing_only=args.command in {'status', 'provider-declare-intent'})
+        service = RuntimeService(args.root, state,
+            existing_only=args.command in {'status', 'provider-declare-intent', 'provider-prepare-initial-preview'})
         if args.command == "context":
             value = service.context(args.config, args.initiative)
         elif args.command == "start":
@@ -97,6 +103,9 @@ def main(argv=None):
             value = service.execute(args.initiative, loads(read_bytes(args.root, args.request).decode("utf-8")))
         elif args.command == "provider-prepare":
             value = service.provider_prepare(args.initiative, args.codex)
+        elif args.command == 'provider-prepare-initial-preview':
+            value = service.provider_prepare_initial_preview(args.initiative, args.descriptor_id, snapshot_id=args.snapshot,
+                generation=args.expected_generation, principal_binding_id=args.principal_binding_id)
         elif args.command == "provider-status":
             value = service.provider_status(args.initiative)
         elif args.command == "provider-update":

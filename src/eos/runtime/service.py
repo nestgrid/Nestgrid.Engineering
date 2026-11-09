@@ -330,6 +330,11 @@ class RuntimeService:
         from .provider_profiles import ProviderProfiles
         return ProviderProfiles(self).prepare(initiative, executable)
 
+    def provider_prepare_initial_preview(self, initiative, descriptor_id, *, snapshot_id, generation, principal_binding_id):
+        from .provider_initial_profile import ProviderInitialProfile
+        return ProviderInitialProfile(self).prepare(initiative, descriptor_id, snapshot_id=snapshot_id,
+            generation=generation, principal_binding_id=principal_binding_id)
+
     def provider_status(self, initiative):
         from .provider_profiles import ProviderProfiles
         return ProviderProfiles(self).status(initiative)
