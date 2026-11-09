@@ -285,6 +285,12 @@ class _WorkingFilesLease:
         candidates, _ = self._inspect(self._candidates)
         return candidates[path]
 
+    def transcript(self):
+        if self._stdout is None:
+            raise EOSValidationError("No stopped fixture transcript is eligible", "denied")
+        self.revalidate()
+        return self._stdout[0]
+
 
 @contextmanager
 def prepare_working_files(request, *, source, controller):

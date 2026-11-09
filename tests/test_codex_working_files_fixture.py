@@ -71,10 +71,14 @@ class CodexWorkingFilesFixtureTests(unittest.TestCase):
                                        revalidate=lambda: observed.append("authority checked"))
             self.assertEqual((outcome["started"], outcome["returncode"], outcome["reason"]), (True, 0, None))
             self.assertEqual(outcome["stdout_path"].read_bytes(), stdout)
+            self.assertEqual(lease.transcript(), stdout)
             self.assertEqual(lease.collect(self.output), self.data)
             self.assertEqual((lease.workspace / self.output).read_bytes(), self.data)
             with self.assertRaisesRegex(EOSValidationError, "already been attempted"):
                 lease.launch({self.output: self.data})
+            outcome["stdout_path"].write_bytes(b"changed transcript")
+            with self.assertRaisesRegex(EOSValidationError, "stdout changed"):
+                lease.transcript()
         self.assertFalse(namespace.exists())
         with self.assertRaisesRegex(EOSValidationError, "lease has closed"):
             lease.collect(self.output)

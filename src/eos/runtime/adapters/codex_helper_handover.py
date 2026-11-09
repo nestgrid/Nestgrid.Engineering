@@ -1,5 +1,6 @@
 """Exercise the account-checked handover path with an EOS-owned local helper."""
 import hashlib
+from io import BytesIO
 
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import canonical, digest
@@ -59,7 +60,7 @@ class CodexHelperHandover(CodexStagedHandoverFixture):
         outcome = self.workspace.launch(
             self.outputs, stdout=self.stdout, revalidate=before_launch, after_run=after_run,
             stop_requested=lambda: self.account.ledger.work(initiative)["state"] != "dispatched")
-        if not outcome["started"] or outcome["reason"] is not None:
+        if not outcome["started"] or outcome["reason"] is not None or outcome["returncode"] != 0:
             unknown = outcome["started"]
             return {
                 "schema_version": 1, "attempt_id": request["attempt_id"],
@@ -68,8 +69,8 @@ class CodexHelperHandover(CodexStagedHandoverFixture):
                             "message": "Supervised helper did not complete."},
             }, None
 
-        with outcome["stdout_path"].open("rb") as stream:
-            events = self.adapter.normalise_events(stream, request, returncode=outcome["returncode"])
+        with BytesIO(self.workspace.transcript()) as stream:
+            events = self.adapter.normalise_events(stream, request, returncode=0)
             result = self.adapter.result_from_events(request, events)
         if result["outcome"] != "completed":
             result["evidence"] = []
