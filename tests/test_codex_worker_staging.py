@@ -5,15 +5,15 @@ import hashlib
 import os
 from pathlib import Path
 from shutil import copytree
-import stat
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import digest
+from eos.runtime.adapters import codex_worker_staging
 from eos.runtime.adapters.codex import CodexAdapter
-from eos.runtime.adapters.codex_worker_staging import stage_worker_inputs
+from eos.runtime.adapters.codex_worker_staging import prepare_worker_inputs
 from tests.test_codex_adapter import request_fixture
 
 
@@ -60,37 +60,43 @@ class CodexWorkerStagingTests(unittest.TestCase):
         request["envelope"]["grant_sha256"] = digest(request["grant"])
         return request
 
-    def stage(self, request=None, **overrides):
+    def prepare(self, request=None, **overrides):
         paths = {"source": self.source, "workspace": self.workspace, "controller": self.controller}
-        return stage_worker_inputs(self.request if request is None else request, **(paths | overrides))
+        return prepare_worker_inputs(self.request if request is None else request, **(paths | overrides))
 
     def assert_preserved(self):
         for path, contents in self.sentinels.items():
             self.assertEqual(path.read_bytes(), contents)
 
-    def test_fixed_plan_stages_only_explicit_files_and_empty_output(self):
-        # Exercise both canonical string and Path arguments.
-        staged = self.stage(source=str(self.source), workspace=str(self.workspace))
-        policy = staged.revalidate(self.request)
-        self.assertEqual(policy, CodexAdapter().worker_configuration(
-            self.request, source=self.source, workspace=self.workspace, controller=self.controller))
-        self.assertEqual(staged.policy_sha256, digest(policy))
-        self.assertEqual(staged.request_sha256, digest(self.request))
-        self.assertEqual(dict(staged.input_seals), {p: hashlib.sha256(v).hexdigest() for p, v in self.files.items()})
+    def test_fixed_plan_seals_only_explicit_bytes_and_leaves_workspace_empty(self):
+        open_file = os.open
+
+        def read_only(path, flags, *args, **kwargs):
+            self.assertFalse(flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND))
+            return open_file(path, flags, *args, **kwargs)
+
+        with patch.object(os, "open", side_effect=read_only), patch.object(
+            os, "mkdir", side_effect=AssertionError("Preparation must be read-only")
+        ):
+            plan = self.prepare(source=str(self.source), workspace=str(self.workspace))
+            self.assertIsNone(plan.revalidate(self.request))
+        policy = CodexAdapter().worker_configuration(
+            self.request, source=self.source, workspace=self.workspace, controller=self.controller)
+        self.assertEqual(plan.policy_sha256, digest(policy))
+        self.assertEqual(plan.request_sha256, digest(self.request))
+        self.assertEqual(dict(plan.input_bytes), self.files)
+        self.assertEqual(dict(plan.input_seals), {p: hashlib.sha256(v).hexdigest() for p, v in self.files.items()})
         rules = policy["permissions"]["eos-worker"]["filesystem"]
         self.assertEqual({p for p, mode in rules.items() if mode == "read"},
                          {":minimal", *(str(self.workspace / p) for p in self.files)})
-        self.assertEqual({p for p, mode in rules.items() if mode == "write"}, {str(staged.output_root)})
+        self.assertEqual({p for p, mode in rules.items() if mode == "write"}, {str(plan.output_root)})
         for path in (self.source, self.controller, self.workspace / "fixture/approval.md"):
             self.assertEqual(rules[str(path)], "deny")
-        self.assertEqual({p.relative_to(self.workspace) for p in self.workspace.rglob("*") if p.is_file()},
-                         set(self.files))
         for path, value in self.files.items():
-            self.assertEqual((self.workspace / path).read_bytes(), value)
             self.assertEqual((self.source / path).read_bytes(), value)
-            self.assertEqual(stat.S_IMODE((self.workspace / path).stat().st_mode), 0o600)
-        self.assertEqual(staged.output_root, self.workspace / self.output)
-        self.assertEqual(list(staged.output_root.iterdir()), [])
+        self.assertEqual(plan.output_root, self.workspace / self.output)
+        self.assertFalse(plan.output_root.exists())
+        self.assertEqual(list(self.workspace.iterdir()), [])
         self.assert_preserved()
 
     def test_refuses_broad_missing_linked_alias_and_ambient_inputs_before_writes(self):
@@ -108,7 +114,7 @@ class CodexWorkerStagingTests(unittest.TestCase):
                      "docs/AUTH.JSON", "docs/AGENTS.md", "docs/inert.pem", "../controller/protected",
                      "docs/.CoDeX/auth.json"):
             with self.subTest(name=name), self.assertRaises(EOSValidationError):
-                self.stage(self.grant(read_roots=[str(self.source / self.guide), str(self.source / name)]))
+                self.prepare(self.grant(read_roots=[str(self.source / self.guide), str(self.source / name)]))
             self.assertEqual(list(self.workspace.iterdir()), [])
         self.assert_preserved()
 
@@ -119,12 +125,12 @@ class CodexWorkerStagingTests(unittest.TestCase):
                         [str(file_output)], [str(self.source / "artifacts/.git")],
                         [str(self.source / "Docs/other")], [str(self.source / "docs")]):
             with self.subTest(outputs=outputs), self.assertRaises(EOSValidationError):
-                self.stage(self.grant(write_roots=outputs))
+                self.prepare(self.grant(write_roots=outputs))
             self.assertEqual(list(self.workspace.iterdir()), [])
         with self.assertRaisesRegex(EOSValidationError, "authority references differ"):
-            self.stage(self.request | {"input_refs": []})
+            self.prepare(self.request | {"input_refs": []})
         with self.assertRaisesRegex(EOSValidationError, "pinned authority"):
-            self.stage(self.grant(read_roots=[str(self.source / "fixture/approval.md")],
+            self.prepare(self.grant(read_roots=[str(self.source / "fixture/approval.md")],
                                   protected_paths=[str(self.controller)]))
         self.assertEqual(file_output.read_text(), "original")
         self.assertEqual(list(self.workspace.iterdir()), [])
@@ -138,45 +144,41 @@ class CodexWorkerStagingTests(unittest.TestCase):
         with patch.dict(os.environ, {"HOME": str(empty_home)}):
             for workspace in (self.source, self.controller, alias, empty_home, self.base / "missing"):
                 with self.subTest(workspace=workspace), self.assertRaises(EOSValidationError):
-                    self.stage(workspace=workspace)
+                    self.prepare(workspace=workspace)
         self.workspace.chmod(0o755)
         with self.assertRaises(EOSValidationError):
-            self.stage()
+            self.prepare()
         self.workspace.chmod(0o700)
         existing = self.workspace / "preexisting"
         existing.write_bytes(b"keep")
         with self.assertRaisesRegex(EOSValidationError, "workspace must be empty"):
-            self.stage()
+            self.prepare()
         self.assertEqual(list(self.workspace.iterdir()), [existing])
         self.assertEqual(existing.read_bytes(), b"keep")
         self.assert_preserved()
 
-    def test_revalidation_refuses_drift_in_request_policy_source_and_staged_tree(self):
-        staged = self.stage()
+    def test_revalidation_refuses_drift_in_request_policy_source_and_workspace(self):
+        plan = self.prepare()
         with self.assertRaisesRegex(EOSValidationError, "request changed"):
-            staged.revalidate(self.request | {"objective": "Different assignment"})
-        config = staged.revalidate(self.request)
+            plan.revalidate(self.request | {"objective": "Different assignment"})
+        config = CodexAdapter().worker_configuration(
+            self.request, source=self.source, workspace=self.workspace, controller=self.controller)
         config["features"]["web_search"] = True
         with patch("eos.runtime.adapters.codex_worker_staging.worker_configuration", return_value=config):
             with self.assertRaisesRegex(EOSValidationError, "policy changed"):
-                staged.revalidate(self.request)
-        for path in (self.source / self.guide, self.workspace / self.guide):
-            with self.subTest(path=path):
-                path.write_bytes(b"drift")
-                with self.assertRaisesRegex(EOSValidationError, "input seal changed"):
-                    staged.revalidate(self.request)
-                self.assertEqual(path.read_bytes(), b"drift")
-                path.write_bytes(self.files[self.guide])
-        for extra in (self.workspace / "stray", staged.output_root / "unexpected.md"):
-            with self.subTest(extra=extra):
-                extra.write_text("extra")
-                with self.assertRaisesRegex(EOSValidationError, "inventory changed"):
-                    staged.revalidate(self.request)
-                self.assertEqual(extra.read_text(), "extra")
-                extra.unlink()
-        (self.workspace / self.guide).unlink()
-        with self.assertRaisesRegex(EOSValidationError, "inventory changed"):
-            staged.revalidate(self.request)
+                plan.revalidate(self.request)
+        source = self.source / self.guide
+        source.write_bytes(b"drift")
+        with self.assertRaisesRegex(EOSValidationError, "input seal changed"):
+            plan.revalidate(self.request)
+        self.assertEqual(source.read_bytes(), b"drift")
+        self.assertEqual(dict(plan.input_bytes), self.files)
+        source.write_bytes(self.files[self.guide])
+        extra = self.workspace / "stray"
+        extra.write_text("extra")
+        with self.assertRaisesRegex(EOSValidationError, "workspace must be empty"):
+            plan.revalidate(self.request)
+        self.assertEqual(extra.read_text(), "extra")
         self.assert_preserved()
 
     def test_policy_with_additional_permission_or_missing_deny_refuses_before_writes(self):
@@ -192,36 +194,70 @@ class CodexWorkerStagingTests(unittest.TestCase):
                 "eos.runtime.adapters.codex_worker_staging.worker_configuration", return_value=config
             ):
                 with self.assertRaisesRegex(EOSValidationError, "differ from the compiled policy"):
-                    self.stage()
+                    self.prepare()
         self.assertEqual(list(self.workspace.iterdir()), [])
         self.assert_preserved()
 
     def test_absent_original_output_and_replaced_workspace(self):
         output = self.source / "new-parent/output"
         request = self.grant(write_roots=[str(output)])
-        staged = self.stage(request)
-        self.assertEqual(list(staged.output_root.iterdir()), [])
+        plan = self.prepare(request)
+        self.assertFalse(plan.output_root.exists())
         self.assertFalse(output.parent.exists())
         previous = self.workspace.rename(self.base / "original-worker")
         copytree(previous, self.workspace)
         with self.assertRaisesRegex(EOSValidationError, "workspace changed"):
-            staged.revalidate(request)
+            plan.revalidate(request)
         self.assert_preserved()
 
-    def test_partial_write_refuses_retry_and_preserves_source_and_controller(self):
-        mkdir = os.mkdir
+    def test_output_parent_displacement_and_intermediate_symlink_during_preparation(self):
+        read = codex_worker_staging._read
+        parent = self.workspace / self.output.parent
+        displaced = self.base / "displaced-output-parent"
 
-        def fail_output(path, mode, *, dir_fd):
-            if path == self.output.name:
-                raise OSError("fixture write failure")
-            mkdir(path, mode, dir_fd=dir_fd)
+        for substitute_link in (False, True):
+            def displace(root_fd, path):
+                if not displaced.exists():
+                    # Inject after the initial empty-workspace check, where
+                    # the old implementation would proceed to materialise.
+                    parent.mkdir(parents=True)
+                    parent.rename(displaced)
+                    if substitute_link:
+                        parent.symlink_to(displaced, target_is_directory=True)
+                return read(root_fd, path)
 
-        with patch("eos.runtime.adapters.codex_worker_staging.os.mkdir", side_effect=fail_output):
-            with self.assertRaisesRegex(EOSValidationError, "cannot be staged safely"):
-                self.stage()
-        self.assertTrue(list(self.workspace.iterdir()))
-        with self.assertRaisesRegex(EOSValidationError, "workspace must be empty"):
-            self.stage()
-        for path, value in self.files.items():
-            self.assertEqual((self.source / path).read_bytes(), value)
+            with self.subTest(substitute_link=substitute_link), patch.object(
+                codex_worker_staging, "_read", side_effect=displace
+            ), self.assertRaisesRegex(EOSValidationError, "workspace must be empty"):
+                self.prepare()
+            self.assertEqual(list(displaced.iterdir()), [])
+            if substitute_link:
+                self.assertEqual(parent.readlink(), displaced)
+                parent.unlink()
+            else:
+                self.assertFalse(parent.exists())
+            self.assertEqual(list(parent.parent.iterdir()), [])
+            displaced.rmdir()
+            parent.parent.rmdir()
+        self.assert_preserved()
+
+    def test_named_workspace_replacement_during_revalidation_refuses(self):
+        plan = self.prepare()
+        displaced = self.base / "displaced-workspace"
+        unexpected = self.workspace / "unexpected"
+        read = codex_worker_staging._read
+
+        def replace(root_fd, path):
+            if not displaced.exists():
+                self.workspace.rename(displaced)
+                self.workspace.mkdir(mode=0o700)
+                unexpected.write_bytes(b"replacement")
+            return read(root_fd, path)
+
+        with patch.object(codex_worker_staging, "_read", side_effect=replace):
+            with self.assertRaisesRegex(EOSValidationError, "workspace changed"):
+                plan.revalidate(self.request)
+        self.assertEqual(list(displaced.iterdir()), [])
+        self.assertEqual(list(self.workspace.iterdir()), [unexpected])
+        self.assertEqual(unexpected.read_bytes(), b"replacement")
         self.assert_preserved()

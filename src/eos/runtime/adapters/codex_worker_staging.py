@@ -1,4 +1,4 @@
-"""Prepare and recheck the offline workspace for one file-scoped assignment."""
+"""Seal explicit worker inputs offline. Filesystem materialisation is held."""
 
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -69,7 +69,26 @@ def _private(fd):
     return mode.st_dev, mode.st_ino
 
 
-def _read(root_fd, path, *, staged=False):
+def _check_empty_workspace(fd, identity):
+    actual = _private(fd)
+    if identity is not None and actual != identity:
+        raise EOSValidationError("Worker staging workspace changed", "conflicting-authority")
+    if os.listdir(fd):
+        raise EOSValidationError("Worker staging workspace must be empty", "denied")
+    return actual
+
+
+@contextmanager
+def _empty_workspace(workspace, identity=None):
+    with _root(workspace) as fd:
+        identity = _check_empty_workspace(fd, identity)
+        yield identity
+        # An open descriptor can still refer to a displaced directory.
+        with _root(workspace) as named_fd:
+            _check_empty_workspace(named_fd, identity)
+
+
+def _read(root_fd, path):
     # Use the repository reader's no-follow approach with the additional
     # single-link check on the actual opened file before reading any bytes.
     with _directory(root_fd, path.parent.parts) as parent:
@@ -82,8 +101,7 @@ def _read(root_fd, path, *, staged=False):
         with os.fdopen(os.open(path.name, flags, dir_fd=parent), "rb") as stream:
             mode = os.fstat(stream.fileno())
             if (mode != entry or mode.st_nlink != 1 or mode.st_dev != os.fstat(root_fd).st_dev or
-                    mode.st_size > _INPUT_LIMIT or
-                    (staged and (mode.st_uid != os.getuid() or stat.S_IMODE(mode.st_mode) != 0o600))):
+                    mode.st_size > _INPUT_LIMIT):
                 raise EOSValidationError("Worker input is linked, changed, oversized or unsafe", "denied")
             value = stream.read(_INPUT_LIMIT + 1)
             after = os.stat(path.name, dir_fd=parent, follow_symlinks=False)
@@ -119,24 +137,19 @@ def _plan(request, source, workspace, controller):
     return config, reads, output
 
 
-def _inventory(reads, output):
-    directories = {Path(): set(), output: set()}
+def _check_layout(reads, output):
+    directories = {}
     for leaf in (*reads, output):
         for path in (leaf, *leaf.parents[:-1]):
             siblings = directories.setdefault(path.parent, set())
             if path.name not in siblings and overlaps_protected(path.name, siblings):
                 raise EOSValidationError("Worker staging paths use alias spellings", "denied")
             siblings.add(path.name)
-    return directories
 
 
-def _sha(value):
-    return hashlib.sha256(value).hexdigest()
-
-
-@dataclass(frozen=True)
-class CodexWorkerStaging:
-    """Trusted in-memory seals for revalidation immediately before future launch."""
+@dataclass(frozen=True, slots=True)
+class CodexWorkerInputPlan:
+    """Immutable offline inputs and policy binding for a prospective workspace."""
 
     source: Path
     workspace: Path
@@ -144,41 +157,37 @@ class CodexWorkerStaging:
     output_root: Path
     request_sha256: str
     policy_sha256: str
-    input_seals: tuple[tuple[Path, str], ...]
+    input_bytes: tuple[tuple[Path, bytes], ...]
     workspace_identity: tuple[int, int]
 
-    def revalidate(self, request):
-        """Return the checked policy after verifying the source and exact staged tree."""
+    @property
+    def input_seals(self):
+        return tuple((path, hashlib.sha256(data).hexdigest()) for path, data in self.input_bytes)
+
+    def revalidate(self, request) -> None:
+        """Recheck the request, policy, selected bytes and empty named workspace."""
         try:
             if digest(request) != self.request_sha256:
                 raise EOSValidationError("Worker staging request changed", "conflicting-authority")
-            config, reads, output = _plan(request, self.source, self.workspace, self.controller)
+            config, _, _ = _plan(request, self.source, self.workspace, self.controller)
             if digest(config) != self.policy_sha256:
                 raise EOSValidationError("Worker staging policy changed", "conflicting-authority")
-            with _root(self.workspace) as workspace_fd, _root(self.source) as source_fd:
-                if _private(workspace_fd) != self.workspace_identity:
-                    raise EOSValidationError("Worker staging workspace changed", "conflicting-authority")
-                for path, children in _inventory(reads, output).items():
-                    with _directory(workspace_fd, path.parts) as directory:
-                        _private(directory)
-                        if set(os.listdir(directory)) != children:
-                            raise EOSValidationError("Worker staging inventory changed", "conflicting-authority")
-                for path, sha in self.input_seals:
-                    if (_sha(_read(source_fd, path)) != sha or
-                            _sha(_read(workspace_fd, path, staged=True)) != sha):
+            with _empty_workspace(self.workspace, self.workspace_identity), _root(self.source) as source_fd:
+                for path, data in self.input_bytes:
+                    if _read(source_fd, path) != data:
                         raise EOSValidationError("Worker staging input seal changed", "conflicting-authority")
-            return config
         except EOSValidationError:
             raise
         except (OSError, ValueError, RuntimeError) as exc:
             raise EOSValidationError("Worker staging cannot be revalidated safely", "denied") from exc
 
 
-def stage_worker_inputs(request, *, source, workspace, controller):
-    """Copy only selected files into a precreated empty workspace; launch nothing.
+def prepare_worker_inputs(request, *, source, workspace, controller) -> CodexWorkerInputPlan:
+    """Seal selected file bytes for an empty workspace without writing to it.
 
-    The caller owns workspace disposal. A failed write may leave a partial tree,
-    which cannot be restaged or used as a successful staging result.
+    Materialisation and launch require a separately verified protected
+    namespace stable from preparation through trusted launch consumption.
+    Read-only name and identity checks do not establish that protection.
     """
     try:
         config, reads, output = _plan(request, source, workspace, controller)
@@ -187,32 +196,18 @@ def stage_worker_inputs(request, *, source, workspace, controller):
         _relative(workspace.as_posix().lstrip("/"))
         if Path.home().resolve().is_relative_to(workspace):
             raise EOSValidationError("Worker staging cannot use an ambient home directory", "denied")
-        directories = _inventory(reads, output)
-        with _root(workspace) as workspace_fd, _root(source) as source_fd:
-            identity = _private(workspace_fd)
-            if os.listdir(workspace_fd):
-                raise EOSValidationError("Worker staging workspace must be empty", "denied")
+        _check_layout(reads, output)
+        with _empty_workspace(workspace) as identity, _root(source) as source_fd:
             # The original output can be absent or a directory; never copy its contents.
             try:
                 with _directory(source_fd, output.parts):
                     pass
             except FileNotFoundError:
                 pass
-            inputs = {path: _read(source_fd, path) for path in reads}
-            for path in sorted(directories, key=lambda path: (len(path.parts), path)):
-                if path.parts:
-                    with _directory(workspace_fd, path.parent.parts) as parent:
-                        os.mkdir(path.name, 0o700, dir_fd=parent)
-            for path, data in inputs.items():
-                with _directory(workspace_fd, path.parent.parts) as parent:
-                    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW
-                    with os.fdopen(os.open(path.name, flags, 0o600, dir_fd=parent), "wb") as stream:
-                        stream.write(data)
-        staged = CodexWorkerStaging(source, workspace, controller, workspace / output, request_sha, policy_sha,
-                                    tuple((path, _sha(data)) for path, data in inputs.items()), identity)
-        staged.revalidate(request)
-        return staged
+            inputs = tuple((path, _read(source_fd, path)) for path in reads)
+        return CodexWorkerInputPlan(source, workspace, controller, workspace / output, request_sha, policy_sha,
+                                   inputs, identity)
     except EOSValidationError:
         raise
     except (OSError, ValueError, RuntimeError) as exc:
-        raise EOSValidationError("Worker inputs cannot be staged safely", "denied") from exc
+        raise EOSValidationError("Worker inputs cannot be prepared safely", "denied") from exc
