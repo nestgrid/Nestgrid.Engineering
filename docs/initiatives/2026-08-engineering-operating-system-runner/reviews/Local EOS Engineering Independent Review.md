@@ -4,6 +4,80 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.48
+status: Focused preview and staging reviews complete. IR-LE-023 through IR-LE-025 are open.
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Project Sponsor
+date: 2026-11-09
+supersedes: v0.47 current assessment and routing. Prior record preserved in full.
+review_scope: First-profile preview at 28e48e3 under Plan v0.90 and clean workspace staging at 5d31269 under Plan v0.91
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Revise
+next_review_trigger: Mason dispositions and separately committed corrections with disposable regression evidence
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+related_work_items: IR-LE-023, IR-LE-024, IR-LE-025, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering finding disposition and correction
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Disposition IR-LE-023 through IR-LE-025 and return separate correction evidence for the preview and staging. Continue unaffected authorised preparation.
+  approval_required: ADR-010 covers bounded provider-free work. The Pro recommendation awaits its separate Sponsor decision. Native operations, binding and genuine dispatch retain separate authority.
+  blockers: The preview can change recovery state and accept an active provider operation. Staging can write through a displaced directory or validate a displaced workspace. Exact-build qualification, profile admission, applicable live controls and protected workflow reconciliation remain outstanding.
+```
+
+## Current focused assessment — v0.48
+
+**Revise both reviewed boundaries.** The review applies approved Product v0.3 FR-01/04/08 and AC-01/04/07/08, the approved Pack v0.2 authority and containment requirements, ADR-010, TDR-003 and the Engineering Stage workflow. Sentinel formed each assessment against those criteria and exact inputs before consulting v0.47 for continuity. [Product Brief](../../../artefacts/01%20Discovery/Product%20Brief.md), [approved Pack](../artefacts/02%20Architecture/Architecture%20Pack.md), [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md), [TDR-003](../../../decisions/TDR-003-local-eos-runtime-and-provider-boundary.md), [Engineering Stage](../../../../workflows/Engineering%20Stage.md).
+
+## Current findings register
+
+| ID | Severity / status | Finding and independent evidence | Required owner response |
+| --- | --- | --- | --- |
+| IR-LE-023 | Medium / Open | **The first-profile preview can modify the controller during SQLite recovery.** The CLI requires existing state but opens it with `O_RDWR` and SQLite `mode=rw`. The preview starts `BEGIN IMMEDIATE`. On a disposable version-1 controller in default rollback-journal mode, a synthetic SQLite writer spilled uncommitted pages and exited abruptly. Preview changed the database bytes and removed the hot journal on both a successful generation-1 request and an exit-2 stale-generation refusal. A separate interrupted WAL fixture also changed the main database and lost its sidecars on both paths. This breaches the read-only boundary before the command can be relied on around controller recovery. [CLI opening](../../../../src/eos/interfaces/cli.py#L90), [ledger opening](../../../../src/eos/runtime/ledger.py#L25), [transaction](../../../../src/eos/runtime/ledger.py#L61), [preview entry](../../../../src/eos/runtime/provider_initial_profile.py#L16). | Use a read-only controller path that preserves the database and recovery files and refuses unsettled state without recovering or checkpointing it. Prove clean success and refusal against default hot-journal and WAL fixtures with byte and directory comparisons. |
+| IR-LE-024 | Medium / Open | **The preview can report idle inputs while a provider operation holds the controller's provider lock.** The preview checks ledger rows and two material paths inside its transaction, independently of the existing provider-operation lock. With that lock held on a disposable generation-1 controller before any provider event or material, the CLI returned `first-profile-qualification-required`. The existing provider prepare path holds the lock before writing material and records its event later. A successful preview therefore does not establish that provider work was idle at the checked boundary. [Preview checks](../../../../src/eos/runtime/provider_initial_profile.py#L16), [provider-operation lock](../../../../src/eos/runtime/provider_profiles.py#L42), [provider prepare](../../../../src/eos/runtime/provider_profiles.py#L116). | Coordinate the idle check with the existing operation boundary without creating or changing controller files during preview. Cover the interval before the first event or material with a disposable active-operation refusal regression. |
+| IR-LE-025 | Medium / Open | **Staging can write through a displaced directory and revalidation can approve a displaced workspace.** The descriptor-relative traversal refuses symlinks and anchors operations to opened directories. It does not keep those directories attached to the named workspace. In a deterministic disposable race, renaming the already-open output parent let `mkdir` create the output directory outside the selected workspace before staging refused. In a separate race, replacing the workspace pathname after its identity and inventory checks made revalidation return policy for the old open directory while the named path contained an unexpected file on a different inode. A subsequent call detected the replacement. The helper accepts a caller-selected private root without establishing that its namespace stays stable. [Directory traversal](../../../../src/eos/runtime/adapters/codex_worker_staging.py#L36), [revalidation](../../../../src/eos/runtime/adapters/codex_worker_staging.py#L150), [staging writes](../../../../src/eos/runtime/adapters/codex_worker_staging.py#L202). | Establish and enforce a protected, stable workspace namespace for staging and through trusted launch consumption. Cover directory displacement during writes and root replacement during revalidation. Demonstrate refusal without a write outside the workspace or a successful result for the replacement. |
+| IR-LE-022 | Medium / Resolved in v0.47 scope | Prior reserved-path correction retains its recorded disposition. [v0.47 confirmation](#current-focused-confirmation--v047). | Historical disposition retained. |
+
+## First-profile preview — Plan v0.90
+
+Reviewed source `28e48e35e5ed7c60c333adc7f68b9fc1164475da` and Plan `9a3a987`. **132 focused and adjacent tests passed**, including all ten preview tests, on Python 3.14.5. The tests exercise exact generation, snapshot and principal, wrong UID, missing/mismatched/duplicate enrolment, approval outside current authority, approval drift during input checks, recorded decisions, attempts, pause, provider history, orphan material, unknown targets, executable and metadata drift and symlinks. The missing-controller CLI probe refused without creating state. The two additional recovery and active-operation findings above qualify the positive idle-state result. [Plan v0.90](../artefacts/03%20Implementation/Implementation%20Plan.md#pro-policy-boundary-and-first-profile-preparation--2026-11-09-v090), [preview tests](../../../../tests/test_provider_initial_profile.py).
+
+On a clean disposable generation-1 controller, the CLI matched the three installed public executable/package/plist seals for alpha.3.2 and returned the digest-bound configuration and 15 source-schema expectations. Database bytes, directory inventory and zero attempts were preserved. The three updated schema seals match the Plan's release-source record and the other 12 match the prior packaged contract. This is a consistency check of the pinned source expectations and installed public bytes. Runtime version output, generated schema, loader behaviour, signer verification and applicable controls were outside this observation. The preview has no qualification, profile creation or application path and leaves `native_eligible` and both capability flags false. [Input checks and requirements](../../../../src/eos/runtime/adapters/codex_initial_qualification.py#L13), [preview result](../../../../src/eos/runtime/provider_initial_profile.py#L43).
+
+## Clean workspace staging — Plan v0.91
+
+Reviewed added source and tests at `5d3126950062545fa3f403e41b690e519f3b43d2` and Plan `1524887`. **64 focused tests passed**, including eight staging tests, on Python 3.14.5. The staging helper reuses the existing compiler and checks its mapped positive rules and root/source/controller denials. On stable disposable fixtures it copied the explicit file bytes, created one empty assigned output, and preserved source, controller and ambient sentinels. Tests cover unsafe input types and aliases, pinned authority exclusion, policy and Request drift, source and staged byte drift, unexpected tree entries, workspace replacement before revalidation, and refusal to retry in a partially populated workspace. IR-LE-025 exercises changes during the operation. [Plan v0.91](../artefacts/03%20Implementation/Implementation%20Plan.md#clean-worker-staging-handover--2026-11-09-v091), [staging tests](../../../../tests/test_codex_worker_staging.py).
+
+The in-memory seals start at staging. They cover the supplied Request, compiled policy and selected bytes on the inspected trees. Approval and sanitisation of the selected bytes, trusted launch, effective enforcement and output import require separate evidence. No live controller, provider process, credential access, binding or genuine dispatch was involved in either focused assessment. Process launch and socket creation were guarded in the focused preview/staging fixtures and public-file probe. [Staging manifest and revalidation](../../../../src/eos/runtime/adapters/codex_worker_staging.py#L137).
+
+## Handback
+
+Return to **Mason / Software Engineer** for disposition and correction evidence for IR-LE-023 through IR-LE-025. Unaffected provider-free preparation may continue under ADR-010. Sentinel owns independent confirmation of any later correction. The Pro identity-policy recommendation remains a separate pending Sponsor decision and was outside both code assessments. Exact-build qualification and first-profile admission, applicable effective controls and protected workflow reconciliation remain prerequisites for dependent progression. Both capability flags remain false. IR-PD-001 remains Open and genuine handover credit is zero. No new Engineering Handbook finding.
+
+The first metadata block, findings, evidence limits and Mason route agree. Plan v0.90/v0.91 are retained as the owner submissions. Mason receives this review for Plan reconciliation. The previous canonical review and its full finding history follow as historical records.
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.48 | 2026-11-09 | Separate focused reviews of preview `28e48e3` with Plan v0.90 and staging `5d31269` with Plan v0.91. Opened IR-LE-023 and IR-LE-024 for preview and IR-LE-025 for staging. | Revise and return to Mason. |
+
+## Historical assessment — complete v0.47 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `0500cd467d5071ea66eca04a40f2a214ce7430d8c460f62ca5213acf60b2877f`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.47
 status: IR-LE-022 resolved in the provider-free scoped Request and worker-policy boundaries.
 owner: Independent Reviewer
