@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.95
-status: Scoped Pro policy approved for bounded Engineering. Native feasibility and operations remain held. Live progression remains blocked at generation 1.
+version: 0.96
+status: Provider-free Pro evidence checks and current-build qualification preparation submitted for focused Independent Review. Live progression remains blocked at generation 1.
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-09
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Engineering evidence checks and minimum native feasibility preparation
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Implement and independently review the smallest reusable Pro evidence checks. Prepare the exact supported-context verification or report the missing link. Continue unaffected first-profile and protected staging and launch preparation.
+  next_stage: Focused Engineering Independent Review
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Review only the Pro evidence checker and exact-build qualification preparation. Return the findings and scoped recommendation to Mason for disposition and Gideon for the actual-use identity boundary.
   approval_required: Architecture Recommendation v0.8 records the supplied policy and bounded Engineering approval. Native operations, binding, genuine work and automatic dispatch retain separate authority.
   blockers: Exact-build structural qualification, actual first-profile admission, Pro confirmation feasibility, protected staging and launch, applicable live controls and workflow reconciliation remain outstanding.
 ```
 
-**Current-state authority:** v0.95 governs current continuation. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation is held pending applicable evidence and separate native authority. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
+**Current-state authority:** v0.96 governs current continuation. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation remains held. The pinned execution surfaces have no demonstrated link from the checked Pro identity to the identity used at model submission. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -817,11 +817,11 @@ This table is the current concise completion view; earlier versioned task lists 
 
 | Remaining outcome | Owner / status | Evidence or genuine dependency |
 | --- | --- | --- |
-| Exact executable and initial profile | Mason / exact alpha.3.2 first-profile read-only and idle preview independently confirmed at `feb2e26` in Review v0.49 | Connect the preview to the structural verifier and a protected first-qualification claim and receipt. Then obtain separately authorised qualification and revalidate idle enrolment before recording the first profile. No predecessor transition applies. |
-| Account recognition and expectation binding | Mason / v0.7 safeguards approved for bounded Engineering as recorded in Architecture Recommendation v0.8 | Prepare minimum evidence for recognisable native selection, matched completion and same-profile references, then actual execution-context identity. Native operations and binding retain separate holds. Predetermined-workspace policy is unaffected. |
-| Execution/control composition | Mason / immutable input preparation independently confirmed at `0552c84` in Review v0.49 | Materialisation requires a verified stable protected namespace through trusted launch consumption. Complete output import and effective control admission for the exact target. Select only approved sanitised inputs. The shipped registry supplies no production execution port. |
+| Exact executable and initial profile | Mason / exact alpha.3.2 preview now prepares structural check definitions on disposable state | Admit the exact target in the collector and verifier and bind one protected claim and receipt before seeking account-free Terminal authority. Revalidate idle enrolment before recording the first profile. No predecessor transition applies. |
+| Account recognition and expectation binding | Mason / provider-free same-connection evidence check implemented under Architecture Recommendation v0.8 | Hosted recognition and same-profile completion require a supported-context observation. The pinned execution surfaces lack a demonstrated pre-effect link to the checked account and workspace. Native operations and binding remain held. Predetermined-workspace policy is unaffected. |
+| Execution/control composition | Mason / immutable input preparation independently confirmed at `0552c84` in Review v0.49 | Protected filesystem staging and launch are outstanding deliverables. Establish a stable protected namespace through trusted launch consumption, output import and effective control admission for the exact target. The shipped registry supplies no production execution port. |
 | Affected effective controls | Mason / known-build synthetic fixture support implemented, 130 tests passed and Review v0.34 complete; native proof outstanding | New plans bind the code-owned candidate; revalidation rejects unknown/changed/self-asserted candidates before transport. 68 conformance +62 metadata/import regressions pass. Future supported-context controls still need their applicable assurance and observations; production worker pin remains unchanged. |
-| First controlled real-provider task | Mason / draft operator-guide recovery amendment, one prospective Mason to Sentinel edge exercised offline | Requires reviewed initial-profile/recovery evidence, exact admitted configuration, workspace confirmation, applicable controls and explicit authority for the bounded command/output grant. The sealed live workflow is inspect-only with zero edges. |
+| First controlled real-provider task | Mason / draft operator-guide recovery amendment, one prospective Mason to Sentinel edge exercised offline | Requires reviewed initial-profile/recovery evidence, exact admitted configuration, confirmed account and workspace tied to actual use, applicable controls and explicit authority for the bounded command/output grant. The sealed live workflow is inspect-only with zero edges. |
 | Authorised automatic handover | Mason / provider-free Request and Role-scoped grant preparation and sequential dispatcher tested through three fixture transfers and controller restarts. IR-LE-019 through IR-LE-021 independently resolved in Review v0.45. | Runtime derives each execution grant from the enrolled outgoing edge and protects predecessor outputs. The live composition still needs applicable verified controls and enrolled authority for a genuine work item with eligible edges. Fixture transfers supply zero genuine handovers. |
 
 **Completed within this scope:** 77 focused offline tests pass (`test_provider_identity`, `test_provider_revisions`, `test_provider_home`, `test_codex_configuration`), using fixed stand-ins only. Read-only inspection of the accepted exact alpha6 `ClientRequest` contract confirms all fixed request methods; no native qualification or unchanged suite is repeated. Morgan's consultation found no target-specific metadata mismatch requiring a library patch. Qualification fingerprint covers selected **25 records**, not all 56 packaged files; unrelated execution composition can receive separate control assurance, while a change to those selected records requires applicability reconciliation. No library code change is currently evidenced for the observation.
@@ -1229,3 +1229,13 @@ The single decision for the Sponsor is whether to approve the [v0.7 recommendati
 ## Approved Pro Policy Engineering Handover — 2026-11-09 (v0.95)
 
 Gideon records the supplied Sponsor decision in [Architecture Recommendation v0.8](../02%20Architecture/Architecture%20Recommendation.md#scoped-sponsor-approval-and-engineering-handover--2026-11-09-v08). Mason receives bounded implementation, focused tests and separate assurance. Keep the first increment confined to evidence checks and the minimum supported-context feasibility preparation. Preserve all native, binding and dispatch holds, generation-1 state and prior assurance. Protected filesystem staging and launch remain open even though the unsafe writer was withdrawn.
+
+## Pro Evidence and Current-Build Preparation — 2026-11-09 (v0.96)
+
+**Mason / Software Engineer.** At `bbdab5f`, the offline checker requires an operator's separate private recognition statement and exactly one matching successful browser login completion, then checks a stable account–sessions–account sequence in the claimed connection and profile. The intended email must match the available account evidence. Routing, active session and unique membership must agree. Metadata names are optional. The output carries opaque references and bounded diagnostics. The check relies on a future protected collector for RPC correlation, operation freshness and event ordering. It creates no proposal or binding and proves no live authentication.
+
+At `d7b6892` and `fb331cf`, the stopped first-profile preview can optionally emit four draft check definitions through its existing CLI for the exact alpha.3.2 public inputs and idle enrolment. The candidates cover static Apple signer/content, exact version, 15 selected schema documents and reserved-profile rejection before proxy or child execution. The present collector and verifier only admit the prior alpha.6 structural target. No new qualification, eligible packet or profile exists. The selected25 seal and previous qualification retain their scope.
+
+Owner checks passed on the exact offline evidence commit (30 tests), on the preview (22 tests), and on the combined evidence, identity and recognition scope (57 tests).
+
+**Handover to Sentinel / Independent Reviewer.** Assess the two bounded preparation changes, including the optional read-only preview output. Return the scoped outcome to Mason. Review may establish fixture behaviour and correct preparation/refusal only. Native invocation, binding, real work and dispatch remain held. Retain IR-PD-001 Open and zero genuine handover credit.
