@@ -18,10 +18,10 @@ related_work_items: IR-PD-001
 related_repositories: engineering
 related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover (current)
 handover_routing:
-  next_stage: Bounded offline execution integration
+  next_stage: Follow the Implementation Plan at the integrated offline checkpoint
   next_role: Software Engineer
   next_profile: Mason
-  next_action: Complete protected working files, launch, output collection, account checks, recovery and sequential transfer on disposable state, then route focused Engineering, Independent Review and Security assurance.
+  next_action: Retain the assured disposable checkpoint and use the Plan for the next separately authorised verification scope.
   approval_required: Sponsor authorised this bounded offline scope and revised account policy. Native operations, login, binding, installation and genuine dispatch require separate applicable authority.
   blockers: Native workspace and login-method restrictions have source support, with effective configuration still unverified. Confirmed subject enforcement within the allowed workspace is incompatible with the assessed ordinary alpha.3.2 request paths.
 ```
@@ -42,7 +42,7 @@ These checks bound what EOS can establish at the two observation points. A chang
 
 Morgan's Security consultation requires a dedicated EOS home and protected credential namespace. The existing local lease serialises EOS operations. Keeping other native clients and sign-ins out of that home during a run is a trusted-operator assumption. A future native observation must establish the exact composition and effective restrictions. Exercise mismatched restriction cases only with disposable account material because native startup may log out and remove stored credentials.
 
-**Handover to Mason / Software Engineer.** Reuse the existing execution path and implement the remaining protected file staging, launcher and output collection, account-change handling, recovery and sequential handover. Exercise real local helper processes and simulated provider responses on disposable state, with failure, interruption, account drift and stale confirmation. Preserve durable enrolment and evidence. Continue the focused Engineering, Independent Review and Security handovers, then return one integrated checkpoint separating offline evidence from native checks that require authority. [Implementation Plan](../03%20Implementation/Implementation%20Plan.md#single-completion-view)
+**Completed handover to Mason / Software Engineer.** The offline handover covered protected file staging, launcher and output collection, account-change handling, recovery and sequential routing using fixed local helpers and simulated provider responses on disposable state. The [Implementation Plan checkpoint](../03%20Implementation/Implementation%20Plan.md#integrated-offline-execution-checkpoint--v0109) carries the scoped Engineering, Independent Review and Security outcomes and the next reserved decision on native verification. This Recommendation remains the account-policy authority.
 
 ## Approved Partial Delivery and Executable Pause — v0.14
 
