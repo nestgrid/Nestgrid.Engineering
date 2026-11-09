@@ -9,6 +9,8 @@ from .codex_predeclared_intent import safe_text
 RECOGNITION_ACKNOWLEDGEMENT = (
     'I deliberately selected or affirmed the intended account and workspace in the native sign-in'
 )
+_UNAVAILABLE_WORKSPACE = {'unavailable', 'unknown', 'none', 'n/a', 'not known'}
+_AMBIGUOUS_ROWS = 'Native session or membership rows are incomplete or ambiguous'
 
 
 @dataclass(frozen=True, repr=False)
@@ -28,15 +30,46 @@ def _scoped_payload(entry, connection, profile_id):
     return entry.payload
 
 
+def _index_rows(rows, reference_field):
+    if type(rows) is not list:
+        raise EOSValidationError(_AMBIGUOUS_ROWS, 'denied')
+    indexed = {}
+    for row in rows:
+        reference = row.get(reference_field) if type(row) is dict else None
+        if not safe_text(reference, 2048) or reference in indexed:
+            raise EOSValidationError(_AMBIGUOUS_ROWS, 'denied')
+        indexed[reference] = row
+    return indexed
+
+
+def _selection_rows(sessions):
+    """Check all rows after the shared selector has established the active match."""
+    active_id = sessions['activeSessionId']
+    rows = _index_rows(sessions['sessions'], 'sessionId')
+    if not safe_text(active_id, 2048):
+        raise EOSValidationError(_AMBIGUOUS_ROWS, 'denied')
+    memberships = {}
+    for session_id, row in rows.items():
+        if type(row.get('isActive')) is not bool or any(
+                row.get(field) is not None and not safe_text(row[field], 2048)
+                for field in ('userId', 'selectedWorkspaceAccountId')):
+            raise EOSValidationError(_AMBIGUOUS_ROWS, 'denied')
+        memberships[session_id] = _index_rows(row.get('workspaces'), 'accountId')
+    active = rows[active_id]
+    return active, memberships[active_id][active['selectedWorkspaceAccountId']]
+
+
 def check_pro_login_evidence(*, connection, profile_id, operator_recognition, native_evidence):
     """Return opaque metadata evidence for one protected sign-in operation.
 
     The trusted caller supplies a fresh in-memory connection marker for the claimed
     profile and operation. It supplies the private pre-flow declaration and later
-    operator acknowledgement separately from the ordered native evidence. The latter
-    is a complete, stable snapshot of the starts, completions and ensuing metadata
-    reads, tagged by the matched RPC result or notification method. The caller owns
-    acquisition, RPC correlation and exclusion of intervening authentication changes.
+    operator acknowledgement separately from the ordered native evidence. The private
+    statement reports workspace_recognition as recognised or unavailable. Unavailable
+    always refuses. The native evidence is a complete, stable snapshot of the starts,
+    completions and ensuing metadata reads, tagged by the matched RPC result or
+    notification method. The caller owns acquisition, RPC correlation and exclusion
+    of intervening authentication changes.
     """
     if type(connection) is not object or not safe_text(profile_id, 2048):
         raise EOSValidationError('Pro evidence requires a claimed connection and profile', 'denied')
@@ -44,13 +77,18 @@ def check_pro_login_evidence(*, connection, profile_id, operator_recognition, na
     if type(operator_recognition) is not ProLoginInput or operator_recognition.kind != 'private-operator-recognition':
         raise EOSValidationError('Private operator recognition is required', 'denied')
     recognition = _scoped_payload(operator_recognition, connection, profile_id)
+    workspace_recognition = recognition.get('workspace_recognition')
+    intended_workspace = recognition.get('intended_workspace')
+    if (workspace_recognition == 'unavailable' or not safe_text(intended_workspace, 320) or
+            intended_workspace.casefold() in _UNAVAILABLE_WORKSPACE):
+        raise EOSValidationError('Private workspace recognition is unavailable', 'denied')
+    if (workspace_recognition != 'recognised' or
+            recognition.get('acknowledgement') != RECOGNITION_ACKNOWLEDGEMENT):
+        raise EOSValidationError('Deliberate native account and workspace recognition is required', 'denied')
     email = recognition.get('intended_email')
     if (not safe_text(email, 320) or email.count('@') != 1 or
             not all(email.split('@')) or any(c.isspace() for c in email)):
         raise EOSValidationError('Private intended account email is unavailable', 'denied')
-    if (not safe_text(recognition.get('intended_workspace'), 320) or
-            recognition.get('acknowledgement') != RECOGNITION_ACKNOWLEDGEMENT):
-        raise EOSValidationError('Deliberate native account and workspace recognition is required', 'denied')
 
     expected = ('account/login/start', 'account/login/completed',
                 'account/read', 'accountSession/list', 'account/read')
@@ -76,10 +114,14 @@ def check_pro_login_evidence(*, connection, profile_id, operator_recognition, na
         identity = None
     if identity is None:
         raise EOSValidationError('Stable native account and workspace identity is unavailable', 'denied')
-    active = next(entry for entry in sessions['sessions'] if entry['sessionId'] == sessions['activeSessionId'])
-    emails = [value for value in (before['account'].get('email'), active.get('email')) if value is not None]
+    active, membership = _selection_rows(sessions)
+    account = before['account']
+    emails = [value for value in (account.get('email'), active.get('email')) if value is not None]
     if not emails or any(type(value) is not str or value != email for value in emails):
         raise EOSValidationError('Native account evidence does not agree with the private intended email', 'denied')
+    names = [value for value in (account.get('workspaceName'), membership.get('name')) if value is not None]
+    if any(not safe_text(name, 320) for name in names) or len(set(names)) > 1:
+        raise EOSValidationError('Supplied native workspace labels are unsafe or disagree', 'denied')
 
     return {
         'identity': identity.as_dict(),

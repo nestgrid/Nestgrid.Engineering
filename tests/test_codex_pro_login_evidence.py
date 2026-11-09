@@ -24,6 +24,7 @@ class ProLoginEvidenceTests(unittest.TestCase):
         self.recognition = self.record('private-operator-recognition', {
             'intended_email': self.email,
             'intended_workspace': self.workspace_label,
+            'workspace_recognition': 'recognised',
             'acknowledgement': RECOGNITION_ACKNOWLEDGEMENT,
         })
         self.before = {'requiresOpenaiAuth': True, 'account': {'type': 'chatgpt', 'email': self.email},
@@ -34,6 +35,7 @@ class ProLoginEvidenceTests(unittest.TestCase):
                        'email': self.email, 'selectedWorkspaceAccountId': 'private-workspace-id',
                        'workspaces': [{'accountId': 'private-workspace-id'}, {'accountId': 'other-workspace'}]}
         self.sessions = {'activeSessionId': 'private-session', 'sessions': [self.active]}
+        self.inactive = {'sessionId': 'other-session', 'isActive': False, 'workspaces': []}
         self.after = deepcopy(self.before)
         self.start = {'type': 'chatgpt', 'loginId': self.login_id, 'authUrl': self.url}
         self.completion = {'loginId': self.login_id, 'success': True, 'error': None}
@@ -89,6 +91,48 @@ class ProLoginEvidenceTests(unittest.TestCase):
                 self.check(operator_recognition=replace(self.recognition, payload={
                     **self.recognition.payload, field: value,
                 }))
+
+    def test_private_recognition_requires_a_positive_discriminant(self):
+        payload = self.recognition.payload.copy()
+        payload.pop('workspace_recognition')
+        with self.assertRaisesRegex(EOSValidationError, 'Deliberate native account and workspace recognition'):
+            self.check(operator_recognition=replace(self.recognition, payload=payload))
+        for value in (True, 'automatic', 'Recognised'):
+            with self.subTest(value=value), self.assertRaisesRegex(
+                    EOSValidationError, 'Deliberate native account and workspace recognition'):
+                self.check(operator_recognition=replace(self.recognition, payload={
+                    **payload, 'workspace_recognition': value,
+                }))
+
+    def test_explicitly_unavailable_recognition_refuses_even_with_acknowledgement(self):
+        for fields in ({'workspace_recognition': 'unavailable'}, {'intended_workspace': 'unavailable'},
+                       {'intended_workspace': 'UNAVAILABLE'}, {'intended_workspace': 'not known'}):
+            with self.subTest(fields=fields), self.assertRaisesRegex(
+                    EOSValidationError, 'Private workspace recognition is unavailable') as caught:
+                self.check(operator_recognition=replace(self.recognition, payload={
+                    **self.recognition.payload, **fields,
+                }))
+            self.assert_private(str(caught.exception))
+
+    def test_optional_native_workspace_labels_are_scoped_to_the_selected_membership(self):
+        self.active['workspaces'][1]['name'] = 'Unrelated membership'
+        for account_name, membership_name in ((None, None), (self.workspace_label, None),
+                                               (None, self.workspace_label),
+                                               (self.workspace_label, self.workspace_label)):
+            with self.subTest(account=account_name is not None, membership=membership_name is not None):
+                self.before['account']['workspaceName'] = self.after['account']['workspaceName'] = account_name
+                self.active['workspaces'][0]['name'] = membership_name
+                self.assert_private(json.dumps(self.check()))
+
+    def test_conflicting_or_malformed_same_workspace_labels_refuse_privately(self):
+        for account_name, membership_name in ((self.workspace_label, self.token), ([], self.workspace_label),
+                                               (self.workspace_label, self.token + '\n'), (None, 1)):
+            with self.subTest(account_type=type(account_name), membership_type=type(membership_name)):
+                self.before['account']['workspaceName'] = self.after['account']['workspaceName'] = account_name
+                self.active['workspaces'][0]['name'] = membership_name
+                with self.assertRaisesRegex(EOSValidationError, 'workspace labels are unsafe or disagree') as caught:
+                    self.check()
+                self.assert_private(''.join(traceback.format_exception(caught.exception)))
 
     def test_all_inputs_must_share_the_claimed_connection_and_profile(self):
         for changes in ({'connection': object()}, {'profile_id': 'other-profile'}):
@@ -159,6 +203,60 @@ class ProLoginEvidenceTests(unittest.TestCase):
                 self.before['account']['email'] = self.after['account']['email'] = account_email
                 self.active['email'] = session_email
                 self.check()
+
+    def assert_ambiguous_rows_refused(self):
+        with self.assertRaisesRegex(EOSValidationError, 'session or membership rows are incomplete or ambiguous') as caught:
+            self.check()
+        self.assertEqual(caught.exception.code, 'denied')
+        self.assertIsNone(caught.exception.__context__)
+        self.assert_private(''.join(traceback.format_exception(caught.exception)))
+
+    def test_every_session_row_has_typed_selection_evidence_in_either_order(self):
+        for field, value in (('sessionId', None), ('sessionId', []), ('sessionId', ' '),
+                             ('isActive', None), ('isActive', 'true'), ('isActive', 0),
+                             ('workspaces', None), ('workspaces', {}),
+                             ('userId', {}), ('selectedWorkspaceAccountId', 1)):
+            for inactive_first in (True, False):
+                with self.subTest(field=field, value=value, inactive_first=inactive_first):
+                    inactive = {**self.inactive, field: value}
+                    if value is None:
+                        inactive.pop(field)
+                    self.sessions['sessions'] = [inactive, self.active] if inactive_first else [self.active, inactive]
+                    self.assert_ambiguous_rows_refused()
+
+    def test_every_membership_row_has_a_typed_reference_in_either_order(self):
+        selected = self.active['workspaces'][0]
+        for invalid in ({'name': self.workspace_label}, {'accountId': None}, {'accountId': []},
+                        {'accountId': ' '}, self.token):
+            for invalid_first in (True, False):
+                with self.subTest(row=invalid, invalid_first=invalid_first):
+                    self.active['workspaces'] = [invalid, selected] if invalid_first else [selected, invalid]
+                    self.assert_ambiguous_rows_refused()
+            self.active['workspaces'] = [selected]
+            inactive = {**self.inactive, 'workspaces': [invalid]}
+            for rows in ([self.active, inactive], [inactive, self.active]):
+                self.sessions['sessions'] = rows
+                self.assert_ambiguous_rows_refused()
+            self.sessions['sessions'] = [self.active]
+
+    def test_duplicate_session_and_membership_references_refuse_in_either_order(self):
+        for inactive_first in (True, False):
+            inactive_rows = [self.inactive, self.inactive.copy()]
+            self.sessions['sessions'] = inactive_rows + [self.active] if inactive_first else [self.active] + inactive_rows
+            self.assert_ambiguous_rows_refused()
+        selected, other = self.active['workspaces']
+        self.sessions['sessions'] = [self.active]
+        for rows in ([selected, other, other], [other, other, selected]):
+            self.active['workspaces'] = rows
+            self.assert_ambiguous_rows_refused()
+
+    def test_valid_selection_is_order_independent_and_membership_ids_are_scoped_per_session(self):
+        expected = self.check()
+        self.inactive['workspaces'] = [{'accountId': self.active['selectedWorkspaceAccountId']}]
+        for rows in ([self.inactive, self.active], [self.active, self.inactive]):
+            self.sessions['sessions'] = rows
+            self.active['workspaces'].reverse()
+            self.assertEqual(self.check(), expected)
 
     def test_unstable_or_unsupported_metadata_is_refused(self):
         for change in ('account-drift', 'wrong-mode', 'wrong-backend', 'wrong-routing', 'inactive', 'two-active',
