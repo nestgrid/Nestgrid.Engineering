@@ -28,6 +28,22 @@ class NextAssignment:
             raise EOSValidationError("Assignment receipt is missing or ambiguous", "conflicting-authority")
         return records[0][1]
 
+    def ready_receipt(self, initiative):
+        row = self.ledger.db.execute(
+            "SELECT payload FROM events WHERE initiative=? AND kind='handover-ready' ORDER BY sequence DESC LIMIT 1",
+            (initiative,)).fetchone()
+        if row is None:
+            raise EOSValidationError("No verified handover is available", "denied")
+        receipt = loads(row["payload"])
+        if not isinstance(receipt, dict) or not all(
+                isinstance(receipt.get(key), str) and receipt[key] for key in ("attempt_id", "edge_id")):
+            raise EOSValidationError("Verified handover receipt is invalid", "conflicting-authority")
+        return receipt
+
+    def validate_ready(self, initiative, context):
+        transfer = self.ready_receipt(initiative)
+        self._verified(initiative, transfer["attempt_id"], transfer["edge_id"], context)
+
     def require_independence(self, context, reviewer, contributor=None):
         # Each contributing non-review performer in the pinned input chain is
         # in scope. A direct or detached review with no subject is ambiguous.

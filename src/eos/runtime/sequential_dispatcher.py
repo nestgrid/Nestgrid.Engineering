@@ -130,12 +130,7 @@ class SequentialDispatcher:
             return self.service.verify_and_route(initiative, row["id"], request["envelope"]["edge_id"],
                                                   expected_generation=generation)
         if work["state"] == "handover-ready":
-            row = self.ledger.db.execute(
-                "SELECT payload FROM events WHERE initiative=? AND kind='handover-ready' ORDER BY sequence DESC LIMIT 1",
-                (initiative,)).fetchone()
-            if row is None:
-                raise EOSValidationError("No verified handover is available", "denied")
-            transfer = loads(row["payload"])
+            transfer = NextAssignment(self.service).ready_receipt(initiative)
             return self.service.record_next_assignment(initiative, transfer["attempt_id"], transfer["edge_id"],
                                                        snapshot_id=snapshot_id, generation=generation)
         raise EOSValidationError("Sequential continuation is held in state " + work["state"], "denied")

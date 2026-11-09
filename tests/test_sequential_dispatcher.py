@@ -7,6 +7,7 @@ from unittest.mock import patch
 from eos.core.errors import EOSValidationError
 from eos.core.json_records import digest
 from eos.runtime.assigned_output_policy import AssignedOutputPolicy
+from eos.runtime.next_assignment import NextAssignment
 from eos.runtime.service import RuntimeService
 from tests.support import Fixture, HANDOVER
 
@@ -109,6 +110,7 @@ handover_routing:
                 self.close_service()
                 self.open_service()
                 self.assertEqual(self.advance()["state"], "handover-ready")
+                self.assertEqual(self.service.status("test")["state"], "handover-ready")
                 self.close_service()
                 self.open_service()
                 assignment = self.advance()
@@ -237,6 +239,40 @@ handover_routing:
             self.close_service()
             self.open_service()
         self.assertEqual(len(self.calls), 1)
+
+    def assert_legacy_ready_is_held(self, target, profile, reason):
+        # Recreate the stored receipt from controllers that published ready
+        # before testing the full route.
+        with patch.object(NextAssignment, "check_result_route",
+                          return_value=({"next_role": target, "next_profile": profile}, None, None)):
+            self.advance()
+        self.close_service()
+        self.open_service()
+        before = self.service.ledger.export("test")
+        status = self.service.status("test")
+        self.assertEqual(before["work"]["state"], "handover-ready")
+        self.assertEqual(status["state"], "blocked")
+        self.assertIn("Reconcile the recorded handover", status["next_action"])
+        self.assertEqual(status["route"]["next_role"], "Software Engineer")
+        self.assertEqual(status["generation"], before["work"]["generation"])
+        with self.assertRaisesRegex(EOSValidationError, reason):
+            self.advance()
+        self.assertEqual(self.service.ledger.export("test"), before)
+        self.assertEqual(len(self.calls), 1)
+
+    def test_status_holds_persisted_ineligible_ready_without_rewriting_history(self):
+        self.start()
+        self.advance(SimpleNamespace(invoke=lambda request: self.complete(request, blocker="Awaiting assurance")))
+        self.assert_legacy_ready_is_held("Independent Reviewer", "ExampleReviewer", "approval or blocker")
+
+    def test_status_holds_persisted_sponsor_ready_without_rewriting_history(self):
+        self.f.config["bindings"]["Project Sponsor"] = {"profile": "Sponsor", "performer_id": "sponsor",
+                                                        "adapter_id": "codex"}
+        self.edges[0].update(edge_id="engineering-review", target_role="Project Sponsor", target_profile="Sponsor")
+        self.edges[0].pop("assignment")
+        self.start()
+        self.service.dispatch("test", self.f.request(self.service), self.adapter)
+        self.assert_legacy_ready_is_held("Project Sponsor", "Sponsor", "decision boundary")
 
     def test_symlink_change_after_control_check_stops_before_intent(self):
         self.start()

@@ -90,18 +90,27 @@ class RuntimeService:
         work = self.ledger.work(initiative)
         context = self._snapshot(work["snapshot_id"])
         question = loads(work["question"]) if work["question"] else None
+        state = work["state"]
         blocked_action = "Resolve pending authority/control conditions; no genuine dispatch is enabled."
-        if work["state"] == "blocked" and "handover_transition" in context:
+        if state == "blocked" and "handover_transition" in context:
             blocked_action = "Next owner recorded. Establish the next execution grant and verified controls before dispatch."
+        if state == "handover-ready":
+            try:
+                NextAssignment(self).validate_ready(initiative, context)
+            except EOSValidationError:
+                # Older controllers could record readiness before evaluating the
+                # full route. Keep their journal and expose the current hold.
+                state = "blocked"
+                blocked_action = "Reconcile the recorded handover's evidence and authority before transfer."
         return {"schema_version": 1, "initiative_id": initiative, "snapshot_id": work["snapshot_id"],
-                "state": work["state"], "generation": work["generation"], "route": context["route"],
+                "state": state, "generation": work["generation"], "route": context["route"],
                 "enrolled": work["binding"] is not None, "question": question,
                 "genuine_dispatch_enabled": False,
                 "next_action": {"paused": "Resume only after inspecting any in-flight effects.",
                                 "outcome-uncertain": "Reconcile actual effects; do not retry the attempt.",
                                 "awaiting-decision": "Inspect the pending question and its authority before answering.",
                                 "result-received": "Verify evidence and policy before any handover.",
-                                "handover-ready": "Inspect the recorded eligible handover; automatic dispatch remains disabled."}.get(work["state"], blocked_action) }
+                                "handover-ready": "Inspect the recorded handover and any pause before transfer."}.get(state, blocked_action) }
 
     def enrol(self, initiative, approval_path, *, confirm=False, decision_right=None):
         work = self.ledger.work(initiative)
