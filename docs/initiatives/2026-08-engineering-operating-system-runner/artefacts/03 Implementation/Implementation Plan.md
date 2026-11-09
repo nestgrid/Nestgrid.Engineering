@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.101
-status: Integrated disposable checkpoint submitted for focused Independent Review.
+version: 0.102
+status: Disposable checkpoint provenance correction submitted for focused independent confirmation.
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-09
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused Independent Review of the disposable integration checkpoint
+  next_stage: Focused independent confirmation of IR-LE-028
   next_role: Independent Reviewer
   next_profile: Sentinel
-  next_action: Assess the changed provider-free composition and its focused fixture evidence. Return to Mason for disposition and then Gideon for Product consultation and delivery disposition.
+  next_action: Confirm the isolated staged-output source correction and return to Mason and Gideon for the delivery disposition.
   approval_required: ADR-010 and the scoped Sponsor decision in Recommendation v0.12 cover this checkpoint. Alternative integration, changed assurance or expenditure requires its applicable explicit decision.
   blockers: Preventive confirmed-subject enforcement at model request time, protected collection, exact-build qualification and admission, protected staging and launch, effective controls and executable workflow edges remain outstanding.
 ```
 
-**Current-state authority:** v0.101 governs current continuation. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation remains held. Architecture Recommendation v0.12 records the Sponsor-approved deferral for the assessed alpha.3.2 composition in this delivery slice. The v0.8 assurance remains authoritative. The assessed ordinary execution paths can continue under a different subject within the allowed workspace. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
+**Current-state authority:** v0.102 governs current continuation. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation remains held. Architecture Recommendation v0.12 records the Sponsor-approved deferral for the assessed alpha.3.2 composition in this delivery slice. The v0.8 assurance remains authoritative. The assessed ordinary execution paths can continue under a different subject within the allowed workspace. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -1270,3 +1270,9 @@ Sentinel independently assesses only the changed composition and focused evidenc
 Mason submits `1a89316` for focused Independent Review. The enrolled fixture Request and policy seal explicit input bytes in memory. A closed in-process fixture consumes those inputs and produces a scoped Markdown handover. The disposable controller stores its output with the attempt and receipt, checks the same retained bytes against the mandatory output policy and revalidates the verified route on transfer. Reopen the controller between result receipt, verification and next-owner assignment. Stale generations, uncertain effects, missing or changed staged receipts, mismatched output and protected predecessor paths cannot advance the fixture. The exercised path uses no worker filesystem writer or provider port. Protected native filesystem materialisation, launch and live controls remain outstanding.
 
 The integrated and adjacent suite passed 37 focused tests in Engineering. Sentinel assesses only the changed source, restart/evidence boundaries and effect limits. The exact test entry point is `PYTHONPATH=src python3 -m unittest tests.test_staged_handover_fixture`. Both capability flags remain false. The checkpoint supplies zero genuine handovers, and IR-PD-001 remains open.
+
+## Staged Output Provenance Correction — v0.102
+
+Mason accepts IR-LE-028 in [Engineering Review v0.52](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md#current-focused-assessment--v052). The prior fixture passed with intact provenance. Complete loss of its stage, intent and result signals let a byte-identical repository file substitute after verification.
+
+Correction `d947b9a` records the output source in the trusted policy receipt and requires agreement during transfer and successor revalidation. An evidence method can require refusal when staged evidence is missing. Only the complete retained ledger binding establishes staged provenance. Valid repository-backed and earlier file-backed receipts retain their source semantics. Sixty-nine focused tests pass, including the exact loss reproductions, policy-source disagreement and legacy file-backed recovery. Sentinel owns confirmation of this correction. All native and delivery holds remain in force.
