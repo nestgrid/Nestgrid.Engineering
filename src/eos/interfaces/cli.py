@@ -32,6 +32,8 @@ def parser():
             command.add_argument('--snapshot', required=True)
             command.add_argument('--expected-generation', required=True, type=int)
             command.add_argument('--principal-binding-id', required=True)
+            command.add_argument('--include-structural-methods', action='store_true',
+                                 help='Include draft structural checks for read-only preparation.')
         if name in {"provider-observe", "provider-bind", "provider-update"}:
             command.add_argument("--profile-id", required=True)
             command.add_argument("--confirm", action="store_true", help="Explicit enrolled-operator action; never enables execution.")
@@ -92,7 +94,8 @@ def main(argv=None):
         if args.command == 'provider-prepare-initial-preview':
             value = RuntimeService.provider_prepare_initial_preview(args.root, state, args.initiative,
                 args.descriptor_id, snapshot_id=args.snapshot, generation=args.expected_generation,
-                principal_binding_id=args.principal_binding_id)
+                principal_binding_id=args.principal_binding_id,
+                include_structural_methods=args.include_structural_methods)
         elif args.command == "context":
             value = service.context(args.config, args.initiative)
         elif args.command == "start":

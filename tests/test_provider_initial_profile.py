@@ -22,7 +22,6 @@ from eos.runtime.adapters.codex_native_qualification_policy import CodexNativeQu
 from eos.runtime.adapters.codex_provider_profile import CodexProviderProfile
 from eos.runtime.adapters.codex_qualification_files import sha
 from eos.runtime.adapters.codex_runtime_catalog import CodexRuntimeCatalog
-from eos.runtime.provider_initial_profile import ProviderInitialProfile
 from eos.runtime.provider_profiles import ProviderProfiles
 from eos.runtime.service import RuntimeService
 from tests.support import Fixture
@@ -68,9 +67,8 @@ class ProviderInitialProfileTests(unittest.TestCase):
         self.inputs = {'snapshot_id': self.snapshot, 'generation': 1, 'principal_binding_id': self.binding_id}
 
     def prepare(self, descriptor_id=None, **changes):
-        with closing(RuntimeService(self.fixture.root, self.fixture.state, read_only=True)) as service:
-            return ProviderInitialProfile(service).prepare(
-                'test', descriptor_id or self.descriptor['descriptor_id'], **(self.inputs | changes))
+        return RuntimeService.provider_prepare_initial_preview(self.fixture.root, self.fixture.state, 'test',
+            descriptor_id or self.descriptor['descriptor_id'], **(self.inputs | changes))
 
     def assert_refused(self, code, message=None, **changes):
         before = self.ledger.export('test')
@@ -88,10 +86,10 @@ class ProviderInitialProfileTests(unittest.TestCase):
                            '--state-dir', str(state or self.fixture.state), '--json', *args])
         return status, json.loads(output.getvalue())
 
-    def preview_command(self, *, state=None, generation=1):
+    def preview_command(self, *options, state=None, generation=1):
         return self.command('provider-prepare-initial-preview',
             '--descriptor-id', self.descriptor['descriptor_id'], '--snapshot', self.snapshot,
-            '--expected-generation', str(generation), '--principal-binding-id', self.binding_id, state=state)
+            '--expected-generation', str(generation), '--principal-binding-id', self.binding_id, *options, state=state)
 
     @staticmethod
     def controller_bytes(directory):
@@ -157,6 +155,7 @@ class ProviderInitialProfileTests(unittest.TestCase):
         with (patch.object(Path, 'read_bytes', read_bytes),
               patch.object(CodexNativeQualificationPolicy, 'EXECUTABLE', str(self.executable))):
             result = self.prepare(include_structural_methods=True)
+            self.assertEqual(self.preview_command('--include-structural-methods'), (0, result))
         preparation = result['preparation']
         self.assertEqual(result['preparation_sha256'], digest(preparation))
         methods = preparation['structural_methods']
@@ -186,6 +185,9 @@ class ProviderInitialProfileTests(unittest.TestCase):
     def test_structural_methods_require_fresh_preview_inputs(self):
         with patch.object(CodexInitialQualification, 'structural_methods',
                           side_effect=AssertionError('built methods before validating preview inputs')):
+            status, refusal = self.preview_command('--include-structural-methods', generation=0)
+            self.assertEqual(status, 2)
+            self.assertEqual(refusal['error'], 'conflicting-authority')
             self.assert_refused('conflicting-authority', include_structural_methods=True, generation=0)
             (self.package / 'codex-package.json').write_bytes(b'drift')
             self.assert_refused('conflicting-authority', 'metadata seal', include_structural_methods=True)

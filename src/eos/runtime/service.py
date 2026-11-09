@@ -333,12 +333,13 @@ class RuntimeService:
 
     @classmethod
     def provider_prepare_initial_preview(cls, root, state_dir, initiative, descriptor_id, *, snapshot_id,
-                                         generation, principal_binding_id):
+                                         generation, principal_binding_id, include_structural_methods=False):
         from .provider_initial_profile import ProviderInitialProfile
         service = cls(root, state_dir, read_only=True)
         try:
             return ProviderInitialProfile(service).prepare(initiative, descriptor_id, snapshot_id=snapshot_id,
-                generation=generation, principal_binding_id=principal_binding_id)
+                generation=generation, principal_binding_id=principal_binding_id,
+                include_structural_methods=include_structural_methods)
         finally:
             service.close()
 
