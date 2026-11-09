@@ -6,23 +6,24 @@
 ```yaml
 title: Local EOS Capability Delivery Architecture Recommendation
 eos_version: 1.3.0
-version: 0.9
-status: Recommend deferring live Pro onboarding and the first real-provider task on alpha.3.2 until use-time identity can be enforced.
+version: 0.10
+status: Sponsor retains the live hold and requests independent feasibility review before disposition of v0.9.
 owner: Solution Architect
 produced_by: Solution Architect
 consumed_by: Project Sponsor, Product Owner, Software Engineer, Independent Reviewer
 date: 2026-11-09
-supersedes: Recommendation v0.8 routing for the dependent Pro live path. The supplied Pro policy approval and prior evidence retain their original scope.
+supersedes: Recommendation v0.9 decision routing pending focused independent assessment. The supplied Pro policy approval and prior evidence retain their original scope.
 related_decisions: PDR-003, PDR-004, ADR-009, ADR-010, TDR-003, ADR-001, ADR-003, ADR-007, ADR-008, TDR-002
 related_work_items: IR-PD-001
 related_repositories: engineering
 related_artefacts: Product Brief v0.3 Approved, Local EOS Capability Delivery Scope v0.3 Approved, Architecture Handover (current)
 handover_routing:
-  next_stage: Scoped Sponsor disposition of the live Pro execution blocker
-  next_role: Project Sponsor
-  next_action: Decide whether to defer the first real-provider task on alpha.3.2 until a supported execution-side identity guard is evidenced. Mason continues unaffected work under the current Implementation Plan.
-  approval_required: The existing Pro policy and bounded Engineering approval stand. Any later native verification, binding, genuine work or dispatch requires its separate applicable authority.
-  blockers: The reviewed alpha.3.2 execution interfaces supply no established way to enforce the confirmed account and workspace at model request time. Hosted recognition and live completion linkage also remain unobserved.
+  next_stage: Focused independent Architecture feasibility and trust-boundary assessment
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Review the pinned native authentication path and approved trust boundary. Return the independent classification and recommendation to Gideon before Sponsor disposition.
+  approval_required: Sponsor authorises source and retained-evidence assessment only. Existing authority applies to changed assurance, authentication, dependencies and integration.
+  blockers: The Sponsor retains the live Pro onboarding and execution hold. Native operations, binding and genuine dispatch remain held.
 ```
 
 ## Current Approval and Applicability
@@ -31,7 +32,19 @@ handover_routing:
 
 The dated guidance is Architecture-owned conformance advice under existing authority, not a new Sponsor approval or independent compatibility confirmation. The subsequent v0.3 recommendation rationale and completed Recommend checkpoint remain historical. Their proposed-language/approval requests do not create a repeat gate. Exact v0.3 is preserved in Git at `9f4c708`; the Pack governs the detailed logical mapping and neutral contract. v0.6 records the earlier account-confirmation method. v0.8 records the supplied Sponsor approval of the v0.7 recommendation. The 4 November native-method guidance is an as-of assessment: qualification, the exact ledger transition and post-transition metadata observation have subsequently completed in their recorded scopes. The current Engineering Plan and canonical reviews carry their evidence; their former pending steps below are not current instructions.
 
+## Focused Independent Feasibility Handover — v0.10
+
+The Sponsor retains the live Pro onboarding and execution hold and directs one source-based Independent Review before deciding v0.9. Assess the exact `0.167.0-alpha.3.2` release at `c40729ea5cf8e947481b130c59807273eda2f8e9` under the approved v0.8 policy, Product FR-08/OR-01/AC-08, Pack v0.2 and ADR-010. Separate this review from the completed offline Engineering review. Mason retains reusable provider-free staging, output handling and dispatcher work. Build-specific onboarding expansion is held while this decision is unresolved.
+
+Trace a concrete wrong-account or workspace path under the authorised local operator, pinned trusted runtime and isolated worker assumptions. Separate EOS ownership of the operator's binding, profile and launch constraints, effective-control admission and evidence from the provider's ownership of credential selection, routing, renewal and retries. Assess legitimate or unintended native identity changes, including same-workspace subject changes. Do not presume a hostile operator or compromised provider to establish an in-scope failure.
+
+Consider supported workspace and login-method restrictions, keyring/profile namespace, the selected native session, and the actual initial and repeated model request. Inspect the provider's internal ownership checks and identify how their baseline is established. Evaluate standalone execution and the private app-server candidate against the exact supported contracts. A missing public parameter, a config knob or a metadata read alone cannot decide feasibility. Distinguish source-proven limits, assumptions requiring verification and a demonstrated incompatibility. Use retained evidence and official pinned source. Native operations, sign-in, credential inspection, new identity features and label acquisition are outside this review.
+
+Return a supported composition, a smallest explicitly governed trust/integration change with residual risk and verification, or build-specific deferral with a concrete reopening condition and delivery consequence. Report to Gideon for consolidation and Sponsor disposition. No risk acceptance or deployment authority follows.
+
 ## Live Pro Execution Feasibility — 2026-11-09 (v0.9 Recommend)
+
+*As proposed in v0.9. The Sponsor requested focused independent assessment before disposition. The live hold remains in effect.*
 
 **Decision requested.** Defer live Pro onboarding and the first real-provider task on `0.167.0-alpha.3.2` until the exact execution path can enforce the confirmed account, selected workspace and provider routing before a model request, including after authentication renewal or retry. Retain the approved Pro use case, the v0.8 policy and the existing predetermined-workspace policy. Continue provider-free integration under ADR-010. Deferral leaves the first genuine task and automatic handover outstanding.
 
