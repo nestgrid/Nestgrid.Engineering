@@ -148,6 +148,18 @@ def invoke_preflight(target, evidence, recheck):
                         "Native loader did not report the expected pre-child profile rejection")
 
 
+def require_stopped_group(diagnostics):
+    process = loads((diagnostics / "process.json").read_text())
+    group = process["process_group"]
+    require(type(group) is int and group == process["pid"] and group > 1 and group != os.getpgrp(),
+            "Supervised process group evidence differs")
+    try:
+        os.killpg(group, 0)
+    except ProcessLookupError:
+        return
+    raise ValueError("Supervised native process group did not stop")
+
+
 class SeatbeltObservation:
     """Adapt only the launch in the existing fixture, using the real supervisor."""
 
@@ -197,10 +209,9 @@ class SeatbeltObservation:
         previous_recheck = spec["revalidate"]
         previous_stop = spec["stop_requested"]
         def admit():
-            self.recheck()
-            validate_runtime(self.manifest)
-            startup_admission(cwd, home)
             previous_recheck()
+            self.recheck()
+            startup_admission(cwd, home)
         def stop():
             return previous_stop() or (self.interrupt and assigned.is_file())
         try:
@@ -208,6 +219,8 @@ class SeatbeltObservation:
                 **(spec | {"environment": {**ENV, "HOME": str(home), "CODEX_HOME": str(home),
                                            "TMPDIR": str(home)},
                            "revalidate": admit, "stop_requested": stop}))
+            if self.outcome["started"]:
+                require_stopped_group(diagnostics)
             return self.outcome
         finally:
             if diagnostics.is_dir():
@@ -240,16 +253,6 @@ def observe_case(target, evidence, manifest, recheck, port, *, interrupt):
         require(native is not None and native["started"] and native["returncode"] is not None and
                 (evidence / "supervision/stderr.bin").read_bytes().splitlines().count(MARKER) == 1,
                 "Native fixed worker did not complete its boundary probes")
-        process = loads((evidence / "supervision/process.json").read_text())
-        group = process["process_group"]
-        require(type(group) is int and group == process["pid"] and group > 1 and group != os.getpgrp(),
-                "Supervised process group evidence differs")
-        try:
-            os.killpg(group, 0)
-        except ProcessLookupError:
-            pass
-        else:
-            raise ValueError("Supervised native process group did not stop")
         require(phases == ["before", "after"], "Synthetic account checks did not bracket launch")
         require(all(sha(path) == seal for path, seal in sentinels.items()), "Synthetic sentinel changed")
         (evidence / "before-reopen.json").write_text(canonical(case.journal()) + "\n")
@@ -279,7 +282,7 @@ def observe_case(target, evidence, manifest, recheck, port, *, interrupt):
             case.doCleanups()
 
 
-def observe(evidence):
+def observe(evidence, runtime_seal):
     """The packet creates the exclusive durable claim before importing this module."""
     os.umask(0o077)
     descriptor = CodexRuntimeCatalog.descriptor(CodexInitialQualification.VERSION,
@@ -288,6 +291,7 @@ def observe(evidence):
         return CodexInitialQualification.prepare(descriptor["descriptor_id"])
     def recheck():
         require(inputs() == admission, "Installed native target or package metadata changed")
+        validate_runtime(manifest)
     status = {"schema_version": 1, "status": "blocked", "scope": "native-standalone-sandbox-working-files",
               "genuine_dispatch_enabled": False, "control_verification_complete": False,
               "helper_sha256": CodexInitialQualification.EXECUTABLE_SHA256,
@@ -297,6 +301,13 @@ def observe(evidence):
         admission = inputs()
         target = admission["executable"]
         (evidence / "installed-target.json").write_text(canonical(admission) + "\n")
+        layer = "runtime-inventory"
+        (evidence / "startup").mkdir(mode=0o700)
+        manifest = inspect_runtime(evidence / "startup", execution=True)
+        (evidence / "python-runtime.json").write_text(canonical(manifest) + "\n")
+        status["python_runtime_sha256"] = digest(manifest)
+        require(status["python_runtime_sha256"] == runtime_seal,
+                "Python dependency inventory differs from the reviewed seal")
         layer = "local-context"
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
             listener.bind(("127.0.0.1", 0))
@@ -308,11 +319,6 @@ def observe(evidence):
             layer = "native-preflight"
             invoke_preflight(target, evidence, recheck)
             status["passed"].append("exact-version-and-negative-configuration-loader")
-            layer = "runtime-inventory"
-            (evidence / "startup").mkdir(mode=0o700)
-            manifest = inspect_runtime(evidence / "startup", execution=True)
-            (evidence / "python-runtime.json").write_text(canonical(manifest) + "\n")
-            status["python_runtime_sha256"] = digest(manifest)
             layer = "working-files-completion"
             observe_case(target, evidence / "completed", manifest, recheck, port, interrupt=False)
             status["passed"].append("native-file-network-controller-sentinels-and-verified-output")

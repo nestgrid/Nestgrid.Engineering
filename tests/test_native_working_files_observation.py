@@ -1,5 +1,7 @@
 """Offline refusal tests for the operator-only observation harness."""
 import importlib.util
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 import os
 from pathlib import Path
@@ -46,13 +48,27 @@ class NativeWorkingFilesObservationTests(TestCase):
         python = Path(sys.executable).resolve()
         manifest.write_text(json.dumps({"schema_version": 1, "packet": str(self.root),
             "archive_sha256": entry.sha(archive), "python": str(python), "python_sha256": entry.sha(python),
-            "uid": os.getuid(), "source_revision": "offline"}))
+            "uid": os.getuid(), "source_revision": "offline", "runtime_manifest_sha256": "b" * 64}))
         manifest.chmod(0o600)
         with self.assertRaisesRegex(ValueError, "manifest seal"):
             entry.claim(archive, "a" * 64)
         self.assertFalse((self.root / "run").exists())
-        receipt = entry.claim(archive, entry.sha(manifest)) / "claim.json"
+        evidence, runtime_seal = entry.claim(archive, entry.sha(manifest))
+        self.assertEqual(runtime_seal, "b" * 64)
+        receipt = evidence / "claim.json"
         before = receipt.read_bytes()
         with self.assertRaises(FileExistsError):
             entry.claim(archive, entry.sha(manifest))
         self.assertEqual(receipt.read_bytes(), before)
+
+    def test_dependency_drift_refuses_before_listener_or_native_preflight(self):
+        with (patch.object(observation.CodexInitialQualification, "prepare",
+                           return_value={"executable": "/unused"}),
+              patch.object(observation, "inspect_runtime", return_value={"files": {"changed": "digest"}}),
+              patch.object(observation.socket, "socket") as listener,
+              patch.object(observation, "invoke_preflight") as native,
+              redirect_stdout(StringIO()) as output):
+            self.assertEqual(observation.observe(self.root, "b" * 64), 2)
+        listener.assert_not_called()
+        native.assert_not_called()
+        self.assertEqual(json.loads(output.getvalue())["failure_layer"], "runtime-inventory")
