@@ -55,7 +55,7 @@ Prepare pending declared-intent handovers below the controller's private `operat
 ## Build and verify
 
 ```sh
-PYTHONPATH=src python3 -m unittest discover -s tests -q
+PYTHONPATH=src python3 -m unittest discover -s tests -t . -q
 python3 scripts/build-eos.py --output /tmp/eos.pyz
 python3 /tmp/eos.pyz --help
 ```
