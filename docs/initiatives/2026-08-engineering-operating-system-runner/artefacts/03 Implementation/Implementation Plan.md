@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.89
-status: Current-build static signature and release-source evidence recorded. Staged policy independently confirmed offline. Live progression remains blocked at generation 1.
+version: 0.90
+status: Exact first-profile qualification inputs prepared and tested offline. Focused assurance and the Pro policy decision are pending. Live progression remains blocked at generation 1.
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-09
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Engineering exact-build first-profile and control admission
-  next_role: Software Engineer
-  next_profile: Mason
-  next_action: Reuse the structural verifier with the exact current-build evidence and develop direct first-profile admission on disposable idle ledgers. Retain the live holds and obtain the distinct workspace and workflow authority before progression.
-  approval_required: No new routine Sponsor gate for provider-free work. Native observation, binding and genuine dispatch retain their separate authority and prerequisites.
-  blockers: The installed alpha.3.2 build needs an exact initial-admission method. Workspace intent, applicable live controls and protected workflow reconciliation are required before live work. The prior one-shot is retired with use and outcome unknown.
+  next_stage: Focused Independent Review of first-profile preparation
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Verify the provider-free exact-build preview and its authority, isolation and refusal boundaries. Return to Mason for unaffected work.
+  approval_required: Architecture Recommendation v0.7 routes the changed Pro confirmation policy to the Sponsor. Native operations, binding and genuine dispatch retain separate authority.
+  blockers: Exact-build structural qualification, actual first-profile admission, Pro confirmation policy and evidence, applicable live controls and protected workflow reconciliation remain outstanding.
 ```
 
-**Current-state authority:** v0.89 governs current continuation. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The separate independent workspace-ID condition still applies to any later eligible observation. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
+**Current-state authority:** v0.90 governs current continuation. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. Initial Pro confirmation is held pending the v0.7 decision and applicable evidence. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -817,8 +817,8 @@ This table is the current concise completion view; earlier versioned task lists 
 
 | Remaining outcome | Owner / status | Evidence or genuine dependency |
 | --- | --- | --- |
-| Exact executable and initial profile | Mason with Gideon/Morgan / alpha.3.2 package, source delta and supported-host signature verified within static scope. Generation-1 instance has no profile | Finish exact-build structural method and initial admission against the existing principal. Then separately authorise account-free qualification before preparing a first profile. Previous qualification and observation stay historical. |
-| Account recognition and expectation binding | Mason with Morgan / documented Enterprise admin UUID lookup identified. Actual workspace and identity unverified | Privately obtain independent intended email and Enterprise Workspace ID if that is the intended workspace. Otherwise obtain a provider-confirmed mapping or ask the Sponsor to select an already authorised mappable workspace. First observation needs exact current admission and durable proposal protection. Later binding requires separate confirmation. |
+| Exact executable and initial profile | Mason / exact alpha.3.2 first-profile preview implemented and tested at `28e48e3`. Focused review pending | Connect the preview to the structural verifier and a protected first-qualification claim and receipt. Then obtain separately authorised qualification and revalidate idle enrolment before recording the first profile. No predecessor transition applies. |
+| Account recognition and expectation binding | Gideon with Morgan and Evelyn / existing Pro use case. Native selection recommendation awaits a scoped Sponsor decision | Prove deliberate recognisable native selection, its link to metadata in the same private profile and identity continuity at use under the proposed policy. Enterprise UUID remains an option for a predetermined workspace. Account policy implementation, native operations and binding are held. |
 | Execution/control composition | Mason with Gideon/Morgan / staged grant-to-policy compiler tested offline. IR-LE-022 independently resolved in Review v0.47 | Reuse the adapter and supervisor. Complete clean allowlisted staging, output import and trusted control admission for the exact target before wiring a production executor. The shipped registry supplies no production execution port. |
 | Affected effective controls | Mason / known-build synthetic fixture support implemented, 130 tests passed and Review v0.34 complete; native proof outstanding | New plans bind the code-owned candidate; revalidation rejects unknown/changed/self-asserted candidates before transport. 68 conformance +62 metadata/import regressions pass. Future supported-context controls still need their applicable assurance and observations; production worker pin remains unchanged. |
 | First controlled real-provider task | Mason / draft operator-guide recovery amendment, one prospective Mason to Sentinel edge exercised offline | Requires reviewed initial-profile/recovery evidence, exact admitted configuration, workspace confirmation, applicable controls and explicit authority for the bounded command/output grant. The sealed live workflow is inspect-only with zero edges. |
@@ -1186,3 +1186,11 @@ Mason receives [Independent Review v0.47](../../reviews/Local%20EOS%20Engineerin
 Supported-host Apple signature verification passed for the exact installed `a636331e…` arm64 binary against the expected identifier, Team ID and Developer ID requirement. The system-binary control also passed. Both earlier checks in the restricted context failed, so that context's candidate failure did not establish damaged bytes. This is static signature evidence only. Current installed version output, actual generated schema, exact pre-effect loader stop and effective managed controls still require applicable observations. No Codex process ran.
 
 **Next boundary.** Reuse the source-supported methods and current schema seals to build the direct initial-profile admission on disposable state under ADR-010. Retain the exact enrolled principal and generation. First recognition must have its own protected claim and explicit confirmation requirement before any observation, with no dependency on a fabricated earlier failure. Then seek one separately authorised account-free observation on the exact current target. The operator can establish intent privately through Enterprise workspace settings when applicable. If the intended workspace is unmappable, retain the hold or seek an explicit Sponsor choice of an already authorised workspace with a verifiable ID. Keep the actual first task and its command/output grant pending exact workflow reconciliation and genuine-dispatch authority. Both capability flags remain false, with IR-PD-001 Open and zero genuine handovers.
+
+## Pro Policy Boundary and First-profile Preparation — 2026-11-09 (v0.90)
+
+The [Architecture Recommendation v0.7](../02%20Architecture/Architecture%20Recommendation.md#initial-pro-account-confirmation--2026-11-09-recommend) records the Sponsor decision pending on deliberate native selection for Pro. This is an identity-policy boundary. Provider-free first-profile and production preparation continue under ADR-010. No selection or binding behaviour has changed.
+
+Mason delivered the exact first-profile qualification preview at `28e48e3`. It binds code-owned alpha.3.2 executable, package and plist seals and the 15 selected schema hashes to the exact idle generation, current snapshot, principal, unique enrolment event and current approval. The CLI requires an existing controller. This preview creates no profile, qualification, predecessor or authority. There is no operation to apply its result.
+
+**Engineering Assurance — Assured with conditions for preview only.** 105 focused and adjacent tests passed, including ten new cases. A separate provider-free preview against the exact installed public files used a disposable generation-1 controller, guarded process and network calls, and retained identical database bytes, no new files and zero attempts. Both capability flags remain false. The 25 selected qualification source records match their prior seal. Historical qualification retains its original scope. Mason hands the preview to Sentinel for separate focused review.
