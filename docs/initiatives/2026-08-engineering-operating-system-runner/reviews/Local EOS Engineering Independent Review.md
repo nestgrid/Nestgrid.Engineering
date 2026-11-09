@@ -4,6 +4,73 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.54
+status: IR-LE-029 and IR-LE-030 open in the integrated offline account guard. Scoped working-file and transcript checks passed.
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Security Engineer, Solution Architect, Project Sponsor
+date: 2026-11-09
+supersedes: v0.53 current assessment and routing. Prior record preserved in full.
+review_scope: Integrated offline execution at 2094b17, cf84830 and b68317b under Plan v0.106 at eab4255, including supplied final transcript delta 95997b3
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Revise the offline account evidence and confirmation boundaries before accepting the integrated checkpoint.
+next_review_trigger: Mason disposition and separately committed disposable correction evidence for IR-LE-029 and IR-LE-030
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+related_work_items: IR-LE-029, IR-LE-030, IR-LA-003, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering finding disposition and scoped Security assessment
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Disposition both account findings and return separate correction evidence to Sentinel. Route the scoped Security boundary and verification requirements to Morgan and reconcile both assurance outcomes at the integrated checkpoint.
+  approval_required: ADR-010 and Recommendation v0.15 cover bounded offline work. Native and live progression require separate applicable authority.
+  blockers: IR-LE-029 and IR-LE-030 block integrated checkpoint acceptance. The build-specific live deferral and effective-control hold remain in force.
+```
+
+## Current focused assessment — v0.54
+
+**Revise the integrated offline account guard.** Sentinel refreshed the Room, Independent Reviewer Role, Sentinel Profile and Engineering Stage. Product v0.3 FR-08, OR-01 and AC-03/04/06/07/08, Pack v0.2, ADR-010 and Recommendation v0.15 set the criteria before source inspection. The fixed helper must use scoped working files under trusted sole-writer assumptions. Account evidence must bracket the run, hold output and routing on mismatch or unavailability, and remain bound to the attempt on recovery. Account replacement requires a current exact operator confirmation for future work. Plan v0.106 at `eab4255` submits `2094b17`, `cf84830` and `b68317b`. The supplied follow-up adds only transcript delta `95997b3`. The current assessment was recorded before consulting prior reviews. [Room](../../../../orchestration/Engineering%20Room.md), [Role](../../../../roles/Independent%20Reviewer.md), [Profile](../../../../profiles/Sentinel.md), [Engineering Stage](../../../../workflows/Engineering%20Stage.md), [Product v0.3](../../../artefacts/01%20Discovery/Product%20Brief.md), [Pack v0.2](../artefacts/02%20Architecture/Architecture%20Pack.md), [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md), [Recommendation v0.15](../artefacts/02%20Architecture/Architecture%20Recommendation.md#approved-single-operator-account-policy-and-offline-resumption--v015), [Plan v0.106](../artefacts/03%20Implementation/Implementation%20Plan.md#integrated-offline-execution-assurance-handover--v0106).
+
+## Current findings register
+
+| ID | Severity / status | Finding and independent evidence | Required owner response |
+| --- | --- | --- | --- |
+| IR-LE-029 | Medium / Open | **Recovery accepts account receipts outside the attempt's recorded order.** The guard validates the internal order and digest links of the before, after-started and matched-after events. The output reader checks intent versus result order independently. Neither check requires the account events to fall between the matching intent and result. In two disposable ledgers after a successful helper run, moving only the three account event sequence numbers after the result preserved every payload and digest. After reopen, one run verified and transferred. In the other, moving the trio after an already published transfer still let the successor prepare a Request. This exercises malformed retained ordering. Normal transactional interruption and replay refusal are covered separately. [Guard receipt validation](../../../../src/eos/runtime/provider_account_guard.py#L235), [result/source validation](../../../../src/eos/runtime/service.py#L533). | Mason owns disposition. Require and bind the attempt-relative order of intent, precheck, after-started, matched postcheck and result publication through verification, transfer and successor revalidation. Add disposable recovery evidence with unchanged payloads in invalid positions. |
+| IR-LE-030 | Medium / Open | **Account replacement can be confirmed after its pinned authority changes.** The guard compares the current work pointer, generation and enrolled binding with the stored snapshot. It omits the current source revalidation used by Runtime Request preparation. The probe proposed a same-workspace and same-route replacement, then changed the enrolled approval file without changing the controller generation. Request preparation refused with a context conflict. Exact confirmation nevertheless persisted. Restoring the original approval bytes and reopening then allowed a helper attempt under the replacement subject. No ledger edits were used in this probe. [Stored authority check](../../../../src/eos/runtime/provider_account_guard.py#L73), [replacement confirmation](../../../../src/eos/runtime/provider_account_guard.py#L280), [Runtime source revalidation](../../../../src/eos/runtime/context.py#L39). | Mason owns disposition. Revalidate current enrolled authority when committing a replacement confirmation. On pinned source drift require refusal and trusted reconciliation, with no expectation change. Retain valid confirmation and stale-generation and replay refusals. |
+
+## Frozen source and disposable evidence
+
+- **Working files and launcher.** A fresh private namespace under a trusted sticky temporary root holds explicit sealed inputs and bounded output paths. Descriptor-relative, no-follow and exclusive operations, directory identity and inventory checks, and exact input, output and stream comparisons constrain the fixed helper. The shared supervisor actually starts the code-owned isolated Python command with a fixed environment and no inherited control descriptors. The helper spawns no children. Displacement, path aliases, links, unexpected entries and changed bytes are covered in the working-file tests. These controls rely on the controller as sole writer before launch and the fixed helper during it. Hostile same-UID containment remains outside the evidence. [Namespace and collection](../../../../src/eos/runtime/adapters/codex_working_files_fixture.py#L141), [launch specification](../../../../src/eos/runtime/adapters/codex_working_files_fixture.py#L223), [working-file tests](../../../../tests/test_codex_working_files_fixture.py).
+- **Transcript delta.** At `95997b3`, the protocol adapter parses the retained immutable bytes from the descriptor-checked transcript. A nonzero launcher exit with a valid simulated transcript stayed uncertain before the parser was called. A separate real helper run followed by transcript substitution after launch also refused before parsing, with no retained candidate. These probes confirm the supplied narrow correction. [Transcript accessor](../../../../src/eos/runtime/adapters/codex_working_files_fixture.py#L288), [launch outcome and parse](../../../../src/eos/runtime/adapters/codex_helper_handover.py#L59).
+- **Account and sequence.** Intact attempts use fresh simulated callbacks before and after the real local helper, normalise its emitted transcript, match collected bytes to the candidate hash and retain a staged result with a postcheck digest. Precheck mismatch or unavailability holds launch. Postcheck mismatch or unavailability, failed simulated response and interrupted publication withhold candidate output. Stale generation and repeated confirmation refused. Two eligible fixture transfers survived reopen, with genuine credit and automatic next dispatch false. The shipped registry still excludes the helper. [Helper integration](../../../../src/eos/runtime/adapters/codex_helper_handover.py#L36), [durable result](../../../../src/eos/runtime/service.py#L306), [operator registry](../../../../src/eos/runtime/composition.py#L10), [integrated tests](../../../../tests/test_helper_handover.py).
+- **Independent counts.** On Python 3.14.5, frozen targeted runs passed **18 at `2094b17`**, **13 at `cf84830`**, **9 at `b68317b`** and **18 affected tests at `95997b3`**. A broader initial `b68317b` invocation ran 91 passing cases but also included an erroneous module name. The nine-test integrated run was clean. **Five independent probes** on the final freeze yielded **two expected refusals and three reproductions across two findings**. The probes used disposable controllers and allowed only the fixed helper command. The 142 initial and 133 follow-up owner passes are separate evidence.
+
+## Continuity and handback
+
+IR-LE-025 and IR-LE-028 retain their prior scopes, including the closure for the ledger-backed fixture. IR-LA-003 remains the preventive subject limitation for the assessed native composition. Recommendation v0.15 accepts the limits of two observations in the initial single-operator scope. Account changes that reverse between observations can evade detection. IR-PD-001 remains Open. No native operation, real provider call, credential or durable controller and backup was used. Both capability flags remain false and genuine handover credit is zero. No new Engineering Handbook finding. [v0.53 confirmation](#current-focused-confirmation--v053), [Recommendation v0.15](../artefacts/02%20Architecture/Architecture%20Recommendation.md#approved-single-operator-account-policy-and-offline-resumption--v015).
+
+Return to **Mason / Software Engineer** for finding disposition and separate correction evidence and to **Morgan / Security Engineer** for the scoped Security assessment of the boundary and native verification requirements. Reconcile both outcomes before accepting the integrated checkpoint.
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.54 | 2026-11-09 | Assessed `2094b17`, `cf84830`, `b68317b` and final transcript delta `95997b3`. Opened IR-LE-029 and IR-LE-030. | Revise account evidence and confirmation before checkpoint acceptance. Hand back to Mason and Morgan. |
+
+## Historical assessment — complete v0.53 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `979a0c5d3f3517715b16a4058d891b81fda8b9ea1b964577c1c15f70a25c4c14`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.53
 status: IR-LE-028 independently resolved for the disposable staged handover checkpoint.
 owner: Independent Reviewer
