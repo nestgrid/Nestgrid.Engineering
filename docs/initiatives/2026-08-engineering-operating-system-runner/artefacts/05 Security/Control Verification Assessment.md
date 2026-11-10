@@ -3,6 +3,45 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
+version: 0.43
+status: Shared execution held. A disposable macOS guest is a conditional fixture option.
+owner: Security Engineer
+produced_by: Security Engineer
+consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
+date: 2026-11-10
+supersedes: v0.42 current routing. The exact standalone pass retains its scope.
+related_decisions: ADR-010, TDR-003
+related_work_items: IR-LA-003, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering consolidation for one bounded Sponsor decision
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Return one recommendation on supplying or provisioning the disposable guest and applicable guest-only filter administration.
+  approval_required: Guest provisioning and guest-only administration require applicable authority. A later exact reviewed one-shot native observation requires separate operator authority.
+  blockers: Whole-process startup-through-teardown containment and credential isolation are unverified. The guest exact-peer boundary and inner worker controls remain to be demonstrated.
+```
+
+## Shared Execution Containment Feasibility — v0.43
+
+**Morgan / Security Engineer — shared execution is not ready.** The assessed target is Darwin arm64 Codex `0.167.0-alpha.3.2` at `a636331e`. No supported current Mac composition establishes containment for trusted `codex exec` and its descendants from before startup through teardown, with access limited to the exact synthetic peer and real credentials excluded. Managed bootstrap and authentication setup precede empty-input refusal. A private home, endpoint selection, participating-client policy and later worker restrictions leave this outer boundary unverified. The stock app firewall covers inbound traffic. Host PF administration is outside scope. The inventoried Docker Desktop Linux guest cannot exercise the exact Darwin target or Seatbelt backend. [Plan v0.117](../03%20Implementation/Implementation%20Plan.md#shared-codex-execution-containment-assessment--v0117) · [Plan v0.118 handoff](../03%20Implementation/Implementation%20Plan.md#shared-containment-review-and-security-handover--v0118) · [Review v0.58](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md#current-focused-feasibility-assessment--v058) · [Pinned startup](https://github.com/openai/codex/blob/c40729ea5cf8e947481b130c59807273eda2f8e9/codex-rs/exec/src/lib.rs#L483-L505)
+
+- **Caller evidence.** The fresh IPv4 loopback bind returned `EPERM` in the current managed caller. The retained 29 October exit 71 was a Seatbelt apply refusal before the child on the earlier `codex-cli 0.165.0-alpha.1.2` executable (`d84a54b0`) in its assessed context. Outer `sandbox-exec` layering with inner Seatbelt remains unverified for the current composition. [Control Checkpoint](../03%20Implementation/Evidence/Control%20Checkpoint.json)
+- **One conditional guest.** A clean disposable Apple Virtualization macOS arm64 guest with zero virtual NICs prevents off-guest networking when host shares, communication devices and credential bridges are excluded. Guest loopback remains available. The exact sealed guest and launcher need a fresh local user and home, offline-staged fixtures and dependencies, and synthetic material only. Independently verify the guest-only boundary for the trusted process and descendants before startup through teardown, with a positive control for the scripted peer and denials for other loopback destinations and off-guest routes. Admission is limited to the exact address, port and protocol. An operator-managed stock PF policy confined to the guest is one candidate under separate guest-admin authority. Apple describes PF as a system-administration facility, and EOS would leave its administration to the guest operator. This assessment selects no filter. [Apple TN3165](https://developer.apple.com/documentation/technotes/tn3165-packet-filter-is-not-api)
+- **Separate worker and observation gates.** Verify that inner Seatbelt remains effective, including worker denial even to the admitted peer and the required filesystem and protected-path controls. A later one-shot native observation requires an exact reviewed guest, launcher, filter and evidence packet plus separate operator authority. Its synthetic before/after account gate must withhold output and dependent transfer on mismatch or unavailability. Interruption holds output without replay. Guest fixture evidence would carry only its exact synthetic scope.
+
+**Handback to Mason** for one bounded Sponsor recommendation. No run is ready. The exact consumed standalone `2d26659` pass is retained under v0.42 and corroborated by Review v0.57. IR-LA-003 retains its preventive limitation, IR-PD-001 remains open, both capability flags remain false and genuine handover credit remains zero. This assessment used the documented feasibility delta and pinned-source findings. No native execution or historical test rerun occurred. [Standalone checkpoint](../03%20Implementation/Implementation%20Plan.md#verified-standalone-native-checkpoint--v0116)
+
+## Historical assessment — complete v0.42 and earlier
+
+The complete prior record follows byte-for-byte. Its applicability and routing retain their recorded historical scope. Prior record SHA-256 `1ea96d878658486c522b0c4abb2a0f3b055ab4b4b1936009a4e0b37e1efdfaef`.
+
+# Control Verification Assessment — Bounded Continuation
+
+```yaml
+title: EOS Control Verification Assessment
+eos_version: 1.3.0
 version: 0.42
 status: Pass for the exact consumed standalone native fixture. Live execution remains held.
 owner: Security Engineer
