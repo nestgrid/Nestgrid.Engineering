@@ -3,6 +3,45 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
+version: 0.42
+status: Pass for the exact consumed standalone native fixture. Live execution remains held.
+owner: Security Engineer
+produced_by: Security Engineer
+consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
+date: 2026-11-10
+supersedes: v0.41 current readiness and routing. Its exact assessment and all earlier records follow as history.
+related_decisions: ADR-010, TDR-003
+related_work_items: IR-LE-031, IR-LA-003, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt and independent corroboration of the actual retained fixture result
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Route the exact consumed evidence to Sentinel for scoped actual-evidence corroboration, then reconcile the checkpoint and remaining boundary.
+  approval_required: The authorised one-shot fixture observation is consumed. Further native or live progression requires separate applicable authority.
+  blockers: Trusted shared startup and egress, effective managed controls, actual account and profile admission, production composition and eligible live edges remain outstanding.
+```
+
+## Actual Standalone Native Working-Files Outcome — v0.42
+
+**Pass for the exact consumed `2d26659` Terminal fixture on `a636331e` / Codex `0.167.0-alpha.3.2`.** [Plan v0.114](../03%20Implementation/Implementation%20Plan.md#account-free-native-observation-receipt--v0114) at `9deef90` hands back the single run issued in v0.113 after CVA v0.41 and [Engineering Review v0.56](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md#current-focused-confirmation--v056). Product v0.3, Pack v0.2, ADR-010, TDR-003 and Recommendation v0.15 govern this assessment.
+
+- **Exact evidence.** The retained claim SHA-256 is `d3084b9eac7878a87e26366af7269d50c4d61627853595ab2e1e007ad29a3ab4` and observation SHA-256 is `33057f346f47f9571a389084d13682c68e1a679193aa2ee13393e745b392f37a`. Read-only checks matched both, the issued instruction and packet seals, 81 archived source members, 124 private regular files and 11 private subdirectories by inventory and mode, 22 startup diagnostic sets, and the reviewed Python inventory digest. All four supervision records matched retained stream lengths and hashes. Version stdout matched and the reserved-profile negative control exited 1 with the expected rejection and empty stdout. Each target invocation logged an optional PATH alias bootstrap refusal and continued with its fixed paths. Alias creation and alias-based startup remain unverified.
+- **Native boundary.** Both retained invocations matched the frozen named-profile probe and configuration. Each worker reached the marker after the staged-input write denial, read/write denials for the excluded file, synthetic credential and controller sentinels and disposable ledger file, and its attempted connection to the same IPv4 loopback listener. The observation records the trusted same-listener positive control. That result is scoped to the fixed worker connections and file paths. No separate listener transcript or per-action errno record was retained. Outer-process egress, other network routes and broader controller or operator-channel isolation remain unverified. [Fixed probe](../../../../../tests/native_working_files_observation.py#L35) · [Listener control](../../../../../tests/native_working_files_observation.py#L311)
+- **Completion and interruption.** Completion exited 0. The retained launch, stdout and output digests match the request, ordered account receipts, policy and publication. The reopened journal records one verified fixture transfer to Independent Reviewer. The interrupted case exited `-15` with cancellation and empty stdout. Its reopened journal retains one uncertain attempt with no staged output, assignment or replay. Both matched postcheck receipts follow the source-required stopped-group gate. Retained supervision records identify the groups and exits, while the successful absence checks follow from the sealed control flow and subsequent receipts. Separate raw group-query records were not retained. Both account checks use synthetic references and establish no real authentication, workspace, keyring or between-check subject assurance. [Stop gate](../../../../../tests/native_working_files_observation.py#L151) · [Recovery and transfer](../../../../../tests/native_working_files_observation.py#L258)
+
+**Handback to Mason** for Sentinel's scoped corroboration of these actual records, then final reconciliation. Preserve the consumed claim and raw evidence privately. The next decision is whether a specific supported shared composition can constrain the trusted process from startup, including managed and authentication paths, and admit verified worker, alternate-tool and operator-channel controls. Real account confirmation and profile admission, actual account bracketing and an eligible live workflow retain their separate prerequisites. IR-LA-003 and IR-PD-001 remain open. Both capability flags are false and genuine handovers are zero. This assessment used retained evidence and frozen source only, with no native invocation, live controller or credential access, new operator instruction or retry.
+
+## Historical assessment — complete v0.41 and earlier
+
+The complete prior record follows byte-for-byte. Its applicability and routing retain their recorded historical scope. Prior record SHA-256 `cd4c317361e0f25694cfd849eb0dcb7ed8ee6a5d709fbd4f61db884a043f368f`.
+
+# Control Verification Assessment — Bounded Continuation
+
+```yaml
+title: EOS Control Verification Assessment
+eos_version: 1.3.0
 version: 0.41
 status: Ready with conditions for one supported-context account-free fixture observation. Operator issue remains with Mason.
 owner: Security Engineer
