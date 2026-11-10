@@ -3,6 +3,46 @@
 ```yaml
 title: EOS Control Verification Assessment
 eos_version: 1.3.0
+version: 0.41
+status: Ready with conditions for one supported-context account-free fixture observation. Operator issue remains with Mason.
+owner: Security Engineer
+produced_by: Security Engineer
+consumed_by: Software Engineer, Independent Reviewer, Solution Architect, Project Sponsor
+date: 2026-11-10
+supersedes: v0.40 current applicability and routing. Its exact offline assessment and all earlier records follow as history.
+related_decisions: ADR-010, TDR-003
+related_work_items: IR-LE-031, IR-LA-003, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt and conditional one-shot operator issue
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Recheck the exact unclaimed packet and issuance conditions, then return retained evidence or a refusal for scoped assessment.
+  approval_required: Plan v0.112 records existing bounded synthetic authority. Native login, actual credential access, binding, installation, permission relaxation and genuine dispatch remain held.
+  blockers: Actual native observation and the applicable managed, shared execution, account and production control evidence remain outstanding.
+```
+
+## Account-Free Native Working-Files Readiness — v0.41
+
+**Ready with conditions for one standalone fixture observation on the exact unclaimed `2d26659` replacement packet.** [Plan v0.112](../03%20Implementation/Implementation%20Plan.md#native-working-files-review-receipt-and-security-handover--v0112) at `94d94aa` receives [Engineering Review v0.56](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md#current-focused-confirmation--v056) at `ffa71bb`. Sentinel owns the resolution of IR-LE-031 before issue. This assessment covers the corrected admission and stop gates under Recommendation v0.15 and ADR-010.
+
+- **Exact packet.** Only `/Users/knight/Projects/nestgrid/.eos-native-working-files-2d26659/` is in scope. Manifest SHA-256 `da1dc2aae2763e1b3c87fb8bc303036bd16cb02117cdb2b0cacb4bb960cb4d08` and archive SHA-256 `7480d30ca710690af02f96955da8f8111f4138dc878a6f2eeeedfd27d4d7e446` match. All 81 archive members match the frozen source, owner-only modes match and the claim is absent. The inventory seal `c70ac1a247d27a05f96f84c48c743fec24ef00514ed74f28f1812e8c116f1a24` is carried into the exclusive claim, checked before loopback or target preflight and revalidated before every target launch. The unissued `61f8f01` draft is retired. [Packet admission](../../../../../scripts/check-eos-native-working-files.py#L22) · [Inventory admission](../../../../../tests/native_working_files_observation.py#L285)
+- **Stop before postcheck and output.** Morgan ran four focused repository tests and three disposable probes on the exact correction. A live group or a denied group query prevented the postcheck and withheld output after reopen. Group absence permitted the postcheck, while cancellation still withheld output and left the attempt uncertain. Sentinel's four tests and six probes and Mason's 68 tests are separately attributed. Actual Seatbelt startup, group stop and worker loopback denial remain unobserved for this packet. [Stopped-group gate](../../../../../tests/native_working_files_observation.py#L151) · [Supervisor return boundary](../../../../../tests/native_working_files_observation.py#L217)
+
+**Conditions for Mason's issue.** Use the supported direct Terminal context and the enrolled local operator. Verify the exact interpreter, archive and manifest seals externally before the archive runs. Use a clean parent environment with a verified temporary root outside Git and any real controller, so the disposable controller cannot inherit an arbitrary `TMPDIR`. The packet must remain unclaimed in private persistent storage. Retain the claim, plan and raw diagnostics together, and share only sanitised results. A changed prerequisite, unavailable local listener, failed Seatbelt startup or incomplete observation stops the attempt. Preserve any consumed claim and uncertainty for reconciliation.
+
+**Handback to Mason** for conditional issue and return of retained observation evidence. This assessment issues no operator instruction and performed no native invocation or live controller access. Scope is the standalone synthetic file, loopback and recovery cases. Shared `exec`, effective managed configuration, real identity and production controls remain held or unverified. IR-LA-003 and IR-PD-001 remain open, both capability flags are false and genuine handovers are zero.
+
+## Historical assessment — complete v0.40 and earlier
+
+The complete prior record follows byte-for-byte. Its applicability and routing retain their recorded historical scope. Prior record SHA-256 `a8d49b9c36dccc9ff7c1df55da2800089d7c1c82469ed12efa1a8becfea7a6f7`.
+
+# Control Verification Assessment — Bounded Continuation
+
+```yaml
+title: EOS Control Verification Assessment
+eos_version: 1.3.0
 version: 0.40
 status: Proceed with conditions for the exact reviewed disposable offline execution composition. Native and live execution remain held.
 owner: Security Engineer
