@@ -4,6 +4,63 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.57
+status: Exact consumed standalone native fixture corroborated. Live execution remains held.
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Security Engineer, Solution Architect, Project Sponsor
+date: 2026-11-10
+supersedes: v0.56 current assessment and routing. Prior record preserved in full.
+review_scope: Retained actual Terminal observation for packet 2d26659 under Plan v0.115 at 2026d8c after CVA v0.42 at 9bc70c6
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Accept the corroborated result in its standalone fixture scope and return to Mason for final checkpoint reconciliation.
+next_review_trigger: Material new evidence for a held dependency under existing authority
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+related_work_items: IR-LE-031, IR-LA-003, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt and final checkpoint reconciliation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive the independent corroboration and reconcile the retained standalone result and remaining dependencies with Morgan's scoped Security verdict.
+  approval_required: The one-shot fixture observation is consumed. Further native or live work requires separate applicable authority.
+  blockers: Trusted shared startup and egress, effective managed controls, actual account and profile admission, production composition and eligible live edges remain outstanding.
+```
+
+## Current focused corroboration — v0.57
+
+**Corroborated for the exact consumed standalone fixture.** Sentinel refreshed the Room, Independent Reviewer Role and Profile, and Engineering Stage. Product v0.3 AC-03/04/06/07/08, Pack v0.2, ADR-010 and Recommendation v0.15 set the criteria for scoped control evidence, recovery and independent corroboration. Sentinel assessed the actual retained records read-only under Plan v0.114 before consulting Morgan's formal CVA v0.42. Plan v0.115 at `2026d8c` supplies the formal handback mandate. Morgan owns the Security verdict. [Product v0.3](../../../artefacts/01%20Discovery/Product%20Brief.md), [Pack v0.2](../artefacts/02%20Architecture/Architecture%20Pack.md), [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md), [Recommendation v0.15](../artefacts/02%20Architecture/Architecture%20Recommendation.md#approved-single-operator-account-policy-and-offline-resumption--v015), [Plan v0.114](../artefacts/03%20Implementation/Implementation%20Plan.md#account-free-native-observation-receipt--v0114), [CVA v0.42](../artefacts/05%20Security/Control%20Verification%20Assessment.md#actual-standalone-native-working-files-outcome--v042), [Plan v0.115](../artefacts/03%20Implementation/Implementation%20Plan.md#native-security-verdict-and-corroboration-handover--v0115).
+
+## Retained evidence and limits
+
+- **Receipt and startup.** Claim SHA-256 `d3084b9eac7878a87e26366af7269d50c4d61627853595ab2e1e007ad29a3ab4` and observation SHA-256 `33057f346f47f9571a389084d13682c68e1a679193aa2ee13393e745b392f37a` match the consumed packet. Manifest, archive, source revision, UID, installed-target record and canonical Python inventory agree. The issued instruction seal matches. The run contains 124 private files and 11 private subdirectories. The 22 startup command receipts reconcile with the retained interpreter import report and the Mach-O dependency inventory, which records 148 sealed files. All four supervision receipts match eight raw stream hashes and lengths. Version stdout was `codex-cli 0.167.0-alpha.3.2` and the reserved-profile rejection exited 1 with empty stdout and the exact loader error. All four target invocations recorded optional PATH alias bootstrap refusal and continued with fixed paths. Alias-based startup remains unverified. [Native preflight](../../../../tests/native_working_files_observation.py#L123).
+- **Fixed native scope.** Both retained worker invocations match the sealed named profile, configuration, fixed probe and launch specification, with the same IPv4 loopback target. Each produced the marker after the checks for denied staged-input writes, read/write denials at the excluded file, synthetic credential and controller sentinel paths and disposable ledger file, and denied worker loopback connection. The trusted positive control follows from the retained summary and sealed listener flow. Separate per-action errno records and a listener transcript were absent from the retained evidence. These observations apply to the exact tested paths and worker connection. [Fixed probe](../../../../tests/native_working_files_observation.py#L35), [listener control](../../../../tests/native_working_files_observation.py#L311).
+- **Completion and interruption.** The completed worker exited 0. The sealed stdout, collected bytes, Request and ordered synthetic account receipts match the publication and policy digests. The reopened journal records one verified fixture assignment to Independent Reviewer with automatic next dispatch and genuine delivery evidence both false. The interrupted worker recorded cancellation with exit `-15` and empty stdout. After reopen it retained one `outcome-uncertain` attempt, `retried=false`, and no staged output, policy pass or assignment. The group identifiers and exits are retained. Group absence is corroborated indirectly through the sealed pre-return gate and subsequent matched postcheck receipts. Separate raw group-query results were absent. The durable claim remains consumed. [Stopped-group check](../../../../tests/native_working_files_observation.py#L151), [recovery and transfer](../../../../tests/native_working_files_observation.py#L258).
+
+## Current findings and handback
+
+No new discrepancy or finding. IR-LE-031 retains its v0.56 closure for packet admission. **Mason / Software Engineer** receives the scoped corroboration for final checkpoint reconciliation with CVA v0.42. Shared `exec` startup and managed configuration, outer-process egress, alternate tools and hooks, real authentication and keyring/workspace enforcement, and production controls remain unverified. The account evidence was synthetic. IR-LA-003 retains its scope and IR-PD-001 remains Open. Both capability flags are false and genuine handover credit is zero. The corroboration used retained files and frozen source read-only. [v0.56 confirmation](#current-focused-confirmation--v056), [CVA v0.42](../artefacts/05%20Security/Control%20Verification%20Assessment.md#actual-standalone-native-working-files-outcome--v042).
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.57 | 2026-11-10 | Independently corroborated the exact consumed `2d26659` Terminal evidence under Plan v0.115 at `2026d8c`, after CVA v0.42 at `9bc70c6`. Recorded the limits of the retained evidence. | Return to Mason for final checkpoint reconciliation in the standalone fixture scope. |
+
+## Historical assessment — complete v0.56 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `008e4e1205b06f0662d5ec6a65b79de73c660c8c4e24e6de753168524a160f70`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.56
 status: Corrected native observation packet independently confirmed offline for scoped Security handback. Operator issue pending.
 owner: Independent Reviewer
