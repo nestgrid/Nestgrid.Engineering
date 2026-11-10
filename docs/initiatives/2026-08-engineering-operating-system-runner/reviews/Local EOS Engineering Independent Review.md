@@ -4,6 +4,61 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.58
+status: Current shared execution containment is not ready. The disposable macOS guest is a conditional fixture alternative.
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Security Engineer, Solution Architect, Project Sponsor
+date: 2026-11-10
+supersedes: v0.57 current assessment and routing. Prior record preserved in full.
+review_scope: Shared Codex containment feasibility and one disposable macOS guest alternative under Plan v0.117 at 21fd6fe
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Hold shared execution. Return the single guest alternative for scoped Security assessment and a bounded Sponsor decision on preparation.
+next_review_trigger: An authorised exact guest and filter composition with material new evidence
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+related_work_items: IR-LA-003, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering receipt and scoped Security feasibility assessment
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Route this review to Morgan for the formal scoped outcome, then return one consolidated disposition to the Sponsor.
+  approval_required: Guest provisioning and guest-only filter administration require applicable separate authority. Any later one-shot native observation requires separate authority for the exact prepared packet.
+  blockers: No verified current startup-through-teardown containment or host credential boundary. No verified prepared guest and exact guest loopback filter.
+```
+
+## Current focused feasibility assessment — v0.58
+
+**Not ready for the shared `codex exec` observation under current constraints.** Sentinel refreshed the Engineering Room, Independent Reviewer Role and Profile and Engineering Stage, then assessed only the feasibility delta in Plan v0.117 at `21fd6fe`. Product v0.3 FR-08, OR-01 and AC-04/07/08, Pack v0.2, ADR-010, TDR-003 and Recommendation v0.15 require effective controls for the exact environment, protected authority and credentials, independently corroborated safe effects and fail-closed recovery. [Product v0.3](../../../artefacts/01%20Discovery/Product%20Brief.md), [Pack v0.2](../artefacts/02%20Architecture/Architecture%20Pack.md), [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md), [TDR-003](../../../decisions/TDR-003-local-eos-runtime-and-provider-boundary.md), [Recommendation v0.15](../artefacts/02%20Architecture/Architecture%20Recommendation.md#approved-single-operator-account-policy-and-offline-resumption--v015), [Plan v0.117](../artefacts/03%20Implementation/Implementation%20Plan.md#shared-codex-execution-containment-assessment--v0117).
+
+- **Current caller and platform.** The fresh IPv4 loopback bind `EPERM` is Engineering's current-caller observation. The linked retained Seatbelt exit 71 is from the 29 October checkpoint on an earlier executable. It establishes refusal before the child for that attempt. Supported outer/inner layering for the assessed composition remains unevidenced. The absent standard Docker daemon socket describes the scoped inventory. Docker Desktop's documented Linux VM cannot exercise the exact Darwin arm64 Mach-O or macOS Seatbelt backend. No verified prepared macOS guest was identified. [Retained checkpoint](../artefacts/03%20Implementation/Evidence/Control%20Checkpoint.json), [Docker platform FAQ](https://docs.docker.com/faqs/platform/#how-are-containers-isolated-from-the-host-in-docker-desktop).
+- **Startup and credential boundary.** On the pinned source for `a636331e`, managed bootstrap and authentication setup precede empty-stdin refusal and app-server startup. Empty stdin therefore gives no pre-bootstrap safety boundary. A private home and scripted endpoints select intended inputs and routes. Participating-client policy and the later worker sandbox leave whole-process and descendant egress and host credential access unproven. The stock macOS application firewall addresses incoming connections. The evidence supports a scoped readiness blocker and establishes no outbound incident or universal Seatbelt incompatibility. [Pinned bootstrap](https://github.com/openai/codex/blob/c40729ea5cf8e947481b130c59807273eda2f8e9/codex-rs/exec/src/lib.rs#L483-L505), [prompt and app-server order](https://github.com/openai/codex/blob/c40729ea5cf8e947481b130c59807273eda2f8e9/codex-rs/exec/src/lib.rs#L963-L998), [Apple firewall security](https://support.apple.com/en-nz/guide/security/seca0e83763f/web).
+- **One conditional guest.** Apple documents macOS arm64 guest support, an entitled VM manager and explicit network, socket and directory-sharing devices. An exact clean guest with no virtual NICs or host bridges can supply the outer fixture boundary if the sealed guest configuration and offline staging are verified. Guest loopback remains available. A supported guest-only filter must independently enforce the exact scripted peer address, port and protocol for the trusted process and descendants from before first launch through teardown. Verify peer reachability, denial of other guest loopback and off-guest routes, and separate inner-worker denial even to the peer. The guest must use a fresh local user and dedicated home with synthetic material only. Host shares, communication devices, account sync and host credential/controller access must be absent. A guest or filter that cannot meet these conditions holds the observation. [Apple macOS guest sample](https://developer.apple.com/documentation/virtualization/running-macos-in-a-virtual-machine-on-apple-silicon?language=objc), [network devices](https://developer.apple.com/documentation/virtualization/vzvirtualmachineconfiguration/networkdevices?changes=l_4_6), [socket devices](https://developer.apple.com/documentation/virtualization/vzvirtualmachineconfiguration/socketdevices), [directory sharing](https://developer.apple.com/documentation/virtualization/vzvirtualmachineconfiguration/directorysharingdevices).
+
+## Findings and handback
+
+The readiness blocker stands. No new code finding. **Mason / Software Engineer** receives this review for **Morgan / Security Engineer** to issue the formal scoped outcome. Return one bounded Sponsor decision on supplying or provisioning the guest and applicable guest-only filter administration. Any acquisition, installation, new expenditure or administrative change must fit that approval. An exact guest, launcher, filter, inner controls and one-shot evidence packet need applicable assurance and separate authority before the shared native observation. Keep output withheld on missing or mismatched synthetic v0.15 before/after observations. Real account continuity, workspace and credential enforcement, and live dispatch retain their separate holds. The standalone result and prior closures retain their scopes. Both capability flags are false, IR-LA-003 retains its scope, IR-PD-001 remains Open and genuine handover credit is zero. This review used documentary and pinned-source evidence only.
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.58 | 2026-11-10 | Assessed Plan v0.117 at `21fd6fe`. Confirmed the current shared containment blocker and assessed one conditional disposable macOS guest. | Hold shared execution. Hand back to Mason for Morgan's formal scoped outcome and the bounded Sponsor decision. |
+
+## Historical assessment — complete v0.57 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `9c699b4af7debb0c79effe9b8096aeaacb2e7bdacbdc3ce96412f375f6e4471e`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.57
 status: Exact consumed standalone native fixture corroborated. Live execution remains held.
 owner: Independent Reviewer
