@@ -4,6 +4,69 @@
 title: Local EOS Engineering Independent Review
 eos_version: 1.3.0
 review_series_id: local-eos-engineering
+version: 0.56
+status: Corrected native observation packet independently confirmed offline for scoped Security handback. Operator issue pending.
+owner: Independent Reviewer
+produced_by: Review
+consumed_by: Software Engineer, Security Engineer, Solution Architect, Project Sponsor
+date: 2026-11-10
+supersedes: v0.55 current assessment and routing. Prior record preserved in full.
+review_scope: Startup admission and stopped-process delta at 2d26659641e4f61f490451ae5dc78bbdfda3d0fb and its exact replacement packet under Plan v0.111 at 7c428dd
+review_stage: Focused Engineering assurance
+review_type: Targeted
+recommendation: Proceed to Morgan for scoped readiness assessment of the exact replacement packet before Mason considers operator issue.
+next_review_trigger: Changed candidate or packet prerequisite, or new scoped observation evidence under existing authority
+related_decisions: PDR-003, PDR-004, ADR-010, TDR-003
+related_work_items: IR-LE-031, IR-LA-003, IR-PD-001
+genuine_dispatch_enabled: false
+control_verification_complete: false
+handover_routing:
+  next_stage: Engineering scoped receipt and Security readiness handback
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive the focused confirmation and route the exact unclaimed packet to Morgan for scoped readiness. Consider one supported-context operator observation only after that assessment and current prerequisites agree.
+  approval_required: Plan v0.111 records Sponsor authority for one supported-context fixture observation after assurance. Native login, credential access, binding, installation and genuine dispatch remain held.
+  blockers: Scoped Security readiness and operator issue pending. The build-specific live deferral and effective-control holds remain in force.
+```
+
+## Current focused confirmation — v0.56
+
+**Proceed to scoped Security readiness assessment of the corrected packet.** Sentinel refreshed the Engineering Room, Independent Reviewer Role, Sentinel Profile and Engineering Stage. Product v0.3, Pack v0.2, ADR-010, Recommendation v0.15 and Plan v0.111 require exact reviewed inputs, fail-closed admission, durable one-shot evidence and refusal before postcheck or output when the supervised process group cannot be shown stopped. The review covered only `2d26659` and its replacement packet, with findings assessed before consulting the canonical history. [Room](../../../../orchestration/Engineering%20Room.md), [Role](../../../../roles/Independent%20Reviewer.md), [Profile](../../../../profiles/Sentinel.md), [Engineering Stage](../../../../workflows/Engineering%20Stage.md), [Product v0.3](../../../artefacts/01%20Discovery/Product%20Brief.md), [Pack v0.2](../artefacts/02%20Architecture/Architecture%20Pack.md), [ADR-010](../../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md), [Recommendation v0.15](../artefacts/02%20Architecture/Architecture%20Recommendation.md#approved-single-operator-account-policy-and-offline-resumption--v015), [Plan v0.111](../artefacts/03%20Implementation/Implementation%20Plan.md#native-observation-admission-correction--v0111).
+
+## Current findings register
+
+| ID | Severity / status | Independent confirmation |
+| --- | --- | --- |
+| IR-LE-031 | Medium / Resolved before packet issue | The unissued `61f8f01` draft could reach target preflight before checking the reviewed Python inventory and accept a different inventory as its baseline. Plan v0.111 records the prior hold and retires that draft. At `2d26659`, the sealed manifest and exclusive claim carry the reviewed inventory digest. A fresh inventory must match before the listener or any Codex target invocation. Each target admission checks the selected inventory again. The prior mocked reproduction now refused before listener or target, and a separate probe refused the second target preflight after simulated inventory drift following the first. [Claim](../../../../scripts/check-eos-native-working-files.py#L22), [inventory admission](../../../../tests/native_working_files_observation.py#L285), [preflight recheck](../../../../tests/native_working_files_observation.py#L123). |
+
+## Packet and test evidence
+
+- The unclaimed private replacement packet is `.eos-native-working-files-2d26659`. Manifest SHA-256 `da1dc2aae2763e1b3c87fb8bc303036bd16cb02117cdb2b0cacb4bb960cb4d08` and archive SHA-256 `7480d30ca710690af02f96955da8f8111f4138dc878a6f2eeeedfd27d4d7e446` matched. All **81 archive members** matched the frozen source byte-for-byte. The manifest binds the reviewed inventory `c70ac1a247d27a05f96f84c48c743fec24ef00514ed74f28f1812e8c116f1a24`, target `a636331e` and the selected interpreter file, whose seal matched by read-only hashing. Packet ownership and private modes matched. A disposable copy with a missing runtime seal refused before claim. The exact test claim retained the seal and refused replay.
+- A started worker launch now requires stopped-group evidence before it returns to the working-files lease. Simulated present or missing group evidence withheld the postcheck and all staged output. Simulated group absence allowed the postcheck. The interrupted attempt still withheld output, reopened as uncertain and refused replay. [Stopped-group check](../../../../tests/native_working_files_observation.py#L151), [pre-return gate](../../../../tests/native_working_files_observation.py#L217).
+- **Four focused repository tests and six independent offline probes passed** against the frozen correction. The probes intercepted process launch, socket use and process-group queries. Mason's 68 focused passes remain separate owner evidence. The review established the delta and packet admission behaviour offline. Actual native stop, worker loopback denial and outer-process egress remain unobserved in this packet. [Focused tests](../../../../tests/test_native_working_files_observation.py).
+
+## Continuity and handback
+
+**Mason / Software Engineer** receives the exact unclaimed packet for **Morgan / Security Engineer** to assess scoped readiness before conditional operator issue. Earlier findings retain their scopes. The shared `exec` path remains held on this target. IR-LA-003 remains the preventive subject limitation for the assessed live composition and IR-PD-001 remains Open. Both capability flags are false and genuine handover credit is zero. The reviewer performed no native invocation and did not claim either packet. [Plan v0.111](../artefacts/03%20Implementation/Implementation%20Plan.md#native-observation-admission-correction--v0111), [v0.55 confirmation](#current-focused-confirmation--v055).
+
+## Review history
+
+| Version | Date | Scope / finding change | Recommendation |
+| --- | --- | --- | --- |
+| 0.56 | 2026-11-10 | Recorded and confirmed correction of IR-LE-031 at `2d26659`, verified the replacement packet and checked the stopped-process gate. Four focused tests and six independent offline probes passed. | Return to Mason for Morgan's scoped readiness assessment before operator issue. |
+
+## Historical assessment — complete v0.55 and earlier
+
+The prior record follows byte-for-byte. Its routing applies as of the historical assessment.
+
+Prior record SHA-256 `edb30fd5dcb2f26918020fc4968eeed8ca7950e8d1610b25ffbcbbd2300e52f9`.
+
+# Local EOS Engineering Independent Review
+
+```yaml
+title: Local EOS Engineering Independent Review
+eos_version: 1.3.0
+review_series_id: local-eos-engineering
 version: 0.55
 status: IR-LE-029 and IR-LE-030 independently resolved in the disposable offline composition.
 owner: Independent Reviewer
