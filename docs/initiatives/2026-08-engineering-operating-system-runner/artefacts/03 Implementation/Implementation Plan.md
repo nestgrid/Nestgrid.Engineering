@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.112
-status: Account-free native working-files observation prepared for focused assurance. Live execution remains held.
+version: 0.113
+status: One exact account-free Terminal observation issued after focused assurance. Actual results pending and live execution held.
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-10
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Scoped Security readiness for the native working-files observation
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Assess the exact independently confirmed packet at 2d26659. Hand back for one bounded Terminal observation if eligible.
+  next_stage: Await one supported-context fixture observation
+  next_role: Software Engineer
+  next_profile: Mason
+  next_action: Receive the operator’s sanitised outcome or refusal. Inspect the retained evidence, diagnose any failure before requesting a retry, and route the scoped actual outcome to Morgan for verification and applicable independent corroboration.
   approval_required: The Sponsor authorises safe native fixture verification. Login, actual credential access, binding, installation, permission relaxation and genuine dispatch remain held.
   blockers: Exact-build qualification and initial-profile admission, a trusted native execution composition, actual account and effective control evidence, and eligible live workflow edges remain outstanding. IR-LA-003 retains the preventive limitation of the deferred build.
 ```
 
-**Current-state authority:** v0.112 governs the scoped Security handover for the corrected native observation. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation remains held. Architecture Recommendation v0.12 records the Sponsor-approved deferral for the assessed alpha.3.2 composition in this delivery slice. The v0.8 intent and protection requirements retain their scope. Recommendation v0.15 supplies the revised initial single-operator subject policy and resumes only bounded offline implementation. The partial delivery and assured disposable checkpoint remain retained. The original executable milestone is incomplete. The assessed ordinary execution paths can continue under a different subject within the allowed workspace. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
+**Current-state authority:** v0.113 governs one issued account-free native observation and its evidence routing. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation remains held. Architecture Recommendation v0.12 records the Sponsor-approved deferral for the assessed alpha.3.2 composition in this delivery slice. The v0.8 intent and protection requirements retain their scope. Recommendation v0.15 supplies the revised initial single-operator subject policy and resumes only bounded offline implementation. The partial delivery and assured disposable checkpoint remain retained. The original executable milestone is incomplete. The assessed ordinary execution paths can continue under a different subject within the allowed workspace. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -813,7 +813,7 @@ Whole-artefact current state and directly affected guide/evidence indexes are re
 
 ### Single completion view
 
-Earlier versioned tasks and commands are historical. The original executable milestone and accepted Product criteria remain open, with Product acceptance and release approval outstanding.
+[Plan v0.113](#one-account-free-terminal-observation-issued--v0113) authorises one standalone native fixture observation on the installed alpha.3.2 build. The scoped native result is pending. Earlier versioned tasks and commands are historical. The original executable milestone and accepted Product criteria remain open, with Product acceptance and release approval outstanding.
 
 | Outcome | Owner / status | Evidence or genuine dependency |
 | --- | --- | --- |
@@ -1330,7 +1330,7 @@ Mason receives [Security v0.40](../05%20Security/Control%20Verification%20Assess
 
 **Established offline.** Prelaunch mismatch or unavailable evidence refuses launch. A changed account, unavailable postcheck, output drift or interrupted result publication withholds output and dependent routing. Uncertain work survives restart without replay. Late, missing or changed account evidence cannot validate a handover. Exact enrolled-operator replacement confirmation is for future attempts within the same workspace, route and profile; stale, replayed and source-drifted proposals refuse. All identity evidence in the run was simulated. The fixed helper is the sole trusted writer in the disposable fixture, so the file checks give no assurance against an untrusted process running as the same OS user. Before/after checks cannot detect every change between the observations.
 
-**Next native verification, subject to separate Sponsor authority.**
+**Native verification dependencies at the v0.109 checkpoint.** v0.113 supplies separate bounded fixture authority for part of this route. Actual account, shared execution and genuine work remain held.
 
 1. Pin an exact candidate and assess its supported startup, stop and effective configuration paths. Use a private EOS home and prove the keyring/backend boundary and workspace and login-method restrictions in the actual launch composition. Use disposable negative controls for mismatched restrictions because startup can log out and remove stored credentials. Assess applicability on the generation-1 replacement without replaying its predecessor's transition. The alpha.3.2 deferral remains in force.
 2. On that same composition, prove allowed input reads and assigned output writes, denied writes to read-only inputs and denial of protected, credential and controller paths, worker network and alternate tools or hooks. Prove that the worker cannot act through the operator channel. Observe cancellation, uncertain-outcome recovery, exact output collection and refusal before dependent routing using safe EOS-owned targets. Reconcile the supported native launcher and output path with the reviewed control evidence.
@@ -1339,6 +1339,8 @@ Mason receives [Security v0.40](../05%20Security/Control%20Verification%20Assess
 **Preservation and stop.** Hash-only checks matched the private generation-1 controller, stopped backup and selected25 seal. Earlier evidence and its limitations remain retained. Both capability flags remain false. The original first real-provider task, three genuine handovers and IR-PD-001 remain outstanding. Mason retains Engineering ownership at the reserved Sponsor boundary for the exact candidate and verification scope. No native command is issued and no Quality, production or release handover follows this offline checkpoint. The completion view, Recommendation, operator guide and scoped assurance records reflect the same boundary.
 
 ## Account-Free Native Working-Files Observation — v0.110
+
+*Initial readiness assessment. The unissued draft was retired in v0.111.*
 
 The Sponsor authorises bounded native verification on safe EOS-owned fixtures under Recommendation v0.15. The installed darwin/arm64 candidate is **Codex 0.167.0-alpha.3.2**, SHA-256 `a636331ed87605efc4cf84028ac2884a75363f9d10ead63cffb57ea0016d486e`, with matching public package and plist seals under the existing first-profile descriptor. The version identification is from public package metadata until observed. The vendor source assessed is `c40729ea5cf8e947481b130c59807273eda2f8e9`. The selected CPython 3.14.5 runtime has a read-only import/dependency inventory at SHA-256 `c70ac1a247d27a05f96f84c48c743fec24ef00514ed74f28f1812e8c116f1a24`.
 
@@ -1359,3 +1361,13 @@ The v0.110 draft remains unclaimed and retired. The replacement draft at `/Users
 Mason receives [Engineering Review v0.56](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md) at `ffa71bb`. Sentinel resolved IR-LE-031 within the packet scope. Four focused tests and six separate offline probes passed. The corrected archive and manifest match, all 81 members equal frozen source, and the packet remains unclaimed. Changed dependency evidence, missing or active process-group evidence and replay refused. No native target or provider was invoked.
 
 **Morgan / Security Engineer** receives the exact v0.111 replacement packet for scoped readiness. If eligible, Mason issues one operator Terminal instruction under the existing fixture authority. Real authentication, managed/shared execution and genuine delivery stay held. Both flags remain false.
+
+## One Account-Free Terminal Observation Issued — v0.113
+
+Mason receives [Control Verification Assessment v0.41](../05%20Security/Control%20Verification%20Assessment.md#account-free-native-working-files-readiness--v041) at `e4e314f`, **Ready with conditions** for the exact unclaimed `2d26659` packet. Morgan's four tests and three separate probes passed. The external interpreter, archive and manifest seals, root-owned sticky `/private/tmp`, private packet owner and modes, and absent claim were verified before issue. Source, 81 archive members, native target and Python inventory remain sealed as recorded above. The installed target is `/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex`, package version `0.167.0-alpha.3.2`, SHA-256 `a636331ed87605efc4cf84028ac2884a75363f9d10ead63cffb57ea0016d486e`.
+
+Use the enrolled operator's direct macOS Terminal once. The private instruction is `/Users/knight/Projects/nestgrid/.eos-native-working-files-2d26659/Run Native Verification.zsh`, SHA-256 `32b9956a552ebe70faf079b6a7dd1b8447db91d50d5b38d888ef296cea409efd`. Check the instruction seal and run with `/bin/zsh -f`. It verifies all external seals before the archive runs and supplies an empty parent environment with fixed locale, PATH and verified temporary root. An exclusive durable `run/claim.json` precedes the observation. Preserve the packet and `run/` raw evidence on success, refusal or interruption. Return only the sanitised Terminal JSON or stopping error and await diagnosis before any retry.
+
+No target invocation took place at issue. The local context refusal and the 68 focused passes remain separate evidence. The successful path is designed to establish native sandbox version/configuration rejection, bounded file and worker-loopback behaviour, synthetic controller/credential sentinel denial, verified output and one fixture transfer. The interrupted case is designed to establish stopped-group evidence, withheld output and recovery without replay. The account checks use synthetic references under v0.15. Actual model-facing tools and alternate hooks, managed/shared `exec` and outer-process egress, real authentication and credential storage, and production controls remain unverified. The live deferral, account and dispatch holds remain in force. Both flags are false and genuine handovers are zero.
+
+**Handover.** Mason retains ownership while the operator performs this already authorised action. On return, inspect the private evidence and route the scoped actual result to Morgan and applicable Independent Review. No further authorisation is needed to run the exact issued fixture once. No other native operation follows automatically.
