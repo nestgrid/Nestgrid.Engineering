@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.114
-status: Account-free Terminal fixture completed. Retained evidence routed to Security. Live execution remains held.
+version: 0.115
+status: Exact standalone native fixture passed scoped Security verification. Independent corroboration pending. Live execution remains held.
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-10
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Scoped Security verification of retained native fixture evidence
-  next_role: Security Engineer
-  next_profile: Morgan
-  next_action: Verify the exact consumed Terminal receipt and its bounded control claims. Hand back to Mason for applicable independent corroboration and the integrated checkpoint.
+  next_stage: Scoped Independent Review corroboration of the actual retained native fixture result
+  next_role: Independent Reviewer
+  next_profile: Sentinel
+  next_action: Corroborate the exact consumed observation and its limits. Hand back to Mason for the final checkpoint.
   approval_required: The Sponsor authorises safe native fixture verification. Login, actual credential access, binding, installation, permission relaxation and genuine dispatch remain held.
   blockers: Exact-build qualification and initial-profile admission, a trusted native execution composition, actual account and effective control evidence, and eligible live workflow edges remain outstanding. IR-LA-003 retains the preventive limitation of the deferred build.
 ```
 
-**Current-state authority:** v0.114 governs scoped verification of the retained account-free native observation. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation remains held. Architecture Recommendation v0.12 records the Sponsor-approved deferral for the assessed alpha.3.2 composition in this delivery slice. The v0.8 intent and protection requirements retain their scope. Recommendation v0.15 supplies the revised initial single-operator subject policy and resumes only bounded offline implementation. The partial delivery and assured disposable checkpoint remain retained. The original executable milestone is incomplete. The assessed ordinary execution paths can continue under a different subject within the allowed workspace. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
+**Current-state authority:** v0.115 governs independent corroboration of the Security-verified account-free native observation. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation remains held. Architecture Recommendation v0.12 records the Sponsor-approved deferral for the assessed alpha.3.2 composition in this delivery slice. The v0.8 intent and protection requirements retain their scope. Recommendation v0.15 supplies the revised initial single-operator subject policy and resumes only bounded offline implementation. The partial delivery and assured disposable checkpoint remain retained. The original executable milestone is incomplete. The assessed ordinary execution paths can continue under a different subject within the allowed workspace. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -1383,3 +1383,9 @@ Mason checked owner-only evidence, invocation and stream digests, native version
 The before/after account observations were synthetic and applied v0.15. Actual model-facing tools and hooks, managed/shared `exec` and outer-process egress, real authentication and keyring/workspace enforcement, and production composition remain unverified. The fixed command/file tests credit only their exact native surfaces. The durable generation-1 controller and stopped backup match their existing seals. Both flags are false, IR-PD-001 is Open and genuine handovers are zero.
 
 **Handover to Morgan / Security Engineer.** Verify the exact private evidence and classify the actual standalone control result. Return to Mason for scoped independent corroboration by Sentinel and final reconciliation. No further native launch, account operation or retry is authorised.
+
+## Native Security Verdict and Corroboration Handover — v0.115
+
+Mason receives [Control Verification Assessment v0.42](../05%20Security/Control%20Verification%20Assessment.md#actual-standalone-native-working-files-outcome--v042) at `9bc70c6`, a scoped pass for the exact consumed standalone fixture. Morgan independently checked the frozen source and retained native diagnostics. The fixed worker marker and controller receipts support the stated file and loopback cases, stopped-process collection, one eligible fixture transfer and uncertain recovery without replay. The positive listener, per-action denials and stopped-group gate are evidenced by the sealed harness flow and downstream receipts. Separate listener, per-action errno and raw group-query logs were not retained. The optional alias bootstrap refusal remains visible. Actual startup and egress of the shared provider path, effective managed configuration, broader controls and real-account assurance remain outstanding.
+
+**Sentinel / Independent Reviewer** receives the actual evidence for targeted corroboration and return to Mason. No code or unchanged readiness is in review. No further fixture or provider operation is authorised by this handover. Both flags are false and genuine handovers are zero.
