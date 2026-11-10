@@ -3,23 +3,23 @@
 ```yaml
 title: Local EOS Capability Delivery Implementation Plan
 eos_version: 1.3.0
-version: 0.117
-status: Existing shared Codex execution isolation assessed as not ready. Focused assurance of the boundary and alternative pending.
+version: 0.118
+status: Shared Codex containment blocker independently confirmed. Scoped Security disposition pending.
 owner: Software Engineer
 produced_by: Software Engineer
 consumed_by: Solution Architect, Independent Reviewer, Quality Engineer, Security Engineer, Platform Engineer
 date: 2026-11-10
 related_decisions: ADR-010, ADR-009, TDR-003, PDR-003, PDR-004
 handover_routing:
-  next_stage: Focused Independent Review of shared-execution containment feasibility
-  next_role: Independent Reviewer
-  next_profile: Sentinel
-  next_action: Assess the new feasibility evidence and the single disposable macOS guest recommendation. Hand back for scoped Security assessment and a Sponsor decision if the blocker stands.
+  next_stage: Scoped Security assessment of shared-execution containment feasibility
+  next_role: Security Engineer
+  next_profile: Morgan
+  next_action: Issue the scoped feasibility disposition and hand back to Mason for the bounded Sponsor decision.
   approval_required: Existing authority covers bounded preparation and offline assurance. Guest provisioning, guest-only firewall administration and any new native observation require their applicable separate authority.
   blockers: Exact-build qualification and initial-profile admission, a trusted native execution composition, actual account and effective control evidence, and eligible live workflow edges remain outstanding. IR-LA-003 retains the preventive limitation of the deferred build.
 ```
 
-**Current-state authority:** v0.117 governs assessment of the shared-execution boundary. v0.116 remains the completed standalone checkpoint. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation remains held. Architecture Recommendation v0.12 records the Sponsor-approved deferral for the assessed alpha.3.2 composition in this delivery slice. The v0.8 intent and protection requirements retain their scope. Recommendation v0.15 supplies the revised initial single-operator subject policy and resumes only bounded offline implementation. The partial delivery and assured disposable checkpoint remain retained. The original executable milestone is incomplete. The assessed ordinary execution paths can continue under a different subject within the allowed workspace. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
+**Current-state authority:** v0.118 governs the Security handback for the shared-execution boundary. v0.116 remains the completed standalone checkpoint. The verified replacement enrolment remains recorded in v0.82. The v0.78 issue, Review v0.39 and CVA v0.39 retain their original scope and provenance. The previous controller’s last verified baseline was generation 15. The replacement is blocked at generation 1 under principal binding `23908580-6dec-4f43-a0ee-964fd5238ab1`. The previous instance is unavailable. The November 6 instruction is retired with post-issuance use and outcome unknown. Any recovered old material is retained for reconciliation. The earlier independent workspace-ID method remains scoped to the retired packet. The Pro policy is approved under v0.8. Actual confirmation remains held. Architecture Recommendation v0.12 records the Sponsor-approved deferral for the assessed alpha.3.2 composition in this delivery slice. The v0.8 intent and protection requirements retain their scope. Recommendation v0.15 supplies the revised initial single-operator subject policy and resumes only bounded offline implementation. The partial delivery and assured disposable checkpoint remain retained. The original executable milestone is incomplete. The assessed ordinary execution paths can continue under a different subject within the allowed workspace. IR-PD-001 is Open, genuine handovers are zero in the surviving records and both capability flags remain false. Earlier versioned instructions are historical. The selected Product, Pack, decisions, `eos.json`, Implementation Report v0.38 and qualification-selected25 retain their sealed bytes.
 
 ## Original Readiness Assessment — 2026-10-29 (Historical)
 
@@ -1411,3 +1411,9 @@ The consumed claim and raw evidence remain in the existing private packet. The d
 **Evidence required if the alternative is authorised.** Establish the pinned guest, sealed staging, absent host links and real credentials, peer reachability, denial of other destinations and functioning inner worker sandbox before the shared runner starts. Then reuse the current shared adapter, scripted peer, supervisor, staged-output verification and interruption/recovery cases. Require actual startup/configuration and exact inventory evidence, permitted commands, denial of alternate tools/hooks and worker network and protected paths, verified output after stop, and interruption with held output and no replay. Use only synthetic references for the v0.15 before/after gate and withhold on mismatch or unavailable evidence. Guest evidence would be scoped to the exact composition and supplies no real authentication, production or genuine delivery credit.
 
 **Decision and handover.** Recommend supplying or separately provisioning the single disposable macOS guest and authorising guest-only firewall administration if required. No host rule, privilege or permission change is part of the proposal. Any one shared native observation must be separately authorised against the exact prepared and reviewed guest packet. No run instruction is ready. No fixture expansion or runtime code change was warranted. Sentinel receives this feasibility delta for focused Independent Review, then Morgan receives the scoped Security assessment before Mason returns one consolidated disposition. Preserve the completed standalone result, durable controller and evidence. Both capability flags remain false and IR-PD-001 remains Open.
+
+## Shared Containment Review and Security Handover — v0.118
+
+Mason receives [Engineering Review v0.58](../../reviews/Local%20EOS%20Engineering%20Independent%20Review.md#current-focused-feasibility-assessment--v058) at `259a03a`. The blocker stands. The retained exit 71 was on an earlier executable and establishes only its calling-context refusal. The fresh loopback bind failure is evidence for this caller now. The proposed clean macOS guest remains conditional on its exact launcher, device configuration, credential boundary, guest-only peer restriction and separately proven inner worker controls. No current candidate, execution instruction or new code finding follows.
+
+**Morgan / Security Engineer** receives the new assessment only. Return the formal scoped readiness disposition and remaining admission conditions to Mason. v0.116 remains completed standalone evidence. Both flags remain false.
