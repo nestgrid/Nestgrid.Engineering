@@ -24,6 +24,7 @@ Older initiatives may retain the previous `<yyyy-mm>-<initiative-name>` format u
 
 ## Initiatives
 
+- [2026-11-26-001 Lorfi Product Transformation Assessment](2026-11-26-001-lorfi-product-transformation/README.md) — **Superseded** on 2026-12-03. [PDR-005](2026-11-26-001-lorfi-product-transformation/decisions/PDR-005-develop-lorfi-independently.md) records the decision to develop Lorfi independently.
 - [2026-08-08-001 EOS Extensibility: Roles and Capabilities](2026-08-08-001-eos-extensibility-roles-and-capabilities/README.md)
 - [2026-08 Books and Workflows Structure](2026-08-books-and-workflows-structure/README.md)
 - [2026-08 Commandable Engineering Operating System](2026-08-commandable-engineering-operating-system/README.md)
