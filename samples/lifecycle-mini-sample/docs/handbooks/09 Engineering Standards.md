@@ -13,7 +13,7 @@ This page demonstrates how a product records the standards relevant to its appro
 - Keep commands, results and use cases discoverable as first-class artefacts.
 - Prefer concrete abstractions unless genuine substitutability or an architectural boundary requires one.
 - Record meaningful logging, validation, exception, recovery and testing expectations.
-- Use published Nestgrid libraries through packages when a published package is the approved dependency.
+- Use published libraries through packages when a published package is the approved dependency.
 
 ## API Products
 

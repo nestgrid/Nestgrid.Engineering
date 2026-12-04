@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-04",
+  "scope": "Explicit pinned native account startup handshake before configuration/identity RPCs",
+  "trigger": {
+    "observation_id": "f40e40fa6b1f4a8b835f6e3aff91da5e",
+    "failure": "denied",
+    "stage": "account",
+    "reason": "auth-notification-refused",
+    "method_category": "account-update",
+    "phase": "account-read-before",
+    "private_receipt_sha256": "c666c9fe7b7d84cb9814c6f1a344865f5a309b74633dfc6560cc09ef4ada12c2",
+    "meaning": "This attempt refused account/updated; neither payload nor notification producer is retained"
+  },
+  "primary_source": [
+    {
+      "url": "https://github.com/openai/codex/blob/rust-v0.166.0-alpha.5.1/codex-rs/app-server/src/message_processor.rs",
+      "path": "connection_initialized invokes routing readiness notification"
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/rust-v0.166.0-alpha.5.1/codex-rs/app-server/src/request_processors/account_processor/workspace_routing.rs",
+      "path": "notify_workspace_routing_to_connection conditionally sends an account update after routing resolution under stable owner generation"
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/rust-v0.166.0-alpha.5.1/codex-rs/app-server/src/request_processors/account_processor.rs",
+      "path": "current_account_updated_notification carries mode/plan, no owner generation or identity"
+    }
+  ],
+  "correction": {
+    "protocol": "initialize/initialized -> one validated ChatGPT startup snapshot -> config/read -> experimentalFeature/list -> account/read(false) -> accountSession/list(false) -> account/read(false)",
+    "startup_window": "Opens only after initialize response and initialized send, closes at first valid snapshot before config/read",
+    "schema": "Only authMode and optional planType; managed ChatGPT mode and pinned PlanType values; first-account mode/available-plan agreement",
+    "post_barrier_updates": "All refused, including during configuration and first account read",
+    "absence": "Existing bounded deadline or transport failure; no opt-out, fallback, added RPC or login",
+    "configuration_only": "Original account-free test path; does not establish this barrier",
+    "identity_binding_or_permission_changed": false,
+    "real_instance_changed": false
+  },
+  "consultations": {
+    "Security": "Morgan accepts bounded explicit handshake and post-barrier refusal conditions",
+    "Architecture": "Gideon confirms conformance to approved Pack v0.2/ADR-010/TDR-003, no material reserved change or new gate"
+  },
+  "source_fingerprints": {
+    "src/eos/runtime/adapters/codex_account_probe.py": "15eb02c0e7adb6bd70255a264524528dbeab9e8058c462c996299a2bd4e8bfce",
+    "src/eos/runtime/adapters/codex_account_startup.py": "bbebe7cfb25586f884c90d773ab1d1853315e2e8714b87abaca1b6e3760bb36b",
+    "src/eos/runtime/provider_profiles.py": "0e683d498c8759c4f773816c128ad4199891ba7b85ee0c57e98c138a662a3a19",
+    "tests/test_provider_identity.py": "072447daa51b2db6fa760267f3fb3b9b91b4c64d7e0584b9a99907132ada6042"
+  },
+  "validation": {
+    "focused_passed": 50,
+    "discovered": 233,
+    "selected": 232,
+    "passed": 231,
+    "native_opt_in_skipped": 1,
+    "connecting_oracle_excluded": 1,
+    "zipapp_build": "passed",
+    "native_account_keyring_model_helper_listener_operations": 0
+  },
+  "limitations": [
+    "Conditional native startup emission is not guaranteed; missing/malformed/duplicate/late events fail closed",
+    "Startup readiness claims are not identity, entitlement or proof of auth continuity",
+    "f40 trigger is consistent with source-supported startup publication but its producer/payload remain unverified",
+    "Original4941precise cause remains unknown"
+  ],
+  "routing": {
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Await one explicit operator-owned corrected observation and local status under v0.26; receive sanitised outcome before further action"
+  },
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "IR-PD-001": "Open",
+  "genuine_handovers": 0,
+  "consultation_followup": "Morgan identified missing existing-limit check in initial startup branch; owner added pre-advance check and 99+startup/100+startup boundary regression before final review",
+  "engineering_followup": "Startup notifications additionally refuse conflicting result/error fields or invalid explicit jsonrpc version; valid absent/2.0 envelopes remain supported. Offline malformed-envelope and valid co-buffered 2.0 cases added before final review.",
+  "separate_review": {
+    "version": "0.22",
+    "commit": "ea5ecc5",
+    "frozen_source": "2d478db",
+    "verdict": "Proceed with conditions; no unresolved material finding",
+    "focused_passed": 50,
+    "additional_passed": 68,
+    "independent_checks": 12
+  },
+  "owner_dispositions": {
+    "IR-LE-007": {
+      "disposition": "Accept evidenced predecessor defect; corrected before final review",
+      "correction": "4bb66b0",
+      "confirmation": "Sentinel Low/Resolved in v0.22"
+    },
+    "IR-LE-008": {
+      "disposition": "Accept evidenced predecessor defect; corrected before final review",
+      "correction": "2d478db",
+      "confirmation": "Sentinel Low/Resolved in v0.22"
+    }
+  },
+  "scoped_security_verdict": {
+    "version": "0.26",
+    "commit": "1899425",
+    "verdict": "Ready with conditions for one operator-owned corrected startup observation then provider-free status and stop",
+    "native_operation_performed": false,
+    "binding_or_dispatch_authorised": false
+  },
+  "applicability": "Historical reviewed source and v0.26 observation readiness. The permitted observation b2fee00e subsequently succeeded at assessed58a91f6e, then current executable changed to508388df and readiness is blocked. Current actual-evidence receipt/review and routing are in Native Provider Metadata Observation evidence and the Implementation Plan. This record authorises no repeat or binding."
+}

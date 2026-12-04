@@ -1,0 +1,1368 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-04",
+  "owner": "Software Engineer",
+  "scope": "Exact-target assessment, accepted structural qualification and explicitly confirmed ledger-only executable revision; no managed/account/worker-control compatibility or further provider authority",
+  "status": "Exact observed tuple unbound/pending with no human-readable correlation; unaffected synthetic candidate support implemented/offline tested, in normal code review",
+  "authority": {
+    "security": "Control Verification Assessment v0.30 at 68f99c5; offline scope received, native qualification/application blocked",
+    "engineering_review": "Canonical v0.29 at a17b25b; IR-LE-014 resolved within offline schema-validation scope, no new finding, native hold retained",
+    "product": "Product Brief and Scope v0.3",
+    "architecture": "Architecture Pack v0.2 / ADR-010 / TDR-003",
+    "owner_plan": "Implementation Plan v0.50 Security receipt/native blocker / reviewed collector-verifier source 36df950"
+  },
+  "candidate": {
+    "canonical_executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+    "sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+    "size_bytes": 269004816,
+    "mtime_utc": "2026-11-04T09:11:02.357695Z",
+    "static_version_candidate": "0.166.0-alpha.6",
+    "native_version_executed_or_verified": false,
+    "bundle_version": "1",
+    "bundle_id": "com.openai.codex.cli",
+    "binary_correspondence_to_published_tag_verified": false
+  },
+  "predecessor": {
+    "pinned_version": "0.166.0-alpha.5.1",
+    "sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+    "historical_observation_id": "b2fee00e82d94f77af012d512c9a96a3",
+    "observation_verification": "unverified / unbound",
+    "applicability": "Historical only; not transferred to candidate"
+  },
+  "preserved_context": {
+    "profile_id": "9799a211ab2a4886ac3e56e0813f9ce5",
+    "configuration_version": 2,
+    "principal_binding_id": "a95b1ead-31e6-4acc-9872-fc28b09e58d9",
+    "snapshot_id": "af0b4ba33ee705230c7c9b0dc98032ce6f274b2460b2309153aaa9e900c2623c",
+    "uid": 501,
+    "state": "blocked",
+    "generation": 8,
+    "events": 14,
+    "attempts": 0,
+    "decisions": 0,
+    "expected_identity": null,
+    "pending_observation_id": null,
+    "ledger_sha256": "a6e1cfe08fdde9213e793c423596ed93eb3960a045be873403c8884a575c46a6",
+    "configuration_file_sha256": "6de7b12bab791e557548731e366501cfc4120d89e5b719d442b6f37d9f14c6ad",
+    "configuration_sha256": "30197ce0827c895da3922a802ae92ba366120f864a8e03956ffae4b8f0bcd9f0",
+    "pinned_report_sha256": "953eb1a0143cbd61569b8f55d0b74532adf03d721c35249754f9962133cf366d",
+    "historical_private_receipt_sha256": "cc2deeea7037cf05618c9ae14279b60e71d58f999890bc320962637aed9976c2",
+    "identity_reference_hashes_exported": false
+  },
+  "method": {
+    "candidate_operations": "Read-only byte hash, filesystem/bundle metadata and static text inspection; no execution",
+    "live_state": "Read-only immutable SQLite and known non-secret seals/receipt; no status replay",
+    "source": "Official OpenAI tagged source windows, complete numbered tool-rendered lines, normalised joined text plus final newline",
+    "old_tag": "rust-v0.166.0-alpha.5.1",
+    "candidate_tag": "rust-v0.166.0-alpha.6",
+    "reviewed_windows": 8,
+    "reviewed_lines_per_tag": 424,
+    "private_source_window_cache_name": "source-windows.json",
+    "private_source_window_cache_sha256": "d8cb75cd1f228641fa81920228d1c276e0b79b3eab10469e83a6eee088ed967b",
+    "hash_limit": "Window hashes are not whole raw upstream file hashes, whole-release equality or binary reproducibility evidence",
+    "whole_release_diff_obtained": false,
+    "exact_upstream_commit_resolved": false
+  },
+  "reviewed_source_windows": [
+    {
+      "id": "routing_startup",
+      "path": "codex-rs/app-server/src/request_processors/account_processor/workspace_routing.rs",
+      "first_line": 219,
+      "last_line": 280,
+      "line_count_per_tag": 62,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/app-server/src/request_processors/account_processor/workspace_routing.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/app-server/src/request_processors/account_processor/workspace_routing.rs",
+      "normalised_tool_rendered_window_sha256": "a764f348d19d31d7fd46700ae0bcfabe34b00a57b0a0e895df81b71083457138",
+      "equal_in_reviewed_window": true
+    },
+    {
+      "id": "keyring_selection",
+      "path": "codex-rs/login/src/auth/storage.rs",
+      "first_line": 598,
+      "last_line": 647,
+      "line_count_per_tag": 50,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/login/src/auth/storage.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/login/src/auth/storage.rs",
+      "normalised_tool_rendered_window_sha256": "ff161c33bedeb0e7781731eaf5ac0db21ff73bc6e81234c7ececf162bebac8ce",
+      "equal_in_reviewed_window": true
+    },
+    {
+      "id": "alias_layout",
+      "path": "codex-rs/arg0/src/lib.rs",
+      "first_line": 317,
+      "last_line": 399,
+      "line_count_per_tag": 83,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/arg0/src/lib.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/arg0/src/lib.rs",
+      "normalised_tool_rendered_window_sha256": "406b33cf4e8f7549bdb6cdfbb01b8d6ebe022235f5c1d949dae6af903b8c059c",
+      "equal_in_reviewed_window": true
+    },
+    {
+      "id": "appserver_cli",
+      "path": "codex-rs/cli/src/main.rs",
+      "first_line": 1169,
+      "last_line": 1247,
+      "line_count_per_tag": 79,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/cli/src/main.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/cli/src/main.rs",
+      "normalised_tool_rendered_window_sha256": "a27174d63f0bf566f68ba496a49063f5578e200f614b1cd1797e42cd49a40755",
+      "equal_in_reviewed_window": true
+    },
+    {
+      "id": "keyring_namespace",
+      "path": "codex-rs/login/src/auth/storage.rs",
+      "first_line": 255,
+      "last_line": 272,
+      "line_count_per_tag": 18,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/login/src/auth/storage.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/login/src/auth/storage.rs",
+      "normalised_tool_rendered_window_sha256": "2b914110db0b59dd056408c036fe42700a0799db19ec1293d548b1ea45cc780b",
+      "equal_in_reviewed_window": true
+    },
+    {
+      "id": "storage_read_migration",
+      "path": "codex-rs/login/src/auth/storage.rs",
+      "first_line": 365,
+      "last_line": 446,
+      "line_count_per_tag": 82,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/login/src/auth/storage.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/login/src/auth/storage.rs",
+      "normalised_tool_rendered_window_sha256": "f0a24499845d12f289780285b2e635dd56cb8cc681b544e340435e29751aad5b",
+      "equal_in_reviewed_window": true
+    },
+    {
+      "id": "storage_feature_default",
+      "path": "codex-rs/features/src/lib.rs",
+      "first_line": 1105,
+      "last_line": 1110,
+      "line_count_per_tag": 6,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/features/src/lib.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/features/src/lib.rs",
+      "normalised_tool_rendered_window_sha256": "38034c2b4999a7969040366814567662c213d167df4f3e4d80dd97854d2261ac",
+      "equal_in_reviewed_window": true
+    },
+    {
+      "id": "permission_profile_shape",
+      "path": "codex-rs/config/src/permissions_toml.rs",
+      "first_line": 102,
+      "last_line": 145,
+      "line_count_per_tag": 44,
+      "old_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.5.1/codex-rs/config/src/permissions_toml.rs",
+      "candidate_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.166.0-alpha.6/codex-rs/config/src/permissions_toml.rs",
+      "normalised_tool_rendered_window_sha256": "74876310e475e64a6bf9441b5e860a902301d29e4946d78eb5055b9d275b66bf",
+      "equal_in_reviewed_window": true
+    }
+  ],
+  "assessment": [
+    {
+      "surface": "Startup workspace-routing notification and initial account read",
+      "result": "No difference in reviewed source window; installed ordering and full protocol/session schema unverified"
+    },
+    {
+      "surface": "Explicit keyring selection, namespace derivation and backend loading",
+      "result": "No difference in reviewed source windows; preserve same home and keyring-only policy. Published feature default does not establish effective backend or availability"
+    },
+    {
+      "surface": "arg0 aliases and strict app-server stdio entry",
+      "result": "No difference in reviewed source windows; installed startup and configuration loading unverified"
+    },
+    {
+      "surface": "Granular permission profile shape",
+      "result": "No difference in reviewed source window; effective policy and native enforcement not verified"
+    },
+    {
+      "surface": "Existing profile-update operation",
+      "result": "Exact unobserved v1-to-v2 repair; ineligible for this observed/unbound v2 instance. Do not widen it as a generic repin"
+    },
+    {
+      "surface": "Provider-free/source and earlier native evidence",
+      "result": "Retain recorded scopes. Native old-helper evidence does not qualify replacement or new production composition"
+    }
+  ],
+  "proposal": {
+    "kind": "Reusable ledger-only executable-binding revision; narrow stopped observed/unbound v2 admission; no configuration version bump or instance-specific algorithm",
+    "admission": "Supported predecessor representation and confirmed actual current profile/revision/generation, enrolled actor/current authority/config/home/snapshot; stopped blocked idle and no bound/drift/pending/attempt/decision/question; exact reviewed descriptor plus passed scoped qualification",
+    "target_selection": "Reviewed code-owned build descriptor data plus protected exact-target qualification; no pair-specific migration algorithm, eligibility-flip source edit, arbitrary hash or trust-installed switch",
+    "confirmation": "Provider-free preview issues exact unique transition ID and canonical payload digest, profile/revision, old/new identity, qualification, generation, principal, snapshot/configuration; enrolled local operator explicitly confirms that preview",
+    "atomicity": "Lease plus BEGIN IMMEDIATE; ordered intent/completion, active revision and one generation increment commit together. No external effect or separately committed pending state",
+    "recovery": "Rollback leaves old revision; commit exposes complete new revision. Read-only status discovers latest exact committed transition by profile/revision or pre-issued ID after lost output; no blind replay, duplicate activation or auto-resume",
+    "eligibility": "New revision starts identity-unobserved. Preserve old receipts as history; revision/sequence/provenance cutoff enforced by profile/status/observe/bind",
+    "separation": "Adapter owns assessed descriptors/native checks, Runtime owns transition and admission, CLI owns thin confirmation; worker control pin not promoted",
+    "native_instruction_issued": false,
+    "implemented": true,
+    "applied": false,
+    "implementation_scope": "Qualification/revision orchestration, strict evidence validation, backup/preview/status/recovery and disposable tests; native collector unavailable"
+  },
+  "required_later_validation": [
+    "Completed under exact supplied confirmation: transition e1c9586538d94cc1b50665db46d2ec23 / preview digest 09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d applied once after revalidation. Generation is 11; do not replay the consumed preview or qualification.",
+    "Completed for qualification 4aca6b04050c49968ba830bbeee4d339: Security scoped readiness and explicitly authorised supported-context structural observation; no repeat instruction.",
+    "Completed for this exact target/context: static provenance and three account-free structural methods, accepted within CVA v0.33 / Review v0.31 scope; no managed/account/worker-control inference.",
+    "Completed: original stopped ledger backup retained, enrolled-operator confirmation supplied and exact preview applied; enrolment/home/configuration/history preserved. Further transitions need their own applicable authority and preview.",
+    "Fresh separately authorised strict managed/effective native metadata observation before expectation binding; no inherited old receipt",
+    "Affected exact-target control/composition evidence and scoped assurance before reliance or genuine dispatch; no blanket retake or automatic promotion"
+  ],
+  "consultations": {
+    "Solution Architect": "Ledger-only revision conforms within approved Architecture; one atomic transaction sufficient without external effects",
+    "Security Engineer": "Strict predecessor/target admission and revision cutoff required; consultation grants no execution/application authority"
+  },
+  "not_performed": [
+    "Candidate/native helper execution",
+    "Account/keyring/model/listener operation",
+    "Provider-status replay",
+    "Source or native test run",
+    "Source/pin/configuration/credential/permission change",
+    "Transition, reset, restore, install, re-enrolment or reconcile"
+  ],
+  "handover_routing": {
+    "state": "conditionally-issued-operator-only-no-actual-operation",
+    "next_stage": "Conditional one operator cache-only observation then owner receipt",
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Plan v0.78 receives formal CVA v0.39/47155bd Ready with conditions after Review v0.39/36eec88. All read-only technical prerequisites match for unchanged source2a73e75/core66 packet. Only the administrative instruction notice is CONDITIONALLY ISSUED: run ONLY if the operator already independently knows intended native workspace ID plus email; otherwise DO NOT RUN, exact gap trusted intended-workspace-to-native-ID mapping. Knowledge is not evidenced by us. No execution/marker/new observation/proposal/binding; no refresh/retry/login/switch/qualification. Gen15, selected25/current authority and both false capability flags preserved; later exact new-proposal confirmation and genuine/automatic holds remain.",
+    "approval_required": "Existing authority and separate Review/owner/formal CVA handbacks complete; no routine new approval. Run ONLY with independently preknown native workspace ID plus intended email; otherwise DO NOT RUN. Later exact fresh-proposal binding confirmation and genuine/automatic holds remain.",
+    "operator_action_eligible": true,
+    "identity_binding_authorised": false,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false,
+    "transition_authorised": false,
+    "operator_action_condition": "Conditional only: independent prior knowledge is not evidenced by us; trusted intended-workspace-to-native-ID mapping and intended email must already be known; otherwise DO NOT RUN",
+    "independent_operator_knowledge_evidenced": false
+  },
+  "source_freeze": "2d478dbd3aa04bf849da93ee10b547165b5e0788",
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "IR-PD-001": "Open",
+  "genuine_handovers": 0,
+  "proposal_revision": {
+    "version": "0.40",
+    "scope": "Revised recommendation only; no qualification receipt exists and no transition is implemented or applied",
+    "qualification_record": {
+      "storage": "Proposed strict versioned protected-ledger event, produced by trusted Runtime validation of an explicitly reviewed qualification operation; never imported as a model assertion",
+      "fields": [
+        "schema_version",
+        "qualification_id",
+        "descriptor_id and descriptor_sha256",
+        "adapter_contract_revision and adapter_source_sha256",
+        "canonical_executable and executable_sha256",
+        "platform and architecture",
+        "observed_version and version_evidence_sha256",
+        "integrity_provenance_checks",
+        "public_schema_checks and schema_artifact_sha256",
+        "configuration_template_sha256 and fixture_configuration_sha256",
+        "per_check criterion/result/method/evidence hashes",
+        "scope",
+        "principal_binding_id",
+        "authority_refs and snapshot_id",
+        "operation_id",
+        "generation and event sequence"
+      ],
+      "scopes": "Pre-transition account-free structural compatibility only; startup/account observation, expected identity and execution controls remain unverified",
+      "admission": "Runtime requires the exact reviewed descriptor, same candidate hash/source/contract/configuration/authority and passed required checks; missing, stale, failed, unavailable or unsupported evidence refuses",
+      "native_entry": "Dedicated explicitly scoped qualifier, not normal provider-status or v1 repair. Validate retained predecessor provenance plus exact candidate independently; launch only later reviewed account-free version/public-schema/loader checks in fresh credential-free EOS fixtures, never the real home",
+      "no_circular_claim": "Qualification admits a ledger transition and later eligible observation; it does not claim that real metadata observation or controls passed",
+      "durability": "Unlike the ledger-only transition, a native qualification operation must record intent before launch and terminal result/uncertainty using existing durable-operation principles. Append accepted qualification with a generation advance; never auto-replay uncertain launch",
+      "current_receipt_exists": false
+    },
+    "relied_upon_contract": [
+      {
+        "source": "codex_account_probe.py",
+        "surface": "app-server --strict-config with explicit overrides, stdio transport and fixed clean environment; initialize(experimentalApi=true), initialized; no thread/turn/model request",
+        "qualification": "Exact target version/public command and schema checks, strict loader expected rejection before authentication; effective native behaviour remains later observation"
+      },
+      {
+        "source": "codex_account_startup.py / codex_account_probe.py",
+        "surface": "One managed-ChatGPT account/updated startup snapshot before config/read; authMode/planType and account agreement, all later auth traffic refused",
+        "qualification": "Public schema and offline positive/negative protocol fixtures; actual startup timing/order remains later metadata observation"
+      },
+      {
+        "source": "codex_configuration_check.py",
+        "surface": "config/read(includeLayers=true), experimentalFeature/list(limit=1000), complete explicit raw CLI layer/origins, feature exclusions, no nextCursor",
+        "qualification": "Exact target schema and account-free loader plus adapter boundary fixtures; effective real configuration/features remain later observation"
+      },
+      {
+        "source": "codex_account_identity.py / codex_account_probe.py",
+        "surface": "account/read(refreshToken=false), accountSession/list(refreshWorkspaceMetadata=false), account/read(refreshToken=false); stable active session/user/workspace/backend; shutdown and final seal checks",
+        "qualification": "Exact target public account/session result schema and offline validator cases; actual selected account/session consistency remains later observation"
+      },
+      {
+        "source": "codex_provider_home.py / codex_identity_configuration.py",
+        "surface": "Same protected home/configuration v2, native built-in provider and keyring-only policy, bounded arg0 aliases, no auth.json fallback",
+        "qualification": "Source and protected-path/configuration invariants; no credential inspection, backend forcing or inherited identity/control claim"
+      }
+    ],
+    "operator_recovery": {
+      "preview": "Provider-free exact predecessor/target/qualification/profile/context/generation preview with transition ID and canonical payload digest BEFORE confirmation; retainable output, not a capability grant",
+      "status": "Read-only structured executable-changed/unqualified state with stored active revision and latest committed transition; historical observations marked ineligible. Never turn a mismatch into a successful profile validation",
+      "lost_acknowledgement": "Find the latest exact committed transition by profile/revision or pre-issued ID; inspect read-only. Stale/contradictory data refuses; never repeat automatically",
+      "refusals": "Closed refusal output linked to preview ID where available; unauthorised or pre-admission failures must not mutate ledger merely to populate status history"
+    },
+    "required_tests_delta": [
+      "qualification integrity/provenance, target/source/contract/configuration mismatch, missing/unavailable/stale check and unsupported scope rejection",
+      "qualification launch intent/uncertainty and no automatic retry",
+      "preview-before-confirmation and recovery without a remembered output ID",
+      "structured changed-executable status with no native launch or eligibility promotion"
+    ],
+    "architecture_consultation": {
+      "role": "Solution Architect",
+      "profile": "Gideon",
+      "date": "2026-11-04",
+      "recommendation": "Reusable descriptor/qualification/transition records with stopped observed/unbound first support; separate byte/provenance/contract/control claims; visible temporary divergence and same-descriptor convergence. No material Architecture/Sponsor boundary presently demonstrated",
+      "authority_limit": "Consultation only; no finding closure, implementation, native action or Role/authority change"
+    },
+    "owner_dispositions": {
+      "IR-LE-009": "Partly agree; reusable mechanics and per-build data, first supported admission remains stopped observed/unbound. Bound-profile update path explicitly unsupported and returned to Architecture before proposed; no Product target waiver or complete steady-state support claim",
+      "IR-LE-010": "Agree; define protected qualification/check/evidence bindings, separate candidate assessment and ordering before transition/observation/binding",
+      "IR-LE-011": "Clarify distinct bytes, provenance, contract compatibility and scoped control evidence; seal refusal retained, no version-range or signature-display compatibility inference",
+      "IR-LE-012": "Agree; explicit temporary metadata/worker divergence with execution unavailable, converge on same target descriptor only after affected evidence renewal",
+      "IR-LE-013": "Agree with recovery intent; preview before confirmation, discoverable committed transition and changed-executable status; no unauthorised audit write"
+    },
+    "canonical_finding_status": "IR-LE-009-012 retain bounded design resolutions; IR-LE-013 Resolved within independently tested offline scope in v0.26. No native qualification/control confirmation.",
+    "claim_separation": {
+      "exact_bytes": "Seal assessed bytes and detect replacement; no vendor-origin or compatibility claim",
+      "vendor_provenance": "Supported expected-vendor verification/provenance, not mere displayed signing metadata; not performed by owner revision",
+      "contract_compatibility": "Exact-target adapter/schema/configuration/startup assumptions; source windows are investigation evidence only",
+      "execution_controls": "Exact target/effective policy/environment/composition enforcement; no inference from metadata qualification"
+    },
+    "execution_convergence": {
+      "temporary_state": "Candidate metadata descriptor may later be structurally qualified while worker/fixture qualification remains historical predecessor; predecessor absent so those current execution paths unavailable",
+      "next_step": "Use same target descriptor for fixture/runtime identity, renew affected exact-target control/composition evidence, require matching applicable qualification at execution admission",
+      "preserve": "Archived old fixtures/receipts keep original hashes; no constant-only promotion",
+      "current_flags": "both false"
+    },
+    "upgrade_scope": "Reusable revision algorithm, not a hard-coded profile/generation/pair. Bound-profile transitions unsupported in this increment; source descriptor/evidence additions do not equal new migration code. No automatic adoption of vendor updates, runtime installation, binary restoration or promised binary rollback.",
+    "applicability": "v0.40 reviewed design retained as-of. Current source implementation/evidence is recorded in Offline Runtime Revision Checks.json and Plan v0.43; native qualification/application still absent."
+  },
+  "consultations_applicability": "Earlier Architecture/Security conformance and source assurance retain their as-of scopes and grant no native/application authority. Separately supplied preparation and exact confirmation were consumed by transition_application; no unchanged review is repeated.",
+  "source_freeze_applicability": "2d478db is the initial investigation/startup source only; prior offline revision source is indexed in Offline Runtime Revision Checks.json and current collector/verifier source separately in Collector Verifier Checks.json.",
+  "not_performed_applicability": "The not_performed list is the historical v0.39 read-only method, not the cumulative current result. Later source/tests, one structural qualification, ledger-only backup/preview and exact confirmed application are separately indexed. No provider invocation, account operation, binding, resumption or dispatch occurred during application.",
+  "native_feasibility_assessment": {
+    "plan_version": "0.51",
+    "date": "2026-11-04",
+    "owner": "Software Engineer",
+    "consultations": {
+      "Architecture": "Recommendation v0.5; structural method conforms within approved Pack/ADR-010/TDR-003",
+      "Security": "CVA v0.31; limited vendor-identity rule and exact method effects/claims, not native readiness or Independent Review"
+    },
+    "outcome": "Supported source-backed route; no demonstrated facility incompatibility. Native policy/composition and actual observations remain outstanding.",
+    "candidate": {
+      "canonical_executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+      "sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+      "bytes": 269004816,
+      "metadata_version": "0.166.0-alpha.6",
+      "version_executed": false,
+      "package_metadata_sha256": "bd562240622195097ff91dfe6c4ff2f550715931246f9dcd21b40422d92ba489",
+      "bundle_metadata_sha256": "c40b0e6b87b94ef5a232ab8312678c5db2156428f57c3f3d6c32525373be7f59"
+    },
+    "source": {
+      "vendor_repository": "https://github.com/openai/codex",
+      "tag": "rust-v0.166.0-alpha.6",
+      "annotated_tag_object": "487df03056134e921ea2d4357e127b4d3bfbead4",
+      "commit": "4f093f2748667f3b0e6a07e3d4055121cbd3ce64",
+      "source_url_template": "https://raw.githubusercontent.com/openai/codex/{commit}/{path}",
+      "https_certificate_verification": true,
+      "all_retained_tag_bytes_equal_immutable_commit": true,
+      "private_manifest": {
+        "name": "immutable-source-manifest.json",
+        "bytes": 11406,
+        "sha256": "87e2ee6a757925864254be528fc18831ae8ac3f0e79ea4f0304dfe1402600d68",
+        "directory_name": "eos-native-feasibility-source-6dy2nl97"
+      },
+      "files": [
+        {
+          "path": "codex-rs/Cargo.toml",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/Cargo.toml",
+          "bytes": 21934,
+          "sha256": "b4f8ce2872409164762c265824f810e889737ac98604e18be8a38847559e949a"
+        },
+        {
+          "path": "codex-rs/app-server/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server/src/lib.rs",
+          "bytes": 65043,
+          "sha256": "a44b0266619d6adda0c1e7135d5be18e6581cff44307e78097efecc5195f8b6c"
+        },
+        {
+          "path": "codex-rs/app-server/src/startup_config.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server/src/startup_config.rs",
+          "bytes": 7696,
+          "sha256": "fda9fa408bc2870ea1519f025cf37220a6e15f62767866da107da5b04385790a"
+        },
+        {
+          "path": "codex-rs/app-server/src/transport.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server/src/transport.rs",
+          "bytes": 9115,
+          "sha256": "5b4cb5599deae1af2153976fee7586be3f87df53a2e2816f2011bddf638bda06"
+        },
+        {
+          "path": "codex-rs/app-server-protocol/schema/precomputed/app-server-exports-experimental.json.zst",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server-protocol/schema/precomputed/app-server-exports-experimental.json.zst",
+          "bytes": 171801,
+          "sha256": "96e13ac26011efede3df1c5e8e1104a904d2cbed853018e9fcb2c008409c925a"
+        },
+        {
+          "path": "codex-rs/app-server-protocol/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server-protocol/src/lib.rs",
+          "bytes": 2468,
+          "sha256": "27fcf057ac73adf30d4362dec0f97f6229d3d448f7f250959116540b42d2c967"
+        },
+        {
+          "path": "codex-rs/app-server-protocol/src/precomputed_exports.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server-protocol/src/precomputed_exports.rs",
+          "bytes": 6874,
+          "sha256": "661397f6329f7fac05e9d7ccfc7bceead266389d0975da7d1ef57544ee5aaa0c"
+        },
+        {
+          "path": "codex-rs/app-server-transport/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server-transport/src/lib.rs",
+          "bytes": 2277,
+          "sha256": "748b9972623b8aeaca5dfd95540591edd27213b38c98662f250672153e9877c1"
+        },
+        {
+          "path": "codex-rs/app-server-transport/src/transport/mod.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server-transport/src/transport/mod.rs",
+          "bytes": 21510,
+          "sha256": "4592c67d84ebd276133f47d29c63327de8d945b30a89b64a59868db30546caf1"
+        },
+        {
+          "path": "codex-rs/app-server-transport/src/transport/remote_control/mod.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/app-server-transport/src/transport/remote_control/mod.rs",
+          "bytes": 37260,
+          "sha256": "07146b098b5bd854d43673f343a237c3ec185d78f1e92409a173600a61cdd359"
+        },
+        {
+          "path": "codex-rs/arg0/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/arg0/src/lib.rs",
+          "bytes": 30544,
+          "sha256": "53a895afa62b2febcd9a32b8562d15ad049bf7d1be18168e4409a11c3a43c422"
+        },
+        {
+          "path": "codex-rs/build-info/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/build-info/src/lib.rs",
+          "bytes": 5292,
+          "sha256": "0586f2b1308a68c6b972d3a0b8656c0cbbc3735805ca9ab86de6dac3222b9ab1"
+        },
+        {
+          "path": "codex-rs/cli/Cargo.toml",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/cli/Cargo.toml",
+          "bytes": 4909,
+          "sha256": "a12cf0c6b64f66ccc18eb1db74b50a8a12a79411e0d5024dfa948b5f6388260a"
+        },
+        {
+          "path": "codex-rs/cli/src/config_override_args.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/cli/src/config_override_args.rs",
+          "bytes": 1110,
+          "sha256": "f1da91e893ce17a4bdede5f028240b256fc959c6bf56133bd9553682a66f888e"
+        },
+        {
+          "path": "codex-rs/cli/src/debug_sandbox/cloud_config.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/cli/src/debug_sandbox/cloud_config.rs",
+          "bytes": 1975,
+          "sha256": "af7bac99d50c627920180a196be6f6f5ebdc3a966bcc1444ce4a846b7bc4f0a0"
+        },
+        {
+          "path": "codex-rs/cli/src/debug_sandbox.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/cli/src/debug_sandbox.rs",
+          "bytes": 45538,
+          "sha256": "9d0d45513cae0a63926e9880b485e4b364e41c65169ede93e85c40d71c37c3fd"
+        },
+        {
+          "path": "codex-rs/cli/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/cli/src/lib.rs",
+          "bytes": 6173,
+          "sha256": "bc73cee3f5714a1ab90ca8853bbaa74f16dc5abd6edc6bb888d8648b6c49f14a"
+        },
+        {
+          "path": "codex-rs/cli/src/main.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/cli/src/main.rs",
+          "bytes": 183678,
+          "sha256": "5ee91f58936c04cf1a7a666d583242273e9145484d7628b290ea9b033e210682"
+        },
+        {
+          "path": "codex-rs/config/src/cloud_config_bundle.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/cloud_config_bundle.rs",
+          "bytes": 17478,
+          "sha256": "9ae5f17a55c3ef61b54da5370cf1b80d709301696e89b8b19d4aa30c9e216b56"
+        },
+        {
+          "path": "codex-rs/config/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/lib.rs",
+          "bytes": 11203,
+          "sha256": "db21e75c2a5a394a54bdf8a8756d9210ceebd52088f58e183f9edd04dccd846d"
+        },
+        {
+          "path": "codex-rs/config/src/loader/layer_io.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/loader/layer_io.rs",
+          "bytes": 7307,
+          "sha256": "a090443bc10317e086cd552c29ec4558917bdade0b397abd5229f81f93042022"
+        },
+        {
+          "path": "codex-rs/config/src/loader/macos.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/loader/macos.rs",
+          "bytes": 10527,
+          "sha256": "36dd560f67b3b45bf3d63f4e2b962571456c12dc2f9ca55304f8729d49bee0c5"
+        },
+        {
+          "path": "codex-rs/config/src/loader/managed_requirements.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/loader/managed_requirements.rs",
+          "bytes": 4945,
+          "sha256": "00595b2320674364053537213638735da20739a8864c92947bd4acb869fcf448"
+        },
+        {
+          "path": "codex-rs/config/src/loader/mod.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/loader/mod.rs",
+          "bytes": 81170,
+          "sha256": "c3aa56395e7e5a2b75e17c670fbfda51a0040f78a95aeb288700dd555e46ed20"
+        },
+        {
+          "path": "codex-rs/config/src/loader/project_discovery.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/loader/project_discovery.rs",
+          "bytes": 1518,
+          "sha256": "5d3ecc932cfd900aad4f2155a0fc1b6de32d4fd6bec7d634c4537e3b0594ed64"
+        },
+        {
+          "path": "codex-rs/config/src/permissions_toml.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/permissions_toml.rs",
+          "bytes": 24527,
+          "sha256": "b382e3c8c74b124b81b36646f7ad53eebd226e980b90bed3146e11e31979c5c8"
+        },
+        {
+          "path": "codex-rs/config/src/project_trust.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/project_trust.rs",
+          "bytes": 3908,
+          "sha256": "ed577aa57d3281b5047ed51b42aa04da96800c6e1184dcde1b8b644bbae7a001"
+        },
+        {
+          "path": "codex-rs/config/src/thread_config.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/config/src/thread_config.rs",
+          "bytes": 10501,
+          "sha256": "950c677828c7dda75843a711f02020fd63e8f05483407800e2d1f418df0a068c"
+        },
+        {
+          "path": "codex-rs/core/src/config/mod.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/core/src/config/mod.rs",
+          "bytes": 216027,
+          "sha256": "e027e9fb2e4cd101abdb3984768eef07d1d0ac7c8aa631989011cd17bda0c6df"
+        },
+        {
+          "path": "codex-rs/core/src/config/permission_profile_catalog.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/core/src/config/permission_profile_catalog.rs",
+          "bytes": 5440,
+          "sha256": "ae2264cbf214bf6928ef3c45f505d37aba955a65705bb4e2400a67a9c0539425"
+        },
+        {
+          "path": "codex-rs/core/src/config/permissions.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/core/src/config/permissions.rs",
+          "bytes": 34342,
+          "sha256": "b65ea4be765ad3fba86084b4f2774934d1702db586ab694e4a9b2cca0f52d1f0"
+        },
+        {
+          "path": "codex-rs/git-utils/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/git-utils/src/lib.rs",
+          "bytes": 1989,
+          "sha256": "b4308ad2f9162b5b0948ce69a20fb42e68f8c8f13469bb263bfd13f605dc69cb"
+        },
+        {
+          "path": "codex-rs/git-utils/src/trust.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/git-utils/src/trust.rs",
+          "bytes": 9123,
+          "sha256": "62a1a258814e3f215e5632eaea1f8b83b8f0bc2529a921aea05760bb194d9d31"
+        },
+        {
+          "path": "codex-rs/install-context/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/install-context/src/lib.rs",
+          "bytes": 12578,
+          "sha256": "d6e5b59ea003a8f035cde7b8092f17033290963f5e13d94fa6b449483581b3a5"
+        },
+        {
+          "path": "codex-rs/utils/home-dir/src/lib.rs",
+          "url": "https://raw.githubusercontent.com/openai/codex/4f093f2748667f3b0e6a07e3d4055121cbd3ce64/codex-rs/utils/home-dir/src/lib.rs",
+          "bytes": 5096,
+          "sha256": "1338259489ade54b01caa1468b6d25fc5a183657fa94cca0add8b91865635ef5"
+        }
+      ],
+      "total_bytes": 1082876,
+      "source_binary_reproducibility_claimed": false,
+      "provider_executed": false
+    },
+    "static_provenance": {
+      "scope": "Actual read-only host OS content/signature checks, no target execution",
+      "rule": "Apple Developer ID Application chain constraints; expected Team 2DC432GLL2; identifier codex; canonical exact target seal. Containing app separately com.openai.codex.",
+      "private_evidence_directory": "eos-morgan-static-provenance-p3guez9v",
+      "retained_records": [
+        {
+          "name": "assessment.json",
+          "bytes": 3692,
+          "sha256": "b869095384aa3f786687437326edb61aedf3e170d26d9af8170433bd7e3b49c5",
+          "relative_path": "assessment.json"
+        },
+        {
+          "name": "results.json",
+          "bytes": 5014,
+          "sha256": "4a1ba35ae64db86e1b8dfce5249f42ae132e62c55012e19c9cffb77d3c25f7a0",
+          "relative_path": "unrestricted/results.json"
+        },
+        {
+          "name": "results.json",
+          "bytes": 3984,
+          "sha256": "7c745691a63ab8bd85ab0a02136cab9fc6c17a76180ebadaa0d1dd11d6beb786",
+          "relative_path": "restricted/results.json"
+        },
+        {
+          "name": "public-leaf-comparison.json",
+          "bytes": 1127,
+          "sha256": "37cb8a0555c746e90ba1efa8b8a190c8bdea2287c0a4831d2c3db5fd93666c4c",
+          "relative_path": "public-leaf-comparison.json"
+        },
+        {
+          "name": "public-leaf-metadata.stdout",
+          "bytes": 419,
+          "sha256": "2bac2aee3cb68dfef3543a2de29e0d7fdcce66900ac1a2ff15320094dfac5ea9",
+          "relative_path": "public-leaf-metadata.stdout"
+        },
+        {
+          "name": "certificate-display-confirmed.json",
+          "bytes": 2522,
+          "sha256": "a12a870da23bbcd56e08bd1c57c49a94eea45e6bc2f3f8ae8664e914d9651ead",
+          "relative_path": "certificate-display-confirmed.json"
+        }
+      ],
+      "supported_host_uid": 501,
+      "supported_host_calls": [
+        {
+          "id": "cli-bundle",
+          "argv": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--strict",
+            "--all-architectures",
+            "--verbose=4",
+            "--test-requirement",
+            "=identifier codex and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = \"2DC432GLL2\"",
+            "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "6cebb9f2422f9a08301f1e5e2d8c474682beabc011a540b9b2cb85bddf93ca86"
+        },
+        {
+          "id": "cli-executable",
+          "argv": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--strict",
+            "--all-architectures",
+            "--verbose=4",
+            "--test-requirement",
+            "=identifier codex and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = \"2DC432GLL2\"",
+            "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "66566af4a0c28a43ed943596b3bf09598a4fd7f3dd58f344ac2e579a3d3227fd"
+        },
+        {
+          "id": "outer-app",
+          "argv": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--strict",
+            "--all-architectures",
+            "--verbose=4",
+            "--test-requirement",
+            "=identifier \"com.openai.codex\" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = \"2DC432GLL2\"",
+            "/Applications/ChatGPT.app"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "cd16f3409a2c172f23f6275951ea95ad0d1947995c1b65a095ed3e1c389d231d"
+        },
+        {
+          "id": "apple-static-control",
+          "argv": [
+            "/usr/bin/codesign",
+            "--verify",
+            "--strict",
+            "--all-architectures",
+            "--verbose=4",
+            "--test-requirement",
+            "=anchor apple",
+            "/usr/bin/true"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "3898de13de4d5d8184282458c6f80b0d948e61348a5607830cce651116b0fe04"
+        }
+      ],
+      "restricted_call_exit_codes": {
+        "cli-bundle": 1,
+        "cli-executable": 1,
+        "outer-app": 1,
+        "apple-static-control": 1
+      },
+      "context_inference": "Identical static verification arguments failed restricted and passed supported host, including Apple positive control; exact trust-service/access mechanism unknown, not candidate damage",
+      "actual_leaf_sha256": "b56f50f76177f32bcd23ef1bf0a2ecde5dcf1ced0e2296b5b20f812926cd8480",
+      "published_current_leaf_sha256": "04f747c40a6e9b8739fe59da61cc41d9519544659a1009c5f5629577ed57edd5",
+      "exact_leaf_match": false,
+      "public_leaf_serial": "62B01E60619F73896A117564F13270F6",
+      "public_leaf_validity": [
+        "2026-07-14T21:55:29Z",
+        "2031-07-15T21:55:28Z"
+      ],
+      "reported_signing_timestamp": "2026-10-29 00:13:54; timezone not retained",
+      "advisory_mapping": "Unresolved; no target-specific restriction demonstrated, neither identified as affected nor positively cleared. Certificate validity starts after cited incidents, not proof of key rotation. Retain limited vendor Team rule; no universal exact-leaf gate or adverse-evidence waiver.",
+      "primary_references": [
+        "https://help.openai.com/en/articles/20001159-how-to-add-openai-apps-to-your-macos-application-allowlist",
+        "https://openai.com/index/axios-developer-tool-compromise/",
+        "https://openai.com/index/our-response-to-the-tanstack-npm-supply-chain-attack/",
+        "https://developer.apple.com/library/archive/technotes/tn2206/_index.html"
+      ],
+      "fresh_non_revocation_verified": false,
+      "notarization_or_gatekeeper_verified": false,
+      "source_or_api_compatibility_claimed": false
+    },
+    "methods": [
+      {
+        "id": "version",
+        "argv_tail": [
+          "--version"
+        ],
+        "required_result": "Exact source-assessed complete version result; bounded retained streams; no account/runtime claim"
+      },
+      {
+        "id": "schema",
+        "argv_tail": [
+          "app-server",
+          "generate-json-schema",
+          "--experimental",
+          "--out",
+          "FIXTURE_OUTPUT"
+        ],
+        "required_result": "Actual required documents match independently assessed release manifest; retain full bounded output inventory",
+        "strict_config_supported_for_this_mode": false,
+        "handler": "Embedded JSON export data decode/write only; no app-server listener or TS/prettier subprocess"
+      },
+      {
+        "id": "loader",
+        "argv_tail": [
+          "sandbox",
+          "--permission-profile",
+          ":eos-native-qualification-deny",
+          "--",
+          "/usr/bin/false"
+        ],
+        "required_error_body": "default_permissions refers to unknown built-in profile `:eos-native-qualification-deny`",
+        "required_result": "Complete source-derived exit/stdout/stderr wrapper, not substring/nonzero exit alone; earlier failure or child reachability nonpass",
+        "unreachable_payload": "/usr/bin/false",
+        "managed_requirements": "Ignore",
+        "strict_config": false,
+        "include_managed_config": false,
+        "deterministic_stop": "Explicit harness default_permissions; unknown colon builtin rejected before spawn; user-defined colon names forbidden",
+        "claim": "Unmanaged bootstrap/profile-resolution rejection only; full strict managed/effective verification remains later mandatory"
+      }
+    ],
+    "outer_bootstrap": {
+      "paths": [
+        "cli/src/main.rs build_info/environment/arg0 before clap",
+        "arg0/src/lib.rs fixed canonical argv avoids helper dispatch, fresh .env absent",
+        "utils/home-dir canonical existing fresh home",
+        "core config loader and debug_sandbox/cloud_config Ignore/no-bundle path",
+        "core/config/permissions reserved builtin rejection before debug-sandbox child",
+        "git-utils/src/trust filesystem-only lookup",
+        "app-server-protocol precomputed experimental JSON data handler"
+      ],
+      "future_environment": {
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "CODEX_HOME": "FRESH_PRIVATE_FIXTURE/home",
+        "TMPDIR": "FRESH_PRIVATE_FIXTURE/scratch"
+      },
+      "intended_effects": [
+        "Public build/install metadata reads",
+        "Supported default/system/MDM and private fixture/project-ancestry configuration reads",
+        "Private home/arg0 directory, lock, executable-alias symlink creation and runtime threads",
+        "Private JSON schema output files",
+        "Version clap exit may leave private aliases; retain residuals, no automatic retry"
+      ],
+      "prohibited_effects": [
+        "Credential/keychain/account/authentication access",
+        "Model/thread/turn/provider runtime, listener or worker",
+        "External helper/child execution including /usr/bin/false tail",
+        "Retained prepared-home/configuration or real ledger operations",
+        "Automatic retry or admission from incomplete/uncertain result"
+      ],
+      "limitations": "Source-supported path, not installed observed effects. No custom isolation. Retain selected public configuration inputs and outputs; strict managed/effective configuration is not proved here."
+    },
+    "schema_contract": {
+      "criterion": "Exact release-specific required complete-document raw snapshot matcher, not general schema engine; expected values independently sourced, never candidate-derived",
+      "experimental_export": {
+        "path": "codex-rs/app-server-protocol/schema/precomputed/app-server-exports-experimental.json.zst",
+        "bytes": 171801,
+        "sha256": "96e13ac26011efede3df1c5e8e1104a904d2cbed853018e9fcb2c008409c925a"
+      },
+      "private_manifest": {
+        "name": "selected-contract-manifest.json",
+        "bytes": 5130,
+        "sha256": "bbab3d33b39de529317add3c75d91cff2b0e2946dc28410a00d3534c1cabac48",
+        "directory_name": "eos-native-feasibility-source-6dy2nl97"
+      },
+      "files": {
+        "ClientRequest.json": {
+          "bytes": 317353,
+          "sha256": "0fedfae5919181b6cdf532b0d155813522418c2c1a93214df6760bf6bd77123a"
+        },
+        "ServerNotification.json": {
+          "bytes": 217318,
+          "sha256": "aea3f632e93d846119aa80ac6e9b212b08505a5c56d3874db93ec0bb8ad26dc9"
+        },
+        "v1/InitializeParams.json": {
+          "bytes": 2401,
+          "sha256": "b55124e7c0f36a1789396daa5578217a92be67f053903696236686e59f6f212e"
+        },
+        "v1/InitializeResponse.json": {
+          "bytes": 1286,
+          "sha256": "62ad689c2cb6379913c1d72749cfd8de5089d35760214123518eb92eef11acc9"
+        },
+        "v2/AccountUpdatedNotification.json": {
+          "bytes": 2798,
+          "sha256": "963599d45751f44b79b668d521fc8e2f1a4a7201fc1f7411a36b391bc941f941"
+        },
+        "v2/ConfigReadParams.json": {
+          "bytes": 495,
+          "sha256": "257c54a423b47c1d209ff1076765a1564d82322fd5161670fd489a2874de1bac"
+        },
+        "v2/ConfigReadResponse.json": {
+          "bytes": 28667,
+          "sha256": "4ec77e1a3eed746037149799c3b6bb8fe7b4b593e5930fc9f410e6282de9df50"
+        },
+        "v2/ExperimentalFeatureListParams.json": {
+          "bytes": 827,
+          "sha256": "4db92977e59fea4125710babb4cd2128dc2cebef8292e3619d0844089e7fc1f5"
+        },
+        "v2/ExperimentalFeatureListResponse.json": {
+          "bytes": 3066,
+          "sha256": "4084a25f32333b3f58eb5e9803a5983739b57f945c4e7e4002e85851622ce597"
+        },
+        "v2/GetAccountParams.json": {
+          "bytes": 485,
+          "sha256": "30b545275f60975b55bd6fbaafd70f15505801d14168ee82d3931b6e93c78aab"
+        },
+        "v2/GetAccountResponse.json": {
+          "bytes": 3968,
+          "sha256": "7abd8b4da37ad1ea748df40adb47d30529afb16eba71d190f8fff5322e9520ab"
+        },
+        "v2/AccountSessionsListParams.json": {
+          "bytes": 205,
+          "sha256": "ed3981ddd82ffe93e96af5fd49394392e46657644a00e149b8373b66a1066448"
+        },
+        "v2/AccountSessionsResponse.json": {
+          "bytes": 2275,
+          "sha256": "1e41127e4152ab035300d1304982d085cf00579d65102f428ecc1eabec53c10e"
+        },
+        "ClientNotification.json": {
+          "bytes": 431,
+          "sha256": "706cf248d75027c84a3c63348d0ed507182e8eba40069dd17541793de029145a"
+        },
+        "JSONRPCMessage.json": {
+          "bytes": 2888,
+          "sha256": "6da4cc373a7ccd01f5608ad4496eeb4d44b6a9b0d3158e85ed66b59f3c0b5114"
+        }
+      },
+      "required_files": 15,
+      "required_bytes": 584463,
+      "resolved_local_reference_occurrences": 899,
+      "startup_plan_enum_count": 20,
+      "startup_plan_enum_matches": true,
+      "strict_json_data_validation": true,
+      "full_export_reference_files": 467,
+      "full_export_reference_bytes": 4617815,
+      "native_collection_ceiling_files": 1024,
+      "native_collection_ceiling_bytes": 8388608,
+      "diagnostics_separately_bounded": true,
+      "existing_fixture_engine_limits_unchanged": true,
+      "native_generated_output_observed": false
+    },
+    "claim_disposition": {
+      "exact_vendor_identity": "Static chain/team/content evidence obtained with stated certificate/advisory limits; revalidate exact inputs before later admission",
+      "startup_stop_source": "Assessed supported method; installed observation not yet obtained",
+      "strict_flag_plus_schema": "Demonstrated unsupported flag/mode combination, not whole-target incompatibility; excluded from method",
+      "native_policy": "Required implementation/composition and focused assurance, not unavailable vendor capability",
+      "effective_configuration_account_controls": "Later separately authorised observations; no pass or waiver inferred"
+    },
+    "native_operation_authorised": false,
+    "native_qualification_exists": false,
+    "actual_instance_operation": false,
+    "unchanged_code_review_or_tests_repeated": false,
+    "route": "Mason native-policy implementation/non-provider tests -> focused Independent Reviewer -> scoped Security readiness -> later explicitly confirmed supported-context qualification -> separate stopped backup/confirmed transition -> fresh strict managed metadata observation before binding -> affected worker/control-composition verification before dispatch",
+    "sponsor_decision_required": false,
+    "reserved_authority": "Material incompatibility, proposed boundary relaxation, applicable adverse signer restriction/risk acceptance, Architecture change or new resource commitments retain existing decision process",
+    "consultation_commits": {
+      "Architecture Recommendation v0.5": "791ca91",
+      "Security v0.31": "ceb5667"
+    }
+  },
+  "native_implementation_applicability": {
+    "plan_version": "0.60",
+    "source_commit": "1deb30e2651c120b5227c27499404f4b94c0b63d",
+    "evidence_index": "Collector Verifier Checks.json / native_policy_increment",
+    "feasibility_assessment": "native_feasibility_assessment preserves historical v0.51 source-only facts. Actual structural evidence is operator_observation_result; the later exact ledger-only adoption is transition_application. No fresh account observation or control verification follows.",
+    "default_cli_collector_enabled": false,
+    "review_and_security": "CVA v0.33 / Review v0.31 structural assurance retained unchanged. Plan v0.60 records separately confirmed ledger-only application and provider-free outcome checks; no repeated qualification/unchanged review or further provider operation."
+  },
+  "operator_observation_authorisation": {
+    "date": "2026-11-05",
+    "source": "Supplied Project Sponsor instruction to Mason",
+    "authorisation_id": "eos-native-structural-2026-11-05-one",
+    "scope": "One operator-run static provenance and three account-free version/schema/loader methods using the reviewed v0.54 composition in macOS Terminal",
+    "source_freeze": "1deb30e2651c120b5227c27499404f4b94c0b63d",
+    "review_commit": "80e3006",
+    "security_commit": "faa5c6f",
+    "target_descriptor_id": "codex-0.166.0-alpha.6-darwin-arm64",
+    "executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+    "executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+    "adapter_source_sha256": "1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333",
+    "operator_directory": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-native-qualification-operator-pcyr1bq7",
+    "python_executable": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+    "assets": {
+      "observation-manifest.json": "2ddae3ac20a8a4160ecb998aac680f7f616bd1ab468226fccbaae9a89050d753",
+      "reviewed-runtime.zip": "47bb608b7254742a15d932c3809eeac43d181792f01159af26462e3032ca3978",
+      "run_once.py": "d12fa76d945016b08bb9dc36184b4a9ae053a0a6b31d8c2e5bb3bd14b0b6260a",
+      "instruction-validation.json": "6d37961a061fb6f1192f12e9b77388f7ae0d1bd07ae417451b0c18376a03df3f"
+    },
+    "preconditions": "Current target/package/source/authority/controller/configuration/receipt seals match; rechecked by launcher before Runtime/launch; any mismatch refuses",
+    "packaging_validation": {
+      "schema_version": 1,
+      "scope": "Instruction packaging, pure prerequisite validation and exclusive guard only",
+      "reviewed_source": "1deb30e2651c120b5227c27499404f4b94c0b63d",
+      "source_files": 56,
+      "composition_fingerprint": "1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333",
+      "preflight_passed": true,
+      "single_qualify_call": true,
+      "no_transition_binding_or_dispatch_call": true,
+      "sql_reads_only_in_launcher": true,
+      "changed_manifest_refused": true,
+      "repeat_guard_refused": true,
+      "native_provider_or_os_tool_executed": false,
+      "runtime_or_sqlite_opened": false,
+      "operator_one_shot_consumed": false,
+      "launcher_sha256": "d12fa76d945016b08bb9dc36184b4a9ae053a0a6b31d8c2e5bb3bd14b0b6260a"
+    },
+    "operator_run_performed": true,
+    "attempt_limit": 1,
+    "guard": "Exclusive persistent observation-started.json; never removed or automatically retried",
+    "result": "Return sanitised observation JSON; all process streams/schema/bootstrap evidence retained privately under the exact new qualification directory",
+    "native_hold_exception": "This one operator-run observation only",
+    "agent_native_execution_authorised": false,
+    "default_cli_collector_enabled": false,
+    "transition_authorised": false,
+    "identity_binding_authorised": false,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false,
+    "consumed": true
+  },
+  "operator_observation_result": {
+    "date": "2026-11-05",
+    "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
+    "scope": "native-account-free structural qualification only",
+    "status": "Structural scope accepted by Security v0.33 and independently confirmed by Review v0.31; no new finding; no application authority",
+    "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz/qualifications/4aca6b04050c49968ba830bbeee4d339",
+    "operator_directory": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-native-qualification-operator-pcyr1bq7",
+    "source_commit": "1deb30e2651c120b5227c27499404f4b94c0b63d",
+    "adapter_source_sha256": "1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333",
+    "descriptor_id": "codex-0.166.0-alpha.6-darwin-arm64",
+    "executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+    "observed_version": "0.166.0-alpha.6",
+    "generation_before": 8,
+    "intent_generation": 9,
+    "generation_after": 10,
+    "intent_event_sequence": 15,
+    "qualified_event_sequence": 16,
+    "event_count_after": 16,
+    "attempts": 0,
+    "decisions": 0,
+    "checks": [
+      {
+        "check_id": "vendor-provenance",
+        "outcome": "passed",
+        "criterion": "static-apple-chain-team-identifier-content-only",
+        "layer": null,
+        "started": true,
+        "exit_code": 0,
+        "supervision_reason": null,
+        "proof_sha256": "dbd0865161713b1e0453fa55e6f5c9013be832b05a866219d0660cd7d55956b7"
+      },
+      {
+        "check_id": "version",
+        "outcome": "passed",
+        "criterion": "exact-installed-version-only",
+        "layer": null,
+        "started": true,
+        "exit_code": 0,
+        "supervision_reason": null,
+        "proof_sha256": "882070ab5069a4a3e13041a851337d89a64c60c02239b720bedf7eb6a23dfade"
+      },
+      {
+        "check_id": "public-schema",
+        "outcome": "passed",
+        "criterion": "assessed-release-metadata-contract-only",
+        "layer": null,
+        "started": true,
+        "exit_code": 0,
+        "supervision_reason": null,
+        "proof_sha256": "56f397f91f5de2047db6003338889e4b2b8c8ebceec4d9de681861d2c18387ac"
+      },
+      {
+        "check_id": "configuration-loader",
+        "outcome": "passed",
+        "criterion": "unmanaged-reserved-profile-rejection-only",
+        "layer": null,
+        "started": true,
+        "exit_code": 1,
+        "supervision_reason": null,
+        "proof_sha256": "e14e86c77213770740493ccc735f6dc22f05173025394dde66eea52a82837abb"
+      }
+    ],
+    "schema_output_files": 467,
+    "schema_output_bytes": 4617815,
+    "required_contract_documents": 15,
+    "operator_receipt_sha256": "987bddc947e11d91bf16d074e8847c0ae44d09aa312700ad0bc7eca911e2d700",
+    "ledger_sha256_after": "59fee4f7943ccb746143ab695b29e04fbd653cbcead2bf22cb41d2114e12832a",
+    "preservation": {
+      "active_profile_and_enrolment": true,
+      "configuration_and_prior_receipt": true,
+      "historical_events": "Operator wrapper compared original prefix before/after; owner corroborates original identities, receipt, profile digest and event sequence. No separate old full-prefix copy available for independent byte comparison.",
+      "active_executable_pin": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea"
+    },
+    "owner_inspection": {
+      "directory": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-native-qualification-receipt-767kqlmh",
+      "summary_sha256": "2735e39c61136e13ac515c6ad381f45d87f6dfba00acaa5d88d53b0abc9d7ebb",
+      "record_sha256": "04a00749d52d8adcfae7b1c5811429556434605688528c89d217c22e9dd8dd4e",
+      "intent_sha256": "2a882094542b339f869f599d725058628a1a5cd0e08d47efa80067873cfc9452",
+      "method": "Read-only immutable SQLite queries, retained artifact hashes/criteria and exact reviewed verifier recomputation; no Runtime service, process or native check rerun"
+    },
+    "security_verdict": {
+      "version": "0.33",
+      "commit": "062ccab",
+      "verdict": "Accept retained actual structural qualification within exact scope; no discrepancy established",
+      "private_directory": "/private/tmp/eos-morgan-v033-itff864p",
+      "results_sha256": "d7fe801ebb4b68dc47e68fce80b91ef11fb32691b55ad4b30fd365769004ec10",
+      "log_sha256": "56bd862afc578a8c1d3e46f3428f1221118d824b7bf9472faeaeef82a1d21022",
+      "native_or_runtime_rerun": false,
+      "current_ledger_seal_unchanged_during_inspection": true
+    },
+    "one_shot_authorisation_consumed": true,
+    "transition_authorised": false,
+    "identity_binding_authorised": false,
+    "default_cli_collector_enabled": false,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false,
+    "IR-PD-001": "Open",
+    "genuine_handovers": 0,
+    "independent_review": {
+      "version": "0.31",
+      "commit": "f5cbaff",
+      "verdict": "Proceed with conditions for exact structural reliance; no new finding",
+      "private_directory": "/private/tmp/eos-sentinel-actual-031-j574b06c",
+      "judgement_sha256": "c459de53cc326a3609d9c11829a9b519abbdaa2201fcc34596930def7f12eaf8",
+      "evidence_manifest_sha256": "5d73be16158c401decb64d99ee8817f2bff46bd3926d96576fbcffbc683479bf",
+      "four_actual_proofs_recomputed": true,
+      "copy_only_adverse_refusals": 15,
+      "positive_control": 1,
+      "native_or_runtime_rerun": false,
+      "actual_retained_artifacts_unchanged": true
+    }
+  },
+  "last_reconciled_date": "2026-11-05",
+  "transition_preparation": {
+    "date": "2026-11-05",
+    "supplied_authority": "Project Sponsor explicitly authorises stopped-state backup and exact preview using accepted qualification; apply/further provider/account/binding/dispatch held",
+    "authority_scope": [
+      "stopped-ledger-only-backup",
+      "exact-transition-preview"
+    ],
+    "status": "Prepared; awaiting explicit confirmation of current preview",
+    "existing_reviewed_source": "1deb30e2651c120b5227c27499404f4b94c0b63d",
+    "adapter_source_sha256": "1370fa15529f0ba8432a8b5a5bf9f34fe5cb0fe1325af83f2257398af335d333",
+    "preparation_directory": "/private/tmp/eos-transition-preview-preparation-q3dvmob3",
+    "preparation_receipt_sha256": "f54aef68cd6c1ec5f662c801cddcea5e9037c24d71801d3b055be490dd163166",
+    "preconditions_receipt_sha256": "7597fae797e56049822efd08cb527454a1335361070868d70e18a8d242b90e14",
+    "backup": {
+      "schema_version": 1,
+      "backup_path": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz/backups/0714cac4011c4b6dae00da423653f6c6.sqlite3",
+      "backup_sha256": "59fee4f7943ccb746143ab695b29e04fbd653cbcead2bf22cb41d2114e12832a",
+      "genuine_dispatch_enabled": false
+    },
+    "preview_file": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz/previews/e1c9586538d94cc1b50665db46d2ec23.json",
+    "preview_file_sha256": "1b405128ba58718ebb5ac9019e5568c5b0ca5df95aa4daf50e9911f7e742e485",
+    "exact_preview": {
+      "schema_version": 1,
+      "preview": {
+        "schema_version": 1,
+        "transition_id": "e1c9586538d94cc1b50665db46d2ec23",
+        "initiative_id": "2026-08-engineering-operating-system-runner",
+        "profile_id": "9799a211ab2a4886ac3e56e0813f9ce5",
+        "snapshot_id": "af0b4ba33ee705230c7c9b0dc98032ce6f274b2460b2309153aaa9e900c2623c",
+        "principal_binding_id": "a95b1ead-31e6-4acc-9872-fc28b09e58d9",
+        "generation": 10,
+        "predecessor_revision": "legacy-8ab73420c98e89ffac3b8a61a3815f98ce8894198c5ff4d586a16f790da0ca3f",
+        "predecessor_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+        "target_descriptor_id": "codex-0.166.0-alpha.6-darwin-arm64",
+        "target_descriptor_sha256": "5352221c610a765464587a9beaac94266c0eda7c9c797635ac36e78b8f8d6816",
+        "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
+        "qualification_sha256": "27e91c6af6f9167da14007c069a50dcc64a956e6b9eb3032e1ae14cb66e774d0",
+        "configuration_sha256": "30197ce0827c895da3922a802ae92ba366120f864a8e03956ffae4b8f0bcd9f0",
+        "configuration_file_sha256": "6de7b12bab791e557548731e366501cfc4120d89e5b719d442b6f37d9f14c6ad",
+        "backup_path": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-operator-instance-qd9118hz/backups/0714cac4011c4b6dae00da423653f6c6.sqlite3",
+        "backup_sha256": "59fee4f7943ccb746143ab695b29e04fbd653cbcead2bf22cb41d2114e12832a"
+      },
+      "preview_sha256": "09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d",
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false
+    },
+    "validation": {
+      "current_generation": 10,
+      "events_before_after": 16,
+      "ledger_sha256_before_after": "59fee4f7943ccb746143ab695b29e04fbd653cbcead2bf22cb41d2114e12832a",
+      "backup_quick_check": "ok",
+      "backup_mode": "0600",
+      "preview_mode": "0o600",
+      "enrolment_profile_work_unchanged": true,
+      "configuration_and_historical_receipt_unchanged": true,
+      "no_credential_or_provider_home_copy": true,
+      "only_ledger_file_backed_up": true,
+      "no_process_or_provider_operation": true,
+      "ledger_sql_writes_denied": true
+    },
+    "confirmation_required": {
+      "transition_id": "e1c9586538d94cc1b50665db46d2ec23",
+      "preview_sha256": "09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d",
+      "current_generation": 10,
+      "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
+      "scope": "Apply only this exact still-current preview, if explicitly confirmed; no account observation/binding or dispatch"
+    },
+    "transition_applied": false,
+    "further_provider_operations_authorised": false,
+    "account_observation_authorised": false,
+    "identity_binding_authorised": false,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false
+  },
+  "proposal_applicability": "The proposal object preserves the earlier design/implementation receipt, including its then-unapplied flag. Current actual adoption is recorded only in transition_application; it is a ledger revision and does not install or execute the provider.",
+  "transition_preparation_applicability": "transition_preparation is the historical v0.59 prepared-preview receipt at generation 10, including its then-pending confirmation/false applied flags. That exact confirmation has now been supplied and consumed once; transition_application is current. Backup and preview remain unchanged as evidence and must not be replayed.",
+  "transition_application": {
+    "date": "2026-11-05",
+    "plan_version": "0.60",
+    "supplied_authority": "Sponsor explicitly confirms transition e1c9586538d94cc1b50665db46d2ec23 / digest 09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d / expected generation 10; authorises that ledger-only application once and provider-free outcome verification. All provider/account/binding/work-resumption/dispatch operations remain held.",
+    "authority_scope": [
+      "exact-confirmed-ledger-only-transition-once",
+      "provider-free-outcome-verification"
+    ],
+    "supported_mechanism": "Frozen reviewed ProviderProfiles.transition_file(initiative, exact protected preview path, confirm=True); existing enrolled UID/principal and all admission checks; default composition with no collector/control promotion",
+    "reviewed_source": "1deb30e2651c120b5227c27499404f4b94c0b63d",
+    "private_evidence_directory": "/private/tmp/eos-transition-apply-xtrmgw",
+    "private_evidence_sha256": {
+      "apply_once.py": "d08c287f4d6745f8df08895de55598f1e0d7b09db0000dd13ea96043c3cbd4d9",
+      "preconditions.json": "ba0033052b13c733e29f3ea04e9fb6965291290c89e87bcd693975353a9bf299",
+      "application-started.json": "ea57c86e375b1c8533ec05fe5abdc741f7efb34386e5f59845bd361a32bfc002",
+      "application-receipt.json": "f6d9e4341c006623bdc6174b4b007a777cbd64bc1425f46236c11b5fe64c13ca",
+      "provider-status.json": "0f70aaf2097983ebfdc55b530428838de072568a9d43b0c126166199a64f03a1",
+      "committed-transition-events.json": "c46650397b3008c8badb39a67aa0377cf6f750ae521e1a7580aa95b8ff464fb5",
+      "validation-checks.json": "6cc0acfa7433f97b9640eb9b27d484954af72ca54c01a2d6ff907f1cee124755",
+      "provider-free-verification.json": "9d5e6291ceb60f1aa5286c2ea3945dce403255c9cfc150d41eb76caeb2c90268"
+    },
+    "result": {
+      "schema_version": 1,
+      "status": "ledger-transition-committed",
+      "transition_id": "e1c9586538d94cc1b50665db46d2ec23",
+      "preview_sha256": "09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d",
+      "generation_before": 10,
+      "generation_after": 11,
+      "runtime_revision": "e1c9586538d94cc1b50665db46d2ec23",
+      "runtime_executable_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+      "pinned_provider_version": "0.166.0-alpha.6",
+      "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
+      "event_sequences": [
+        17,
+        18
+      ],
+      "ledger_sha256_before": "59fee4f7943ccb746143ab695b29e04fbd653cbcead2bf22cb41d2114e12832a",
+      "ledger_sha256_after": "c7701eebfd89261c82cd31d1291c7ee095712ef9816518972795ff95b9bb4029",
+      "backup_sha256": "59fee4f7943ccb746143ab695b29e04fbd653cbcead2bf22cb41d2114e12832a",
+      "checks": 106,
+      "enrolment_configuration_and_historical_events_preserved": true,
+      "qualification_and_original_receipt_preserved": true,
+      "credentials_accessed_or_changed": false,
+      "provider_home_metadata_unchanged": true,
+      "provider_or_network_invocation": false,
+      "account_observation_performed": false,
+      "identity_binding_performed": false,
+      "work_resumed": false,
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false,
+      "evidence_directory": "/private/tmp/eos-transition-apply-xtrmgw"
+    },
+    "provider_free_verification": {
+      "status": "passed",
+      "method": "SQLite mode=ro&immutable=1; comparison with original stopped backup",
+      "checks": [
+        "Committed ledger seal",
+        "Unchanged original stopped backup",
+        "Committed ledger integrity",
+        "snapshots preserved",
+        "attempts preserved",
+        "decisions preserved",
+        "Full pre-transition historical event prefix unchanged",
+        "Only work generation changed once",
+        "Exact event pair 17/18",
+        "Committed pair matches exact confirmed preview",
+        "Committed replacement identity",
+        "Read-only verification did not mutate ledger",
+        "No unfinished journal/sidecar"
+      ],
+      "generation": 11,
+      "event_sequences": [
+        17,
+        18
+      ],
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false
+    },
+    "preservation_limits": "The original 16 event rows, snapshots/attempts/decisions, work binding/snapshot/blocked state, base prepared profile, configuration, backup/preview and historical receipt are compared directly. Provider-home metadata and qualification artifacts are unchanged. No credential/keyring content was opened or modified; credential-store availability or identity is not independently verified.",
+    "remaining_holds": [
+      "provider-invocation",
+      "account-observation",
+      "identity-binding",
+      "work-resumption",
+      "genuine-dispatch"
+    ],
+    "replay_authorised": false,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false
+  },
+  "post_transition_scope_applicability": "Plan v0.78 receives formal CVA v0.39/47155bd Ready with conditions after Review v0.39/36eec88. All read-only technical prerequisites match for unchanged source2a73e75/core66 packet. Only the administrative instruction notice is CONDITIONALLY ISSUED: run ONLY if the operator already independently knows intended native workspace ID plus email; otherwise DO NOT RUN, exact gap trusted intended-workspace-to-native-ID mapping. Knowledge is not evidenced by us. No execution/marker/new observation/proposal/binding; no refresh/retry/login/switch/qualification. Gen15, selected25/current authority and both false capability flags preserved; later exact new-proposal confirmation and genuine/automatic holds remain.",
+  "post_transition_verification": {
+    "date": "2026-11-05",
+    "plan_version": "0.64",
+    "status": "Actual metadata outcome assessed within scope; explicit metadata-only expectation confirmation pending",
+    "supplied_authority": "Post-transition provider verification/readiness including reviewed metadata observation, necessary supporting implementation/tests and affected EOS-owned controls; no account selection/binding, genuine model work or automatic dispatch. No installation, permission relaxation, credential migration, reset or repeat login.",
+    "source_freeze": "1deb30e2651c120b5227c27499404f4b94c0b63d",
+    "source_changed": false,
+    "qualification_repeated": false,
+    "transition_repeated": false,
+    "native_observation_attempted": true,
+    "current_runtime_revision": "e1c9586538d94cc1b50665db46d2ec23",
+    "current_generation": 13,
+    "focused_tests": {
+      "date": "2026-11-05",
+      "scope": "Offline metadata/revision/home/configuration applicability for adopted runtime; fixed stand-ins only",
+      "command": "PYTHONPATH=src python3 -B -m unittest tests.test_provider_identity tests.test_provider_revisions tests.test_provider_home tests.test_codex_configuration",
+      "tests": 77,
+      "passed": 77,
+      "failures": 0,
+      "errors": 0,
+      "elapsed_seconds": 25.737,
+      "real_provider_invoked": false,
+      "enrolled_instance_opened_by_tests": false,
+      "qualification_repeated": false,
+      "source_changed": false
+    },
+    "contract_applicability": {
+      "scope": "Read-only applicability, not new qualification or execution",
+      "retained_client_request_sha256": "0fedfae5919181b6cdf532b0d155813522418c2c1a93214df6760bf6bd77123a",
+      "fixed_request_methods_present": [
+        "initialize",
+        "config/read",
+        "experimentalFeature/list",
+        "account/read",
+        "accountSession/list"
+      ],
+      "configuration_unchanged": true,
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false
+    },
+    "security_consultation": {
+      "participant": "Morgan / Security Engineer",
+      "type": "Consultation only; no canonical readiness verdict",
+      "conclusion": "No evidenced alpha6 metadata contract mismatch. One supported macOS Terminal observation using unchanged reviewed method; normal native authentication maintenance possible. Active native claims remain unverified/unbound and require explicit later confirmation. Synthetic-only execution is an implementation gap, not demonstrated native incapability. Qualification hashes selected25 records, not all56 library files."
+    },
+    "operator_directory": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-post-transition-operator-9IylBQ",
+    "operator_files_sha256": {
+      "instruction-validation-before-diagnostic-correction.json": "1ac724ffd4164a32a26cb1225a7562a0ac3ab96d2bd8ab4c17d7c3a0ad5f2387",
+      "reviewed-runtime.zip": "47bb608b7254742a15d932c3809eeac43d181792f01159af26462e3032ca3978",
+      "observe_once.py": "e2dd2791362ea42b5f09467a1e021dcf88b07815f74f683f097436b00985dce5",
+      "observation-manifest.json": "8ded398ef94a479fea43ed790f94a092b37864ed323dec370b5fdc7d4b12c164",
+      "instruction-validation.json": "1ac724ffd4164a32a26cb1225a7562a0ac3ab96d2bd8ab4c17d7c3a0ad5f2387"
+    },
+    "validation": {
+      "schema_version": 1,
+      "status": "provider-free-instruction-validated",
+      "scope": "post-transition-metadata-only",
+      "observation_exit_code": null,
+      "status_exit_code": null,
+      "observation_attempted": false,
+      "account_selection_performed": false,
+      "identity_binding_performed": false,
+      "work_resumed": false,
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false,
+      "native_authentication_maintenance_possible": true,
+      "operator_evidence": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-post-transition-operator-9IylBQ",
+      "reason": "all-prerequisites-match",
+      "runtime_revision": "e1c9586538d94cc1b50665db46d2ec23",
+      "generation": 11
+    },
+    "private_check_receipts": {
+      "contract-applicability.json": "81a863cad2e118349e31edc50f64ac1ede9e7dddb1bb6d090cd7edb49dfae990",
+      "pre-issuance-integrity.json": "e90b7bed5b6aae58b20c514dac331555670c6d26c3dc604b9eb99ce0ebb3d920",
+      "control-applicability.json": "bff34ae9a3be10df6cb3842f46943aa503423e1329015b92bfcdac9113d1ddd3",
+      "focused-tests.json": "6bc23e5bd4394b306281ac98540dbe7b235763c960af42324665b9a3d3d1fcd9"
+    },
+    "effects": "One fixed initialize/config/features/account-before/session-list/account-after sequence, then provider-free status. Native keyring access, service discovery, automatic authentication renewal and bootstrap artifacts may occur; no EOS proactive refresh, account selection, login, binding, model/thread/turn or worker.",
+    "preservation": "Exact existing enrolment/home/configuration/history preserved; no credential reading/export/copy/fallback/migration. Do not promise unchanged token bytes or verified keyring backend; native maintenance is possible.",
+    "remaining_implementation": "The actual model executor/composition, current-target control fixture support and automatic verified handover remain undelivered. Do not replace the legacy worker pin or reclassify synthetic evidence. Implement within approved Architecture with separately assessed composition; reconcile qualification applicability if any of the selected25 fingerprinted records changes.",
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false,
+    "control_applicability": {
+      "status": "historical-control-fixture-refused-new-target",
+      "scope": "provider-free applicability only; no enforcement claim",
+      "target_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+      "reason": "Execution candidate fingerprint differs; reassess compatibility",
+      "native_helper_invoked": false,
+      "new_fixture_created": false,
+      "existing_evidence_reused_as_new": false,
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false
+    },
+    "independent_review": {
+      "version": "0.32",
+      "commit": "d4ca9b8",
+      "recommendation": "Proceed with conditions; no new finding",
+      "scope": "New metadata capsule/adopted-target applicability only; no native observation or control completion"
+    },
+    "security_readiness": {
+      "version": "0.34",
+      "commit": "a0fe5bb",
+      "verdict": "Ready with conditions for one exact supported Terminal metadata observation",
+      "operator_context": "Enrolled UID501 native macOS arm64 Terminal; exact interpreter/capsule/revision/profile/generation11",
+      "actual_observation_performed": false,
+      "account_selection_or_binding_authorised": false
+    },
+    "operator_instruction_issued": true,
+    "terminal_instruction_location": "Implementation Plan.md / Eligible operator instruction",
+    "operator_pre_execution_seals": "Driver e2dd279..., manifest8ded398..., zip47bb608... checked before running unchanged driver; full exact seals in Plan and operator_files_sha256",
+    "actual_observation_evidence": "Native Provider Metadata Observation.json / post_transition_actual_observation",
+    "operator_instruction_consumed": true,
+    "input_seals_applicability": "The instruction manifest ledger seal/generation11 and prior no-marker validation are historical pre-run input evidence. The observation intentionally appended events19/20 and advanced generation13; current seal is in the actual-observation evidence. Do not overwrite old seals, validate/run the consumed driver or treat the pre-run seal as current.",
+    "actual_security_assessment": {
+      "version": "0.35",
+      "scope": "Recorded metadata outcome sufficient within disclosed limits; no new finding; binding remains held",
+      "commit": "434f7ec"
+    },
+    "actual_independent_assessment": {
+      "version": "0.33",
+      "commit": "8f33fdf",
+      "recommendation": "Proceed with conditions to exact Sponsor metadata-only expectation confirmation; no new finding",
+      "scope": "Retained actual metadata outcome/provenance/preservation and limited confirmation boundary; no authentication/control or dispatch approval"
+    }
+  },
+  "unaffected_implementation_applicability": "Plan v0.81 retires the November 6 one-shot with use and outcome unknown. The indexed controller, required private evidence and packet are unavailable after restart. The v0.78 issue and prior scoped reviews retain their historical evidence. Current consumption and recoverability are unresolved."
+}

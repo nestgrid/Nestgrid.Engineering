@@ -62,7 +62,7 @@ Implement the physical organisation approved by Architecture. Do not infer or re
 
 ## Technology Baseline Alignment
 
-Describe how the implementation aligns with the Nestgrid technology baseline.
+Describe how the implementation aligns with the applicable product technology baseline, where one is defined.
 
 List and justify any deviations.
 

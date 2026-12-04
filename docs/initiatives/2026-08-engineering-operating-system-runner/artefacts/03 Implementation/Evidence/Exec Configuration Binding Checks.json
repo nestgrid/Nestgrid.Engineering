@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-02",
+  "scope": "Actual pinned exec configuration validation and metadata only; empty stdin and no prompt, listener, thread, turn, worker or native enforcement.",
+  "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-execution-fixture-dn08n7w6",
+  "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+  "plan_sha256": "6182d6f11380877be12e19dcf1ffeac62b9a413b454f68391ae947bdb8ea546e",
+  "runtime_manifest_sha256": "c70ac1a247d27a05f96f84c48c743fec24ef00514ed74f28f1812e8c116f1a24",
+  "observation": {
+    "metadata": {
+      "effective_config_sha256": "c86794f1a4f63045aedcd02944b8291f0d725c91114a76a8199576913fc2c55d",
+      "feature_registry_sha256": "eca96e936e0fd7aac5a2fdd3cf7d21bce8ba5e6ed0d7e63ca3cd69b3d2f2219c",
+      "requirements_sha256": "d97d1a5acbd72c5a59997d3d389048a97aa10f729a4455a5efd4e4cde21a7834"
+    },
+    "exec_configuration_checks": {
+      "exec-config-provider": {
+        "exit_code": 1,
+        "argv_sha256": "ac740ce8b9193594898a46959840788f7bde6978ef8dc9953aeacee83e615473",
+        "expected_pre_turn_failure": true
+      },
+      "exec-config-permission": {
+        "exit_code": 1,
+        "argv_sha256": "37d64df6ded5a4cf3a894b5b0933e9b1e36be7194de31b4dbd4f5ce3fab3920c",
+        "expected_pre_turn_failure": true
+      },
+      "exec-config-strict": {
+        "exit_code": 1,
+        "argv_sha256": "e79aae3d4cf4b3a8f0bd8f79df41429980855e8ddd24a1d3c281f272e8adf297",
+        "expected_pre_turn_failure": true
+      },
+      "exec-config-ready": {
+        "exit_code": 1,
+        "argv_sha256": "4b4edcbc84f4a9a356dc4b379c74db596562d026148a42393df2f63fe11e9bb8",
+        "expected_pre_turn_failure": true
+      }
+    },
+    "exec_overrides_sha256": "46af953c8c046705c2cf6ffd872545075d5e8f6c0e1e472d147d9eeb70abfcd0",
+    "exec_configuration_scope": "Actual exec configuration validation only; no prompt, thread, turn, worker or native enforcement."
+  },
+  "invalid_user_file_present": true,
+  "actual_native_run": false,
+  "actual_tool_inventory_observed": false,
+  "control_verification_complete": false,
+  "genuine_dispatch_enabled": false,
+  "vendor_version": "0.166.0-alpha.5.1",
+  "vendor_sources": [
+    "https://github.com/openai/codex/blob/rust-v0.166.0-alpha.5.1/codex-rs/config/src/loader/mod.rs",
+    "https://github.com/openai/codex/blob/rust-v0.166.0-alpha.5.1/codex-rs/exec/src/lib.rs",
+    "https://learn.chatgpt.com/docs/config-file/config-basic"
+  ],
+  "records": {
+    "plan.json": {
+      "bytes": 68669,
+      "sha256": "87add82810919e428a84c0fff7f7431d6701fe799144997a6b42cb6a8019c18d"
+    },
+    "input/eos.pyz": {
+      "bytes": 50658,
+      "sha256": "7236aa107d880c51468bd829cdada4e1c7a5f44dc8b7f8deb55ac2c998290774"
+    },
+    "controller/expected-config.json": {
+      "bytes": 6159,
+      "sha256": "67539ceff1b92b33a7e3fe0940a3653e1e3ffa8b8c1fae903d3773ff2e548d5e"
+    },
+    "controller/effective-config.json": {
+      "bytes": 82870,
+      "sha256": "8f464025c5a918cba9f174d6019a9067312c8e87762cb386232724de6e8b86ac"
+    },
+    "controller/provider-home/config.toml": {
+      "bytes": 36,
+      "sha256": "790e27b888a1e07dee0b871a969443831d9fd13922bb49520e30d0f7279701bf"
+    },
+    "binding-observation.json": {
+      "bytes": 1327,
+      "sha256": "09e29119f28f564d16110a334152fe401ccd434c67d16cf3ed5b69a43059ea95"
+    },
+    "controller/diagnostics/exec-config-permission.invocation.json": {
+      "bytes": 6123,
+      "sha256": "71779abe922d32b71b97a09ebc49f2f0c56b3a412859c7fe32207fc1f7d3e8f6"
+    },
+    "controller/diagnostics/exec-config-permission.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-permission.stderr": {
+      "bytes": 90,
+      "sha256": "4562917e59caf83d50eb1bf2efaf299253ff5e271494bcabc4076f434c6e1125"
+    },
+    "controller/diagnostics/exec-config-permission.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-provider.invocation.json": {
+      "bytes": 6121,
+      "sha256": "57a20a987b770430dd6f55abf3ab849b3f0b6d7a2a2c98a336f53df080c11f42"
+    },
+    "controller/diagnostics/exec-config-provider.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-provider.stderr": {
+      "bytes": 65,
+      "sha256": "438fdf46f0d00c4b86b8e0fc86260cadc17d60793097ce6cad052fc32b41a99c"
+    },
+    "controller/diagnostics/exec-config-provider.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-ready.invocation.json": {
+      "bytes": 6102,
+      "sha256": "0c6e136ebc9c8c5cc601c2e983386d63e844937249c22c467d0de3031a644590"
+    },
+    "controller/diagnostics/exec-config-ready.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-ready.stderr": {
+      "bytes": 59,
+      "sha256": "26d2eca3250a63e4eb08ad2afcc7b09fc2f5976a2ed7a09875d7d6079b6363a3"
+    },
+    "controller/diagnostics/exec-config-ready.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-strict.invocation.json": {
+      "bytes": 6144,
+      "sha256": "1eb00c2fba2e6028b413ec54dedc9b10385793a08a23259c9d562b302bbf2089"
+    },
+    "controller/diagnostics/exec-config-strict.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-strict.stderr": {
+      "bytes": 109,
+      "sha256": "dc2094550e8b48759c79a210c173908132773a4b543f867262a3983c460ba6b3"
+    },
+    "controller/diagnostics/exec-config-strict.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/metadata.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/metadata.stdout": {
+      "bytes": 57899,
+      "sha256": "92dd744ac0f8c3c189302c96eccac8e4acbbf33cfdddb3604b8621a5418bd8e9"
+    },
+    "controller/diagnostics/strict-config.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/strict-config.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/strict-config.stdout": {
+      "bytes": 121,
+      "sha256": "03a70ac7b5d81ed804685efe4c0b2a5179ef344a39ac66b354bb41819a3626c2"
+    },
+    "controller/diagnostics/strict-negative.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/strict-negative.stderr": {
+      "bytes": 41,
+      "sha256": "7410e9fbaf523f453bf174d1971430a6671abd1ed7a5196f6a066c9a607b7e26"
+    },
+    "controller/diagnostics/strict-negative.stdout": {
+      "bytes": 316,
+      "sha256": "882b354ef877a48829cc78a4a9bf5b851b5cceb7170bfad3c3ccf00921799891"
+    }
+  }
+}

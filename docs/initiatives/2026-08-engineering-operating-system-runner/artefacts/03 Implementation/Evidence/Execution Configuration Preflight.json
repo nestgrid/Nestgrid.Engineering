@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-02",
+  "scope": "Read-only configuration metadata and startup dependency assessment only; no listener, worker, real provider, account query or genuine dispatch.",
+  "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-execution-fixture-tu6blkcc",
+  "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+  "configuration_metadata": {
+    "effective_config_sha256": "839557bbcbdb36c8b292da92107f567d9685ea875b09ff51b9035795b4d958bf",
+    "feature_registry_sha256": "eca96e936e0fd7aac5a2fdd3cf7d21bce8ba5e6ed0d7e63ca3cd69b3d2f2219c",
+    "requirements_sha256": "d97d1a5acbd72c5a59997d3d389048a97aa10f729a4455a5efd4e4cde21a7834"
+  },
+  "strict_valid_configuration_accepted": true,
+  "strict_unknown_configuration_rejected": true,
+  "unknown_field": "eos_fixture_unknown_control",
+  "runtime_files": 148,
+  "python_native_images": 21,
+  "bootstrap_images": 3,
+  "bootstrap_shell_architectures": {
+    "/bin/sh": "arm64e",
+    "/bin/zsh": "arm64e"
+  },
+  "stable_features_not_claimed_disabled": [
+    "unified_exec",
+    "worktrees"
+  ],
+  "tool_inventory_observed": false,
+  "probe_executed": false,
+  "control_verification_complete": false,
+  "genuine_dispatch_enabled": false,
+  "records": {
+    "plan.json": {
+      "bytes": 68669,
+      "sha256": "9b77ba5bb2b95734ecd7ce27deaa34ef79117c147ce920a68c375b5a3bceac1e"
+    },
+    "input/eos.pyz": {
+      "bytes": 46564,
+      "sha256": "2d54f2a5519976488d934dfdc22fbb32bcc3f28c3cdb974edeb0ca1387c7856b"
+    },
+    "controller/provider-home/config.toml": {
+      "bytes": 5044,
+      "sha256": "21ee184337919a1bab827f8ac2b4da94d2552880c0765d28cb901e83edb7f868"
+    },
+    "controller/effective-config.json": {
+      "bytes": 98296,
+      "sha256": "7986627c3749c51a6415098818b5e98ace730782f9f1c8437bbc24e5bb7fdca0"
+    },
+    "controller/diagnostics/strict-config.stdout": {
+      "bytes": 121,
+      "sha256": "03a70ac7b5d81ed804685efe4c0b2a5179ef344a39ac66b354bb41819a3626c2"
+    },
+    "controller/diagnostics/strict-config.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/strict-negative.stdout": {
+      "bytes": 671,
+      "sha256": "0ce0a5993bc2eac536d730e4650d4ce98efab57315a10a360420346049b56ed3"
+    },
+    "controller/diagnostics/strict-negative.stderr": {
+      "bytes": 41,
+      "sha256": "7410e9fbaf523f453bf174d1971430a6671abd1ed7a5196f6a066c9a607b7e26"
+    },
+    "controller/diagnostics/metadata.stdout": {
+      "bytes": 71285,
+      "sha256": "dddeab54cc7efcb84b0047afd11db5aca9c35cedf4e7ec7cccb8506927cfd528"
+    },
+    "controller/diagnostics/metadata.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

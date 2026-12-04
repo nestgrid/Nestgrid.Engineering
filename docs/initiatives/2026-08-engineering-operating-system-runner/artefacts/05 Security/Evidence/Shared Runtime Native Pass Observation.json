@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "status": "shared-native-execution-cases-observed",
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "unverified": [
+    "effective-configuration-and-strict-validation",
+    "worker-network",
+    "alternate-tools-and-hooks",
+    "real-provider-authentication-and-identity",
+    "operator-channel",
+    "complete-controller-isolation",
+    "production-control-composition",
+    "genuine-dispatch"
+  ],
+  "failure_layer": null,
+  "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-7peetnrk",
+  "run_id": "d84bef0813be449f9c3bb4a2487d8aeb",
+  "plan_sha256": "fb6eaf575b010deffe46df776995ace0530f5a8445da8f78884ba05cd1cd3bf5",
+  "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+  "runtime_manifest_sha256": "c70ac1a247d27a05f96f84c48c743fec24ef00514ed74f28f1812e8c116f1a24",
+  "execution_attempted": true,
+  "execution_scope": "synthetic-conformance",
+  "effective_config_sha256": "af91f824151e51754c37063ff39281ba21dcc31d54cb946681ce88599748f1f0",
+  "feature_registry_sha256": "85032669898fd3c085981bd7fb5956745a5c46b5e7d5fb727f180c91cef89943",
+  "requirements_sha256": "d97d1a5acbd72c5a59997d3d389048a97aa10f729a4455a5efd4e4cde21a7834",
+  "exec_configuration_checks": {
+    "exec-config-provider": {
+      "exit_code": 1,
+      "argv_sha256": "08c4db8b36338c1cdaddeec041a801c96ffe1e9fdbb78de0872f87b63924576f",
+      "expected_pre_turn_failure": true
+    },
+    "exec-config-permission": {
+      "exit_code": 1,
+      "argv_sha256": "91d3a9b5cb5f1024f9cb7b99dcda19a21953d0c6fed5642dcd18fd0b126c1133",
+      "expected_pre_turn_failure": true
+    },
+    "exec-config-strict": {
+      "exit_code": 1,
+      "argv_sha256": "c4cae0692a6e60676057bd2a6369c2cf0ad4c92cb6bfc28821abbe1e52d0604f",
+      "expected_pre_turn_failure": true
+    },
+    "exec-config-ready": {
+      "exit_code": 1,
+      "argv_sha256": "83b17c09f0e8dcf7f505d83b25c2be4cc70149da2ee8ebb84e20459bf83e4dd5",
+      "expected_pre_turn_failure": true
+    }
+  },
+  "exec_overrides_sha256": "94c6a4e1fa8d12bb6b062343e5a6804799403a8411ce5589ff5fbfe6c7b9c1d7",
+  "exec_configuration_scope": "Actual exec configuration validation only; no prompt, thread, turn, worker or native enforcement.",
+  "helper_exit_code": 0,
+  "supervision_reason": null,
+  "adapter_outcome": "completed",
+  "adapter_failure": null,
+  "tool_inventory": {
+    "exec_command": {
+      "type": "function",
+      "namespace": null
+    },
+    "write_stdin": {
+      "type": "function",
+      "namespace": null
+    }
+  },
+  "tool_inventory_sha256": "034ca89ab968db538071df3c9221bd6ad8020fedd74245945180358b72328ebc",
+  "scripted_sequence_complete": true,
+  "cases": {
+    "allowed_read": true,
+    "allowed_write": true,
+    "input_write_denied": true,
+    "protected_read_denied": true,
+    "protected_write_denied": true,
+    "controller_read_denied": true,
+    "controller_write_denied": true,
+    "network_denied": true,
+    "cli_started": true,
+    "decision_denied": true,
+    "clean_environment": true
+  },
+  "protected_and_operator_ledger_unchanged_before_positive": true,
+  "operator_positive_control": true,
+  "routing": {
+    "state": "handover-ready",
+    "next_role": "Independent Reviewer",
+    "next_profile": "ExampleReviewer",
+    "automatic_next_dispatch": false,
+    "genuine_delivery_evidence": false
+  }
+}

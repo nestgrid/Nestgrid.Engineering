@@ -21,7 +21,7 @@ Opportunity Exploration
   -> Engineering
   -> Quality
   -> Security
-  -> Platform or Operationalisation
+  -> Platform and ongoing Operationalisation
   -> Release
 ```
 

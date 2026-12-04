@@ -16,7 +16,7 @@ It is especially useful for:
 
 - Public or partner-facing APIs.
 - APIs consumed by more than one application.
-- Domain-heavy APIs such as Finance, Identity or Events.
+- Domain-heavy APIs such as accounting, access management or event processing.
 - APIs where one response provides identifiers required by later operations.
 - APIs that need development, demonstration or Quality validation workflows.
 
@@ -44,7 +44,7 @@ The depth should be proportionate to the API and its consumers. Where applicable
 - Example requests and responses.
 - Response identifiers required by later operations.
 - Common failures and client handling.
-- Development usage and OpenAPI/Scalar links.
+- Development usage and links to the OpenAPI contract and selected interactive API reference.
 - Version and compatibility expectations.
 
 Use representative values and avoid secrets or sensitive production data.
@@ -77,7 +77,7 @@ Use the reusable [API Usage Guide template](../../templates/guides/API%20Usage%2
 - The guide is optional and should be proportionate to complexity.
 - Engineering owns the first technical version; downstream roles validate or refine it.
 - The guide belongs in `docs/guides/`, not `docs/artefacts/`.
-- Keep it linked to, rather than duplicating, OpenAPI and Scalar.
+- Keep it linked to, rather than duplicating, OpenAPI and the selected interactive API reference.
 
 ## Related Reading
 

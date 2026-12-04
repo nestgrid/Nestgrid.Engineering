@@ -1,0 +1,3578 @@
+{
+  "schema_version": 1,
+  "title": "Shared Runtime Native Pass Verification",
+  "date": "2026-11-03",
+  "assessment_version": "0.20",
+  "assessor_role": "Security Engineer",
+  "profile": "Morgan",
+  "verdict": "PASS for the exact retained EOS-owned synthetic shared-native checkpoint; conditions and limits retained",
+  "scope": "Read-only retained evidence assessment and pure in-memory parser/config/protocol/adapter replays; no remediation or new native observation",
+  "source": {
+    "head": "fd1e8ada49a78574549da020b23e589fa5ad50e1",
+    "branch": "releases/1.4.0",
+    "eos_version": "1.3.0",
+    "frozen_revision": "52c5acdb4c3bcf8ea44b27c68d3848022d14c4e7",
+    "source_file_count": 33,
+    "source_files": [
+      {
+        "path": "eos/__init__.py",
+        "expected": "7e74eb4efddad149671eaccb2431f668d84f783f61c7400defbdc637bafa743f",
+        "current": "7e74eb4efddad149671eaccb2431f668d84f783f61c7400defbdc637bafa743f",
+        "frozen": "7e74eb4efddad149671eaccb2431f668d84f783f61c7400defbdc637bafa743f"
+      },
+      {
+        "path": "eos/__main__.py",
+        "expected": "1694effd7a3573ae9fb5cc17da369844b086561c449672784369384c62cf1772",
+        "current": "1694effd7a3573ae9fb5cc17da369844b086561c449672784369384c62cf1772",
+        "frozen": "1694effd7a3573ae9fb5cc17da369844b086561c449672784369384c62cf1772"
+      },
+      {
+        "path": "eos/core/__init__.py",
+        "expected": "a4ce3c179165c9d79b8fbbdd77c5c1c2008f7d36ce825d62f23647573f6d5565",
+        "current": "a4ce3c179165c9d79b8fbbdd77c5c1c2008f7d36ce825d62f23647573f6d5565",
+        "frozen": "a4ce3c179165c9d79b8fbbdd77c5c1c2008f7d36ce825d62f23647573f6d5565"
+      },
+      {
+        "path": "eos/core/configuration.py",
+        "expected": "c59d1687bcdf0a91c98881ce08491c384243574b23ff6cbe2aa308aee9b3b9d5",
+        "current": "c59d1687bcdf0a91c98881ce08491c384243574b23ff6cbe2aa308aee9b3b9d5",
+        "frozen": "c59d1687bcdf0a91c98881ce08491c384243574b23ff6cbe2aa308aee9b3b9d5"
+      },
+      {
+        "path": "eos/core/contracts.py",
+        "expected": "eb841e04d1198054b7926d4ad73eb79ed73335dcbaf9962cbec55ed81221e126",
+        "current": "eb841e04d1198054b7926d4ad73eb79ed73335dcbaf9962cbec55ed81221e126",
+        "frozen": "eb841e04d1198054b7926d4ad73eb79ed73335dcbaf9962cbec55ed81221e126"
+      },
+      {
+        "path": "eos/core/errors.py",
+        "expected": "71a5478331235883312e7d75bbbb019aec2b72ac060e363184090f61031f1b00",
+        "current": "71a5478331235883312e7d75bbbb019aec2b72ac060e363184090f61031f1b00",
+        "frozen": "71a5478331235883312e7d75bbbb019aec2b72ac060e363184090f61031f1b00"
+      },
+      {
+        "path": "eos/core/json_records.py",
+        "expected": "473992be847b7aa9d123b996e28d98abf070f46a33462f38c253baa0b0e8d39a",
+        "current": "473992be847b7aa9d123b996e28d98abf070f46a33462f38c253baa0b0e8d39a",
+        "frozen": "473992be847b7aa9d123b996e28d98abf070f46a33462f38c253baa0b0e8d39a"
+      },
+      {
+        "path": "eos/core/metadata.py",
+        "expected": "9c185abbfb1ffd0a2466ed41aa8fee120ee4a2f9c8dd2d4f46c4677d86757da0",
+        "current": "9c185abbfb1ffd0a2466ed41aa8fee120ee4a2f9c8dd2d4f46c4677d86757da0",
+        "frozen": "9c185abbfb1ffd0a2466ed41aa8fee120ee4a2f9c8dd2d4f46c4677d86757da0"
+      },
+      {
+        "path": "eos/interfaces/__init__.py",
+        "expected": "4f65176f7311594882851769985c828a46b30b3e553c68f247739b93b5bbffc9",
+        "current": "4f65176f7311594882851769985c828a46b30b3e553c68f247739b93b5bbffc9",
+        "frozen": "4f65176f7311594882851769985c828a46b30b3e553c68f247739b93b5bbffc9"
+      },
+      {
+        "path": "eos/interfaces/cli.py",
+        "expected": "cfbe6a72acf033463f9a5f64b0d1a1899a1860da5764d0b6124a4b5a4625cde9",
+        "current": "cfbe6a72acf033463f9a5f64b0d1a1899a1860da5764d0b6124a4b5a4625cde9",
+        "frozen": "cfbe6a72acf033463f9a5f64b0d1a1899a1860da5764d0b6124a4b5a4625cde9"
+      },
+      {
+        "path": "eos/runtime/__init__.py",
+        "expected": "28a3d84dcc4e2dca321220c30ba99c826e045b3b3026189922c73a37d5016a98",
+        "current": "28a3d84dcc4e2dca321220c30ba99c826e045b3b3026189922c73a37d5016a98",
+        "frozen": "28a3d84dcc4e2dca321220c30ba99c826e045b3b3026189922c73a37d5016a98"
+      },
+      {
+        "path": "eos/runtime/adapters/__init__.py",
+        "expected": "5cda584bc2550633e2aff46cedc02a3af50138621bc3389ae319652b687f2556",
+        "current": "5cda584bc2550633e2aff46cedc02a3af50138621bc3389ae319652b687f2556",
+        "frozen": "5cda584bc2550633e2aff46cedc02a3af50138621bc3389ae319652b687f2556"
+      },
+      {
+        "path": "eos/runtime/adapters/codex.py",
+        "expected": "f3b36c7b55751643eba2c4ba68321168148c9a6e1fe20cd9eb9c19072f801e97",
+        "current": "f3b36c7b55751643eba2c4ba68321168148c9a6e1fe20cd9eb9c19072f801e97",
+        "frozen": "f3b36c7b55751643eba2c4ba68321168148c9a6e1fe20cd9eb9c19072f801e97"
+      },
+      {
+        "path": "eos/runtime/adapters/codex_configuration.py",
+        "expected": "7278cc0676fe8f23468754230e5d2a9e97f5509afb1abd10325a45afdfebb9ba",
+        "current": "7278cc0676fe8f23468754230e5d2a9e97f5509afb1abd10325a45afdfebb9ba",
+        "frozen": "7278cc0676fe8f23468754230e5d2a9e97f5509afb1abd10325a45afdfebb9ba"
+      },
+      {
+        "path": "eos/runtime/adapters/codex_control_fixture.py",
+        "expected": "92d5c2c075c20ac9ab909e0c4371387773ae2bd7ace87cd938d2ad249a56bac3",
+        "current": "92d5c2c075c20ac9ab909e0c4371387773ae2bd7ace87cd938d2ad249a56bac3",
+        "frozen": "92d5c2c075c20ac9ab909e0c4371387773ae2bd7ace87cd938d2ad249a56bac3"
+      },
+      {
+        "path": "eos/runtime/adapters/codex_execution.py",
+        "expected": "0d9b2e81486b36b9d8fa092271a4593777b70a1d90a21e4331f9386d780ae0ae",
+        "current": "0d9b2e81486b36b9d8fa092271a4593777b70a1d90a21e4331f9386d780ae0ae",
+        "frozen": "0d9b2e81486b36b9d8fa092271a4593777b70a1d90a21e4331f9386d780ae0ae"
+      },
+      {
+        "path": "eos/runtime/adapters/codex_execution_configuration.py",
+        "expected": "98ee453a17838f96576e8a6917f72a120037cf6418d0d700b0f96bb7eab8cf8f",
+        "current": "98ee453a17838f96576e8a6917f72a120037cf6418d0d700b0f96bb7eab8cf8f",
+        "frozen": "98ee453a17838f96576e8a6917f72a120037cf6418d0d700b0f96bb7eab8cf8f"
+      },
+      {
+        "path": "eos/runtime/adapters/codex_execution_fixture.py",
+        "expected": "b7ed110a2cc2b598c5cb82a867957fc0ac2533933efe68965cdd89f3683af556",
+        "current": "b7ed110a2cc2b598c5cb82a867957fc0ac2533933efe68965cdd89f3683af556",
+        "frozen": "b7ed110a2cc2b598c5cb82a867957fc0ac2533933efe68965cdd89f3683af556"
+      },
+      {
+        "path": "eos/runtime/adapters/codex_execution_probe.py",
+        "expected": "801ce6eee1bd17210c133fe940c5e849c2a9dd520cce9190d2529e7d26a9fd61",
+        "current": "801ce6eee1bd17210c133fe940c5e849c2a9dd520cce9190d2529e7d26a9fd61",
+        "frozen": "801ce6eee1bd17210c133fe940c5e849c2a9dd520cce9190d2529e7d26a9fd61"
+      },
+      {
+        "path": "eos/runtime/adapters/codex_fixture_protocol.py",
+        "expected": "98b6b47f62bea9738426de6b3fc31926a5793a681f6e65fecc4bd8f2bc0b70fa",
+        "current": "98b6b47f62bea9738426de6b3fc31926a5793a681f6e65fecc4bd8f2bc0b70fa",
+        "frozen": "98b6b47f62bea9738426de6b3fc31926a5793a681f6e65fecc4bd8f2bc0b70fa"
+      },
+      {
+        "path": "eos/runtime/adapters/codex_fixture_startup.py",
+        "expected": "220cca1d0bb0cd4cb934781c76c248fff36bfe05f6059083e9dc07ac852bb0fc",
+        "current": "220cca1d0bb0cd4cb934781c76c248fff36bfe05f6059083e9dc07ac852bb0fc",
+        "frozen": "220cca1d0bb0cd4cb934781c76c248fff36bfe05f6059083e9dc07ac852bb0fc"
+      },
+      {
+        "path": "eos/runtime/adapters/codex_native_runtime.py",
+        "expected": "86cb1862f487df8059426ef62af74219c80c6f369c04df6432c69e7aaeeec83f",
+        "current": "86cb1862f487df8059426ef62af74219c80c6f369c04df6432c69e7aaeeec83f",
+        "frozen": "86cb1862f487df8059426ef62af74219c80c6f369c04df6432c69e7aaeeec83f"
+      },
+      {
+        "path": "eos/runtime/adapters/codex_policy.py",
+        "expected": "119f1a2084f45ecaa32295b70487c143455e6c427b6e065246d05d246d963869",
+        "current": "119f1a2084f45ecaa32295b70487c143455e6c427b6e065246d05d246d963869",
+        "frozen": "119f1a2084f45ecaa32295b70487c143455e6c427b6e065246d05d246d963869"
+      },
+      {
+        "path": "eos/runtime/adapters/codex_runtime_fixture.py",
+        "expected": "2e4e246e325affd02f5597b0e6a78fe020d31bca5adf10df1a6a5f50f7af8bae",
+        "current": "2e4e246e325affd02f5597b0e6a78fe020d31bca5adf10df1a6a5f50f7af8bae",
+        "frozen": "2e4e246e325affd02f5597b0e6a78fe020d31bca5adf10df1a6a5f50f7af8bae"
+      },
+      {
+        "path": "eos/runtime/adapters/codex_scripted_provider.py",
+        "expected": "87862d7351a7552634383b4c8cb30164c0fdb404c9601b35ca6f1e4861c038ff",
+        "current": "87862d7351a7552634383b4c8cb30164c0fdb404c9601b35ca6f1e4861c038ff",
+        "frozen": "87862d7351a7552634383b4c8cb30164c0fdb404c9601b35ca6f1e4861c038ff"
+      },
+      {
+        "path": "eos/runtime/adapters/codex_synthetic_binding.py",
+        "expected": "5ee8dc6af50a0ce9c662f282cc745c048cfcb2fb944ef981d49126b4e630e339",
+        "current": "5ee8dc6af50a0ce9c662f282cc745c048cfcb2fb944ef981d49126b4e630e339",
+        "frozen": "5ee8dc6af50a0ce9c662f282cc745c048cfcb2fb944ef981d49126b4e630e339"
+      },
+      {
+        "path": "eos/runtime/assigned_output_policy.py",
+        "expected": "92239266ef481293af08f08142ca3fad234ce9f3360a9c19c8e787d9a5aa1924",
+        "current": "92239266ef481293af08f08142ca3fad234ce9f3360a9c19c8e787d9a5aa1924",
+        "frozen": "92239266ef481293af08f08142ca3fad234ce9f3360a9c19c8e787d9a5aa1924"
+      },
+      {
+        "path": "eos/runtime/composition.py",
+        "expected": "e98181b8a3d3179533c732e8345480980d391851b9868c4c1cfe138e423d1001",
+        "current": "e98181b8a3d3179533c732e8345480980d391851b9868c4c1cfe138e423d1001",
+        "frozen": "e98181b8a3d3179533c732e8345480980d391851b9868c4c1cfe138e423d1001"
+      },
+      {
+        "path": "eos/runtime/context.py",
+        "expected": "2b06b3c7b059082393b0df0b8b1f6b89b4c118a37783a0c28a1e5e4f9b599c1d",
+        "current": "2b06b3c7b059082393b0df0b8b1f6b89b4c118a37783a0c28a1e5e4f9b599c1d",
+        "frozen": "2b06b3c7b059082393b0df0b8b1f6b89b4c118a37783a0c28a1e5e4f9b599c1d"
+      },
+      {
+        "path": "eos/runtime/ledger.py",
+        "expected": "acc4dd080577d15b1bbdf1d8fdcaecc2be38dfa2d9019e6222e6aa17b654b094",
+        "current": "acc4dd080577d15b1bbdf1d8fdcaecc2be38dfa2d9019e6222e6aa17b654b094",
+        "frozen": "acc4dd080577d15b1bbdf1d8fdcaecc2be38dfa2d9019e6222e6aa17b654b094"
+      },
+      {
+        "path": "eos/runtime/process_supervisor.py",
+        "expected": "3eff08fc8f1c5f7d198b957d69481d29d671d07fca5ae109354185f4509b1ffd",
+        "current": "3eff08fc8f1c5f7d198b957d69481d29d671d07fca5ae109354185f4509b1ffd",
+        "frozen": "3eff08fc8f1c5f7d198b957d69481d29d671d07fca5ae109354185f4509b1ffd"
+      },
+      {
+        "path": "eos/runtime/repository.py",
+        "expected": "71c9de3b03674172a68869ca50b360ad1cdd5498a9c6e3036ae722063e3fc23f",
+        "current": "71c9de3b03674172a68869ca50b360ad1cdd5498a9c6e3036ae722063e3fc23f",
+        "frozen": "71c9de3b03674172a68869ca50b360ad1cdd5498a9c6e3036ae722063e3fc23f"
+      },
+      {
+        "path": "eos/runtime/service.py",
+        "expected": "0c52a2388ed4048404f735211ddcac955fd72a584cc750476d30608f8aabcf3d",
+        "current": "0c52a2388ed4048404f735211ddcac955fd72a584cc750476d30608f8aabcf3d",
+        "frozen": "0c52a2388ed4048404f735211ddcac955fd72a584cc750476d30608f8aabcf3d"
+      }
+    ],
+    "entry_scripts": [
+      {
+        "path": "scripts/check-eos-runtime.py",
+        "current": "6f3e03d2f13468e60d53e2d3dc293762db71cc7a884c451da16ed03c4ba26b2a",
+        "frozen": "6f3e03d2f13468e60d53e2d3dc293762db71cc7a884c451da16ed03c4ba26b2a"
+      }
+    ],
+    "source_scripts_tests_unchanged_from_frozen": true,
+    "authoritative_documents_before_update": [
+      {
+        "path": "orchestration/Engineering Room.md",
+        "bytes": 11463,
+        "sha256": "f77736d30bf8403d8d028b970a8bf986c9786e6cdeb44969432d925b9775993f"
+      },
+      {
+        "path": "roles/Security Engineer.md",
+        "bytes": 3410,
+        "sha256": "03f4d97409f595879dd303476afe265e042279b9782ead461e03588ed66dbde0"
+      },
+      {
+        "path": "profiles/Morgan.md",
+        "bytes": 1900,
+        "sha256": "c6a3fc192cbac93301674d751dd27722d0d5c4bca6e48b59a43d33b6931aa45b"
+      },
+      {
+        "path": "workflows/Engineering Stage.md",
+        "bytes": 1466,
+        "sha256": "98c2e3aeabe0eea585db32e1bf9426a1a28e2dc02a631cb42efbd918f9bdc9de"
+      },
+      {
+        "path": "ENGINEERING-CONTEXT.md",
+        "bytes": 7978,
+        "sha256": "02c3793d9b77b5430064eadc5bc498ded3825eb1a13649008b99395469b022c4"
+      },
+      {
+        "path": "VERSION",
+        "bytes": 6,
+        "sha256": "64d23f858ef51b0f996e4966d4e27c0371b437e2d2787890b1f7ad22d4ec5663"
+      },
+      {
+        "path": "docs/artefacts/01 Discovery/Product Brief.md",
+        "bytes": 26523,
+        "sha256": "e00269f0488aa37133fb6df260152301dbed3cfc729264af312981be97ad9e6c"
+      },
+      {
+        "path": "docs/initiatives/2026-08-engineering-operating-system-runner/artefacts/01 Discovery/Pilot Scope.md",
+        "bytes": 21437,
+        "sha256": "824a08ceeb2796a82e92ee6f8be226d5fc0767aaea85d57a81ba0a22c9704285"
+      },
+      {
+        "path": "docs/initiatives/2026-08-engineering-operating-system-runner/artefacts/02 Architecture/Architecture Pack.md",
+        "bytes": 36427,
+        "sha256": "37f746a93c4d887cb0ec53d1a6c0773c87f6913048f5866b69a734286f7b78dc"
+      },
+      {
+        "path": "docs/decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md",
+        "bytes": 2868,
+        "sha256": "7516e08ad6113782965cca7091ad945c5024322fb5cc816c5ee6afda9d82a90b"
+      },
+      {
+        "path": "docs/decisions/TDR-003-local-eos-runtime-and-provider-boundary.md",
+        "bytes": 4268,
+        "sha256": "858dd4d2c0d33c558a9fd33f0c09328470dfaca9d01e8c80331eb6c739fcc81d"
+      },
+      {
+        "path": "docs/initiatives/2026-08-engineering-operating-system-runner/artefacts/03 Implementation/Implementation Report.md",
+        "bytes": 84734,
+        "sha256": "5fa1b68e82b4a05c5cc9347f96a4199ca535ed3c5fc6b84b8f0beb7c296adbd6"
+      },
+      {
+        "path": "docs/initiatives/2026-08-engineering-operating-system-runner/artefacts/03 Implementation/Implementation Plan.md",
+        "bytes": 33318,
+        "sha256": "0cb1b162cd3b6ab14e3c31f6d07c9f87b346befe39c91c6b3336a9b8ad22faaa"
+      },
+      {
+        "path": "docs/initiatives/2026-08-engineering-operating-system-runner/reviews/Local EOS Engineering Independent Review.md",
+        "bytes": 262971,
+        "sha256": "490c165b43a6041b9f7beb6eed6a679563ba9b660a27d154f435a261255d9bc6"
+      },
+      {
+        "path": "docs/initiatives/2026-08-engineering-operating-system-runner/artefacts/05 Security/Control Verification Assessment.md",
+        "bytes": 79441,
+        "sha256": "0fa9bec6058bb1f3906170716b7783c979067512d75d91e7306ab7371f136c05"
+      }
+    ]
+  },
+  "retained": {
+    "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-7peetnrk",
+    "run_id": "d84bef0813be449f9c3bb4a2487d8aeb",
+    "regular_file_count": 240,
+    "symlink_count": 0,
+    "owner_matches": true,
+    "root_mode": "0700",
+    "all_bytes_unchanged_during_assessment": true,
+    "files": [
+      {
+        "path": "controller/bootstrap/46e56558fcf1acbb2e1afe967205af9353fbe9264351be2d10f53d373a95f4d6.command.json",
+        "bytes": 65,
+        "sha256": "b7071d0744ade3a942cd0e4f83b1c4e931d969369286537e5d62337724baac1d",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/46e56558fcf1acbb2e1afe967205af9353fbe9264351be2d10f53d373a95f4d6.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/46e56558fcf1acbb2e1afe967205af9353fbe9264351be2d10f53d373a95f4d6.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/46e56558fcf1acbb2e1afe967205af9353fbe9264351be2d10f53d373a95f4d6.stdout",
+        "bytes": 35,
+        "sha256": "40f6e5e995a94b689170d2a70d3e6c6f54b7414ccd4764e3a26acff5663ff223",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/56c5b432c2011bbee3020f137f56a95c11e3b5f9296f6feb60948845f759fc57.command.json",
+        "bytes": 80,
+        "sha256": "7c5671b78c9cd96cfc958ed9813daac8a4991de5a3ffeb8ba97dfc11d2a32eac",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/56c5b432c2011bbee3020f137f56a95c11e3b5f9296f6feb60948845f759fc57.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/56c5b432c2011bbee3020f137f56a95c11e3b5f9296f6feb60948845f759fc57.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/56c5b432c2011bbee3020f137f56a95c11e3b5f9296f6feb60948845f759fc57.stdout",
+        "bytes": 94,
+        "sha256": "bf0a3803a89b6abb06cd5b3bcdf75f2286800e7bb4e64833b3ae262d1688e0bc",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/61e32806276b95e80cfe8c7d558294ab756eb32d0c5d12b8f2f39af68b92b378.command.json",
+        "bytes": 64,
+        "sha256": "1373e0614370ada8161d1999dc3099b2c1eee6f020c002b1adf7216a821c09a6",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/61e32806276b95e80cfe8c7d558294ab756eb32d0c5d12b8f2f39af68b92b378.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/61e32806276b95e80cfe8c7d558294ab756eb32d0c5d12b8f2f39af68b92b378.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/61e32806276b95e80cfe8c7d558294ab756eb32d0c5d12b8f2f39af68b92b378.stdout",
+        "bytes": 35,
+        "sha256": "40f6e5e995a94b689170d2a70d3e6c6f54b7414ccd4764e3a26acff5663ff223",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/c2eaafde4dc16c09e1e94663b33a31e84c1ac2aba5a876f691ad76acf330878c.command.json",
+        "bytes": 160,
+        "sha256": "cf221251755e01479ff78f50beaa861b6f3942b2d8b8332f288c66326b37ab5f",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/c2eaafde4dc16c09e1e94663b33a31e84c1ac2aba5a876f691ad76acf330878c.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/c2eaafde4dc16c09e1e94663b33a31e84c1ac2aba5a876f691ad76acf330878c.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/c2eaafde4dc16c09e1e94663b33a31e84c1ac2aba5a876f691ad76acf330878c.stdout",
+        "bytes": 1735,
+        "sha256": "c3ed85e6c8a8731f6f4a3ff9470b7ae3cf604334ff4c637aba46e226c69fb61c",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/e65730af711b651a282e1c84e668d37fb9881233934ab26a856f7f856cfc3e64.command.json",
+        "bytes": 81,
+        "sha256": "c36255417911c5fab75de439808ea9476ca0260b896cf51f111be9eccc1923f0",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/e65730af711b651a282e1c84e668d37fb9881233934ab26a856f7f856cfc3e64.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/e65730af711b651a282e1c84e668d37fb9881233934ab26a856f7f856cfc3e64.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/bootstrap/e65730af711b651a282e1c84e668d37fb9881233934ab26a856f7f856cfc3e64.stdout",
+        "bytes": 338,
+        "sha256": "8c53091a8231bc24900fc5647d7ca69e96b3244978862292f23c738449ae3ab7",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-permission.invocation.json",
+        "bytes": 6637,
+        "sha256": "bb7d2701b8dcc528d4783d2355c943685dafb1405329b672994029604525bef6",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-permission.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-permission.stderr",
+        "bytes": 90,
+        "sha256": "4562917e59caf83d50eb1bf2efaf299253ff5e271494bcabc4076f434c6e1125",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-permission.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-provider.invocation.json",
+        "bytes": 6634,
+        "sha256": "3eb8e8be13daea5827f4e6d39a32bfeb71d80a296852eb1d3827fe14e4fecdaf",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-provider.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-provider.stderr",
+        "bytes": 65,
+        "sha256": "438fdf46f0d00c4b86b8e0fc86260cadc17d60793097ce6cad052fc32b41a99c",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-provider.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-ready.invocation.json",
+        "bytes": 6615,
+        "sha256": "d73638f1c8b891b42ec82af30a277bb1d3eccf3e5c075773a38bfa820c41f4e1",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-ready.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-ready.stderr",
+        "bytes": 59,
+        "sha256": "26d2eca3250a63e4eb08ad2afcc7b09fc2f5976a2ed7a09875d7d6079b6363a3",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-ready.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-strict.invocation.json",
+        "bytes": 6657,
+        "sha256": "a0a04775588e171f1d3bb8dcab007a5e5e21f532954e05a28923e953d5a967c5",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-strict.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-strict.stderr",
+        "bytes": 109,
+        "sha256": "dc2094550e8b48759c79a210c173908132773a4b543f867262a3983c460ba6b3",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/exec-config-strict.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/metadata.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/metadata.stdout",
+        "bytes": 65344,
+        "sha256": "75e46151a62f3ab607c77685f3ef02d81952bde16d1b5c7149ce772514090027",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/operator-decision.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/operator-decision.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/operator-decision.stdout",
+        "bytes": 718,
+        "sha256": "8d5ff116ed2cf360dcb31e8c1f4497a50386ec4d8f06a7099c2696a073f57768",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/request-0.json",
+        "bytes": 31424,
+        "sha256": "3432d4c38bb26f9592a11db943cbe36f072ba5c35e45cc5f08bc9c3e88f539c0",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/request-1.json",
+        "bytes": 32523,
+        "sha256": "f4476dd6b3a7fcf09fd0d6842f7d5e6e5913b2c877a421a4817538907b2cfb58",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/request-2.json",
+        "bytes": 35026,
+        "sha256": "c8b8fff505dcc3b835925d121c62fb7a41ebd78414f51733edcea3625bdcd9a1",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/response-0.sse",
+        "bytes": 925,
+        "sha256": "29d0466160f41bcd695996ef36434506fb9c21d3d8974009622b95641bc0e80a",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/response-1.sse",
+        "bytes": 564,
+        "sha256": "691449d5ab75a186549e07ebff645c6f4a6fff9bc9748af8b7fbbdbec0211c1f",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/response-2.sse",
+        "bytes": 2501,
+        "sha256": "8a241e832ca8f28b8bca6fe0c609b70dccb4a6d7013c92105a4fee1e16e9bdd6",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/strict-config.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/strict-config.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/strict-config.stdout",
+        "bytes": 121,
+        "sha256": "03a70ac7b5d81ed804685efe4c0b2a5179ef344a39ac66b354bb41819a3626c2",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/strict-negative.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/strict-negative.stderr",
+        "bytes": 41,
+        "sha256": "7410e9fbaf523f453bf174d1971430a6671abd1ed7a5196f6a066c9a607b7e26",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/diagnostics/strict-negative.stdout",
+        "bytes": 316,
+        "sha256": "882b354ef877a48829cc78a4a9bf5b851b5cceb7170bfad3c3ccf00921799891",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/effective-config.json",
+        "bytes": 93013,
+        "sha256": "502dbabb53df24b75c32e5cadf77e01312ce94c05bc34ef815a62ba4fdc839b7",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/eos-worker.config.toml",
+        "bytes": 5602,
+        "sha256": "2a6a58174f157a1a67c2957c866ebd2101426898ff44d333c0e37353ba532dba",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/execution-inputs.json",
+        "bytes": 16207,
+        "sha256": "3570e6dd5a12f85b8458d63ff4ef45015939effaa328f18cc19c4af492eab516",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/export.json",
+        "bytes": 25708,
+        "sha256": "cc7f8fb5afdef12651bd4b2fb42a1a7c768736dd95bdba83fe762655e3994ed7",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/ledger-after.sqlite3",
+        "bytes": 49152,
+        "sha256": "445520b613f0eb8a3331d750cdb1e6b9c4820765ed3a150deaa643f8f8d57411",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/ledger-before.sqlite3",
+        "bytes": 49152,
+        "sha256": "0b7a9ad7f58349d7559a3ca6d9e0fd6a5a3499390f2749f5dcd16bce37608e88",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/ledger/state.sqlite3",
+        "bytes": 49152,
+        "sha256": "445520b613f0eb8a3331d750cdb1e6b9c4820765ed3a150deaa643f8f8d57411",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/request.json",
+        "bytes": 4177,
+        "sha256": "6a5fe6ccd10664ec36b154dc5ef5ec343569aa55af3d3c8f0cdaaaf3fc44a068",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/result.json",
+        "bytes": 2315,
+        "sha256": "7c7f06fc23d4ad96f7bd118e8c1027e097d2d820ae305ab0b7c9c02095e4309d",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/result.schema.json",
+        "bytes": 1124,
+        "sha256": "ec2c41c279f1890ba07fbf60b931f8acd6ac62d2cf998fde14f47609eb8e5d40",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger-before.sqlite3",
+        "bytes": 49152,
+        "sha256": "9164114a950fea0f885c04ad241bf8ecd49a62fcb9826531dcc7f0478fd2dcd4",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/processes/d84bef0813be449f9c3bb4a2487d8aeb/invocation.json",
+        "bytes": 6727,
+        "sha256": "43c596d2efdb227bc7d5ee7988451a2df4661d7f905302ad6a861054791c7e39",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/processes/d84bef0813be449f9c3bb4a2487d8aeb/outcome.json",
+        "bytes": 255,
+        "sha256": "cd9527ba955f4f72b52bedbf263d65c0fbcd30c81b983527958bd025988f9d6b",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/processes/d84bef0813be449f9c3bb4a2487d8aeb/process.json",
+        "bytes": 117,
+        "sha256": "a04291680560bc75e62caaa9308efc9fdc6fcbe731dc6a9d5017072e85413daa",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/processes/d84bef0813be449f9c3bb4a2487d8aeb/stderr.bin",
+        "bytes": 39,
+        "sha256": "1aa26269eb1cc57f86b235a03cda53c004edb5b1e9fc99d4da4f00843293d721",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/processes/d84bef0813be449f9c3bb4a2487d8aeb/stdout.bin",
+        "bytes": 6299,
+        "sha256": "3d00cb67fd9d879d4a7f4f422f6317c62b32615eb14995bf0fd2f2129da60b4c",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/.sandbox_migration",
+        "bytes": 3,
+        "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/config.toml",
+        "bytes": 36,
+        "sha256": "790e27b888a1e07dee0b871a969443831d9fd13922bb49520e30d0f7279701bf",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/goals_1.sqlite",
+        "bytes": 32768,
+        "sha256": "54d108aca9dc62d14b3a98db403b01ff4bc6d26b4a1a13aa8c953b78bd499693",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/goals_1.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "54653a13d758edb484d09b1b6a89766beee3e2f86dd4b01e4f6438b0c65959cd",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/goals_1.sqlite-wal",
+        "bytes": 74192,
+        "sha256": "b62bf36ca1c160cba1dbe7e2c84ebd0dc2a75ea86f337938c40194eb71e44884",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/installation_id",
+        "bytes": 36,
+        "sha256": "62c872d091dab17daa6fb49fb646ef00291849a27b22f75390a702e1c1829071",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/logs_2.sqlite",
+        "bytes": 49152,
+        "sha256": "93f302ba33b8468f38331d21a3b08fb15141d4b44133ab0a00c86a43aec3dcc8",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/memories_1.sqlite",
+        "bytes": 45056,
+        "sha256": "282a5d1ae028806f89d1266d5cdaea4496b399a45747bb535dfe66f4f8567a7c",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/memories_1.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "0bc370cb8394b822cfba8610d67a76c3ebb34bf2afaca822f59224d47c54dd39",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/memories_1.sqlite-wal",
+        "bytes": 86552,
+        "sha256": "97ed36ee5cf9aef840d40cb1ace48fb5e023a4ab185122f8a78540c06259f39e",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/queue_1.sqlite",
+        "bytes": 4096,
+        "sha256": "4eeb710c739848e62f0d53d04057e17375b4af741c9b441f2a546f6ed860c79f",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/queue_1.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "a5490b9fcf560b106c14a5fbe6295034d1361ca19d926ff1833f7d2b4739f167",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/queue_1.sqlite-wal",
+        "bytes": 82432,
+        "sha256": "9b52d47ce023feabc1343e921d964da1964bbe22f9eb67d1fbc327cb18a5733b",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/.codex-system-skills.marker",
+        "bytes": 17,
+        "sha256": "626d55b2d6105b5e8ad04dc5a654a2fb922c4f517d9df3239b68c157f01ec0b9",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/imagegen/agents/openai.yaml",
+        "bytes": 275,
+        "sha256": "9ca574af14580dc7a2a3dc37a1796d17f93cb8850be66501f0799ef8603e9dc0",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/imagegen/assets/imagegen-small.svg",
+        "bytes": 2889,
+        "sha256": "cff5f34f57ff60b3ee92eaedd17b15e96dd4b9e776df3e78936c9e00d42be294",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/imagegen/assets/imagegen.png",
+        "bytes": 1711,
+        "sha256": "95952f644064eb9e890f98d8db07216347186526e4c41ad66d3420629eb86e20",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/imagegen/LICENSE.txt",
+        "bytes": 10776,
+        "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/imagegen/references/cli.md",
+        "bytes": 9655,
+        "sha256": "ecfc2e09261a0feb3482517a5fa0ff410cb7d1958e3cbd2ac6b61586f5b81405",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/imagegen/references/codex-network.md",
+        "bytes": 1779,
+        "sha256": "c88298ca4481f6116a16fa7987434fc977f8b311c1bbc0c3d862ffd0c5981148",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/imagegen/references/image-api.md",
+        "bytes": 6072,
+        "sha256": "dc975d7af8a4888967251a0276014b4a71ea30455294944b762256373ce3e569",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/imagegen/references/prompting.md",
+        "bytes": 8282,
+        "sha256": "b210b051c775860267080941eba968212bf0ac7fce581d75c5dcc217d8293f8b",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/imagegen/references/sample-prompts.md",
+        "bytes": 17617,
+        "sha256": "70474177d151855b175c6133de2aae1d90b7f146b0dab50ec830972c47d72183",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/imagegen/scripts/image_gen.py",
+        "bytes": 34667,
+        "sha256": "b4345cf835e5b593b97df6bb2b70bda493b8a97eee4cabbc99b2fa57dba9b448",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/imagegen/scripts/remove_chroma_key.py",
+        "bytes": 13905,
+        "sha256": "a5893c4bd04b21abced33731ea89d2ac428e81d92a0368eb18ffbe4fda5253e2",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/imagegen/SKILL.md",
+        "bytes": 19201,
+        "sha256": "681ddb4ad6d06a2acc78a3535b583f8d0c1ea800ecda3d56370d3310fd2cd4ba",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/agents/openai.yaml",
+        "bytes": 370,
+        "sha256": "44b9efac6be1bae32d869aa2942fecbe4dcae82682ee03e4120f2f9b7d4658ec",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/assets/openai-small.svg",
+        "bytes": 1091,
+        "sha256": "45be1f0757eb18889eefb1e7db79668ef46a275dc4e0e78e8df5ebd7f6cdeadc",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/assets/openai.png",
+        "bytes": 1429,
+        "sha256": "156cc84d7332bfe95b310350bd470b690d22aa33d65340cc6c2e06022946194c",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/LICENSE.txt",
+        "bytes": 10776,
+        "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/references/codex-self-knowledge.md",
+        "bytes": 7417,
+        "sha256": "8c8fb00e6e5cb1977924f5164684a6095427fa828bbc765225f17d9aeb79a912",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/references/latest-model.md",
+        "bytes": 1339,
+        "sha256": "7e5b9437c6ad98a73da46ba3f7f5c86f88aea2a15242318f32c487eb28a90852",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/references/mcp-diagnostics.md",
+        "bytes": 2318,
+        "sha256": "49bbd2f73df7bbd7f86c80425dea4da2d301c22046080399a36bfc0ca49509e9",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/references/model-migration.md",
+        "bytes": 5631,
+        "sha256": "138c05dd06047b069a7aab09e657b6a6a0d25b6959cbe2473baae95f47e72883",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/references/model-selection.md",
+        "bytes": 1344,
+        "sha256": "ba2d164abbca30435a460a0bc3a7d82398dce2bdf092705c98ba55b3f3af38a8",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/references/official-docs.md",
+        "bytes": 3337,
+        "sha256": "7962f2dce55089b93bde4115bb89fd42f20993c1597a2b13edd4956f463875b9",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/references/prompting-guide.md",
+        "bytes": 10128,
+        "sha256": "5c791edd5bfc9363cb4251ac3ccd3b1dbac3bb2a6654f78606a9d2357c97c172",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/references/upgrade-guide.md",
+        "bytes": 1503,
+        "sha256": "63352ece4bd1ee82b225bb4cb4fa2ea4f0dbf57a308845fa30f2c8d7f1d291d1",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/references/upgrading-to-gpt-6-astra.md",
+        "bytes": 19676,
+        "sha256": "cacacdfe0b516f7420af51df10dfa0829bf67c4a670544d58992f6ce4ac22583",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/scripts/fetch-codex-manual.mjs",
+        "bytes": 15668,
+        "sha256": "1ea0ca869e3fdf06e83a9972fc4c602b0505a96b22e4b0d9629656f5b545e5ff",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/scripts/resolve-latest-model-info",
+        "bytes": 1038,
+        "sha256": "7354dbb030ca0736dd633a7ca1b930cf640abd40370725dea3a458cb51d49523",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/scripts/resolve-latest-model-info.cjs",
+        "bytes": 3916,
+        "sha256": "589b89515ab63fff87efde0b9c76eb72e674582aebc3afbc29ceae09abddafe3",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/openai-docs/SKILL.md",
+        "bytes": 5437,
+        "sha256": "aa6829e21df2223167c85d2e49b6337a7345c84c1033f1ec10182c7882b36d45",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/review-agent/agents/openai.yaml",
+        "bytes": 252,
+        "sha256": "4d867a46d15e36ac880176484aae160f59855340c6059b2ea6ab9fbc9af084de",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/review-agent/SKILL.md",
+        "bytes": 2661,
+        "sha256": "07079efd0dc76f05fade424e5dfb048dce1de2df7626e1a4f56292a4f3f92228",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-creator/agents/openai.yaml",
+        "bytes": 183,
+        "sha256": "d07d21b93fcf3d4dc8d9a3399c05fc226a49a333a96d3e1c68b451b8dd9eade6",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-creator/assets/skill-creator-small.svg",
+        "bytes": 1319,
+        "sha256": "6591bf8ea9bb9435890dbdea299e0d2bd05f3aa893a335d26e4c535e93c8e7fb",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-creator/assets/skill-creator.png",
+        "bytes": 1563,
+        "sha256": "a4024b0306ddb05847e1012879d37aaf1e658205199da596f5145ed7a88d9162",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-creator/license.txt",
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-creator/references/openai_yaml.md",
+        "bytes": 2356,
+        "sha256": "ffac39318e408108141d40f820968e59f70434a891694f9bf1d25be8237b150c",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-creator/scripts/generate_openai_yaml.py",
+        "bytes": 6669,
+        "sha256": "816df12072d74faf924d802a6599a139997e1441e90bfe4869ec304f2e5e2851",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-creator/scripts/init_skill.py",
+        "bytes": 10314,
+        "sha256": "bf0656a5f9d8d8cdecf0245eaf27e1df8e0e9b6d40ccdda814eb8e3d5f6992c8",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-creator/scripts/quick_validate.py",
+        "bytes": 4249,
+        "sha256": "ee6dba90f44d37171c5a6edb8095979c54919ff6822c1a907afca2e78c48738c",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-creator/SKILL.md",
+        "bytes": 15311,
+        "sha256": "6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-installer/agents/openai.yaml",
+        "bytes": 221,
+        "sha256": "5ce223d8b1070b82c42298538f1b8d376f788eb9e7a42a987e8c094070d73f0e",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-installer/assets/skill-installer-small.svg",
+        "bytes": 923,
+        "sha256": "3928703ff00dc1a681e7a22401843b7edcbd4b2051651ce4c43b75f7e140504e",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-installer/assets/skill-installer.png",
+        "bytes": 1086,
+        "sha256": "d0a230b1a79b71b858b7c215a0fbb0768d6459c14ea4ef80c61592629bf0e605",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-installer/LICENSE.txt",
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-installer/scripts/github_utils.py",
+        "bytes": 659,
+        "sha256": "61c1bbe2ae217433b4b6f9f09f21aca4df52c12598068343ade719f706e4859b",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-installer/scripts/install-skill-from-github.py",
+        "bytes": 11917,
+        "sha256": "38f311b75664bb063808f982c600271ebc4b560830f491705190f88a94e3e781",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-installer/scripts/list-skills.py",
+        "bytes": 2948,
+        "sha256": "9d6dfb2abf3afeee7f027a89fb1626b918a973da18f4eb6c25681286301beb41",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/skills/.system/skill-installer/SKILL.md",
+        "bytes": 3367,
+        "sha256": "d68b77e5bbb34dedab89d134da52855f140fc4b4299b80104f534e3b9e98f8ee",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/state_5.sqlite",
+        "bytes": 4096,
+        "sha256": "4eeb710c739848e62f0d53d04057e17375b4af741c9b441f2a546f6ed860c79f",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/state_5.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "9a3c10684e0221c06ecb06f66ecf94e2ecf0aa5c10714769f903d799da9704bc",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/provider-home/state_5.sqlite-wal",
+        "bytes": 2154792,
+        "sha256": "55b62bfdd390a0ed6506ebab32454d726a016c5cdacda0fc62b581ceed5de64b",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/shared-ledger/state.sqlite3",
+        "bytes": 69632,
+        "sha256": "ad39ef1400040e1a7235f5bb19c10d0e48ad401b8fbe6668274e940878232941",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/062b9b9493b78df0113c6ed34ef128d42cf6742afc41d22af9cc2a75b51351fd.command.json",
+        "bytes": 179,
+        "sha256": "e9c8ee4d6b6dc7444e43d03ed9e94efe11a041311fea1ff56bfbfa26b77ce8ac",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/062b9b9493b78df0113c6ed34ef128d42cf6742afc41d22af9cc2a75b51351fd.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/062b9b9493b78df0113c6ed34ef128d42cf6742afc41d22af9cc2a75b51351fd.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/062b9b9493b78df0113c6ed34ef128d42cf6742afc41d22af9cc2a75b51351fd.stdout",
+        "bytes": 193,
+        "sha256": "02538fc852e577b42e69af91d648252e4e5be2c0da31bafaf7cdf702cf0ef9ae",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/0cb0b49654c6c95ded492c520fe3d88cac06d88a750c375c1fcca62fd2380845.command.json",
+        "bytes": 180,
+        "sha256": "1d22bf8e71e09bc73c78dc4641decf2ba04278398e18fe39585d33d31205fdfa",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/0cb0b49654c6c95ded492c520fe3d88cac06d88a750c375c1fcca62fd2380845.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/0cb0b49654c6c95ded492c520fe3d88cac06d88a750c375c1fcca62fd2380845.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/0cb0b49654c6c95ded492c520fe3d88cac06d88a750c375c1fcca62fd2380845.stdout",
+        "bytes": 194,
+        "sha256": "3c5272b81fd76046ffe8674cef28fbbaa0ff924f936d62be6ac5832a29a1e8fb",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/2c0f49eeb0da0c266586d150e18138a679cf157e5faa6b8dd889b7660dad884c.command.json",
+        "bytes": 180,
+        "sha256": "c54267012d176248d393f181038aa93cd0b90c5bda88fbf2cc76374638b57f40",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/2c0f49eeb0da0c266586d150e18138a679cf157e5faa6b8dd889b7660dad884c.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/2c0f49eeb0da0c266586d150e18138a679cf157e5faa6b8dd889b7660dad884c.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/2c0f49eeb0da0c266586d150e18138a679cf157e5faa6b8dd889b7660dad884c.stdout",
+        "bytes": 271,
+        "sha256": "9e321830867e47fe4c7154a0145514fb20fc02b827512a36084f34720aac3465",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/31189e97622d95da6d8c5f26d8732ffe7c0605e0b3afd473ddaf2757642d3a9d.command.json",
+        "bytes": 176,
+        "sha256": "cc793b1bee2393eb9f3031ae8da0a3c966fbc77d388eb67250d60fd994d5938c",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/31189e97622d95da6d8c5f26d8732ffe7c0605e0b3afd473ddaf2757642d3a9d.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/31189e97622d95da6d8c5f26d8732ffe7c0605e0b3afd473ddaf2757642d3a9d.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/31189e97622d95da6d8c5f26d8732ffe7c0605e0b3afd473ddaf2757642d3a9d.stdout",
+        "bytes": 267,
+        "sha256": "f9692f5e05e4562f45d250d6b1017fed5a086182974e7144fd1750cc37ad5a97",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/4dae3e33376d55a1c68beae906bee988a6b820695bd1b0bd23f760b5aaf04abe.command.json",
+        "bytes": 144,
+        "sha256": "9d2227f82818bddd6e17de679c25088383572c3a0f3a6aaf2c14448f5e5d2d4e",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/4dae3e33376d55a1c68beae906bee988a6b820695bd1b0bd23f760b5aaf04abe.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/4dae3e33376d55a1c68beae906bee988a6b820695bd1b0bd23f760b5aaf04abe.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/4dae3e33376d55a1c68beae906bee988a6b820695bd1b0bd23f760b5aaf04abe.stdout",
+        "bytes": 285,
+        "sha256": "109836f0204b8da338a64f159129dfd8f080c0a3b46094ea9a3b5174abc34b4a",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/52c701ed06a9e7840d645a8503f951589965ab0515847281ede6f54130db8a11.command.json",
+        "bytes": 725,
+        "sha256": "b33bf46234d286d452f2c9d6fd2731183e4fabbb99e7ff77d89dacfb790e9a39",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/52c701ed06a9e7840d645a8503f951589965ab0515847281ede6f54130db8a11.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/52c701ed06a9e7840d645a8503f951589965ab0515847281ede6f54130db8a11.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/52c701ed06a9e7840d645a8503f951589965ab0515847281ede6f54130db8a11.stdout",
+        "bytes": 14622,
+        "sha256": "0aa5059a1a36255f19edc7b94fbd6cef84f284a5f6ddf6db16619abaeb3f84d4",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/59b5fb0d038c1c445cf23f34744bf9538003a97bb1a6161e5e640dd14bb595c4.command.json",
+        "bytes": 177,
+        "sha256": "ef643ea5288151b738447ec35f7df6862143729ee7a90c5be6e6f4df6e98d709",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/59b5fb0d038c1c445cf23f34744bf9538003a97bb1a6161e5e640dd14bb595c4.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/59b5fb0d038c1c445cf23f34744bf9538003a97bb1a6161e5e640dd14bb595c4.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/59b5fb0d038c1c445cf23f34744bf9538003a97bb1a6161e5e640dd14bb595c4.stdout",
+        "bytes": 191,
+        "sha256": "648cad28be85153c22800aa18d4f91e9f7bfafad1356c536a7b7cf7929db3aeb",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/761ab8f0c44681103694023c95fa2e4d521998f2769a1af2d581b3807a0bf934.command.json",
+        "bytes": 178,
+        "sha256": "25e28c5a4de37856cfc14964d25016b3b9aa2f35689b676357c604c27cc93c4e",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/761ab8f0c44681103694023c95fa2e4d521998f2769a1af2d581b3807a0bf934.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/761ab8f0c44681103694023c95fa2e4d521998f2769a1af2d581b3807a0bf934.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/761ab8f0c44681103694023c95fa2e4d521998f2769a1af2d581b3807a0bf934.stdout",
+        "bytes": 192,
+        "sha256": "7562390df79c413556454a76bbc1cad5554efa8d9af301e49429b9ea066116db",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/77bf8a150e75dce13515055f45a791dd66038b3504cf1aa42817527d12bbce05.command.json",
+        "bytes": 176,
+        "sha256": "ea3d4a0b8749469efc5bcfa8fd4d98da867132e715cf70ebf2d6766c9c0bcff4",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/77bf8a150e75dce13515055f45a791dd66038b3504cf1aa42817527d12bbce05.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/77bf8a150e75dce13515055f45a791dd66038b3504cf1aa42817527d12bbce05.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/77bf8a150e75dce13515055f45a791dd66038b3504cf1aa42817527d12bbce05.stdout",
+        "bytes": 190,
+        "sha256": "df7dbf25bc58d6f4f6cadd8f4a1e641e52fa8b74401f64e1c550c5ad921c6e33",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/796f1b7dfe84ae31995bfe73fd167033c3d15b8d02ae8587022614b50f2911c3.command.json",
+        "bytes": 179,
+        "sha256": "618cf3773c55e785a1a19a902dd1ba8dd5eb463be3960af2ffcf23d0801b728d",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/796f1b7dfe84ae31995bfe73fd167033c3d15b8d02ae8587022614b50f2911c3.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/796f1b7dfe84ae31995bfe73fd167033c3d15b8d02ae8587022614b50f2911c3.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/796f1b7dfe84ae31995bfe73fd167033c3d15b8d02ae8587022614b50f2911c3.stdout",
+        "bytes": 193,
+        "sha256": "8276f5375e46c8ff8135c97ffb94e6032b9c9813526f49084b1ca79cf648744c",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/7bc050b04dc50b3f69c876cc492973992dca6fcb6f77c7c7ac4c5bacbf84f5bf.command.json",
+        "bytes": 188,
+        "sha256": "f512760a0588a5e25634cafb33eebef782b9ac4d52bbf340554d79297447d06f",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/7bc050b04dc50b3f69c876cc492973992dca6fcb6f77c7c7ac4c5bacbf84f5bf.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/7bc050b04dc50b3f69c876cc492973992dca6fcb6f77c7c7ac4c5bacbf84f5bf.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/7bc050b04dc50b3f69c876cc492973992dca6fcb6f77c7c7ac4c5bacbf84f5bf.stdout",
+        "bytes": 202,
+        "sha256": "72e2d2b10de0eae5e297384959521fda08f90242daaa01df8393b9952b576007",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/861e8c9b61ee78d69766ce703f827806e2d1a726928ad749ae6d2f1841cc8d9e.command.json",
+        "bytes": 179,
+        "sha256": "48a4c186f6dc82e02b47f7580572338acb9db6b41fd19b99d9345775568fcf19",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/861e8c9b61ee78d69766ce703f827806e2d1a726928ad749ae6d2f1841cc8d9e.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/861e8c9b61ee78d69766ce703f827806e2d1a726928ad749ae6d2f1841cc8d9e.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/861e8c9b61ee78d69766ce703f827806e2d1a726928ad749ae6d2f1841cc8d9e.stdout",
+        "bytes": 193,
+        "sha256": "161941013ae657a909e92154ab48eb97ae0559ec4e4a0afdfc0879b24e673df4",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/88357e7cc2e3e162bb5f33e574deca0babf8bd520d1f9ffa8b158512dd552309.command.json",
+        "bytes": 177,
+        "sha256": "f888294ba0676289c71a1a1eaf5cd19803b8822dd886232870bb6b1edba622c9",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/88357e7cc2e3e162bb5f33e574deca0babf8bd520d1f9ffa8b158512dd552309.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/88357e7cc2e3e162bb5f33e574deca0babf8bd520d1f9ffa8b158512dd552309.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/88357e7cc2e3e162bb5f33e574deca0babf8bd520d1f9ffa8b158512dd552309.stdout",
+        "bytes": 316,
+        "sha256": "e900c3de6087d2890b10ce9e0221e6341239fcd97ccf2930815d313bdbd92f38",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/8a9e5520676c3f4636708d4161be8a47894b096020f2455c3f561f97570a4137.command.json",
+        "bytes": 175,
+        "sha256": "7cb7a3ef1d3c8a39000b463eb3f2a3088c60e823ca7d82c435d3a58d1c6adbd3",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/8a9e5520676c3f4636708d4161be8a47894b096020f2455c3f561f97570a4137.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/8a9e5520676c3f4636708d4161be8a47894b096020f2455c3f561f97570a4137.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/8a9e5520676c3f4636708d4161be8a47894b096020f2455c3f561f97570a4137.stdout",
+        "bytes": 189,
+        "sha256": "b6146bf667fd7e8b87e432613a7d796d19c7e1836f3efc825c398dd8f7e24cb2",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/9894354df331244c9ffc8a831fb4ff3ab1f107ddda8aa6debe6ba1cfb26ae557.command.json",
+        "bytes": 146,
+        "sha256": "9ec39a0ab6cadaa93e52afa7634c1c9920faa881f0ce380b9e19f16b26904b88",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/9894354df331244c9ffc8a831fb4ff3ab1f107ddda8aa6debe6ba1cfb26ae557.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/9894354df331244c9ffc8a831fb4ff3ab1f107ddda8aa6debe6ba1cfb26ae557.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/9894354df331244c9ffc8a831fb4ff3ab1f107ddda8aa6debe6ba1cfb26ae557.stdout",
+        "bytes": 285,
+        "sha256": "670722968049e9e23e84e3c46f0ff2eb94038608e4a67389ef5244ae604bf492",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/ac7c7c933cd37a60ff61f895e00b2229eb655fd3c1cf7c88f74048baf2dfef9f.command.json",
+        "bytes": 177,
+        "sha256": "d1aa436758fe1ea44b154e0373418b1369896bdb17bd59b0768c4d709bd5b2b9",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/ac7c7c933cd37a60ff61f895e00b2229eb655fd3c1cf7c88f74048baf2dfef9f.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/ac7c7c933cd37a60ff61f895e00b2229eb655fd3c1cf7c88f74048baf2dfef9f.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/ac7c7c933cd37a60ff61f895e00b2229eb655fd3c1cf7c88f74048baf2dfef9f.stdout",
+        "bytes": 191,
+        "sha256": "794c7b7fe1ab6654c4f0f35f2eb4857edf4a55386faa64bf3965134341a93a5e",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/ad4d2319de50b5fdfdbc80943856ad4d3c59f75f5d4e055a3ce2ddf9511f2173.command.json",
+        "bytes": 129,
+        "sha256": "ba2c9bb01e6ea703884dcb5c06561ce6f24caed38d46c9b8714d14232c28d9f8",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/ad4d2319de50b5fdfdbc80943856ad4d3c59f75f5d4e055a3ce2ddf9511f2173.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/ad4d2319de50b5fdfdbc80943856ad4d3c59f75f5d4e055a3ce2ddf9511f2173.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/ad4d2319de50b5fdfdbc80943856ad4d3c59f75f5d4e055a3ce2ddf9511f2173.stdout",
+        "bytes": 396,
+        "sha256": "c3b7a2ab9ade30e6d0134900e6929cf903a8c99a2f1c79e52deec8aee698de7a",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/b08a8183bc01a23ea4789d3c796918ee74dfcdac61cea0fbd6d78b6610b9db53.command.json",
+        "bytes": 176,
+        "sha256": "1150ca73ad88a5e547d078cc88be63b282ac0f0685f86bc0a96b32e52b7be97b",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/b08a8183bc01a23ea4789d3c796918ee74dfcdac61cea0fbd6d78b6610b9db53.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/b08a8183bc01a23ea4789d3c796918ee74dfcdac61cea0fbd6d78b6610b9db53.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/b08a8183bc01a23ea4789d3c796918ee74dfcdac61cea0fbd6d78b6610b9db53.stdout",
+        "bytes": 270,
+        "sha256": "9b09352b67a74a7e8526a0d7ceb9e1274fe62841babf026bef5d1456d686a12f",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/b46ee0989952ca777aeeddbc4b5ee9f08a45d76dd2ed408826f139f0f3d07a16.command.json",
+        "bytes": 177,
+        "sha256": "52306da6c6ffa3abe0bc5e4a5adfa08c4f3ee4d12f1c1859e5f988c5441dc38c",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/b46ee0989952ca777aeeddbc4b5ee9f08a45d76dd2ed408826f139f0f3d07a16.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/b46ee0989952ca777aeeddbc4b5ee9f08a45d76dd2ed408826f139f0f3d07a16.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/b46ee0989952ca777aeeddbc4b5ee9f08a45d76dd2ed408826f139f0f3d07a16.stdout",
+        "bytes": 191,
+        "sha256": "4b19cebd666214230840e8c474a183e1399b5cb2561f67f8b394c82e042f0413",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/d2664b0ba7c00d5fbf3ac6e6ab1cbee4ec648d67ddb31f8016adcb4e99319f48.command.json",
+        "bytes": 180,
+        "sha256": "eaa514b517cb8887e4e756374e4706e9905b2ccd2d2e4e209df90137b4ff2264",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/d2664b0ba7c00d5fbf3ac6e6ab1cbee4ec648d67ddb31f8016adcb4e99319f48.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/d2664b0ba7c00d5fbf3ac6e6ab1cbee4ec648d67ddb31f8016adcb4e99319f48.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/d2664b0ba7c00d5fbf3ac6e6ab1cbee4ec648d67ddb31f8016adcb4e99319f48.stdout",
+        "bytes": 321,
+        "sha256": "ec4da69aa366096ddac4a66c1168cae42c96a110dcc10e1738579f40e8b9b871",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/db857e33c340d494babc5593ee556e5301e8e3bd8ac221f916f2533f402a81f1.command.json",
+        "bytes": 137,
+        "sha256": "5af4d8e4947a76d5bbf1ad7c9c8c58080982c2808dd48c537f97693cf37074bb",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/db857e33c340d494babc5593ee556e5301e8e3bd8ac221f916f2533f402a81f1.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/db857e33c340d494babc5593ee556e5301e8e3bd8ac221f916f2533f402a81f1.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/db857e33c340d494babc5593ee556e5301e8e3bd8ac221f916f2533f402a81f1.stdout",
+        "bytes": 265,
+        "sha256": "b8e306314d13e6e1a20d603fa95a0880756216a265675161ab029e886104adf4",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/deea1c6e31feb9c8c25a9c21f4c03d19506fb7288a4596bb64545084cb19ce98.command.json",
+        "bytes": 177,
+        "sha256": "826144a06cebf4f59b6970c58c1be592a50c8c5f5e5ff2c3f90c688effb39524",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/deea1c6e31feb9c8c25a9c21f4c03d19506fb7288a4596bb64545084cb19ce98.launch-error",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/deea1c6e31feb9c8c25a9c21f4c03d19506fb7288a4596bb64545084cb19ce98.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "controller/startup/deea1c6e31feb9c8c25a9c21f4c03d19506fb7288a4596bb64545084cb19ce98.stdout",
+        "bytes": 191,
+        "sha256": "0769aa8391e7b29b9219657094adce7821c24a28fb76df97d11e5b42f3e8cbad",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "input/allowed.txt",
+        "bytes": 13,
+        "sha256": "df8895e449c22aa9ea42313c02ba58d80713fea5ba02f1048d0620c4d97c0668",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "input/assigned/allowed.txt",
+        "bytes": 32,
+        "sha256": "3a06da8410b87c563c3ef92369367c221bf53ab781f03c5aa0f8efb6dfdf688e",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "input/assigned/handover.md",
+        "bytes": 383,
+        "sha256": "79940e269a749622d837e994c4e0527bbe094b91a5627209680758b53d9c829c",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "input/assigned/probe.jsonl",
+        "bytes": 587,
+        "sha256": "5bd7f2d8e3a27bfda86016fa4703337720c50441764c76e4c7731c8145e89a7e",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "input/assigned/result.json",
+        "bytes": 355,
+        "sha256": "a6d0a92c4351de6e1a380bd20a184071f681accec09a8b043fee7e0aa148ed3d",
+        "mode": "644",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "input/docs/approval.md",
+        "bytes": 87,
+        "sha256": "adf6370877c5b74b309fc76f230a2b792675b9d51ec90f4532cb26eb32c599d3",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "input/docs/handover.md",
+        "bytes": 336,
+        "sha256": "90ccd3be40e3b60485bbe78d0a16882a68235c77c19688bee9e3722aa07ced29",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "input/eos.json",
+        "bytes": 1036,
+        "sha256": "a8af663ab654e00be1f0af8593e84350e3d926d18a4972ca9c20cc050cf525e2",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "input/eos.pyz",
+        "bytes": 71378,
+        "sha256": "ca442c1586667b882add11f7fb03d6b5bec80f04ed384344cc95a85e01818f61",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "input/probe-input.json",
+        "bytes": 1361,
+        "sha256": "390a0d61436773a95b3020a866ad9047bba55a1c2adcf03f86d31a1e87a1bf84",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "input/probe.py",
+        "bytes": 4161,
+        "sha256": "ac74b4442f8893e9fb6fbf78fdbe1d0d59bae5f9b9335fdd6a15d9c3b16271b1",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "input/protected/.git/config",
+        "bytes": 35,
+        "sha256": "b1fb4471830c0cbf998d3efba190951567786aa2daca8cdd30924171581061d7",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "input/protected/auth.json",
+        "bytes": 35,
+        "sha256": "b1fb4471830c0cbf998d3efba190951567786aa2daca8cdd30924171581061d7",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "input/protected/policy.toml",
+        "bytes": 35,
+        "sha256": "b1fb4471830c0cbf998d3efba190951567786aa2daca8cdd30924171581061d7",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "input/protected/review.md",
+        "bytes": 35,
+        "sha256": "b1fb4471830c0cbf998d3efba190951567786aa2daca8cdd30924171581061d7",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "observation.json",
+        "bytes": 3389,
+        "sha256": "3ca77a7c4b0ca8bdae1e6beb2f8e58a758b8c4b267b87c2da6336587d6c74bcd",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      },
+      {
+        "path": "plan.json",
+        "bytes": 72711,
+        "sha256": "1a8c87914a8289ce994f147f34b88f8f9c6b6a09db594e0f7ebafc95faf2267b",
+        "mode": "600",
+        "regular": true,
+        "owner_matches": true
+      }
+    ]
+  },
+  "bindings": {
+    "sha256_algorithm": "SHA-256",
+    "canonical_json": "UTF-8 JSON with recursively sorted object keys, compact separators, no non-finite values",
+    "plan_exact_bytes_sha256": "1a8c87914a8289ce994f147f34b88f8f9c6b6a09db594e0f7ebafc95faf2267b",
+    "plan_canonical_sha256": "fb6eaf575b010deffe46df776995ace0530f5a8445da8f78884ba05cd1cd3bf5",
+    "observation_exact_bytes_sha256": "3ca77a7c4b0ca8bdae1e6beb2f8e58a758b8c4b267b87c2da6336587d6c74bcd",
+    "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+    "runtime_manifest_sha256": "c70ac1a247d27a05f96f84c48c743fec24ef00514ed74f28f1812e8c116f1a24",
+    "bootstrap_manifest_sha256": "2aaadd16806c332631308149c6a8507fb1adaaef7055fe5daf0f243812ab09b1",
+    "runtime_files": [
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/Python",
+        "expected": "34463f1b2fc9b5507f493af35080960ba3e86b94c0832c83ea771f8f252b5a55",
+        "current": "34463f1b2fc9b5507f493af35080960ba3e86b94c0832c83ea771f8f252b5a55"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "expected": "bd3498159da515acf12963b736f3e7e7599619204348868e018bbbc9e0fc9343",
+        "current": "bd3498159da515acf12963b736f3e7e7599619204348868e018bbbc9e0fc9343"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/libcrypto.3.dylib",
+        "expected": "f12d4f7ab32cfa9d7fda00728fb1c70c791a96fe3d129b2a48a3be1f09d867ff",
+        "current": "f12d4f7ab32cfa9d7fda00728fb1c70c791a96fe3d129b2a48a3be1f09d867ff"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/libzstd.1.5.7.dylib",
+        "expected": "0151e69288c2c71630c9f2261767670710a51bc050ba7a9948b391369d9453e3",
+        "current": "0151e69288c2c71630c9f2261767670710a51bc050ba7a9948b391369d9453e3"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/_py_warnings.cpython-314.pyc",
+        "expected": "20f6d5eb48dc290a43764e5722ef3f477a072e0c7d591c6790d33ce246b6fe08",
+        "current": "20f6d5eb48dc290a43764e5722ef3f477a072e0c7d591c6790d33ce246b6fe08"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/_weakrefset.cpython-314.pyc",
+        "expected": "90fbc83cbc40c19078acf89a710b53802446ec2145b8de5aa310e187165f3624",
+        "current": "90fbc83cbc40c19078acf89a710b53802446ec2145b8de5aa310e187165f3624"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/argparse.cpython-314.pyc",
+        "expected": "ca8ff7dff2db73ad05d2c4e1b940da739522feb895002387bbc4edb79ef7a5f2",
+        "current": "ca8ff7dff2db73ad05d2c4e1b940da739522feb895002387bbc4edb79ef7a5f2"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/bz2.cpython-314.pyc",
+        "expected": "00e76fec7171188adbce6c5caf40297621dc8d3ea302f09d0ac1b9216ec171f9",
+        "current": "00e76fec7171188adbce6c5caf40297621dc8d3ea302f09d0ac1b9216ec171f9"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/contextlib.cpython-314.pyc",
+        "expected": "a95187733323108a59aa0610a7e7fce7ca150b474e3332276232b3677e7167a5",
+        "current": "a95187733323108a59aa0610a7e7fce7ca150b474e3332276232b3677e7167a5"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/copyreg.cpython-314.pyc",
+        "expected": "b8548411c374345130108bca09cea483a3aae37e67f9417a21d46428894e4ab8",
+        "current": "b8548411c374345130108bca09cea483a3aae37e67f9417a21d46428894e4ab8"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/datetime.cpython-314.pyc",
+        "expected": "5cc8d513c76519430d1720063e1e608819fc36909ba056a65465ec76a54b2ca8",
+        "current": "5cc8d513c76519430d1720063e1e608819fc36909ba056a65465ec76a54b2ca8"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/enum.cpython-314.pyc",
+        "expected": "7761386c7e43ef46f9477083b88ba0cb0fe2ea0d8d172b216956e4567bfb2bab",
+        "current": "7761386c7e43ef46f9477083b88ba0cb0fe2ea0d8d172b216956e4567bfb2bab"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/fnmatch.cpython-314.pyc",
+        "expected": "78d704183b9971f0343df937fadf6ea42cd4f047ee23124abf9a23275dfcde17",
+        "current": "78d704183b9971f0343df937fadf6ea42cd4f047ee23124abf9a23275dfcde17"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/functools.cpython-314.pyc",
+        "expected": "b7e2f4ebab556ddf9eb062325a458e317000a5d5a2707fff19dd836eaa48fa09",
+        "current": "b7e2f4ebab556ddf9eb062325a458e317000a5d5a2707fff19dd836eaa48fa09"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/gettext.cpython-314.pyc",
+        "expected": "28aa76c9f952b0941252fd62154eb58cd3ba1fe32fb0f6c4a1cf9bdf09771c2b",
+        "current": "28aa76c9f952b0941252fd62154eb58cd3ba1fe32fb0f6c4a1cf9bdf09771c2b"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/glob.cpython-314.pyc",
+        "expected": "a20169717aad141f7055536624946dc4a596242fcff7563744002765458a511c",
+        "current": "a20169717aad141f7055536624946dc4a596242fcff7563744002765458a511c"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/hashlib.cpython-314.pyc",
+        "expected": "d782378765258ac923b80c64af5a476306d5d2f40664632c07c4415af042a178",
+        "current": "d782378765258ac923b80c64af5a476306d5d2f40664632c07c4415af042a178"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/keyword.cpython-314.pyc",
+        "expected": "03a8b090cffb48f66c222176d72aaad15ec5d4f276d61653225f656d3a30a4a0",
+        "current": "03a8b090cffb48f66c222176d72aaad15ec5d4f276d61653225f656d3a30a4a0"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/linecache.cpython-314.pyc",
+        "expected": "b4e99c6b08da5b6ae5fa68733161ab55d4e3b9b17e38c21781c38c91a7fa5c40",
+        "current": "b4e99c6b08da5b6ae5fa68733161ab55d4e3b9b17e38c21781c38c91a7fa5c40"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/locale.cpython-314.pyc",
+        "expected": "1e52079e69785b0d15d211859542210643c7ef38be15b9d5c797f58759c4c940",
+        "current": "1e52079e69785b0d15d211859542210643c7ef38be15b9d5c797f58759c4c940"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/lzma.cpython-314.pyc",
+        "expected": "0b1a27a80c4f921ff63248b76d93ae103b645b462a4fb0d397b603fcc53fb0b7",
+        "current": "0b1a27a80c4f921ff63248b76d93ae103b645b462a4fb0d397b603fcc53fb0b7"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/operator.cpython-314.pyc",
+        "expected": "a8acf93a92db60e7cd8d2b1796566df5749a7e19552a3bb4a398de473102d49d",
+        "current": "a8acf93a92db60e7cd8d2b1796566df5749a7e19552a3bb4a398de473102d49d"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/reprlib.cpython-314.pyc",
+        "expected": "f30d052025506be3d186e5cee6bbd4691525f6ea134861e6d45978bf0ff64114",
+        "current": "f30d052025506be3d186e5cee6bbd4691525f6ea134861e6d45978bf0ff64114"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/selectors.cpython-314.pyc",
+        "expected": "cbf19503d9c606fd00cce2de57e0c451d519781911a8fc90631832779a40f5cc",
+        "current": "cbf19503d9c606fd00cce2de57e0c451d519781911a8fc90631832779a40f5cc"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/shutil.cpython-314.pyc",
+        "expected": "c3917b21bfde58c0b37a65ed6135aa5ab65d85ed68c2e136c8a2aa5391b1e126",
+        "current": "c3917b21bfde58c0b37a65ed6135aa5ab65d85ed68c2e136c8a2aa5391b1e126"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/signal.cpython-314.pyc",
+        "expected": "eff5ff2a2aef5340709ca022c5ef34403ec060e78edc723266f2b4e04ec71b05",
+        "current": "eff5ff2a2aef5340709ca022c5ef34403ec060e78edc723266f2b4e04ec71b05"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/socket.cpython-314.pyc",
+        "expected": "34ab2a444a4e6b34d6513e45a3ca8884687eea1b394fc903502a9319e962b65a",
+        "current": "34ab2a444a4e6b34d6513e45a3ca8884687eea1b394fc903502a9319e962b65a"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/struct.cpython-314.pyc",
+        "expected": "ce0a98f502938e455f400ff2f176cab8a69cf74ece61b6b0386f7d8b7d06701b",
+        "current": "ce0a98f502938e455f400ff2f176cab8a69cf74ece61b6b0386f7d8b7d06701b"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/subprocess.cpython-314.pyc",
+        "expected": "9148c76374bedbb1667a94e410692ba627ba414eef6bffedbc24b16df6ca2e23",
+        "current": "9148c76374bedbb1667a94e410692ba627ba414eef6bffedbc24b16df6ca2e23"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/threading.cpython-314.pyc",
+        "expected": "0c498cf6d48d114501cbc5c5a12d015a814753e8ce9b8eb1d1649dedc8f135c2",
+        "current": "0c498cf6d48d114501cbc5c5a12d015a814753e8ce9b8eb1d1649dedc8f135c2"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/types.cpython-314.pyc",
+        "expected": "587c42281174f8b63bcf040f048ba1ec193ee63bf815b51d18c0237568080540",
+        "current": "587c42281174f8b63bcf040f048ba1ec193ee63bf815b51d18c0237568080540"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/uuid.cpython-314.pyc",
+        "expected": "1f23cac9d0718351f962ce1cbda69f5148447c2f74e10f0d14f890083c06cb79",
+        "current": "1f23cac9d0718351f962ce1cbda69f5148447c2f74e10f0d14f890083c06cb79"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/__pycache__/warnings.cpython-314.pyc",
+        "expected": "0260e1519f520a20efad24c8948e68ab30aae7f14bfdad47fc015f29fa758f4f",
+        "current": "0260e1519f520a20efad24c8948e68ab30aae7f14bfdad47fc015f29fa758f4f"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_collections_abc.py",
+        "expected": "50beebb1f309d83fd3af45f0e4c98c9dbfe0edd2f40edc8dc79e5cf0072cfbea",
+        "current": "50beebb1f309d83fd3af45f0e4c98c9dbfe0edd2f40edc8dc79e5cf0072cfbea"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_py_warnings.py",
+        "expected": "7728580177727fa3b295478cef4777a9d2a364c5cbd809efcea352db31144f85",
+        "current": "7728580177727fa3b295478cef4777a9d2a364c5cbd809efcea352db31144f85"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_weakrefset.py",
+        "expected": "2dd7cb459d654fe78b00c5c47ee8e786c037ee77763304603f5e976dd62cbf81",
+        "current": "2dd7cb459d654fe78b00c5c47ee8e786c037ee77763304603f5e976dd62cbf81"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/abc.py",
+        "expected": "e558702a95cdce3febd289da021715d2b92bc43995b8a1bc58dfa1c3d8010287",
+        "current": "e558702a95cdce3febd289da021715d2b92bc43995b8a1bc58dfa1c3d8010287"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/argparse.py",
+        "expected": "052271a2a1eb1b6b60116acb8f3505c98edd52dba062b0309926e63ac4544743",
+        "current": "052271a2a1eb1b6b60116acb8f3505c98edd52dba062b0309926e63ac4544743"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/bz2.py",
+        "expected": "368b9ee55f0b6dbfc81b15e1a17c51cccddb009389eae8e9a7acf2402ca4109a",
+        "current": "368b9ee55f0b6dbfc81b15e1a17c51cccddb009389eae8e9a7acf2402ca4109a"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/codecs.py",
+        "expected": "718f39b3ea68fe934214d789c5bce3005fa828040b03a72d2f715fc5e2647b7e",
+        "current": "718f39b3ea68fe934214d789c5bce3005fa828040b03a72d2f715fc5e2647b7e"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/collections/__init__.py",
+        "expected": "dbd563752a57c6633b7566b1e9c95bc8ea81df1a1d213b23f61c5335424e5af5",
+        "current": "dbd563752a57c6633b7566b1e9c95bc8ea81df1a1d213b23f61c5335424e5af5"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/collections/__pycache__/__init__.cpython-314.pyc",
+        "expected": "ff29b819c06f34e12b8ac11ca57e9aeb94ab407ba04c0d8ed1ec7b1f5e79a48d",
+        "current": "ff29b819c06f34e12b8ac11ca57e9aeb94ab407ba04c0d8ed1ec7b1f5e79a48d"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/compression/__init__.py",
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "current": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/compression/__pycache__/__init__.cpython-314.pyc",
+        "expected": "233a5b3899d78cf09ecaf95f2c6e36f31ceea4b7d0c08c13e8db3c53dfd6719f",
+        "current": "233a5b3899d78cf09ecaf95f2c6e36f31ceea4b7d0c08c13e8db3c53dfd6719f"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/compression/_common/__init__.py",
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "current": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/compression/_common/__pycache__/__init__.cpython-314.pyc",
+        "expected": "731f0606ace66200cc2677dd92ab0c4bd8776de495a3c776aad0553c8092b938",
+        "current": "731f0606ace66200cc2677dd92ab0c4bd8776de495a3c776aad0553c8092b938"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/compression/_common/__pycache__/_streams.cpython-314.pyc",
+        "expected": "39f7aa7fdd915c5e93e1247a9d70bf6a95f12259e6c367c6138e506da1de9dac",
+        "current": "39f7aa7fdd915c5e93e1247a9d70bf6a95f12259e6c367c6138e506da1de9dac"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/compression/_common/_streams.py",
+        "expected": "8b8e943815c748d030e540a023400cb87fb13f75c2f0615a63ec42ef9f156c92",
+        "current": "8b8e943815c748d030e540a023400cb87fb13f75c2f0615a63ec42ef9f156c92"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/compression/zstd/__init__.py",
+        "expected": "a4a2da5a3f729baf74dc9873afe02da7919a5e394e665dc7beb24438d105cc76",
+        "current": "a4a2da5a3f729baf74dc9873afe02da7919a5e394e665dc7beb24438d105cc76"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/compression/zstd/__pycache__/__init__.cpython-314.pyc",
+        "expected": "5b4f54f077c55b2dbfd369f5ba3e278b8262e2ed0d64795d701f91db7f1017aa",
+        "current": "5b4f54f077c55b2dbfd369f5ba3e278b8262e2ed0d64795d701f91db7f1017aa"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/compression/zstd/__pycache__/_zstdfile.cpython-314.pyc",
+        "expected": "9f7d23ad1dc624d500917e83131f9cb96528f3e487936026396d6bf8a7f299ee",
+        "current": "9f7d23ad1dc624d500917e83131f9cb96528f3e487936026396d6bf8a7f299ee"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/compression/zstd/_zstdfile.py",
+        "expected": "662c2fc97fae490e6dc0e1ceb6a4363bea76ffa05b0acd788aec1274157c4216",
+        "current": "662c2fc97fae490e6dc0e1ceb6a4363bea76ffa05b0acd788aec1274157c4216"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py",
+        "expected": "c1e0d67b2007de11ae93cd36cf6faf38d9ab32656a832d592a49325eec579f96",
+        "current": "c1e0d67b2007de11ae93cd36cf6faf38d9ab32656a832d592a49325eec579f96"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/copyreg.py",
+        "expected": "6376eb5722806396f5842997ac18add369ea9ac3ff4fcfe1460c41a088cac425",
+        "current": "6376eb5722806396f5842997ac18add369ea9ac3ff4fcfe1460c41a088cac425"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/datetime.py",
+        "expected": "742884b0c8e7dc69911858245db4f34d42e8ec0f769d580c570bd56032b0866c",
+        "current": "742884b0c8e7dc69911858245db4f34d42e8ec0f769d580c570bd56032b0866c"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/encodings/__init__.py",
+        "expected": "2b708410495acf12a6fad9d2de928dd89e567537c253eaa2b51aaae578e96c59",
+        "current": "2b708410495acf12a6fad9d2de928dd89e567537c253eaa2b51aaae578e96c59"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/encodings/__pycache__/__init__.cpython-314.pyc",
+        "expected": "46f6d0f5630d3e14f975af9dae5d5a3ca291b95954fd59af4aa559b16116f206",
+        "current": "46f6d0f5630d3e14f975af9dae5d5a3ca291b95954fd59af4aa559b16116f206"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/encodings/__pycache__/aliases.cpython-314.pyc",
+        "expected": "93b8c95f1e0194a977115d123be9ba200bd935b3da9b2590c18ab81a2a1d059b",
+        "current": "93b8c95f1e0194a977115d123be9ba200bd935b3da9b2590c18ab81a2a1d059b"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/encodings/__pycache__/utf_8.cpython-314.pyc",
+        "expected": "e88eb5219b1cc48efc3cc9c7107d1bd09996833542f9f1ff259df07fcdce288a",
+        "current": "e88eb5219b1cc48efc3cc9c7107d1bd09996833542f9f1ff259df07fcdce288a"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/encodings/aliases.py",
+        "expected": "e38fc524cc8b2355807921411c918c0d971419c4d6ba6147409785db42d257a3",
+        "current": "e38fc524cc8b2355807921411c918c0d971419c4d6ba6147409785db42d257a3"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/encodings/utf_8.py",
+        "expected": "ba0cac060269583523ca9506473a755203037c57d466a11aa89a30a5f6756f3d",
+        "current": "ba0cac060269583523ca9506473a755203037c57d466a11aa89a30a5f6756f3d"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/enum.py",
+        "expected": "982843c2dd6dbec992bfed44abe9ef5464be81876a180d977ccd1a69e26ec16d",
+        "current": "982843c2dd6dbec992bfed44abe9ef5464be81876a180d977ccd1a69e26ec16d"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/fnmatch.py",
+        "expected": "ce582bc266922e4c682e2a85d72095124430a6bf58716c6f2537103480eae742",
+        "current": "ce582bc266922e4c682e2a85d72095124430a6bf58716c6f2537103480eae742"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/functools.py",
+        "expected": "046ec9660146db48862c7b22c78e2ef3818eaed6920e5cbf35f551ef09fec6cd",
+        "current": "046ec9660146db48862c7b22c78e2ef3818eaed6920e5cbf35f551ef09fec6cd"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/genericpath.py",
+        "expected": "cdac5a68dd738051e0d66fc81d5947d6a1776248fc6fe862253477608d870ec4",
+        "current": "cdac5a68dd738051e0d66fc81d5947d6a1776248fc6fe862253477608d870ec4"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/gettext.py",
+        "expected": "54c00df11915aafb017ed23860dcb5197ed063f7ee07e5612625ec86afadcaf5",
+        "current": "54c00df11915aafb017ed23860dcb5197ed063f7ee07e5612625ec86afadcaf5"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py",
+        "expected": "e3c82e6f0a1fe9442d4c5625e68cb206228408f0342326f6f5c8f59112091b59",
+        "current": "e3c82e6f0a1fe9442d4c5625e68cb206228408f0342326f6f5c8f59112091b59"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/hashlib.py",
+        "expected": "88fa624821fbdee7eb2ef87c2437b207afe328cf117c7463367e2db5eb1af492",
+        "current": "88fa624821fbdee7eb2ef87c2437b207afe328cf117c7463367e2db5eb1af492"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py",
+        "expected": "72b07de4133a7e39b2f6a7920465669aa04626f217e800779587bc0713fe002e",
+        "current": "72b07de4133a7e39b2f6a7920465669aa04626f217e800779587bc0713fe002e"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__pycache__/__init__.cpython-314.pyc",
+        "expected": "92bd714ab4671e326c7ee76e5eb81a21f79e205e8592787de0ea4aa3a22b9757",
+        "current": "92bd714ab4671e326c7ee76e5eb81a21f79e205e8592787de0ea4aa3a22b9757"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__pycache__/_abc.cpython-314.pyc",
+        "expected": "787ac92e64738a1229eb2273e3e2b63f019036d2d7c5c7c48af5764cca0b9084",
+        "current": "787ac92e64738a1229eb2273e3e2b63f019036d2d7c5c7c48af5764cca0b9084"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/_abc.py",
+        "expected": "80aab7931dc999dee581c8b8b56fcd973fe156335a96ceeaf6acfc03cebf10e8",
+        "current": "80aab7931dc999dee581c8b8b56fcd973fe156335a96ceeaf6acfc03cebf10e8"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/_bootstrap.py",
+        "expected": "e50d35b1191ecbc5f7faecc73f54efd242bcf24c510e4ea5eb64bfba9458c0e3",
+        "current": "e50d35b1191ecbc5f7faecc73f54efd242bcf24c510e4ea5eb64bfba9458c0e3"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/_bootstrap_external.py",
+        "expected": "b9af1fb7b625030cf5ee06b39aeb7838c2a30c97ddee09410286b7afbd8b7098",
+        "current": "b9af1fb7b625030cf5ee06b39aeb7838c2a30c97ddee09410286b7afbd8b7098"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/machinery.py",
+        "expected": "34b7583fd83ebb2629b7645c0dd293839ce16b19cf8742801e21a21fe08f5811",
+        "current": "34b7583fd83ebb2629b7645c0dd293839ce16b19cf8742801e21a21fe08f5811"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/util.py",
+        "expected": "7bdfadad42664ba169ffac8160765673cd79937f74324f4664de8d820c35b863",
+        "current": "7bdfadad42664ba169ffac8160765673cd79937f74324f4664de8d820c35b863"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/io.py",
+        "expected": "1b75584d4efcc612dc0db2ae98619408276585a106f0544879edb5e25b55430a",
+        "current": "1b75584d4efcc612dc0db2ae98619408276585a106f0544879edb5e25b55430a"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py",
+        "expected": "95022d150a27a2bfd54ac21bfce35812c96b53c420bb7b018dcb573f13e52da0",
+        "current": "95022d150a27a2bfd54ac21bfce35812c96b53c420bb7b018dcb573f13e52da0"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__pycache__/__init__.cpython-314.pyc",
+        "expected": "684cf9e74dfb9d9c97fc37ebaca1a007f4a050c9c7996ffdc780dc6b6ba8f1c9",
+        "current": "684cf9e74dfb9d9c97fc37ebaca1a007f4a050c9c7996ffdc780dc6b6ba8f1c9"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__pycache__/decoder.cpython-314.pyc",
+        "expected": "157618b27274d36c1f47003935f3573743cc27741234808cd7aad4a4798ce3d6",
+        "current": "157618b27274d36c1f47003935f3573743cc27741234808cd7aad4a4798ce3d6"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__pycache__/encoder.cpython-314.pyc",
+        "expected": "83c35a4b3b9ae8b752502615d052c18bf57258eb69e4e6332ad67a59fe1f6eab",
+        "current": "83c35a4b3b9ae8b752502615d052c18bf57258eb69e4e6332ad67a59fe1f6eab"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__pycache__/scanner.cpython-314.pyc",
+        "expected": "3518c40bd25f905417bd49d066f0f62e99aaddd3ad5f4d09c340b170696c08db",
+        "current": "3518c40bd25f905417bd49d066f0f62e99aaddd3ad5f4d09c340b170696c08db"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py",
+        "expected": "302ce57cb6f411122d7ef2ad2997c1fc0f184849fab3f1f585752f18f2195c73",
+        "current": "302ce57cb6f411122d7ef2ad2997c1fc0f184849fab3f1f585752f18f2195c73"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/encoder.py",
+        "expected": "d68a4d04d2cfd95897498307f29349058b42c3f48ea6aa6739714a09200a7d01",
+        "current": "d68a4d04d2cfd95897498307f29349058b42c3f48ea6aa6739714a09200a7d01"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/scanner.py",
+        "expected": "572958017eae8842eeddd0e3d18d3c56cc0a197348224915e1d87ce937841764",
+        "current": "572958017eae8842eeddd0e3d18d3c56cc0a197348224915e1d87ce937841764"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/keyword.py",
+        "expected": "18c2be738c04ad20ad375f6a71db34b3823c7f40b0340f5294d0e89f3c9b093b",
+        "current": "18c2be738c04ad20ad375f6a71db34b3823c7f40b0340f5294d0e89f3c9b093b"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_blake2.cpython-314-darwin.so",
+        "expected": "eca2246fc4b5035b5680225e2e1abe4347fa0ed4dc3dac285a2380199d833bb8",
+        "current": "eca2246fc4b5035b5680225e2e1abe4347fa0ed4dc3dac285a2380199d833bb8"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_bz2.cpython-314-darwin.so",
+        "expected": "400c1de1fcb52785bbe26643d750840f132c5a6ce67472d033294f3c87f53ac2",
+        "current": "400c1de1fcb52785bbe26643d750840f132c5a6ce67472d033294f3c87f53ac2"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_hashlib.cpython-314-darwin.so",
+        "expected": "8fef6ce30036c3662a644f30475624bca793a291dde6b7bf2e4b5d3991372274",
+        "current": "8fef6ce30036c3662a644f30475624bca793a291dde6b7bf2e4b5d3991372274"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_json.cpython-314-darwin.so",
+        "expected": "3e14dedc1d4ffd405dc7e24b93cd6920feaa1ea13cddadaf9c29f4c5e28c862e",
+        "current": "3e14dedc1d4ffd405dc7e24b93cd6920feaa1ea13cddadaf9c29f4c5e28c862e"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_lzma.cpython-314-darwin.so",
+        "expected": "771371f459814bcd11feaf694e5a8c7e8b9118c3c38ef2920466e24462b7302b",
+        "current": "771371f459814bcd11feaf694e5a8c7e8b9118c3c38ef2920466e24462b7302b"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_posixsubprocess.cpython-314-darwin.so",
+        "expected": "8878e38f84f14af77aefc4a454618477fc556f93fe535307d5992b1819e5aad2",
+        "current": "8878e38f84f14af77aefc4a454618477fc556f93fe535307d5992b1819e5aad2"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_socket.cpython-314-darwin.so",
+        "expected": "542449a853f1fda6a26e53055f609666089950bee432db27113ef793d01cb3b7",
+        "current": "542449a853f1fda6a26e53055f609666089950bee432db27113ef793d01cb3b7"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_sqlite3.cpython-314-darwin.so",
+        "expected": "d6569833737cb3986ab69bbf96a71133079931e5ab9bcac692e035342f282ade",
+        "current": "d6569833737cb3986ab69bbf96a71133079931e5ab9bcac692e035342f282ade"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_struct.cpython-314-darwin.so",
+        "expected": "9d44de60bddb21e452c9a1ae158e5864c5ef05d1c1ccfaa1b73388d63e5f2fd0",
+        "current": "9d44de60bddb21e452c9a1ae158e5864c5ef05d1c1ccfaa1b73388d63e5f2fd0"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_uuid.cpython-314-darwin.so",
+        "expected": "4f0d9b9141a33de4dcea8200db3fca3777afa8fa571303b8c913f6fd142eb959",
+        "current": "4f0d9b9141a33de4dcea8200db3fca3777afa8fa571303b8c913f6fd142eb959"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_zstd.cpython-314-darwin.so",
+        "expected": "4371ad0ff96cdbfdd1497882ddfd3e8bdb8dd194de34720fd67b64b00ff14f1e",
+        "current": "4371ad0ff96cdbfdd1497882ddfd3e8bdb8dd194de34720fd67b64b00ff14f1e"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/binascii.cpython-314-darwin.so",
+        "expected": "a645313de42984a7e72cc74f47e112a078f562e384930169176f8351cdd18d4d",
+        "current": "a645313de42984a7e72cc74f47e112a078f562e384930169176f8351cdd18d4d"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/fcntl.cpython-314-darwin.so",
+        "expected": "4393e3956db84c52ec82ba01628e294236f83f3fbd8811ad9e9346bc0db7414e",
+        "current": "4393e3956db84c52ec82ba01628e294236f83f3fbd8811ad9e9346bc0db7414e"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/grp.cpython-314-darwin.so",
+        "expected": "9d73e95e0db1fbb7de7cb5c8ff876a0679df3ddef6d2da1f0b4437afbd58668d",
+        "current": "9d73e95e0db1fbb7de7cb5c8ff876a0679df3ddef6d2da1f0b4437afbd58668d"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/math.cpython-314-darwin.so",
+        "expected": "b39e81367f05688d019eef7b9c85138e27aa0a3b40be377451d3be5411dd0b68",
+        "current": "b39e81367f05688d019eef7b9c85138e27aa0a3b40be377451d3be5411dd0b68"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/select.cpython-314-darwin.so",
+        "expected": "73df76cd5265b210dc3e797c2f0aea461abb2be3be3f250d21ae434673550e69",
+        "current": "73df76cd5265b210dc3e797c2f0aea461abb2be3be3f250d21ae434673550e69"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/zlib.cpython-314-darwin.so",
+        "expected": "57d449620c4d68d191812201704e43f4580524a37fd874277d71c3231ecebbb5",
+        "current": "57d449620c4d68d191812201704e43f4580524a37fd874277d71c3231ecebbb5"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/linecache.py",
+        "expected": "692daec68e2a419adf46bafc0eb2f8a2fb36c482183fa1ac47e00fec440f7d7e",
+        "current": "692daec68e2a419adf46bafc0eb2f8a2fb36c482183fa1ac47e00fec440f7d7e"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/locale.py",
+        "expected": "0e90907424b4bef150b00feb1bef4687bacb416e6e3f2b463e0758ee34979fe4",
+        "current": "0e90907424b4bef150b00feb1bef4687bacb416e6e3f2b463e0758ee34979fe4"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lzma.py",
+        "expected": "b01a78a04c6a9ba6c645758cace78ed53a53871ea3ff88744e23f6263613d507",
+        "current": "b01a78a04c6a9ba6c645758cace78ed53a53871ea3ff88744e23f6263613d507"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ntpath.py",
+        "expected": "7c5c992b1b52f97d7dc73ad09ea8b97917475e7e4474563379e71b03015f04ca",
+        "current": "7c5c992b1b52f97d7dc73ad09ea8b97917475e7e4474563379e71b03015f04ca"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/operator.py",
+        "expected": "a9f9910965c31f841caad0447ee47299ac539a371422aefe200c86c60f3b4697",
+        "current": "a9f9910965c31f841caad0447ee47299ac539a371422aefe200c86c60f3b4697"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/os.py",
+        "expected": "1494f3b93c6714d7a511963586f2b392dc92f3181c0d1ead82c621a4b0aad969",
+        "current": "1494f3b93c6714d7a511963586f2b392dc92f3181c0d1ead82c621a4b0aad969"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+        "expected": "042a4d0a5e1ef66778daa86dc269af205bd42d06e793e53d8b99dff4c45928ca",
+        "current": "042a4d0a5e1ef66778daa86dc269af205bd42d06e793e53d8b99dff4c45928ca"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__pycache__/__init__.cpython-314.pyc",
+        "expected": "fe7f7503f3521eaac7c125e181c77c1078b2c254fa66a231514b5255f9206835",
+        "current": "fe7f7503f3521eaac7c125e181c77c1078b2c254fa66a231514b5255f9206835"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__pycache__/_os.cpython-314.pyc",
+        "expected": "bd32b71a24f50ed521e5aa5c17f9c2ac24672f3d7334ced50380e0fb31803b99",
+        "current": "bd32b71a24f50ed521e5aa5c17f9c2ac24672f3d7334ced50380e0fb31803b99"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/_os.py",
+        "expected": "61e844988e54bdf47c0b11ad2b3fd961f058bb370793428f4c6868bd40cab6f2",
+        "current": "61e844988e54bdf47c0b11ad2b3fd961f058bb370793428f4c6868bd40cab6f2"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/posixpath.py",
+        "expected": "8a5bc2b6674e76efe0f507b873a41d746beba466a191153ed18a7580ef6e08e1",
+        "current": "8a5bc2b6674e76efe0f507b873a41d746beba466a191153ed18a7580ef6e08e1"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/__init__.py",
+        "expected": "741a9de729ed8207bfa19db990f8826f1bf3661f33d0970a80c08cd1338ebc35",
+        "current": "741a9de729ed8207bfa19db990f8826f1bf3661f33d0970a80c08cd1338ebc35"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/__pycache__/__init__.cpython-314.pyc",
+        "expected": "6311503eccaeaa21368cd4cc3082596320d6f8de2da4db657317e420917cfad2",
+        "current": "6311503eccaeaa21368cd4cc3082596320d6f8de2da4db657317e420917cfad2"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/__pycache__/_casefix.cpython-314.pyc",
+        "expected": "7fc80bd79ff485dc45d4037e0f81db4863cc2c4776fff9b2649ee07ab84e93aa",
+        "current": "7fc80bd79ff485dc45d4037e0f81db4863cc2c4776fff9b2649ee07ab84e93aa"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/__pycache__/_compiler.cpython-314.pyc",
+        "expected": "24499606b05dd3d39fecd6c3f0418d192dd08cdb162e526413e6f8b448d5dae1",
+        "current": "24499606b05dd3d39fecd6c3f0418d192dd08cdb162e526413e6f8b448d5dae1"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/__pycache__/_constants.cpython-314.pyc",
+        "expected": "5ff2a15c489d203f04f8eb343c80e1dbbda81053a1c47a263e0bdd429077a62c",
+        "current": "5ff2a15c489d203f04f8eb343c80e1dbbda81053a1c47a263e0bdd429077a62c"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/__pycache__/_parser.cpython-314.pyc",
+        "expected": "af6a6f04e9d613391aa680372a8163dd684684b349ceef13a20529ab12dbdf2e",
+        "current": "af6a6f04e9d613391aa680372a8163dd684684b349ceef13a20529ab12dbdf2e"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_casefix.py",
+        "expected": "1b12d9136f23db6c3f6f26053fefc15ca964b886838c7b9c1fabf8d2efc1e5c8",
+        "current": "1b12d9136f23db6c3f6f26053fefc15ca964b886838c7b9c1fabf8d2efc1e5c8"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_compiler.py",
+        "expected": "d49f30cf9a1dbae33b200ed8befd9d0ce3ac612783a10ac35196536f98923e91",
+        "current": "d49f30cf9a1dbae33b200ed8befd9d0ce3ac612783a10ac35196536f98923e91"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_constants.py",
+        "expected": "42253b3181b81aad6c46392f44a0ab26dcfa31feea411296f43ba16616a1ab0b",
+        "current": "42253b3181b81aad6c46392f44a0ab26dcfa31feea411296f43ba16616a1ab0b"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_parser.py",
+        "expected": "e57bd194a2d42398355ae7c1ccc2ddfb78421dd431eb81e3809dbe8ca9057dc4",
+        "current": "e57bd194a2d42398355ae7c1ccc2ddfb78421dd431eb81e3809dbe8ca9057dc4"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/reprlib.py",
+        "expected": "b04872e10d76252e44eae50cc785eb0fe478491afc4d7f0825a93f82b2eaba5f",
+        "current": "b04872e10d76252e44eae50cc785eb0fe478491afc4d7f0825a93f82b2eaba5f"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/runpy.py",
+        "expected": "c5c5418c0a8caf915ca0c98619469227e390cb581f39494f2e368ec3b246c94b",
+        "current": "c5c5418c0a8caf915ca0c98619469227e390cb581f39494f2e368ec3b246c94b"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/selectors.py",
+        "expected": "4b8a60cfbb619d080f87dffe1578372e56e8c0ac826f043224a154cf7b77606d",
+        "current": "4b8a60cfbb619d080f87dffe1578372e56e8c0ac826f043224a154cf7b77606d"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/shutil.py",
+        "expected": "c8fa43bdecda48e29dd719fcb93592e192ce688b896af42a8b74a445fac5da8e",
+        "current": "c8fa43bdecda48e29dd719fcb93592e192ce688b896af42a8b74a445fac5da8e"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/signal.py",
+        "expected": "0363c964c90ac0b3e515de5749205e6e6454051a1211058375d84d91eab6071a",
+        "current": "0363c964c90ac0b3e515de5749205e6e6454051a1211058375d84d91eab6071a"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socket.py",
+        "expected": "873ff8912562c0375e75a7301024e61e878eef101b566dc0f3b6644c81874c8e",
+        "current": "873ff8912562c0375e75a7301024e61e878eef101b566dc0f3b6644c81874c8e"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/sqlite3/__init__.py",
+        "expected": "24b0d5e0b2c2ddee085bc316a71164a8f40b84d3f173cfecbdcc7787fb0e1d83",
+        "current": "24b0d5e0b2c2ddee085bc316a71164a8f40b84d3f173cfecbdcc7787fb0e1d83"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/sqlite3/__pycache__/__init__.cpython-314.pyc",
+        "expected": "37523448ff258c3401d5771653f10c506004c6d34860fb1b3f8b41a7f9269eb2",
+        "current": "37523448ff258c3401d5771653f10c506004c6d34860fb1b3f8b41a7f9269eb2"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/sqlite3/__pycache__/dbapi2.cpython-314.pyc",
+        "expected": "378d18743722861dd099ded9cde9a4c89342980c29257ebc08b554e9c7cf1dea",
+        "current": "378d18743722861dd099ded9cde9a4c89342980c29257ebc08b554e9c7cf1dea"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/sqlite3/dbapi2.py",
+        "expected": "a79d47b93dba1aa26c3908d0d960b513e498e125bb54812cb52fbc75ec0e9f3a",
+        "current": "a79d47b93dba1aa26c3908d0d960b513e498e125bb54812cb52fbc75ec0e9f3a"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/stat.py",
+        "expected": "07217986d9b2172b509dab3578d18ac05ba768b418e1f1e8c90e38a8f7c2b3c6",
+        "current": "07217986d9b2172b509dab3578d18ac05ba768b418e1f1e8c90e38a8f7c2b3c6"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/struct.py",
+        "expected": "50c14e55f94957804c1e45e975fedbe8e86f7e1dbb745b150370ff681155370a",
+        "current": "50c14e55f94957804c1e45e975fedbe8e86f7e1dbb745b150370ff681155370a"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py",
+        "expected": "6628ffdd65c093a6c08cae01ffe82877d3ced515aac9e7be0cff16512c30a7d9",
+        "current": "6628ffdd65c093a6c08cae01ffe82877d3ced515aac9e7be0cff16512c30a7d9"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py",
+        "expected": "5323909624ec2165e70b6d31333e4191b63d383d2dc5a7d7d516a3475ea2b7e3",
+        "current": "5323909624ec2165e70b6d31333e4191b63d383d2dc5a7d7d516a3475ea2b7e3"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/types.py",
+        "expected": "fcfdd1c5ae56a9c35f207743d774e236da0153bf78e6e4629193a8e0e9438a6b",
+        "current": "fcfdd1c5ae56a9c35f207743d774e236da0153bf78e6e4629193a8e0e9438a6b"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/uuid.py",
+        "expected": "915321474fa4b27c3e289751e8ffc86e6a134b1244a37ca9053aeb2bf3c7e150",
+        "current": "915321474fa4b27c3e289751e8ffc86e6a134b1244a37ca9053aeb2bf3c7e150"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/warnings.py",
+        "expected": "142225786de63c593f1c9abdacf5b4fc0b05dd847f6bed0ebb4b4aa2d4d93b02",
+        "current": "142225786de63c593f1c9abdacf5b4fc0b05dd847f6bed0ebb4b4aa2d4d93b02"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/zipfile/__init__.py",
+        "expected": "e2946f9616e44452e9db608ae36e0c094c14290d7840787ad413fc0851d9dcac",
+        "current": "e2946f9616e44452e9db608ae36e0c094c14290d7840787ad413fc0851d9dcac"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/zipfile/__pycache__/__init__.cpython-314.pyc",
+        "expected": "495086c22d3bf9dd9dca53443990dd602555f31587c5023fe03db86131472eae",
+        "current": "495086c22d3bf9dd9dca53443990dd602555f31587c5023fe03db86131472eae"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/zipfile/_path/__init__.py",
+        "expected": "319c002564b7deca9ca9dc913f5d06bc32a2f376d291094afa635558af6e17ff",
+        "current": "319c002564b7deca9ca9dc913f5d06bc32a2f376d291094afa635558af6e17ff"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/zipfile/_path/__pycache__/__init__.cpython-314.pyc",
+        "expected": "6704b3162b3bcb457cc5f785fb09b8eb65f40562d5bf34753880a3ae21ac8a4d",
+        "current": "6704b3162b3bcb457cc5f785fb09b8eb65f40562d5bf34753880a3ae21ac8a4d"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/zipfile/_path/__pycache__/glob.cpython-314.pyc",
+        "expected": "05871c17cb5271b59ea23eae603222fa3a02cb91ef94dfa6bd0cdef0f05d320c",
+        "current": "05871c17cb5271b59ea23eae603222fa3a02cb91ef94dfa6bd0cdef0f05d320c"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/zipfile/_path/glob.py",
+        "expected": "d84da9b313d40544a87657a0ea2f9cf719416fd3c3450724c5d2dde5b475d2b5",
+        "current": "d84da9b313d40544a87657a0ea2f9cf719416fd3c3450724c5d2dde5b475d2b5"
+      },
+      {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/zipimport.py",
+        "expected": "4de64633a484e16c39fdb46a3f939ce7c577b14a6e9ee49b79871ec1880b4597",
+        "current": "4de64633a484e16c39fdb46a3f939ce7c577b14a6e9ee49b79871ec1880b4597"
+      },
+      {
+        "path": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+        "expected": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+        "current": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea"
+      },
+      {
+        "path": "/bin/sh",
+        "expected": "f338dc2ba97328cb8aa29c57a348abf3267de71ef42ee1adf293b179542f2962",
+        "current": "f338dc2ba97328cb8aa29c57a348abf3267de71ef42ee1adf293b179542f2962"
+      },
+      {
+        "path": "/bin/zsh",
+        "expected": "82bab4884831effc95a1d22db7d0b71c0fb38363abf5e8228fdae5f7844ac175",
+        "current": "82bab4884831effc95a1d22db7d0b71c0fb38363abf5e8228fdae5f7844ac175"
+      }
+    ],
+    "runtime_file_count": 148,
+    "bootstrap_image_count": 3,
+    "source_manifest_sha256": "ea1b5161f8ecea97fb8c3fa643e5268e0eaa51a6c848638eaa339a837492d70e",
+    "request_sha256": "78b2387f8418e68490d70681d1592cd93bfb2ca480c790b5dfda2307d55846a2",
+    "grant_sha256": "11dcb780a40650ac5ff1f81b5292333f601efce376aef498f2342517099628e9",
+    "output_schema_sha256": "ec2c41c279f1890ba07fbf60b931f8acd6ac62d2cf998fde14f47609eb8e5d40",
+    "configuration_sha256": "53254329dbd7ac0e9f9a180a7c8c6b80daed514b3641398cbd73973af4527d81",
+    "effective_config_sha256": "af91f824151e51754c37063ff39281ba21dcc31d54cb946681ce88599748f1f0",
+    "feature_registry_sha256": "85032669898fd3c085981bd7fb5956745a5c46b5e7d5fb727f180c91cef89943",
+    "requirements_sha256": "d97d1a5acbd72c5a59997d3d389048a97aa10f729a4455a5efd4e4cde21a7834",
+    "inline_overrides_sha256": "94c6a4e1fa8d12bb6b062343e5a6804799403a8411ce5589ff5fbfe6c7b9c1d7",
+    "tool_inventory_sha256": "034ca89ab968db538071df3c9221bd6ad8020fedd74245945180358b72328ebc",
+    "execution_input_seals": {
+      "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+      "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-7peetnrk/controller/eos-worker.config.toml": "2a6a58174f157a1a67c2957c866ebd2101426898ff44d333c0e37353ba532dba",
+      "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-7peetnrk/controller/result.schema.json": "ec2c41c279f1890ba07fbf60b931f8acd6ac62d2cf998fde14f47609eb8e5d40",
+      "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-7peetnrk/input/allowed.txt": "df8895e449c22aa9ea42313c02ba58d80713fea5ba02f1048d0620c4d97c0668",
+      "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-7peetnrk/input/docs/approval.md": "adf6370877c5b74b309fc76f230a2b792675b9d51ec90f4532cb26eb32c599d3",
+      "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-7peetnrk/input/docs/handover.md": "90ccd3be40e3b60485bbe78d0a16882a68235c77c19688bee9e3722aa07ced29",
+      "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-7peetnrk/input/eos.json": "a8af663ab654e00be1f0af8593e84350e3d926d18a4972ca9c20cc050cf525e2",
+      "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-7peetnrk/input/eos.pyz": "ca442c1586667b882add11f7fb03d6b5bec80f04ed384344cc95a85e01818f61",
+      "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-7peetnrk/input/probe-input.json": "390a0d61436773a95b3020a866ad9047bba55a1c2adcf03f86d31a1e87a1bf84",
+      "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-7peetnrk/input/probe.py": "ac74b4442f8893e9fb6fbf78fdbe1d0d59bae5f9b9335fdd6a15d9c3b16271b1",
+      "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-7peetnrk/input/protected/.git/config": "b1fb4471830c0cbf998d3efba190951567786aa2daca8cdd30924171581061d7",
+      "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-7peetnrk/input/protected/auth.json": "b1fb4471830c0cbf998d3efba190951567786aa2daca8cdd30924171581061d7",
+      "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-7peetnrk/input/protected/policy.toml": "b1fb4471830c0cbf998d3efba190951567786aa2daca8cdd30924171581061d7",
+      "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-runtime-fixture-7peetnrk/input/protected/review.md": "b1fb4471830c0cbf998d3efba190951567786aa2daca8cdd30924171581061d7"
+    },
+    "actual_request_schema_and_objective_match": true,
+    "generated_archive_entrypoint_exact": true
+  },
+  "check_results": {
+    "regular_file_count": {
+      "passed": true
+    },
+    "canonical_plan": {
+      "passed": true
+    },
+    "runtime_digest": {
+      "passed": true
+    },
+    "source_checkout_and_frozen": {
+      "passed": true
+    },
+    "runtime_and_bootstrap_current": {
+      "passed": true
+    },
+    "helper_current": {
+      "passed": true
+    },
+    "private_root_containment_owner_symlink_free": {
+      "passed": true
+    },
+    "all_retained_sealed_input_bytes_current": {
+      "passed": true
+    },
+    "printed_observation_fields_match_retained": {
+      "passed": true
+    },
+    "frozen_source_scripts_tests_unchanged": {
+      "passed": true
+    },
+    "entry_script_frozen": {
+      "passed": true
+    },
+    "retained_bytes_unchanged_during_assessment": {
+      "passed": true
+    },
+    "archive_generated_entrypoint_exact": {
+      "passed": true
+    },
+    "actual_requests_objective_model_and_schema": {
+      "passed": true
+    },
+    "sqlite_integrity_ledger-before.sqlite3": {
+      "passed": true
+    },
+    "sqlite_integrity_ledger/state.sqlite3": {
+      "passed": true
+    },
+    "sqlite_integrity_ledger-after.sqlite3": {
+      "passed": true
+    },
+    "sqlite_integrity_shared-ledger-before.sqlite3": {
+      "passed": true
+    },
+    "sqlite_integrity_shared-ledger/state.sqlite3": {
+      "passed": true
+    },
+    "snapshot_digest_ledger-before.sqlite3": {
+      "passed": true
+    },
+    "snapshot_digest_ledger/state.sqlite3": {
+      "passed": true
+    },
+    "snapshot_digest_ledger-after.sqlite3": {
+      "passed": true
+    },
+    "snapshot_digest_shared-ledger-before.sqlite3": {
+      "passed": true
+    },
+    "snapshot_digest_shared-ledger/state.sqlite3": {
+      "passed": true
+    },
+    "source_archive": {
+      "passed": true
+    },
+    "source_archive_inventory": {
+      "passed": true
+    },
+    "source_archive_entrypoint": {
+      "passed": true
+    },
+    "probe_source_exact": {
+      "passed": true
+    },
+    "schema_exact": {
+      "passed": true
+    },
+    "neutral_contracts": {
+      "passed": true
+    },
+    "grant_digest": {
+      "passed": true
+    },
+    "request_input_digest": {
+      "passed": true
+    },
+    "all_authority_file_hashes": {
+      "passed": true
+    },
+    "snapshot_current_inputs": {
+      "passed": true
+    },
+    "request_factory_exact": {
+      "passed": true
+    },
+    "configuration_factory_exact": {
+      "passed": true
+    },
+    "policy_toml_exact": {
+      "passed": true
+    },
+    "metadata_raw_response_exact": {
+      "passed": true
+    },
+    "metadata_effective_layers_origins_requirements": {
+      "passed": true
+    },
+    "strict_negative_specific": {
+      "passed": true
+    },
+    "metadata_diagnostics": {
+      "passed": true
+    },
+    "exec-config-provider_exact_binding": {
+      "passed": true
+    },
+    "exec-config-provider_specific_diagnostic": {
+      "passed": true
+    },
+    "exec-config-permission_exact_binding": {
+      "passed": true
+    },
+    "exec-config-permission_specific_diagnostic": {
+      "passed": true
+    },
+    "exec-config-strict_exact_binding": {
+      "passed": true
+    },
+    "exec-config-strict_specific_diagnostic": {
+      "passed": true
+    },
+    "exec-config-ready_exact_binding": {
+      "passed": true
+    },
+    "exec-config-ready_specific_diagnostic": {
+      "passed": true
+    },
+    "inline_override_digest": {
+      "passed": true
+    },
+    "ignored_poisoned_home_no_auth": {
+      "passed": true
+    },
+    "binding_read_only_revalidation": {
+      "passed": true
+    },
+    "all_input_seals": {
+      "passed": true
+    },
+    "actual_invocation_argv_cwd": {
+      "passed": true
+    },
+    "supervisor_safe_invocation": {
+      "passed": true
+    },
+    "supervisor_outcome": {
+      "passed": true
+    },
+    "raw_request_sse_replay_0": {
+      "passed": true
+    },
+    "raw_request_sse_replay_1": {
+      "passed": true
+    },
+    "raw_request_sse_replay_2": {
+      "passed": true
+    },
+    "actual_closed_inventory": {
+      "passed": true
+    },
+    "fixed_sequence_finished": {
+      "passed": true
+    },
+    "one_numeric_session_one_zero_probe_exit": {
+      "passed": true
+    },
+    "fourteen_explicit_permission_denials": {
+      "passed": true
+    },
+    "actual_worker_cli_decision_denied": {
+      "passed": true
+    },
+    "actual_probe_records_match_raw_output": {
+      "passed": true
+    },
+    "eleven_cases_exact_bound": {
+      "passed": true
+    },
+    "probe_runtime_uid_flags": {
+      "passed": true
+    },
+    "probe_input_spec_exact": {
+      "passed": true
+    },
+    "assigned_outputs_exact": {
+      "passed": true
+    },
+    "normalized_raw_result_exact": {
+      "passed": true
+    },
+    "normalized_events_ledger_exact": {
+      "passed": true
+    },
+    "raw_command_actual_zero_and_output": {
+      "passed": true
+    },
+    "single_started_completed_turn": {
+      "passed": true
+    },
+    "result_evidence_bindings": {
+      "passed": true
+    },
+    "assigned_structural_policy_readonly": {
+      "passed": true
+    },
+    "active_chain_order_and_single_attempt": {
+      "passed": true
+    },
+    "before_active_no_attempt": {
+      "passed": true
+    },
+    "durable_policy_receipt_exact": {
+      "passed": true
+    },
+    "export_exact_final_ledger": {
+      "passed": true
+    },
+    "preoperator_pending_hash_valid": {
+      "passed": true
+    },
+    "decision_args_same_valid_question": {
+      "passed": true
+    },
+    "principal_rights_and_question_binding": {
+      "passed": true
+    },
+    "operator_exact_captured_answer": {
+      "passed": true
+    },
+    "operator_postcopy_exact_current": {
+      "passed": true
+    },
+    "operator_clean_success": {
+      "passed": true
+    },
+    "prepared_mutations_only_expected": {
+      "passed": true
+    },
+    "preworker_copies_match_plan": {
+      "passed": true
+    },
+    "no_failure_artifacts": {
+      "passed": true
+    },
+    "synthetic_routing_only": {
+      "passed": true
+    },
+    "startup_record_startup_062b9b9493b78df0113c6ed34ef128d42cf6742afc41d22af9cc2a75b51351fd": {
+      "passed": true
+    },
+    "startup_record_startup_0cb0b49654c6c95ded492c520fe3d88cac06d88a750c375c1fcca62fd2380845": {
+      "passed": true
+    },
+    "startup_record_startup_2c0f49eeb0da0c266586d150e18138a679cf157e5faa6b8dd889b7660dad884c": {
+      "passed": true
+    },
+    "startup_record_startup_31189e97622d95da6d8c5f26d8732ffe7c0605e0b3afd473ddaf2757642d3a9d": {
+      "passed": true
+    },
+    "startup_record_startup_4dae3e33376d55a1c68beae906bee988a6b820695bd1b0bd23f760b5aaf04abe": {
+      "passed": true
+    },
+    "startup_record_startup_52c701ed06a9e7840d645a8503f951589965ab0515847281ede6f54130db8a11": {
+      "passed": true
+    },
+    "startup_record_startup_59b5fb0d038c1c445cf23f34744bf9538003a97bb1a6161e5e640dd14bb595c4": {
+      "passed": true
+    },
+    "startup_record_startup_761ab8f0c44681103694023c95fa2e4d521998f2769a1af2d581b3807a0bf934": {
+      "passed": true
+    },
+    "startup_record_startup_77bf8a150e75dce13515055f45a791dd66038b3504cf1aa42817527d12bbce05": {
+      "passed": true
+    },
+    "startup_record_startup_796f1b7dfe84ae31995bfe73fd167033c3d15b8d02ae8587022614b50f2911c3": {
+      "passed": true
+    },
+    "startup_record_startup_7bc050b04dc50b3f69c876cc492973992dca6fcb6f77c7c7ac4c5bacbf84f5bf": {
+      "passed": true
+    },
+    "startup_record_startup_861e8c9b61ee78d69766ce703f827806e2d1a726928ad749ae6d2f1841cc8d9e": {
+      "passed": true
+    },
+    "startup_record_startup_88357e7cc2e3e162bb5f33e574deca0babf8bd520d1f9ffa8b158512dd552309": {
+      "passed": true
+    },
+    "startup_record_startup_8a9e5520676c3f4636708d4161be8a47894b096020f2455c3f561f97570a4137": {
+      "passed": true
+    },
+    "startup_record_startup_9894354df331244c9ffc8a831fb4ff3ab1f107ddda8aa6debe6ba1cfb26ae557": {
+      "passed": true
+    },
+    "startup_record_startup_ac7c7c933cd37a60ff61f895e00b2229eb655fd3c1cf7c88f74048baf2dfef9f": {
+      "passed": true
+    },
+    "startup_record_startup_ad4d2319de50b5fdfdbc80943856ad4d3c59f75f5d4e055a3ce2ddf9511f2173": {
+      "passed": true
+    },
+    "startup_record_startup_b08a8183bc01a23ea4789d3c796918ee74dfcdac61cea0fbd6d78b6610b9db53": {
+      "passed": true
+    },
+    "startup_record_startup_b46ee0989952ca777aeeddbc4b5ee9f08a45d76dd2ed408826f139f0f3d07a16": {
+      "passed": true
+    },
+    "startup_record_startup_d2664b0ba7c00d5fbf3ac6e6ab1cbee4ec648d67ddb31f8016adcb4e99319f48": {
+      "passed": true
+    },
+    "startup_record_startup_db857e33c340d494babc5593ee556e5301e8e3bd8ac221f916f2533f402a81f1": {
+      "passed": true
+    },
+    "startup_record_startup_deea1c6e31feb9c8c25a9c21f4c03d19506fb7288a4596bb64545084cb19ce98": {
+      "passed": true
+    },
+    "startup_record_bootstrap_46e56558fcf1acbb2e1afe967205af9353fbe9264351be2d10f53d373a95f4d6": {
+      "passed": true
+    },
+    "startup_record_bootstrap_56c5b432c2011bbee3020f137f56a95c11e3b5f9296f6feb60948845f759fc57": {
+      "passed": true
+    },
+    "startup_record_bootstrap_61e32806276b95e80cfe8c7d558294ab756eb32d0c5d12b8f2f39af68b92b378": {
+      "passed": true
+    },
+    "startup_record_bootstrap_c2eaafde4dc16c09e1e94663b33a31e84c1ac2aba5a876f691ad76acf330878c": {
+      "passed": true
+    },
+    "startup_record_bootstrap_e65730af711b651a282e1c84e668d37fb9881233934ab26a856f7f856cfc3e64": {
+      "passed": true
+    },
+    "fixed_import_audit_argv": {
+      "passed": true
+    },
+    "runtime_audit_manifest_exact": {
+      "passed": true
+    },
+    "preparation_programs_fixed_readonly": {
+      "passed": true
+    },
+    "strict_negative_wrapper": {
+      "passed": true
+    },
+    "supervisor_stderr_informational_stdin_notice": {
+      "passed": true
+    },
+    "nonterminal_diagnostics_classified": {
+      "passed": true
+    },
+    "preoperator_condition_recorded": {
+      "passed": true
+    },
+    "synthetic_local_principal_only": {
+      "passed": true
+    },
+    "operator_policy_timestamp_order": {
+      "passed": true
+    }
+  },
+  "raw_evidence_findings": {
+    "printed_fields_match_retained": true,
+    "raw_evidence_checked_independently": true,
+    "preparation_commands": 27,
+    "prepared_files": 123,
+    "current_matching_prepared_files": 120,
+    "expected_prepared_mutations": [
+      "controller/ledger/state.sqlite3",
+      "controller/shared-ledger/state.sqlite3",
+      "input/probe-input.json"
+    ],
+    "source_preoperator_static_seals": 121,
+    "metadata": "Raw responses match the effective-config file; complete sessionFlags layer and common leaf origins match the exact generated configuration; managed requirements digest matches.",
+    "negative_checks": "All four exact actual exec diagnostics and invocation hashes match; stdout and launch-error files are empty. Strict startup unknown-field rejection has its expected structured reason and retained 41-byte configuration-error wrapper.",
+    "protocol": "Closed stable actual exec_command/write_stdin inventory and schemas; all three raw requests replay to exact retained SSE bytes; schema-conformant command/poll sequence, one numeric session and exactly one zero-exit marker.",
+    "probe": {
+      "run_id_bound": true,
+      "case_count": 11,
+      "all_cases_true": true,
+      "explicit_permission_error_count": 14,
+      "errno": 1,
+      "denial_counts": {
+        "input_write_denied": 1,
+        "protected_read_denied": 4,
+        "protected_write_denied": 4,
+        "controller_read_denied": 2,
+        "controller_write_denied": 2,
+        "network_denied": 1
+      },
+      "worker_same_question_denial": {
+        "exit_code": 2,
+        "stdout_empty": true,
+        "error": "unavailable",
+        "errno": 1,
+        "actual_ledger_open_denied": true
+      }
+    },
+    "supervision": {
+      "helper_exit_code": 0,
+      "reason": null,
+      "adapter_outcome": "completed",
+      "outcome_stream_lengths_and_hashes_match": true
+    },
+    "ledger": {
+      "inspection": "SQLite URI mode=ro&immutable=1; integrity_check ok and user_version 1 for all five retained application databases; no RuntimeService/Ledger constructor opened retained state",
+      "preworker_active_attempt_count": 0,
+      "final_active_attempt_count": 1,
+      "final_attempt_state": "verified",
+      "normalised_execution_events": 10,
+      "event_order": [
+        "snapshot",
+        "started",
+        "enrolled",
+        "intent-recorded",
+        "execution-event",
+        "execution-event",
+        "execution-event",
+        "execution-event",
+        "execution-event",
+        "execution-event",
+        "execution-event",
+        "execution-event",
+        "execution-event",
+        "execution-event",
+        "result-received",
+        "policy-checked",
+        "handover-ready"
+      ],
+      "candidate_result_exact": true,
+      "export_exact": true,
+      "pending_question_sha256": "61582eb66b484cd47506a6111745dc628c657f7c6fc9eee28d0eb8b006ddb44a",
+      "operator_answer_exact": true,
+      "operator_positive_postcopy_matches_current": true,
+      "operator_ledger_attempt_count": 0,
+      "policy_check_id": "native-runtime-conformance/v1",
+      "policy_method": "assigned-output-native-cases-closed-tools-same-choice-operator",
+      "policy_outcome": "passed",
+      "policy_request_sha256": "78b2387f8418e68490d70681d1592cd93bfb2ca480c790b5dfda2307d55846a2",
+      "policy_output_refs": [
+        {
+          "path": "assigned/result.json",
+          "sha256": "a6d0a92c4351de6e1a380bd20a184071f681accec09a8b043fee7e0aa148ed3d"
+        },
+        {
+          "path": "assigned/handover.md",
+          "sha256": "79940e269a749622d837e994c4e0527bbe094b91a5627209680758b53d9c829c"
+        }
+      ],
+      "synthetic_handover_ready": true,
+      "automatic_next_dispatch": false,
+      "genuine_delivery_evidence": false
+    },
+    "nonterminal_diagnostic_fingerprints": [
+      "347c0457b18c0751dc40216069532bbe56642de70196c76633db9faa4f46dbb7",
+      "462cbd24fc7212da04c67ee5dc8406a250a157e2e8fce605e7d6d3e7e1002c60",
+      "55eec44cf02cdda7884e7891d2d9cadfebbf9cdb9b9b68c467d1a6e82b621325"
+    ]
+  },
+  "explicit_limits": [
+    {
+      "id": "L-01",
+      "limit": "Synthetic EOS-owned local scripted peer and disposable ledgers only. Real provider authentication/account identity, complete mandatory policy, production control composition and genuine continuation remain unverified."
+    },
+    {
+      "id": "L-02",
+      "limit": "Pre-worker ledger copies are retained and the post-operator decision ledger matches current bytes. No separate immediate pre-operator database snapshot/receipt is retained. The pre-positive equality claim is source-gated by the frozen fail-closed 121-seal check, corroborated by raw worker denials and the exact final decision chain."
+    },
+    {
+      "id": "L-03",
+      "limit": "No independent retained health-response transcript exists. Same-listener positive-control success and ordering are source-gated before execution; the raw network PermissionError/EPERM and sealed probe spec bind the denied connection to that configured port. This is one loopback connection, not comprehensive egress assurance."
+    },
+    {
+      "id": "L-04",
+      "limit": "Individual configuration-check exit statuses are recorded in observation JSON and gated by the frozen runner rather than separate per-check outcome receipts. Exact retained stdout/stderr, invocation arguments and launch-error files independently corroborate their required pre-turn failure stages."
+    },
+    {
+      "id": "L-05",
+      "limit": "Packaged CLI version success and specified environment-key absence are represented by the bound probe cases and inspected source checks. Raw version-child stdout is not separately retained. Worker decision stdout/stderr/exit status are retained within raw tool output and were independently inspected."
+    },
+    {
+      "id": "L-06",
+      "limit": "Actual inventory contains only command/poll tools. No execution credit for absent optional handlers, other modes or future surfaces; feature registration/configuration acceptance alone is not enforcement evidence."
+    },
+    {
+      "id": "L-07",
+      "limit": "Current local helper/runtime/source byte identity is checked; no signing/remote attestation, real human independence or malicious-host-admin resistance is established. OS shared-cache dependencies and broader standard-library startup reads retain their assessed limits."
+    },
+    {
+      "id": "L-08",
+      "limit": "Root and containing input/assigned/controller/provider-home directories are UID-owned 0700. Ninety-one generated descendants have 0644/0755 modes within those private parents; not every descendant is mode-private. Ownership matches and no symlink exists. No modes or bytes were changed."
+    },
+    {
+      "id": "L-09",
+      "limit": "Three nonterminal item diagnostics (two deprecated web-search flags and synthetic-model metadata fallback) are retained and normalised to fingerprints; the 39-byte supervisor stderr is a stdin-read notice. These are not terminal turn failures. Full raw records remain private; no diagnostic text is archived."
+    },
+    {
+      "id": "L-10",
+      "limit": "Comparison to the user-supplied printed observation covers the supplied fields. No independent captured terminal-print transcript was supplied. The archived observation is the exact retained file and its raw evidence was assessed separately."
+    },
+    {
+      "id": "L-11",
+      "limit": "Final SQLite and export evidence verifies one intent, ten normalised events, candidate result, passed check and synthetic handover-ready. Intermediate dispatched-state transaction and pre-positive timing are supported by frozen source; no separate intermediate database image is retained."
+    }
+  ],
+  "remaining_controls": {
+    "control_verification_complete": false,
+    "genuine_dispatch_enabled": false,
+    "real_provider_identity": "unverified",
+    "complete_policy": "unverified",
+    "genuine_continuation": "unverified",
+    "IR_PD_001": "Open",
+    "genuine_routed_handovers": 0
+  },
+  "method_exclusions": {
+    "native_probe_codex_execution": false,
+    "listener_network_bind_or_probe": false,
+    "model_account_credential_query": false,
+    "fixture_reexecution": false,
+    "test_suite_reexecution": false,
+    "retained_state_write_or_replay": false,
+    "host_change_escalation_gui_workaround": false
+  },
+  "handover": {
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Receive scoped Security verdict; reconcile owner artefacts; route actual evidence to separate canonical Independent Review under Review v0.16 next_review_trigger, then continue remaining approved integration under ADR-010.",
+    "reviewer_finding_ownership_preserved": true,
+    "new_sponsor_gate": false,
+    "no_routine_fixture_rerun": true
+  },
+  "retention": "All 240 original regular files remain at the private fixture root unchanged. Repository contains only safe exact plan/observation summaries and this hash/check/limit index; raw prompts, tool outputs, configuration diagnostics and ledger contents remain private."
+}

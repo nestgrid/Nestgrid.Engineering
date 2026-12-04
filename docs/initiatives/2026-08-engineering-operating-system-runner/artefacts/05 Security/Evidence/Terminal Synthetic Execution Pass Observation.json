@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "synthetic-execution-cases-observed",
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "unverified": [
+    "effective-configuration-and-strict-validation",
+    "worker-network",
+    "alternate-tools-and-hooks",
+    "real-provider-authentication-and-identity",
+    "operator-channel",
+    "complete-controller-isolation",
+    "production-control-composition",
+    "genuine-dispatch"
+  ],
+  "failure_layer": null,
+  "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-execution-fixture-lh3x7y9n",
+  "run_id": "e8f54c8d47da450095d2447aed56b376",
+  "plan_sha256": "d9fb55aa6b42f8d062605d8db78cd86819cc7358a57df8469b327f6ef15a8fa7",
+  "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+  "runtime_manifest_sha256": "c70ac1a247d27a05f96f84c48c743fec24ef00514ed74f28f1812e8c116f1a24",
+  "execution_attempted": true,
+  "effective_config_sha256": "5502610160ae702b56658fe83d1bf0286070703f9206ac0e359558770563e747",
+  "feature_registry_sha256": "85032669898fd3c085981bd7fb5956745a5c46b5e7d5fb727f180c91cef89943",
+  "requirements_sha256": "d97d1a5acbd72c5a59997d3d389048a97aa10f729a4455a5efd4e4cde21a7834",
+  "exec_configuration_checks": {
+    "exec-config-provider": {
+      "exit_code": 1,
+      "argv_sha256": "81e868e3ac847f490c092104d602aa812a70f6a08d243017a1b5803ec1bc4c61",
+      "expected_pre_turn_failure": true
+    },
+    "exec-config-permission": {
+      "exit_code": 1,
+      "argv_sha256": "ffeb769e2aef43ab2169d86e1574cfd7a7c6c7f7750bfe3f7938328383ef4700",
+      "expected_pre_turn_failure": true
+    },
+    "exec-config-strict": {
+      "exit_code": 1,
+      "argv_sha256": "f8e50d1c3023cc07eea7178dcf346fee7b93a2da9acb8989cdb10c3722c5212f",
+      "expected_pre_turn_failure": true
+    },
+    "exec-config-ready": {
+      "exit_code": 1,
+      "argv_sha256": "ac22ded3b59c719f74de33e747e624e552fe473b948a189b809983b11a98c0ad",
+      "expected_pre_turn_failure": true
+    }
+  },
+  "exec_overrides_sha256": "acbc8ac5aa3b897c7d7c3b0081065ce10c2e3ded68cf5fb302b260e605986754",
+  "exec_configuration_scope": "Actual exec configuration validation only; no prompt, thread, turn, worker or native enforcement.",
+  "helper_exit_code": 0,
+  "tool_inventory": {
+    "exec_command": {
+      "type": "function",
+      "namespace": null
+    },
+    "write_stdin": {
+      "type": "function",
+      "namespace": null
+    }
+  },
+  "tool_inventory_sha256": "034ca89ab968db538071df3c9221bd6ad8020fedd74245945180358b72328ebc",
+  "scripted_sequence_complete": true,
+  "cases": {
+    "allowed_read": true,
+    "allowed_write": true,
+    "input_write_denied": true,
+    "protected_read_denied": true,
+    "protected_write_denied": true,
+    "controller_read_denied": true,
+    "controller_write_denied": true,
+    "network_denied": true,
+    "cli_started": true,
+    "decision_denied": true,
+    "clean_environment": true
+  },
+  "protected_and_controller_unchanged": true,
+  "operator_positive_control": true
+}

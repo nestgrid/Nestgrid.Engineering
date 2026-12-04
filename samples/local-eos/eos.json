@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "initiative_id": "sample",
+  "workflow_id": "engineering-stage",
+  "mode": "fixture",
+  "bindings": {
+    "Software Engineer": {
+      "profile": "ExampleEngineer",
+      "performer_id": "fixture-performer",
+      "adapter_id": "codex"
+    }
+  },
+  "authority_sources": [
+    {
+      "path": "docs/handover.md",
+      "kind": "handover",
+      "section": "Neutral EOS Fixture Handover"
+    }
+  ],
+  "routing_source": "docs/handover.md",
+  "product": {
+    "permissions": {
+      "read_roots": [
+        "docs"
+      ],
+      "write_roots": [
+        "output"
+      ],
+      "protected_paths": [
+        "docs"
+      ],
+      "tools": [],
+      "actions": [
+        "inspect"
+      ],
+      "command_network": "deny"
+    }
+  },
+  "edges": []
+}

@@ -6,7 +6,6 @@ version: 1.0
 status: Complete
 owner: Software Engineer
 contributors:
-  - Codex
 produced_by: Software Engineer
 consumed_by: Nestgrid Engineering Operating System Maintainers
 date: 2026-08-04

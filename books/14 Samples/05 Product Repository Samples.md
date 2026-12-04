@@ -31,9 +31,11 @@ Samples may demonstrate different concerns, including:
 
 Do not place sample projects under `docs/`. Documentation explaining a sample may live with the sample, while durable consumer guidance belongs under the product's `docs/guides/` directory.
 
-### .NET Sample Projects
+### Technology-Specific Sample Projects
 
-Executable .NET sample projects should normally opt out of packaging explicitly:
+Executable samples should follow the packaging behaviour of their selected
+language and tooling. For a .NET sample, this normally means opting out of
+packaging explicitly:
 
 ```xml
 <PropertyGroup>
@@ -41,7 +43,9 @@ Executable .NET sample projects should normally opt out of packaging explicitly:
 </PropertyGroup>
 ```
 
-This prevents a sample project inheriting a repository-wide packaging default from `Directory.Build.props` and being published unintentionally as a NuGet package.
+This prevents a sample project inheriting a repository-wide packaging default
+from `Directory.Build.props` and being published unintentionally as a NuGet
+package. Other ecosystems should apply the equivalent safeguard.
 
 A sample that intentionally demonstrates package creation or packaging is an exception. That intention should be explicit in its README and project configuration.
 
@@ -58,7 +62,7 @@ Review samples when product contracts, package versions, configuration, deployme
 - Sample projects belong under `samples/` in the product repository.
 - Each sample should explain its purpose and how to use it.
 - Sample projects should remain separate from production source structure.
-- Executable .NET samples should set `IsPackable` to `false` unless package creation is intentional.
+- Executable samples should opt out of packaging unless package creation is intentional; .NET samples should set `IsPackable` to `false` by default.
 - Samples should be validated and maintained in proportion to their purpose.
 - Sample documentation should link to the product guidance it demonstrates.
 

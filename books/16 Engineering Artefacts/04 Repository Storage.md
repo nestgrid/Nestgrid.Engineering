@@ -138,7 +138,7 @@ Use one stable scope-based name for each review series. The review date and vers
 ```text
 docs/
   reviews/
-    Finance Architecture Independent Review.md
+    Product Architecture Independent Review.md
 ```
 
 For an initiative-specific review:

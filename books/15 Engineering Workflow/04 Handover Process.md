@@ -34,6 +34,22 @@ Each artefact should identify its title, version, status, owner, date, related a
 
 This supports traceability and review.
 
+### Confirm Artefact Consistency
+
+Before handover or commit after a material durable-artefact change, the
+responsible participant should confirm that the whole artefact has been
+checked. The check should reconcile stale, contradictory, superseded or
+duplicated current-state content, including status, dates, lifecycle stage,
+decisions, evidence references, ownership and next actions.
+
+Where the change materially affects another authoritative artefact, the
+handover must confirm that the directly affected artefact was reconciled, or
+state why reconciliation was not required. This is a proportionate check, not
+a requirement to reread the repository for every small edit. The artefact
+owning Role remains accountable for semantic correctness; documentation
+support does not transfer that ownership. This is the handover application of
+the whole-artefact rule in [Artefact Lifecycle](../16%20Engineering%20Artefacts/05%20Artefact%20Lifecycle.md).
+
 ### Include Routing Metadata
 
 Handover artefacts should include a concise routing block that tells the next participant how to continue without inferring ownership from conversation history.
@@ -73,12 +89,26 @@ Use the canonical review document for the review scope. Downstream roles should 
 
 Open findings should be resolved, accepted or explicitly deferred before a downstream handover depends on them. The responsible role owns the disposition; the Independent Reviewer may perform a follow-up review and update the same review series.
 
+### Separate Remediation, Confirmation and Approval
+
+The role or session that performs remediation must not author an Independent
+Reviewer's confirmation or a Project Sponsor decision about that remediation in
+the same working session or commit. A material Sponsor decision, including a
+Role or authority change or a review-finding closure, should be recorded in a
+separate decision artefact before a later independent review relies on it.
+
+The Independent Reviewer should perform the confirming review in a subsequent,
+genuinely separate review pass and should preserve the distinction between
+owner evidence, reviewer recommendation and Sponsor approval.
+
 ## Key Takeaways
 
 - Handovers should not rely on memory.
 - Approved artefacts are the primary handover input.
 - Approval artefacts and handover artefacts may be separate.
 - Metadata supports traceability.
+- Handover confirms whole-artefact consistency and directly affected artefact reconciliation where needed.
+- Remediation, reviewer confirmation and Sponsor approval remain separate.
 - Routing metadata makes the next responsible participant and action explicit.
 - Independent Reviews should be included in handover context where they exist.
 - Review findings should be consumed from their canonical document.

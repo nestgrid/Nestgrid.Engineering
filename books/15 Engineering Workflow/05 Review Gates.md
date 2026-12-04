@@ -16,9 +16,13 @@ Findings do not automatically block progress, but they should be resolved, accep
 
 The gate should use the current version of the canonical review document for the relevant scope. It should not infer current status from an older report, chat message or filename date.
 
+When a gate artefact is materially changed, apply the canonical [whole-artefact consistency rule](../../ENGINEERING-CONTEXT.md#durable-state) before handover or commit. Reconcile directly affected authoritative artefacts where necessary; this remains proportionate and does not create an additional gate.
+
 ### Discovery Gate
 
 The Discovery Gate has two distinct checkpoints. Do not use the Product Definition checkpoint to force an early idea into a Product Brief.
+
+Where a product has user journeys or experience surfaces, the Discovery Gate should include Product Designer input on journeys, information architecture, usability and accessibility requirements. Where documentation needs are material, Technical Writer input should establish the intended audiences, documentation scope and authoritative sources. These are specialist checks within the existing gate, not additional approval gates.
 
 #### Checkpoint 1: Opportunity Decision
 
@@ -103,6 +107,8 @@ Primary artefact:
 ### Platform Gate
 
 Platform is ready for release consideration when operationalisation, deployment, monitoring, rollback and support procedures are documented and repeatable.
+
+The Platform Gate should also identify the post-release operational owner, support expectations, escalation path and operational learning route. Platform remains the default responsible role unless an approved arrangement explicitly assigns those responsibilities elsewhere. The approved default ownership decision is recorded in [ADR-008: Record Platform Operations Ownership](../../docs/decisions/ADR-008-record-platform-operations-ownership.md).
 
 Primary artefact:
 

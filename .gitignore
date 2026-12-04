@@ -33,3 +33,14 @@ docs/analysis
 **/Properties/launchSettings.json
 **/appsettings.Development.json
 **/appsettings.development.json
+
+# Optional Python CLI and local controller output
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+*.pyz
+.eos-state/
+
+# Private synthetic control fixtures and raw local diagnostics
+eos-control-fixture-*/

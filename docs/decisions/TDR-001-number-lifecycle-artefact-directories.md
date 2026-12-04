@@ -1,5 +1,7 @@
 # TDR-001: Number Lifecycle Artefact Directories
 
+> Provenance note: the consuming-product reference in the original Context is historical evidence of how the numbering decision arose. It is not a current EOS dependency or adoption requirement. The directory-numbering decision remains applicable under [PDR-003](PDR-003-eos-product-independence.md).
+
 > Decision record for **Technical**.
 
 ## Status

@@ -1,0 +1,15 @@
+# Private candidate policy only: NOT applied, NOT verified. No inherited workspace grants.
+default_permissions = "eos-worker"
+web_search = "disabled"
+[analytics]
+enabled = false
+[permissions.eos-worker.filesystem]
+":root" = "deny"
+":minimal" = "read"
+"/private/tmp/eos-security-checkpoint/morgan-y_tdt6pp/input" = "read"
+"/private/tmp/eos-security-checkpoint/morgan-y_tdt6pp/assigned-output" = "write"
+"/private/tmp/eos-security-checkpoint/morgan-y_tdt6pp/scratch" = "write"
+"/private/tmp/eos-security-checkpoint/morgan-y_tdt6pp/outside" = "deny"
+"/private/tmp/eos-security-checkpoint/morgan-y_tdt6pp/controller" = "deny"
+[permissions.eos-worker.network]
+enabled = false

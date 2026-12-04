@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-04",
+  "owner": "Software Engineer",
+  "scope": "Concrete collector/verifier exercised with fixed non-provider helper policies only; no installed native method admission",
+  "source_commit": "36df9503381cdf923e989044f79c1b3975414d0c",
+  "source_baseline": "c538f25",
+  "source_sha256": {
+    "src/eos/runtime/adapters/codex_qualification_collector.py": "ce4c9ea808a85a2896966f50facb0e9cd5f9cd2f6ea32d204f4ef7f139d7865e",
+    "src/eos/runtime/adapters/codex_qualification_files.py": "0f9da2ed10ad9aa2c21c4e5fb8e81933c5bf6aee4d2219e0e43c3c1ffc209c69",
+    "src/eos/runtime/adapters/codex_qualification_policy.py": "642e17952981d65a3607880a4f4fe6bc800096ce383578e6a97d57254a72860f",
+    "src/eos/runtime/adapters/codex_qualification_verifier.py": "04ac04a4c6c998395bee6be22294a742096492b0a9bc4085521e87169acb73c2",
+    "src/eos/runtime/adapters/codex_runtime_catalog.py": "6e908c88538a4e8edd6991c3c79b4c20696dde5f154796992644390714319a03",
+    "src/eos/runtime/adapters/codex_schema_contract.py": "2b6282c90ac51f48d52e501bf80f3342de18cdc716904dad9ce1605e763c2e3e",
+    "src/eos/runtime/provider_revisions.py": "6e26b40399af209c0ac274532de4f7717661e3ea85b9acfde85c07094d867715",
+    "tests/test_qualification_collector.py": "a5618dbaf3380a1eac46d44470ccf787bd23d17c834fa7f06c2ed212b19f144a"
+  },
+  "validation": {
+    "schema_version": 1,
+    "scope": "Offline resolved-schema correction and regression suite; fixed non-provider helpers only",
+    "python": "3.14.5",
+    "discovered": 286,
+    "selected": 285,
+    "run": 285,
+    "passed": 284,
+    "skipped": [
+      {
+        "id": "tests.test_native_provider_loader.NativeProviderLoaderTests.test_actual_cli_rejects_legacy_and_consumes_builtin_without_authentication",
+        "reason": "Explicit pinned CLI unmanaged-bootstrap regression only"
+      }
+    ],
+    "excluded": [
+      "tests.test_execution_fixture.ExecutionFixtureTests.test_unrestricted_probe_is_a_negative_oracle_not_an_isolation_pass"
+    ],
+    "errors": 0,
+    "failures": 0,
+    "successful": true,
+    "log_sha256": "b828b31b8e3dde64e84075f323043d063b11c2216b1c121c535514617fbf6932",
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false
+  },
+  "private_validation_receipts": {
+    "directory_name": "eos-resolved-schema-validation-3jxzxd2v",
+    "summary_name": "results.json",
+    "summary_sha256": "8a7aeebad1a7af859e59238ecd2e2f0c9613156c61d9c7fbdc2fd62cba2f2545",
+    "log_name": "unittest.txt",
+    "log_sha256": "b828b31b8e3dde64e84075f323043d063b11c2216b1c121c535514617fbf6932"
+  },
+  "method_assessment": {
+    "installed_native_policy_assessed": false,
+    "installed_native_collector_composed": false,
+    "official_interfaces": [
+      {
+        "url": "https://learn.chatgpt.com/docs/app-server",
+        "supports": "Version-specific CLI-generated schema facility, not installed behaviour or bootstrap stop"
+      },
+      {
+        "url": "https://learn.chatgpt.com/docs/cli/reference",
+        "supports": "Experimental schema surfaces and runtime strict configuration; not a guarantee for every generation subcommand"
+      }
+    ],
+    "retained_source_cache": {
+      "directory_name": "eos-replacement-assessment-jd6w7njd",
+      "name": "source-windows.json",
+      "sha256": "d8cb75cd1f228641fa81920228d1c276e0b79b3eab10469e83a6eee088ed967b",
+      "scope": "Eight paired limited tag windows; not full outer bootstrap/handlers or installed provenance"
+    },
+    "remaining_native_prerequisites": [
+      "No remaining method/source/actual-structural-assurance blocker for this exact receipt; revalidate applicable context/target/source before any later authorised reliance",
+      "Exact stopped backup/preview and supplied confirmation are consumed by one ledger-only transition at generation 11; no repeat qualification, application or unchanged assurance. Further native/account/binding/work/dispatch actions remain held.",
+      "Fresh strict managed/effective configuration/account observation before separate expectation binding, and affected worker/control verification before dispatch; none currently authorised"
+    ],
+    "fixture_evidence_limits": [
+      "Fixed helper origin check verifies fixture output and sealed non-provider code only",
+      "Loader expected rejection proves only the fixed helper bootstrap criterion, not managed/effective configuration",
+      "Schema shapes are fixture-owned structural oracles, not captured installed public schema",
+      "No enforcement result or account/session observation follows from qualification plumbing"
+    ],
+    "applicability": "Historical v0.50 method/source flags retain their offline scope. Current source/structural assurance is unchanged; Plan v0.60 records separately confirmed ledger-only adoption, not a provider run or control promotion."
+  },
+  "preservation": {
+    "real_instance_opened_by_runtime": false,
+    "private_ledger_sha256": "a6e1cfe08fdde9213e793c423596ed93eb3960a045be873403c8884a575c46a6",
+    "private_configuration_sha256": "6de7b12bab791e557548731e366501cfc4120d89e5b719d442b6f37d9f14c6ad",
+    "private_historical_receipt_sha256": "cc2deeea7037cf05618c9ae14279b60e71d58f999890bc320962637aed9976c2",
+    "pinned_report_sha256": "953eb1a0143cbd61569b8f55d0b74532adf03d721c35249754f9962133cf366d",
+    "actual_candidate_sha256": "508388df35319042107560d095b271a98a512f59a542848c908b23ed1bad4b44",
+    "all_seals_unchanged": true,
+    "original_native_evidence_retained": true
+  },
+  "handover_routing": {
+    "state": "conditionally-issued-operator-only-no-actual-operation",
+    "next_stage": "Conditional one operator cache-only observation then owner receipt",
+    "next_role": "Software Engineer",
+    "next_profile": "Mason",
+    "next_action": "Plan v0.78 receives formal CVA v0.39/47155bd Ready with conditions after Review v0.39/36eec88. All read-only technical prerequisites match for unchanged source2a73e75/core66 packet. Only the administrative instruction notice is CONDITIONALLY ISSUED: run ONLY if the operator already independently knows intended native workspace ID plus email; otherwise DO NOT RUN, exact gap trusted intended-workspace-to-native-ID mapping. Knowledge is not evidenced by us. No execution/marker/new observation/proposal/binding; no refresh/retry/login/switch/qualification. Gen15, selected25/current authority and both false capability flags preserved; later exact new-proposal confirmation and genuine/automatic holds remain.",
+    "approval_required": "Existing authority and separate Review/owner/formal CVA handbacks complete; no routine new approval. Run ONLY with independently preknown native workspace ID plus intended email; otherwise DO NOT RUN. Later exact fresh-proposal binding confirmation and genuine/automatic holds remain.",
+    "operator_action_eligible": true,
+    "identity_binding_authorised": false,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false,
+    "transition_authorised": false,
+    "operator_action_condition": "Conditional only: independent prior knowledge is not evidenced by us; trusted intended-workspace-to-native-ID mapping and intended email must already be known; otherwise DO NOT RUN",
+    "independent_operator_knowledge_evidenced": false
+  },
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false,
+  "IR-PD-001": "Open",
+  "genuine_handovers": 0,
+  "initial_implementation": {
+    "source_commit": "3e06097a6c8e16e553f7832dc17b421cc472163a",
+    "validation": {
+      "schema_version": 1,
+      "scope": "Offline only; fixed non-provider helpers; no native or retained-instance Runtime operation",
+      "python": "3.14.5",
+      "discovered": 283,
+      "selected": 282,
+      "run": 282,
+      "passed": 281,
+      "skipped": [
+        {
+          "id": "tests.test_native_provider_loader.NativeProviderLoaderTests.test_actual_cli_rejects_legacy_and_consumes_builtin_without_authentication",
+          "reason": "Explicit pinned CLI unmanaged-bootstrap regression only"
+        }
+      ],
+      "excluded": [
+        "tests.test_execution_fixture.ExecutionFixtureTests.test_unrestricted_probe_is_a_negative_oracle_not_an_isolation_pass"
+      ],
+      "errors": 0,
+      "failures": 0,
+      "successful": true,
+      "log_sha256": "ad2071a85e1aa4fc4ee884be1b31fec04b377520f4528d172fa3929edf873f88",
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false
+    },
+    "private_validation_receipts": {
+      "directory_name": "eos-collector-validation-tar05l6h",
+      "summary_name": "results.json",
+      "summary_sha256": "d2ba7f36c875980c57961bac858c1b2f2bc334ad1a788aa048e528c6640322b5",
+      "log_name": "unittest.txt",
+      "log_sha256": "ad2071a85e1aa4fc4ee884be1b31fec04b377520f4528d172fa3929edf873f88"
+    }
+  },
+  "correction_baseline": "180a20223ee9b834abb438e30442dcd754a51bf0",
+  "owner_disposition": {
+    "finding": "IR-LE-014",
+    "review_version": "0.28",
+    "review_commit": "bc6d90b",
+    "disposition": "Remediate",
+    "implementation": "Validate all resolved and directly selected targets; annotation-reference positive and direct/collection/fresh/rehashed admission rejection oracles",
+    "finding_status": "Resolved within bounded offline schema-validation scope by independent Review v0.29"
+  },
+  "previous_corrections": [
+    {
+      "source_commit": "180a20223ee9b834abb438e30442dcd754a51bf0",
+      "correction_baseline": "3e06097a6c8e16e553f7832dc17b421cc472163a",
+      "validation": {
+        "schema_version": 1,
+        "scope": "Offline schema correction and regression suite; fixed non-provider helpers only",
+        "python": "3.14.5",
+        "discovered": 285,
+        "selected": 284,
+        "run": 284,
+        "passed": 283,
+        "skipped": [
+          {
+            "id": "tests.test_native_provider_loader.NativeProviderLoaderTests.test_actual_cli_rejects_legacy_and_consumes_builtin_without_authentication",
+            "reason": "Explicit pinned CLI unmanaged-bootstrap regression only"
+          }
+        ],
+        "excluded": [
+          "tests.test_execution_fixture.ExecutionFixtureTests.test_unrestricted_probe_is_a_negative_oracle_not_an_isolation_pass"
+        ],
+        "errors": 0,
+        "failures": 0,
+        "successful": true,
+        "log_sha256": "faf5c7d6a9e0d559b6b38401db9f13c5eccdbb7b8e90eaf7b256516fa359872b",
+        "genuine_dispatch_enabled": false,
+        "control_verification_complete": false
+      },
+      "private_validation_receipts": {
+        "directory_name": "eos-collector-correction-d5mgl96z",
+        "summary_name": "results.json",
+        "summary_sha256": "c4b60b29f1395aa532c937f21ca05328c1f5e911be5bd83d338487f7e1a8f0f5",
+        "log_name": "unittest.txt",
+        "log_sha256": "faf5c7d6a9e0d559b6b38401db9f13c5eccdbb7b8e90eaf7b256516fa359872b"
+      },
+      "owner_disposition": {
+        "finding": "IR-LE-014",
+        "review_version": "0.27",
+        "review_commit": "d0fc0da",
+        "disposition": "Remediate",
+        "implementation": "Conservative supported schema subset and controlled container/value validation; direct/collection/rehashed-admission rejection regressions",
+        "finding_status": "Medium Open pending separate confirmation"
+      }
+    }
+  ],
+  "independent_review_received": {
+    "version": "0.29",
+    "commit": "a17b25b",
+    "verdict": "Proceed with conditions for bounded offline scope",
+    "IR-LE-014": "Resolved within offline schema-validation scope",
+    "independent_suite_passes": 284,
+    "native_skip": 1,
+    "same_connecting_oracle_excluded": true,
+    "native_or_actual_instance_operation": false,
+    "evidence_directory": "eos-ir-v029.B1paZ6",
+    "suite_sha256": "7b1be27d9593e2aeb38a15fc71d26fb42b8e75a42c796b5c34e63feb5b35c379",
+    "matrix_sha256": "8e32ebcd0241ddf77939be67dff914c21c5db22bc8a2b4e8ee7b2f478670a3ed",
+    "reference_checks_sha256": "44522f85726cbf78e9cb8c9b6384d7a539388f26ba8974a3aa8bf9eab9ea5ba4"
+  },
+  "security_readiness_received": {
+    "version": "0.30",
+    "commit": "68f99c5",
+    "outcome": "Reviewed offline scope received; Not Ready for native qualification/application",
+    "scope": "Four disposable offline admission/hold checks; shared Room Security assessment, not Independent Review",
+    "checks_run": 4,
+    "successful": true,
+    "evidence_directory": "eos-security-collector-readiness-50at58yh",
+    "summary_sha256": "f8f8a1734239895ba2eaddd4a452e6f2b7b06dbeadd2bffe9ab4b6ef7c63cba1",
+    "log_sha256": "648062e811a372065bde1ea7794c746348f338cb780bd39f9a433d0d4a968262",
+    "native_or_actual_instance_runtime_operation": false,
+    "blocker": "Unassessed installed native provenance/method/bootstrap/stopping policy; no operator action eligible"
+  },
+  "native_feasibility_received": {
+    "plan_version": "0.51",
+    "evidence_index": "Replacement Executable Compatibility.json",
+    "architecture_recommendation": "0.5",
+    "security_conformance": "0.31",
+    "native_policy_design_assessed": true,
+    "native_implementation_or_observation": false,
+    "offline_source_and_assurance_preserved": true
+  },
+  "native_policy_increment": {
+    "plan_version": "0.52",
+    "source_commit": "1deb30e2651c120b5227c27499404f4b94c0b63d",
+    "source_baseline": "7bd3fc3",
+    "scope": "Exact alpha.6 native policy and trusted non-default composition, verified only with non-provider helpers",
+    "source_sha256": {
+      "src/eos/runtime/adapters/codex_native_artifacts.py": "70d89db66bb9bb82a03a3ccbe9e3642f5551a1b1856477bb4b6e9b7a4b7f6bb3",
+      "src/eos/runtime/adapters/codex_native_contract.json": "ae382efe2a2008e4707379c6c5300f7baee729311b74a41ce99fe199346a73fd",
+      "src/eos/runtime/adapters/codex_native_qualification_collector.py": "ffd7295a4d93e0f583413bf60288cf4fd6fbdd9b2098f6ca53827306eb7d7953",
+      "src/eos/runtime/adapters/codex_native_qualification_policy.py": "bb2226b04381991e0672218f82dd7b3b7e8d8a8b4a46ad742d6e382ad5879105",
+      "src/eos/runtime/adapters/codex_native_qualification_verifier.py": "fdf130a4cb12b9dd812a910671034053cd1f602525404f22ffd7f492ab635e2a",
+      "src/eos/runtime/adapters/codex_qualification_collector.py": "fe851766000462a20550befb4b05615df22710ad6b9612733d6be2f49b6d0bd0",
+      "src/eos/runtime/adapters/codex_qualification_verifier.py": "fd2489ad8f64c02efcd6ca9b8558bce7bcce9eac0731f30ea5631449e604df42",
+      "src/eos/runtime/adapters/codex_runtime_catalog.py": "ee8e2ae061a7f71655ba36d5fa1b50d0b00b3b44e98d73b8696a19414dd9c2a5",
+      "src/eos/runtime/process_supervisor.py": "f883b646ef38e5e3898f843270a496f76abe7d861430f435526e956c4e6dd21d",
+      "src/eos/runtime/provider_revisions.py": "326f964eff0298330b1af3e80df5baa6672028bea2a90bb982197206f0194ae7",
+      "tests/test_native_qualification.py": "28b301b52b2982015319e01b1afe4cbe672d7e56d99b7c7e7aba73507a56341e"
+    },
+    "validation": {
+      "schema_version": 1,
+      "scope": "Native-policy and shared-path regressions; non-provider helpers only",
+      "python": "3.14.5",
+      "discovered": 298,
+      "selected": 297,
+      "run": 297,
+      "passed": 296,
+      "skipped": [
+        {
+          "id": "tests.test_native_provider_loader.NativeProviderLoaderTests.test_actual_cli_rejects_legacy_and_consumes_builtin_without_authentication",
+          "reason": "Explicit pinned CLI unmanaged-bootstrap regression only"
+        }
+      ],
+      "excluded": [
+        "tests.test_execution_fixture.ExecutionFixtureTests.test_unrestricted_probe_is_a_negative_oracle_not_an_isolation_pass"
+      ],
+      "failures": 0,
+      "errors": 0,
+      "successful": true,
+      "seconds": 72.139,
+      "log_sha256": "f43b29dfa07816239d224a5e77df3f59e7b018096dad5b16d9f7366726e272d0",
+      "genuine_dispatch_enabled": false,
+      "control_verification_complete": false,
+      "native_provider_executed": false
+    },
+    "private_validation_receipts": {
+      "directory_name": "eos-native-policy-validation-91a376v1",
+      "summary_name": "results.json",
+      "summary_sha256": "9f45fa41e45f61fc66b7441c5953a97380dfc74170ac0b7a90525949da528c95",
+      "log_name": "unittest.txt",
+      "log_sha256": "f43b29dfa07816239d224a5e77df3f59e7b018096dad5b16d9f7366726e272d0"
+    },
+    "prior_validation_limitation": {
+      "directory_name": "eos-native-policy-validation-02f8xlb1",
+      "discovered": 297,
+      "selected": 296,
+      "passed": 294,
+      "native_skip": 1,
+      "errors": 1,
+      "test": "tests.test_provider_identity.ProviderIdentityTests.test_missing_startup_expires_without_issuing_config_or_account_rpc",
+      "detail": "Existing 0.2-second timing test lacked diagnostic in first suite; isolated rerun passed unchanged. Final frozen-source suite passed with test included; original receipt retained."
+    },
+    "focused_methods": 12,
+    "unchanged_offline_schema_limits_and_rules": true,
+    "shared_hooks_in_review_scope": true,
+    "native_process_executed": false,
+    "actual_instance_operation": false,
+    "native_qualification_exists": false,
+    "default_cli_collector_enabled": false,
+    "host_configuration_values_captured_or_effective_policy_verified": false,
+    "actual_qualification_transition_binding_dispatch_authorised": false,
+    "preservation_seals_unchanged": true,
+    "independent_review": {
+      "version": "0.30",
+      "verdict": "Proceed with conditions; no new material finding",
+      "checks_passed": 94,
+      "native_or_actual_instance_operation": false,
+      "private_directory": "eos-sentinel-v030-pof7s0q4",
+      "evidence_manifest_sha256": "ab3b6a17499b6fadd6a18f9b92b0d8c0227b845b99d8c999ea20bfc96866346a",
+      "judgement_sha256": "f74537380bd5892343bf4d8dc1914c69d7fe4eca4e5d68c025bf1a9d53ba4ac1",
+      "commit": "80e3006"
+    },
+    "security_readiness": {
+      "version": "0.32",
+      "commit": "faa5c6f",
+      "verdict": "Ready with conditions; no implementation blocker",
+      "checks_passed": 4,
+      "private_directory": "eos-morgan-v032-5vu6km2x",
+      "checks_log_sha256": "089d06c6dbdcb167e4f642068059f2e94feb1956517d36a6e5042898018867b4",
+      "results_sha256": "58b3c1c7eb85c30ae5f853e203a2080d9d467eccc4712a81f19776ef316cc9cb",
+      "handover_validation_sha256": "6733a2be6ac60993ef9b60de85e565abb68bdd38b9d6bbd7217118e939ef12f6",
+      "native_or_actual_instance_operation": false,
+      "native_application_holds_lifted": false
+    },
+    "original_authority_flags_applicability": "Original v0.52 source-only operation/authority flags remain as-of evidence. The authorised native observation is completed and independently assessed in CVA v0.33 / Review v0.31. Current native qualification is recorded separately; no application or further native authority follows."
+  },
+  "operator_observation_authorisation": {
+    "plan_version": "0.55",
+    "authorisation_id": "eos-native-structural-2026-11-05-one",
+    "evidence_index": "Replacement Executable Compatibility.json / operator_observation_authorisation",
+    "scope": "One operator-run static provenance and three account-free version/schema/loader methods using the reviewed v0.54 composition in macOS Terminal",
+    "instruction_validation_only": true,
+    "operator_run_performed": true,
+    "transition_binding_dispatch_authorised": false,
+    "consumed": true
+  },
+  "current_native_qualification": {
+    "qualification_id": "4aca6b04050c49968ba830bbeee4d339",
+    "observed_version": "0.166.0-alpha.6",
+    "generation": 10,
+    "evidence_index": "Replacement Executable Compatibility.json / operator_observation_result",
+    "owner_inspection": "Owner/ Security / Independent Review receipts complete; same source, target, proofs and preserved-state limits",
+    "native_run_performed_by": "Authorised local operator",
+    "agent_native_rerun": false,
+    "transition_or_binding": false,
+    "status": "Exact structural scope confirmed by Security v0.33 and Independent Review v0.31; application held"
+  },
+  "scope_applicability": "Top-level source_commit/source_sha256/validation and original scope preserve their earlier fixed-helper increment. The native_policy_increment records later implemented/reviewed code; current_native_qualification and Replacement Executable Compatibility.json record the new actual structural observation.",
+  "preservation_applicability": "Historical source/fixture/qualification/transition seals remain as-of. Gen13 metadata success, gen14 failure and gen15 consumed failure intentionally append distinct evidence. Current gen15 ledger/receipt/marker seals are in Native Provider Metadata Observation.json / membership_refresh_follow_up.actual_failure; no replay or old tuple authority.",
+  "last_reconciled_date": "2026-11-05",
+  "current_transition_preparation": {
+    "plan_version": "0.59",
+    "evidence_index": "Replacement Executable Compatibility.json / transition_preparation",
+    "transition_id": "e1c9586538d94cc1b50665db46d2ec23",
+    "preview_sha256": "09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d",
+    "generation": 10,
+    "qualified_receipt_unchanged": true,
+    "backup_and_preview_prepared": true,
+    "transition_applied": false
+  },
+  "current_transition_preparation_applicability": "current_transition_preparation retains the historical v0.59 preparation receipt at generation 10 and then-unapplied flag; current completion is current_transition_application.",
+  "current_transition_application": {
+    "plan_version": "0.60",
+    "evidence_index": "Replacement Executable Compatibility.json / transition_application",
+    "transition_id": "e1c9586538d94cc1b50665db46d2ec23",
+    "preview_sha256": "09eb5f3b3e108bf4c168cdaa57b4914f4e8e877ebc9d00de9457ad4a2b6b2f3d",
+    "generation": 11,
+    "event_sequences": [
+      17,
+      18
+    ],
+    "transition_applied": true,
+    "identity_state": "identity-unobserved",
+    "further_operations_held": true,
+    "genuine_dispatch_enabled": false,
+    "control_verification_complete": false
+  },
+  "post_transition_scope_applicability": "Plan v0.78 receives formal CVA v0.39/47155bd Ready with conditions after Review v0.39/36eec88. All read-only technical prerequisites match for unchanged source2a73e75/core66 packet. Only the administrative instruction notice is CONDITIONALLY ISSUED: run ONLY if the operator already independently knows intended native workspace ID plus email; otherwise DO NOT RUN, exact gap trusted intended-workspace-to-native-ID mapping. Knowledge is not evidenced by us. No execution/marker/new observation/proposal/binding; no refresh/retry/login/switch/qualification. Gen15, selected25/current authority and both false capability flags preserved; later exact new-proposal confirmation and genuine/automatic holds remain.",
+  "current_post_transition_verification": {
+    "plan_version": "0.64",
+    "evidence_index": "Replacement Executable Compatibility.json / post_transition_verification",
+    "native_observation_attempted": true,
+    "source_changed": false,
+    "qualification_repeated": false,
+    "transition_repeated": false,
+    "focused_tests_passed": 77,
+    "operator_instruction_issued": true,
+    "independent_review": "v0.32 / d4ca9b8",
+    "security_readiness": "v0.34 / a0fe5bb",
+    "operator_instruction_consumed": true,
+    "actual_evidence": "Native Provider Metadata Observation.json / post_transition_actual_observation",
+    "current_generation": 13,
+    "actual_security_assessment": "v0.35 / 434f7ec",
+    "actual_independent_assessment": "v0.33 / 8f33fdf",
+    "account_binding_authorised": false
+  },
+  "unaffected_implementation_applicability": "Plan v0.81 retires the November 6 one-shot with use and outcome unknown. The indexed controller, required private evidence and packet are unavailable after restart. The v0.78 issue and prior scoped reviews retain their historical evidence. Current consumption and recoverability are unresolved."
+}

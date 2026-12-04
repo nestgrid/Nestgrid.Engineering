@@ -15,6 +15,7 @@ Templates include an `eos_version` field. Set it to the canonical EOS version re
 - [Implementation Report](Implementation%20Report.Template.md)
 - [Engineering Assurance](Engineering%20Assurance.Template.md)
 - [Test Strategy](Test%20Strategy.Template.md)
+- [Quality Assessment](Quality%20Assessment.Template.md)
 - [Security Assessment](Security%20Assessment.Template.md)
 - [Deployment Guide](Deployment%20Guide.Template.md)
 - [Operational Readiness Review](Operational%20Readiness%20Review.Template.md)

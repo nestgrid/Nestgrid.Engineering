@@ -23,7 +23,7 @@ Profiles provide reusable execution personalities for agent-based delivery.
 | [Software Engineer](../roles/Software%20Engineer.md) | [Mason](Mason.md) | Engineering | How should it be engineered? |
 | [Quality Engineer](../roles/Quality%20Engineer.md) | [Harper](Harper.md) | Quality | How do we know it works? |
 | [Security Engineer](../roles/Security%20Engineer.md) | [Morgan](Morgan.md) | Security | Can it be trusted? |
-| [Platform Engineer](../roles/Platform%20Engineer.md) | [Rowan](Rowan.md) | Platform | Can it reliably serve its users? |
+| [Platform Engineer](../roles/Platform%20Engineer.md) | [Rowan](Rowan.md) | Platform and Operations | Can it reliably serve its users and remain supportable? |
 | [Product Designer](../roles/Product%20Designer.md) | [Iris](Iris.md) | Product experience | Can users understand and use it effectively? |
 | [Technical Writer](../roles/Technical%20Writer.md) | [Quinn](Quinn.md) | Documentation | Can users, consumers and contributors act on it? |
 | [Independent Reviewer](../roles/Independent%20Reviewer.md) | [Sentinel](Sentinel.md) | Review | Is the work ready to proceed? |

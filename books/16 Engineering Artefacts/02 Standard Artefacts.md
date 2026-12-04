@@ -18,12 +18,14 @@ Teams may add specialist artefacts when needed, but should not bypass the standa
 | --- | --- | --- | --- |
 | Opportunity Exploration | Product Owner | Opportunity Decision | Project Sponsor |
 | Discovery | Product Owner | Product Brief / Architecture Handover | Solution Architect |
+| Product Experience (where applicable) | Product Designer | User Journeys / Information Architecture / Experience Handover Notes | Product Owner, Solution Architect, Software Engineer, Quality Engineer |
 | Architecture | Solution Architect | Architecture Recommendation / Architecture Pack | Software Engineer |
 | Implementation | Software Engineer | Implementation Plan / Report, with Engineering Assurance where appropriate | Quality Engineer, Security Engineer |
-| Quality | Quality Engineer | Test Strategy / Release Readiness Report | Project Sponsor, Software Engineer |
+| Quality | Quality Engineer | Quality Assessment / Test Strategy / Release Readiness Report | Project Sponsor, Software Engineer |
 | Security | Security Engineer | Security Assessment | Project Sponsor, Software Engineer, Platform Engineer |
-| Platform | Platform Engineer | Deployment Guide / Operational Readiness Review | Project Sponsor, Operations |
-| Release | Project Sponsor | Release Report | Stakeholders, Operations |
+| Platform and Operations | Platform Engineer | Deployment Guide / Operational Readiness Review | Project Sponsor, operational owners |
+| Documentation (where applicable) | Technical Writer | Tutorials, API/Reference Guides, Operational or Contributor Documentation, Release Notes | Users, Consumers, Contributors, Operations |
+| Release | Project Sponsor | Release Report | Stakeholders, operational owners |
 
 ### Feedback Artefacts
 
@@ -55,6 +57,12 @@ Use one canonical Independent Review document per review scope or review series.
 Findings should have stable IDs and be resolved, accepted, deferred, marked not applicable or superseded by the responsible role. The responsible role owns the disposition; the Independent Reviewer owns the finding and recommendation.
 
 Separate findings, dispositions, decisions, actions and evidence. Link material dispositions to the relevant decision, initiative, work item or lifecycle artefact.
+
+All material durable-artefact changes, including Independent Review updates,
+follow the whole-artefact consistency rule in [Artefact Lifecycle](05%20Artefact%20Lifecycle.md).
+The owning Role remains responsible for semantic correctness; review,
+documentation and other contributors may improve structure and identify
+inconsistencies without acquiring that ownership.
 
 ### Template Location
 
@@ -124,6 +132,10 @@ The Release Report records the decision, evidence, known issues, accepted risks,
 ### Operationalisation Artefacts
 
 Operationalisation is a cross-cutting concern rather than a separate lifecycle stage.
+
+The approved default ownership of ongoing Operations is recorded in [ADR-008:
+Record Platform Operations Ownership](../../docs/decisions/ADR-008-record-platform-operations-ownership.md)
+and is reflected in the Platform and Operations artefacts below.
 
 Its evidence appears across standard artefacts:
 

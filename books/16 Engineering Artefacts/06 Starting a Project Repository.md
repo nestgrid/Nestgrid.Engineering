@@ -83,6 +83,8 @@ tools/          optional
 
 When GitHub pull request governance is required, copy and adapt the EOS [Pull Request Template](../../templates/contribution/Pull%20Request%20Template.md) to `.github/pull_request_template.md`. Do not create it under `.github/workflows/`, which is reserved for GitHub Actions workflows.
 
+For Nestgrid repositories using EOS, reference the [EOS Commit Conventions](../08%20Engineering%20Standards/14%20Commit%20Conventions.md#eos-co-authorship) from the existing contributor and agent instructions used by the repository. Refer to the same standard even when the repository uses a handbook subset or multiple providers. Include the reference in an authorised commit assignment if the execution environment does not load the engineering context.
+
 ## Starting Steps
 
 1. Create `docs/`.

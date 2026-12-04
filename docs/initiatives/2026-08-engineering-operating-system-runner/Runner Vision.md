@@ -1,5 +1,7 @@
 # Runner Vision
 
+> Historical proposal v0.2 (2026-08-07). The original body, status, sequencing and recommendation below remain inception evidence. [PDR-003](../../decisions/PDR-003-eos-product-independence.md) governs EOS independence and supersedes consumer-pilot instructions. Product v0.3 remains Approved under PDR-004; ADR-009 authorised Architecture Execute and [ADR-010](../../decisions/ADR-010-approve-eos-pack-and-bounded-engineering.md) subsequently approves Pack v0.2 and bounded implementation after readiness, plan and required conformance. Use the latest [Architecture Pack](artefacts/02%20Architecture/Architecture%20Pack.md) for the handover to Mason and Engineering [Implementation Plan](artefacts/03%20Implementation/Implementation%20Plan.md) and Implementation Report when issued for progress and evidence. IR-PD-001 remains Open; no Product reopening or new gate follows. The historical vision below supplies no current routing or authority.
+
 ```yaml
 title: Engineering Operating System Runner
 version: 0.2
@@ -7,7 +9,6 @@ status: Proposed
 owner: Nestgrid Engineering
 contributors:
   - Project Sponsor
-  - Codex
 produced_by: Product Owner
 consumed_by: Project Sponsor, Solution Architect, Software Engineer
 date: 2026-08-07

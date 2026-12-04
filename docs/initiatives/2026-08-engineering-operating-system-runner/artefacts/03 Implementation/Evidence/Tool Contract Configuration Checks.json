@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-03",
+  "scope": "Actual pinned CLI configuration-only validation, raw CLI layer/origins and offline retained-schema compatibility; no listener, inference prompt, thread, turn, worker, real provider/auth query or native enforcement.",
+  "fixture_root": "/private/var/folders/s9/wssr33gj1r10rn6kcrz_t6f80000gn/T/eos-execution-fixture-08zi6aih",
+  "helper_sha256": "58a91f6ea19bea477ae3a2ec48d619f0039afe75d3476260747e11d201fa7cea",
+  "plan_sha256": "ba230a1850bf501df5812f1ed0f2ea765c83f29ca53fda863a8fc2c83ef79358",
+  "runtime_manifest_sha256": "c70ac1a247d27a05f96f84c48c743fec24ef00514ed74f28f1812e8c116f1a24",
+  "observation": {
+    "metadata": {
+      "effective_config_sha256": "ea644b2bd107456c9ae8cb244142836d7ba983e9654e0d7af155418e8e2c32e4",
+      "feature_registry_sha256": "85032669898fd3c085981bd7fb5956745a5c46b5e7d5fb727f180c91cef89943",
+      "requirements_sha256": "d97d1a5acbd72c5a59997d3d389048a97aa10f729a4455a5efd4e4cde21a7834"
+    },
+    "exec_configuration_checks": {
+      "exec-config-provider": {
+        "exit_code": 1,
+        "argv_sha256": "5058994845358e120be526411e40d0b736791d6b812a7be2cd476697d0c9f1dc",
+        "expected_pre_turn_failure": true
+      },
+      "exec-config-permission": {
+        "exit_code": 1,
+        "argv_sha256": "85d353af31928bd6d35eb0568b64f010bcbd9a5254cf2bd30a9c95a253fa26ff",
+        "expected_pre_turn_failure": true
+      },
+      "exec-config-strict": {
+        "exit_code": 1,
+        "argv_sha256": "9903316a6ea35b5f60d7de293a637e3ad03ae2a1a5e5476e3c60cd1919f19ee4",
+        "expected_pre_turn_failure": true
+      },
+      "exec-config-ready": {
+        "exit_code": 1,
+        "argv_sha256": "8734a22deb1b645529e239239a08e6c425ad600437234143c359908501cc7216",
+        "expected_pre_turn_failure": true
+      }
+    },
+    "exec_overrides_sha256": "dc37fdfb834eee3fb4840e5559b7e83af6bba897b2d826b7b529e3af613ba507",
+    "exec_configuration_scope": "Actual exec configuration validation only; no prompt, thread, turn, worker or native enforcement.",
+    "actual_native_run": false,
+    "actual_tool_inventory_observed": false,
+    "control_verification_complete": false,
+    "genuine_dispatch_enabled": false
+  },
+  "new_exclusions": {
+    "features.goals": false,
+    "features.default_mode_request_user_input": false,
+    "tools.experimental_request_user_input.enabled": false
+  },
+  "configuration_projection_limit": "Public ToolsConfig omits experimental_request_user_input. Exactly one raw sessionFlags layer must match the entire requested configuration and its common origin version. Actual tool absence still requires the first-request inventory gate.",
+  "source_files_sha256": {
+    "src/eos/__init__.py": "7e74eb4efddad149671eaccb2431f668d84f783f61c7400defbdc637bafa743f",
+    "src/eos/__main__.py": "1694effd7a3573ae9fb5cc17da369844b086561c449672784369384c62cf1772",
+    "src/eos/core/__init__.py": "a4ce3c179165c9d79b8fbbdd77c5c1c2008f7d36ce825d62f23647573f6d5565",
+    "src/eos/core/configuration.py": "c59d1687bcdf0a91c98881ce08491c384243574b23ff6cbe2aa308aee9b3b9d5",
+    "src/eos/core/contracts.py": "eb841e04d1198054b7926d4ad73eb79ed73335dcbaf9962cbec55ed81221e126",
+    "src/eos/core/errors.py": "71a5478331235883312e7d75bbbb019aec2b72ac060e363184090f61031f1b00",
+    "src/eos/core/json_records.py": "473992be847b7aa9d123b996e28d98abf070f46a33462f38c253baa0b0e8d39a",
+    "src/eos/core/metadata.py": "9c185abbfb1ffd0a2466ed41aa8fee120ee4a2f9c8dd2d4f46c4677d86757da0",
+    "src/eos/interfaces/__init__.py": "4f65176f7311594882851769985c828a46b30b3e553c68f247739b93b5bbffc9",
+    "src/eos/interfaces/cli.py": "d528a77ec6c46a0bdae01fa951465021f4d9b5a382ace27edbe9a2d978079e10",
+    "src/eos/runtime/__init__.py": "28a3d84dcc4e2dca321220c30ba99c826e045b3b3026189922c73a37d5016a98",
+    "src/eos/runtime/adapters/__init__.py": "5cda584bc2550633e2aff46cedc02a3af50138621bc3389ae319652b687f2556",
+    "src/eos/runtime/adapters/codex.py": "45b85d94bdb57a27917a49cd288d6256f8a6c3846ec29d76e3edbf552e24a161",
+    "src/eos/runtime/adapters/codex_configuration.py": "7278cc0676fe8f23468754230e5d2a9e97f5509afb1abd10325a45afdfebb9ba",
+    "src/eos/runtime/adapters/codex_control_fixture.py": "92d5c2c075c20ac9ab909e0c4371387773ae2bd7ace87cd938d2ad249a56bac3",
+    "src/eos/runtime/adapters/codex_execution_configuration.py": "6f06b8c169dd30d26df348662ee7241769c8c3437f8cbd717e6eada7920e9aed",
+    "src/eos/runtime/adapters/codex_execution_fixture.py": "83169beb155ea60960e839c403cfebb583ff3bd90a84eb6dc3002367ad75ebe9",
+    "src/eos/runtime/adapters/codex_execution_probe.py": "8242fb2f584e6f70eeeed4930dcc86585aa4271e8e577c35c39b376e0d6ed0fa",
+    "src/eos/runtime/adapters/codex_fixture_protocol.py": "98b6b47f62bea9738426de6b3fc31926a5793a681f6e65fecc4bd8f2bc0b70fa",
+    "src/eos/runtime/adapters/codex_fixture_startup.py": "220cca1d0bb0cd4cb934781c76c248fff36bfe05f6059083e9dc07ac852bb0fc",
+    "src/eos/runtime/adapters/codex_scripted_provider.py": "134b7bf4c3580e601c2be7b3cbc4bc4f91652e9b205af5d7bf5790da585784aa",
+    "src/eos/runtime/context.py": "2b06b3c7b059082393b0df0b8b1f6b89b4c118a37783a0c28a1e5e4f9b599c1d",
+    "src/eos/runtime/ledger.py": "acc4dd080577d15b1bbdf1d8fdcaecc2be38dfa2d9019e6222e6aa17b654b094",
+    "src/eos/runtime/repository.py": "71c9de3b03674172a68869ca50b360ad1cdd5498a9c6e3036ae722063e3fc23f",
+    "src/eos/runtime/service.py": "49b2cc5f5b9d76c667bba65ae61b5beba12a7dd162e7eb49b44ed72f28c99f9c"
+  },
+  "archived_eos_source_modules_verified": 25,
+  "retained_schema_fixture": {
+    "path": "tests/fixtures/codex-0.166.0-alpha.5.1-tool-contract.json",
+    "sha256": "a0b8ed088994fc78e21a885e1992b452433d09e505d6ff79fc2050fcb5bd9731",
+    "scope": "All six historical schema semantics, no prompt or descriptions. Restricted positive replays are synthetic and not proof of corrected native inventory."
+  },
+  "vendor_version": "0.166.0-alpha.5.1",
+  "vendor_sources": [
+    "https://github.com/openai/codex/blob/rust-v0.166.0-alpha.5.1/codex-rs/config/src/config_toml.rs",
+    "https://github.com/openai/codex/blob/rust-v0.166.0-alpha.5.1/codex-rs/core/src/tools/spec_plan.rs",
+    "https://github.com/openai/codex/blob/rust-v0.166.0-alpha.5.1/codex-rs/ext/goal/src/runtime.rs"
+  ],
+  "records": {
+    "plan.json": {
+      "bytes": 68669,
+      "sha256": "d2883d4bc3c7f231dfbd678deeaac326f55ce0555df28d9e402b1d3dd81ec0b0"
+    },
+    "input/eos.pyz": {
+      "bytes": 51527,
+      "sha256": "b838a5a6483c07ba38c73ec0deeac37b5c51954bfdb1a20c70213d13ad8e25f9"
+    },
+    "controller/expected-config.json": {
+      "bytes": 6321,
+      "sha256": "d6a98993b9adbf0d60618e084777a47fc2400544774f04dccc5586da29d7ca79"
+    },
+    "controller/effective-config.json": {
+      "bytes": 91866,
+      "sha256": "209ea63f9c149996e1a4aa8aafc580d3732e11b127dec0894bd79eb7e9f2be0f"
+    },
+    "controller/provider-home/config.toml": {
+      "bytes": 36,
+      "sha256": "790e27b888a1e07dee0b871a969443831d9fd13922bb49520e30d0f7279701bf"
+    },
+    "binding-observation.json": {
+      "bytes": 1479,
+      "sha256": "dec1ae66527558a1a0b5196eebf5caee4c6770dc6f8a095620705815781a3e07"
+    },
+    "controller/diagnostics/exec-config-permission.invocation.json": {
+      "bytes": 6262,
+      "sha256": "433cdc79774d45dc3d428961d0aeca6b5ad1fa53e41f8cad15957fa159a85393"
+    },
+    "controller/diagnostics/exec-config-permission.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-permission.stderr": {
+      "bytes": 90,
+      "sha256": "4562917e59caf83d50eb1bf2efaf299253ff5e271494bcabc4076f434c6e1125"
+    },
+    "controller/diagnostics/exec-config-permission.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-provider.invocation.json": {
+      "bytes": 6260,
+      "sha256": "5ee8b808ab871d9ff31a97556d379f0a1e4a476b2e923d094043787e7d43445a"
+    },
+    "controller/diagnostics/exec-config-provider.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-provider.stderr": {
+      "bytes": 65,
+      "sha256": "438fdf46f0d00c4b86b8e0fc86260cadc17d60793097ce6cad052fc32b41a99c"
+    },
+    "controller/diagnostics/exec-config-provider.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-ready.invocation.json": {
+      "bytes": 6241,
+      "sha256": "03941a169120e1f8b022a44e4777c546b2a839e6853812608e94362ce32711ac"
+    },
+    "controller/diagnostics/exec-config-ready.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-ready.stderr": {
+      "bytes": 59,
+      "sha256": "26d2eca3250a63e4eb08ad2afcc7b09fc2f5976a2ed7a09875d7d6079b6363a3"
+    },
+    "controller/diagnostics/exec-config-ready.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-strict.invocation.json": {
+      "bytes": 6283,
+      "sha256": "88b668c3eb398183b14fa22cef361fe090290318110150c9230849e1cb25c6be"
+    },
+    "controller/diagnostics/exec-config-strict.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/exec-config-strict.stderr": {
+      "bytes": 109,
+      "sha256": "dc2094550e8b48759c79a210c173908132773a4b543f867262a3983c460ba6b3"
+    },
+    "controller/diagnostics/exec-config-strict.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/metadata.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/metadata.stdout": {
+      "bytes": 64373,
+      "sha256": "820b03a7d4eddf62389e2b8c45ada1517c422ab3d90df4e1f1c49bc3e89f03a1"
+    },
+    "controller/diagnostics/strict-config.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/strict-config.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/strict-config.stdout": {
+      "bytes": 121,
+      "sha256": "03a70ac7b5d81ed804685efe4c0b2a5179ef344a39ac66b354bb41819a3626c2"
+    },
+    "controller/diagnostics/strict-negative.launch-error": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/diagnostics/strict-negative.stderr": {
+      "bytes": 41,
+      "sha256": "7410e9fbaf523f453bf174d1971430a6671abd1ed7a5196f6a066c9a607b7e26"
+    },
+    "controller/diagnostics/strict-negative.stdout": {
+      "bytes": 316,
+      "sha256": "882b354ef877a48829cc78a4a9bf5b851b5cceb7170bfad3c3ccf00921799891"
+    }
+  },
+  "actual_native_run": false,
+  "actual_tool_inventory_observed": false,
+  "genuine_dispatch_enabled": false,
+  "control_verification_complete": false
+}

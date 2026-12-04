@@ -1,8 +1,11 @@
 # Operations
 
-The Operations stage defines how software is monitored, supported, maintained and improved after deployment.
+Operations is an ongoing responsibility of the Platform Engineer after deployment. It defines how software is monitored, supported, maintained and improved throughout its production life; it is not an additional lifecycle gate.
 
-Operational responsibility begins before production and continues for the lifetime of the system.
+Operational responsibility begins before production and continues for the lifetime of the system. The Platform Engineer owns that responsibility unless an approved product or organisational arrangement explicitly assigns it elsewhere.
+
+The approved ownership decision is recorded in [ADR-008: Record Platform
+Operations Ownership](../../docs/decisions/ADR-008-record-platform-operations-ownership.md).
 
 Good operations make systems understandable in production, reduce time to recover and turn real-world feedback into improvement.
 

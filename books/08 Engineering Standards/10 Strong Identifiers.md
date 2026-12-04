@@ -12,9 +12,13 @@ Strongly typed identifiers should prevent invalid identity values from entering 
 
 Identifier wrappers should not simply expose primitive values without enforcing basic validity.
 
-### Reject Empty Identifiers
+### Reject Invalid Empty Identifiers
 
-Identifier types backed by `Guid` should reject `Guid.Empty` unless there is a deliberate and documented reason to allow it.
+Identifier types should reject their selected type's empty, default or otherwise
+invalid value unless there is a deliberate and documented reason to allow it.
+
+For Nestgrid .NET products, identifier types backed by `Guid` should reject
+`Guid.Empty` by default.
 
 This applies consistently to domain entities, aggregate identifiers, member identifiers and workspace or tenant-scoped identifiers.
 
@@ -33,7 +37,7 @@ Domain models should still protect themselves from invalid construction.
 ## Key Takeaways
 
 - Strong identifiers should enforce validity.
-- `Guid.Empty` should be rejected by default.
+- Empty or default identifier values should be rejected by default; Nestgrid .NET products should reject `Guid.Empty`.
 - Tenant and workspace identity semantics should be explicit.
 - Boundary validation does not replace domain protection.
 

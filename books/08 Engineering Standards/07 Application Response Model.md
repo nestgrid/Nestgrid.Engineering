@@ -8,19 +8,23 @@ The application response model defines how Application-layer operations communic
 
 ## Guidance
 
-`Nestgrid.Response` is the standard application response model for Nestgrid products.
+Application responses should use a stable, transport-neutral outcome model
+appropriate to the product's language and framework, with consistent success,
+failure, status and error handling. No consumer package is required by EOS.
 
 It should be introduced when the Application layer is implemented.
 
 ### Keep Domain Independent
 
-The Domain layer must remain independent of `Nestgrid.Response`.
+The Domain layer must remain independent of the selected Application-layer response abstraction.
 
 Domain code should express business behaviour through state changes, return values, domain events and domain-specific failures.
 
 ### Translate in Application
 
-The Application layer is responsible for translating domain outcomes into `Result` or `Result<T>` responses for consumers.
+The Application layer is responsible for translating domain outcomes into the
+selected application outcome type for consumers, for example a result type
+with or without a value.
 
 This keeps transport concerns out of the Domain while giving API layers a consistent response contract.
 
@@ -32,9 +36,10 @@ API layers should map application results to HTTP responses, status codes and pr
 
 ## Key Takeaways
 
-- `Nestgrid.Response` is the standard Application-layer response model.
-- Domain code must not depend on `Nestgrid.Response`.
-- Application code translates domain outcomes into `Result` or `Result<T>`.
+- Use the product's selected, transport-neutral Application-layer response model.
+- Represent success, failure, status and errors consistently.
+- Domain code must not depend on an application response library.
+- Application code translates domain outcomes into the selected outcome type.
 - API layers map application responses to transport-specific responses.
 
 ## Related Reading

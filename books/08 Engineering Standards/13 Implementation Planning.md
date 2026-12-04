@@ -16,9 +16,14 @@ Before execution, Engineering should produce or update an Implementation Plan th
 
 ### Align With the Technology Baseline
 
-Engineering should confirm how the implementation aligns with the Nestgrid technology baseline.
+Engineering should confirm how the implementation aligns with the applicable
+technology baseline. Nestgrid products should assess the Nestgrid Technology
+Baseline; other adopters should use, define or omit a baseline appropriate to
+their own context.
 
-Where the product follows the baseline, the plan should reference that baseline rather than re-justify standard choices from external release schedules or general platform preference.
+Where the product follows its baseline, the plan should reference that
+baseline rather than re-justify standard choices from external release
+schedules or general platform preference.
 
 Where the product deviates from the baseline, the reason should be recorded through the appropriate decision record.
 
@@ -76,7 +81,10 @@ Examples include:
 
 Where the project tooling supports it, Engineering should make important repository content visible to maintainers.
 
-For .NET solutions, this may include adding root documentation, decision records and lifecycle artefacts to the solution as solution items when that improves IDE navigation.
+For solutions with an IDE or project manifest, this may include adding root
+documentation, decision records and lifecycle artefacts to the solution as
+solution items when that improves navigation. In .NET solutions this can be
+implemented with solution items.
 
 The solution view should preserve meaningful filesystem structure where practical.
 

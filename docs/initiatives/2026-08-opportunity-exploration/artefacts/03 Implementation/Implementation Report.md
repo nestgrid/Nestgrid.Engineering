@@ -6,7 +6,6 @@ version: 1.0
 status: Complete
 owner: Software Engineer
 contributors:
-  - Codex
 produced_by: Software Engineer
 consumed_by: Nestgrid Engineering Operating System Maintainers
 date: 2026-08-05
@@ -55,4 +54,3 @@ Evelyn can act as a collaborative, tool-enabled thinking partner before deciding
 Use Opportunity Exploration for vague, early or speculative ideas.
 
 Use New Product when a positive Opportunity Decision or explicit Project Sponsor direction already exists.
-

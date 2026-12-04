@@ -5,8 +5,8 @@ Use one canonical Independent Review document for each review scope or review se
 Use a stable scope-based filename, for example:
 
 ```text
-docs/reviews/Finance Architecture Independent Review.md
-docs/initiatives/2026-08-001-finance-read-model/reviews/Read Model Independent Review.md
+docs/reviews/Product Architecture Independent Review.md
+docs/initiatives/2026-08-001-read-model/reviews/Read Model Independent Review.md
 ```
 
 The review date and version belong in the document metadata. Do not use the date as the identity of the review document.
@@ -103,6 +103,36 @@ The distinction is important:
 - A **decision record** preserves why a material choice was made.
 - An **action** records work still required.
 - **Evidence** demonstrates completion or supports acceptance.
+
+## Review Integrity
+
+Keep remediation, independent confirmation and Sponsor approval separate. The
+role or session that performs remediation must not author the Independent
+Reviewer's confirmation or a Project Sponsor decision about that remediation
+in the same working session or commit. If the reviewer contributes to remediation,
+the reviewer must not confirm its own remediation. A different performer must
+confirm the evidence, or the Project Sponsor must explicitly accept the conflict
+before it is relied upon; a later session alone does not restore independence.
+
+Material Sponsor decisions should be recorded in a separate decision artefact
+where the workflow requires one. Preserve the distinction between owner
+evidence, reviewer recommendation and Sponsor approval in the current review
+and its history.
+
+## Whole-Artefact Consistency Check
+
+Before handover or commit after a material review update, assess the review as
+a whole. Reconcile stale, contradictory, superseded or duplicated current-state
+content, including status, version, dates, findings, dispositions, evidence,
+ownership, recommendation and next actions. Keep historical content where
+needed for traceability, but label it clearly as historical or superseded.
+
+Reconcile directly affected authoritative artefacts where the review update
+can make their current-state content stale. Keep this check proportionate to
+the scope and impact of the update; it does not require a repository-wide
+reread for every small edit. The Independent Reviewer owns review findings and
+recommendations, while the responsible lifecycle Role owns dispositions and
+completion evidence.
 
 ## Lifecycle Feedback
 
