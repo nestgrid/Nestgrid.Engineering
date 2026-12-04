@@ -68,6 +68,8 @@ Use the EOS commit convention:
 
 Choose the prefix for the responsibility owning the change. Use `[Governance]` for changes to the EOS methodology, workflow, orchestration, templates or policy. See [Commit Conventions](books/08%20Engineering%20Standards/14%20Commit%20Conventions.md).
 
+Keep the human as the Git author and apply the [EOS co-authorship convention](books/08%20Engineering%20Standards/14%20Commit%20Conventions.md#eos-co-authorship) when EOS materially contributed to the change. Check the final commit message, including any squash message, for one qualifying trailer.
+
 ## Review Expectations
 
 Reviews should focus on correctness, clarity, consistency and maintainability.

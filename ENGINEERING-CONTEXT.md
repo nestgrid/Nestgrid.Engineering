@@ -36,6 +36,10 @@ An approved assignment establishes an authorised boundary comprising the objecti
 
 Within that boundary, roles should progress without repeatedly asking the Project Sponsor to approve routine reasoning, documentation, implementation, verification, remediation or handover.
 
+## Commit Authorship and Attribution
+
+When preparing or creating an authorised commit for a Nestgrid EOS-managed repository, preserve the human author's identity and follow the [EOS Commit Conventions](books/08%20Engineering%20Standards/14%20Commit%20Conventions.md#eos-co-authorship). Nestgrid Engineering is the authorised co-author identity for qualifying EOS contributions across providers and execution environments. Additional agent attribution requires explicit authority. Repository attribution is separate from artefact ownership, reviewer independence, approval, signing and access.
+
 ## Bounded Autonomy
 
 Roles may proceed autonomously when work is authorised, reversible or readily recoverable and remains within the approved boundary. This includes:
